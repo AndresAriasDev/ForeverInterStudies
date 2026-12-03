@@ -55,6 +55,17 @@ add_action(
 	20
 );
 
+add_action(
+	'wp_head',
+	static function () {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( 'assets/fonts/rubik-variable.woff2' ) )
+		);
+	},
+	1
+);
+
 /* Limpieza del <head>: menos peticiones y menos ruido. */
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
