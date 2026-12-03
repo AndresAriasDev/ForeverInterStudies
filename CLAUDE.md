@@ -23,6 +23,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 - Prefijo del tema y del plugin: `fis_` / `fis-`. Textos de interfaz en español.
 
 ## Flujo de trabajo
+0. Cada tarea es un **issue** de GitHub (milestone + etiqueta). Rama: `<tipo>/<n>-<tema>` (ej. `tema/2-fuente-rubik`). Commits con `Refs #n`. El PR lleva `Closes #n` en el cuerpo: el issue se cierra solo al mezclar a `main` y el tablero lo pasa a *Hecho*. Un PR por issue.
 1. Claude trabaja en una **rama** (nunca en `main`) y hace commits pequeños con mensaje claro.
 2. Jeyk hace `git pull` de esa rama en WSL (`~/proyectos/foreverinterstudies`).
 3. Sube con la extensión SFTP de VS Code (**Upload Folder** sobre `wp-content`) al sitio temporal.
