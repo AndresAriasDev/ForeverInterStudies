@@ -1,0 +1,15 @@
+# Decisiones técnicas
+
+| Decisión | Motivo |
+|---|---|
+| Sin Divi, Elementor ni constructores | Velocidad y control del código |
+| Tema (diseño) + plugin (datos) separados | Cambiar de diseño sin perder tipos de contenido ni campos |
+| Sin ACF; `register_post_meta()` | Sin licencias ni dependencias |
+| CSS puro + `theme.json`; JS vanilla | Peso mínimo |
+| Sin Node ni compilación (D24) | Lo que está en el repo es lo que corre en el servidor |
+| CPT `programa` jerárquico | Una URL por intención de búsqueda; hubs y países sin competir |
+| Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
+| Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
+| Solo español, texto en "tú" | Mercado Ecuador |
+
+El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
