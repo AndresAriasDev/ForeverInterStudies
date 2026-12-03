@@ -18,7 +18,7 @@ Paleta sacada del logo. Se reemplaza cuando el cliente entregue su manual de mar
 - Degradado de botón (`boton`): `135deg, #B85A0C → #C4481E`. Hover: `#A34F0A → #A93A16`. Sombra: `0 6px 18px rgba(196,72,30,.28)`.
 - Botones: texto blanco peso 500, con ícono. Flechas de carrusel: círculos sólidos de 52 px.
 - Enlaces: sin subrayado en ningún estado. Foco: `outline: 3px solid #F3A83C`.
-- Tipografía: **Rubik** variable autoalojada (`assets/fonts/rubik-variable.woff2`), pesos 400/500/700, `font-display: swap`. Aún falta el archivo.
+- Tipografía: **Rubik** variable autoalojada (`assets/fonts/rubik-variable.woff2`), peso variable 300–900, `font-display: swap`. Declarada en `theme.json` (`fontFace`) y precargada desde `inc/setup.php`.
 - Escala (móvil → escritorio): sm 14 · md 16→17 · lg 18→20 · xl 22→28 · 2xl 30→40 · 3xl 36→56 px.
 - Layout: contenido 760 px, ancho 1240 px.
 - Contraste mínimo WCAG AA. Cualquier color nuevo se valida antes.
