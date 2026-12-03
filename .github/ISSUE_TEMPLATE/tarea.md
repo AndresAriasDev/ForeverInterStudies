@@ -11,4 +11,4 @@ labels: ''
 - [ ] 
 
 ## Referencias
-<!-- Archivos del repo o documentos del Project de claude.ai -->
+<!-- Archivos del repo o documentos de la documentación del proyecto -->

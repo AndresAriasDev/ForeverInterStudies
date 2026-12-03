@@ -12,4 +12,4 @@
 | Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
 | Solo español, texto en "tú" | Mercado Ecuador |
 
-El registro completo, con fechas, está en el Project de claude.ai (`contexto/06-pendientes-y-decisiones.md`).
+El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
