@@ -1,0 +1,6 @@
+.vscode/sftp.json
+node_modules/
+wp-config.php
+.env
+uploads/
+*.log
