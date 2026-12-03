@@ -31,9 +31,18 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 5. Jeyk revisa y mezcla a `main`.
 - Repo **público**: nunca subir contraseñas, claves ni `.vscode/sftp.json`.
 
+## Skills de diseño (`.claude/skills/`)
+Solo dos fuentes, para no mezclar reglas que se contradicen:
+- **Impeccable** (`/impeccable`): diseño, crítica y auditoría. Lee `PRODUCT.md` y `DESIGN.md` de la raíz. Comandos útiles: `critique`, `audit`, `polish`, `layout`, `typeset`.
+- **Emil Kowalski**: solo movimiento e interacción. `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `animation-performance`, `fix-layout-shift`.
+- Las skills asumen a veces React, Tailwind o Framer Motion: **aquí se traduce todo a PHP, CSS puro y JS vanilla**. Las reglas de este archivo mandan sobre las de cualquier skill.
+- Si una skill propone fotos, cifras o testimonios de ejemplo, no se usan (regla de datos reales).
+- Al cambiar un token en `theme.json`, actualizar `DESIGN.md` y `.impeccable/design.json`.
+
 ## Índice: qué leer según la tarea
 | Tarea | Leer |
 |---|---|
+| Diseñar, criticar o pulir una sección | `PRODUCT.md`, `DESIGN.md` |
 | Colores, botones, tipografía, estilos | `docs/marca.md` |
 | Tipos de contenido, campos, URLs | `docs/arquitectura.md` |
 | Por qué se decidió algo | `docs/decisiones.md` |

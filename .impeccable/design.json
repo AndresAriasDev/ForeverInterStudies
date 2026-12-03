@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T17:30:00Z",
+  "title": "Design System: InterStudies",
+  "extensions": {
+    "colorMeta": {
+      "indigo": { "role": "primary", "displayName": "Índigo" },
+      "indigo-noche": { "role": "primary", "displayName": "Índigo Noche" },
+      "boton-inicio": { "role": "secondary", "displayName": "Naranja Botón (inicio)", "canonical": "linear-gradient(135deg, #B85A0C 0%, #C4481E 100%)" },
+      "boton-fin": { "role": "secondary", "displayName": "Naranja Botón (fin)" },
+      "naranja-texto": { "role": "secondary", "displayName": "Naranja Texto" },
+      "naranja": { "role": "secondary", "displayName": "Naranja" },
+      "ambar": { "role": "tertiary", "displayName": "Ámbar" },
+      "sol": { "role": "tertiary", "displayName": "Sol" },
+      "arena": { "role": "neutral", "displayName": "Arena" },
+      "gris-indigo": { "role": "neutral", "displayName": "Gris Índigo" },
+      "blanco": { "role": "neutral", "displayName": "Blanco" }
+    },
+    "shadows": [
+      { "name": "sombra-boton", "value": "0 6px 18px rgba(196, 72, 30, .28)", "purpose": "Botones, WhatsApp flotante y flecha siguiente del carrusel." }
+    ],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Toda llamada a la acción: asesoría, ver programa, WhatsApp.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Asesoría gratuita <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;background:linear-gradient(135deg,#B85A0C 0%,#C4481E 100%);color:#fff;font-family:Rubik,system-ui,sans-serif;font-weight:500;text-decoration:none;box-shadow:0 6px 18px rgba(196,72,30,.28)}.ds-btn:hover{background:linear-gradient(135deg,#A34F0A 0%,#A93A16 100%)}.ds-btn:focus-visible{outline:3px solid #F3A83C;outline-offset:2px}"
+    },
+    {
+      "name": "Flechas del carrusel",
+      "kind": "custom",
+      "refersTo": "carousel-arrow-next",
+      "description": "Anterior en blanco con flecha índigo; siguiente en degradado de botón.",
+      "html": "<div class=\"ds-arrows\"><button class=\"ds-arrow ds-arrow--prev\" aria-label=\"Slide anterior\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"/></svg></button><button class=\"ds-arrow ds-arrow--next\" aria-label=\"Slide siguiente\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-arrows{display:flex;gap:.75rem}.ds-arrow{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(30,27,54,.18)}.ds-arrow--prev{background:#fff;color:#2E2A4E}.ds-arrow--next{background:linear-gradient(135deg,#B85A0C 0%,#C4481E 100%);color:#fff;box-shadow:0 6px 18px rgba(196,72,30,.28)}.ds-arrow:focus-visible{outline:3px solid #F3A83C;outline-offset:2px}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Header blanco con menú índigo en peso 500, sin subrayado.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#\">Programas</a><a href=\"#\">Destinos</a><a href=\"#\">Nosotros</a><a href=\"#\">Blog</a><a href=\"#\">Contacto</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.5rem;font-family:Rubik,system-ui,sans-serif}.ds-nav a{color:#2E2A4E;font-weight:500;text-decoration:none}.ds-nav a:hover{color:#B84E17}.ds-nav a:focus-visible{outline:3px solid #F3A83C;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Ruta Clara",
+    "overview": "El logo ya cuenta la historia: una \"S\" que es una ruta, un avión y un globo. El sitio hace lo mismo con quien lo visita: le muestra un camino claro desde \"no sé qué programa me conviene\" hasta \"ya hablé con un asesor\".",
+    "keyCharacteristics": [
+      "Índigo como voz principal; naranja como señal de acción.",
+      "Una sola familia tipográfica (Rubik), de esquinas redondeadas como el logo.",
+      "Botones en píldora con degradado profundo y sombra cálida.",
+      "Fondos planos (blanco / arena / índigo noche) que alternan por sección.",
+      "Accesibilidad AA verificada en cada combinación de color."
+    ],
+    "rules": [
+      { "name": "The Señal Naranja Rule", "body": "El naranja indica \"siguiente paso\". Si un elemento naranja no lleva a una acción o no marca un detalle de ruta, sobra.", "section": "colors" },
+      { "name": "The Contraste Primero Rule", "body": "Ningún color nuevo entra sin medir su contraste AA para el uso que va a tener.", "section": "colors" },
+      { "name": "The Tres Pesos Rule", "body": "Solo 400, 500 y 700. El 500 es para lo que se toca (botones, menú); el 700 para títulos.", "section": "typography" },
+      { "name": "The Solo Lo Tocable Flota Rule", "body": "Si un elemento no es interactivo, no lleva sombra.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do tomar colores, tamaños y espacios de los tokens de theme.json (var(--wp--preset--…)), nunca valores sueltos.",
+      "Do marcar el foco con outline: 3px solid ámbar en todo elemento interactivo.",
+      "Do usar el degradado de botón (#B85A0C → #C4481E) para cualquier botón con texto blanco.",
+      "Do usar fotos reales de destinos y participantes cuando el cliente las entregue."
+    ],
+    "donts": [
+      "Don't subrayar enlaces en ningún estado.",
+      "Don't poner texto blanco sobre Naranja #F28A3C (2.5:1).",
+      "Don't usar el degradado de marca como fondo de textos largos.",
+      "Don't mostrar cifras, testimonios, logos de aliados o fotos de muestra: si no hay datos reales, la sección no aparece.",
+      "Don't cargar fuentes desde fonts.googleapis.com ni añadir librerías de CSS o JS para lo que el navegador ya hace."
+    ]
+  }
+}

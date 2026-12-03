@@ -11,5 +11,6 @@
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
 | Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
 | Solo español, texto en "tú" | Mercado Ecuador |
+| Skills de diseño: solo Impeccable + Emil Kowalski, con `PRODUCT.md` y `DESIGN.md` en la raíz (D25) | Evitar el aspecto genérico sin mezclar reglas que se contradicen; Taste Skill se descartó por asumir React/Tailwind |
 
 El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
