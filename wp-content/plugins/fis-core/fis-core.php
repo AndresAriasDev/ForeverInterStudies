@@ -16,6 +16,7 @@ define( 'FIS_CORE_PATH', plugin_dir_path( __FILE__ ) );
 
 require_once FIS_CORE_PATH . 'inc/post-types.php';
 require_once FIS_CORE_PATH . 'inc/meta.php';
+require_once FIS_CORE_PATH . 'inc/forms.php';
 
 /**
  * Al activar: registra los tipos de contenido y refresca las URLs.
