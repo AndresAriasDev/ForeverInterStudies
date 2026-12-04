@@ -193,19 +193,17 @@ get_header();
 ?>
 
 <section class="hero section" id="inicio">
-	<div class="wrap">
-		<div class="hero__logo">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<a class="hero__logo-texto" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php bloginfo( 'name' ); ?>
-				</a>
-			<?php endif; ?>
-		</div>
-	</div>
 	<div class="wrap hero__grid">
 		<div class="hero__texto">
+			<div class="hero__logo">
+				<?php if ( has_custom_logo() ) : ?>
+					<?php the_custom_logo(); ?>
+				<?php else : ?>
+					<a class="hero__logo-texto" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<?php bloginfo( 'name' ); ?>
+					</a>
+				<?php endif; ?>
+			</div>
 			<h1>Idiomas, estudios y <span class="resalte">experiencias internacionales</span></h1>
 			<p class="hero__lead">Te acompañamos a estudiar, trabajar y vivir en el exterior. Asesoría gratuita desde Guayaquil.</p>
 			<a class="btn" href="#formulario">
