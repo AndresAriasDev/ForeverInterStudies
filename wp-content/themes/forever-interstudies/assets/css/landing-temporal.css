@@ -405,7 +405,7 @@
 .programas__info {
 	padding: 2.5rem 2.5rem 2.5rem 2.25rem;
 }
-.programas__info .eyebrow { font-weight: 500; margin-bottom: 1.25rem; color: var(--wp--preset--color--naranja-texto); }
+.programas__info .eyebrow { font-weight: 500; margin-bottom: .375rem; color: var(--wp--preset--color--naranja-texto); }
 .programas__info h3 {
 	margin: 0 0 1.25rem;
 	font-size: 1.875rem;
@@ -419,7 +419,6 @@
 }
 .programas__columnas {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
 	gap: 1.5rem;
 	margin-top: 1.75rem;
 	padding-top: 1.25rem;
@@ -491,6 +490,22 @@
 	letter-spacing: -0.02em;
 	color: var(--wp--preset--color--naranja-texto);
 }
+.programas__ruta-paises {
+	display: grid;
+	justify-items: center;
+	align-items: center;
+	gap: .5rem;
+	margin-top: 1.25rem;
+}
+.programas__ruta-bandera {
+	display: block;
+	width: 44px;
+	height: auto;
+	border-radius: 3px;
+	box-shadow: 0 0 0 1px rgba(46, 42, 78, .12);
+}
+.programas__ruta-paises--varios .programas__ruta-bandera { width: 52px; }
+.programas__ruta-paises--varios { gap: .375rem; }
 .programas__ruta .pase__barras {
 	margin-top: auto;
 	margin-bottom: 1.875rem;
@@ -794,7 +809,7 @@
 	.programas__panel::before { display: none; }
 	.programas__foto { min-height: 220px; }
 	.programas__info { padding: 1.75rem 1.5rem; }
-	.programas__columnas { grid-template-columns: 1fr; }
+	.programas__columnas { grid-template-columns: 1fr !important; }
 	.programas__ruta { border-left: none; border-top: 3px dashed #D7D4E2; }
 	.programas__ruta::before,
 	.programas__ruta::after { left: 50%; transform: translateX(-50%); }

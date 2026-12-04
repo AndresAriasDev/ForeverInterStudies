@@ -48,88 +48,169 @@ $fis_programas_tabs = array(
 		'titulo'      => 'Work and Travel – Estados Unidos',
 		'ruta_origen' => 'GYE',
 		'ruta_destino' => 'USA',
-		'descripcion' => 'Programa de intercambio cultural dirigido a estudiantes universitarios que desean trabajar legalmente en Estados Unidos durante sus vacaciones académicas. Combina una inmersión cultural completa, normalmente en áreas turísticas y de servicios.',
-		'areas'       => array( 'Hoteles y resorts', 'Restaurantes y cafeterías', 'Parques de diversiones', 'Centros turísticos y recreativos' ),
-		'incluye'     => array( 'Contrato de trabajo previo al viaje', 'Empleo legal y remunerado', 'Orientación antes, durante y después del viaje' ),
-		'beneficios'  => array( 'Mejora real del inglés', 'Experiencia laboral internacional', 'Crecimiento personal e independencia', 'Posibilidad de viajar por EE. UU. al terminar' ),
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-estados-unidos-programas-internacionales-interstudies.avif', 'pais' => 'Estados Unidos' ),
+		),
+		'descripcion' => 'Programa de intercambio cultural dirigido a estudiantes universitarios que desean trabajar legalmente en Estados Unidos durante sus vacaciones académicas. Combina empleo temporal con una inmersión cultural completa, normalmente en áreas turísticas y de servicios.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Áreas de trabajo',
+				'items'  => array( 'Hoteles y resorts', 'Restaurantes y cafeterías', 'Parques de diversiones', 'Centros turísticos y recreativos' ),
+			),
+			array(
+				'titulo' => 'Incluye',
+				'items'  => array( 'Contrato de trabajo previo al viaje', 'Empleo legal y remunerado', 'Orientación antes, durante y después del viaje' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Mejora real del inglés', 'Experiencia laboral internacional', 'Crecimiento personal e independencia', 'Posibilidad de viajar por EE. UU. al terminar' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'pasantias',
 		'etiqueta'    => 'Pasantías',
 		'icono'       => 'M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2',
 		'numero'      => '02 DE 07',
-		'titulo'      => 'Pasantías profesionales',
+		'titulo'      => 'Pasantías Internacionales',
 		'ruta_origen' => 'GYE',
-		'ruta_destino' => '',
-		'descripcion' => 'Prácticas profesionales remuneradas en el exterior para sumar experiencia internacional a tu perfil. Revisamos contigo el país, el área y los requisitos en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'ruta_destino' => 'ESP · USA · EAU',
+		'ruta_destino_fs' => '1.375rem',
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-espana-programas-internacionales-interstudies.avif', 'pais' => 'España' ),
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-estados-unidos-programas-internacionales-interstudies.avif', 'pais' => 'Estados Unidos' ),
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-emiratos-arabes-unidos-dubai-interstudies.avif', 'pais' => 'Emiratos Árabes' ),
+		),
+		'descripcion' => 'Programas para estudiantes universitarios o recién graduados que quieren adquirir experiencia profesional en el exterior. Dirigido a estudiantes, egresados o graduados de institutos, tecnológicos o universidades: permite vivir y trabajar legalmente en el área de estudios o áreas afines.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Destinos disponibles',
+				'items'  => array( 'España', 'Estados Unidos', 'Emiratos Árabes' ),
+			),
+			array(
+				'titulo' => 'Incluye',
+				'items'  => array( 'Vinculación con empresas internacionales', 'Orientación durante la aplicación' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Experiencia profesional internacional', 'Mejora del idioma', 'Perfil laboral diferenciado' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'camps',
 		'etiqueta'    => 'Camps',
 		'icono'       => 'M3 20L12 4l9 16z M9 20l3-6 3 6',
 		'numero'      => '03 DE 07',
-		'titulo'      => 'Camp Counselor',
+		'titulo'      => 'Camps – Estados Unidos',
 		'ruta_origen' => 'GYE',
 		'ruta_destino' => 'USA',
-		'descripcion' => 'Trabaja como consejero en campamentos de verano en Estados Unidos, acompañando actividades recreativas y educativas. Te contamos el detalle completo en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-estados-unidos-programas-internacionales-interstudies.avif', 'pais' => 'Estados Unidos' ),
+		),
+		'descripcion' => 'Un camp counselor guía y garantiza la seguridad de los niños mientras participan en las actividades del campamento. Ayuda con la planificación de actividades y recibe capacitación especial para apoyar las necesidades de los niños durante su estadía.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Tipos de posiciones',
+				'items'  => array( 'General Counselor', 'Specialist Counselor', 'Camps Support' ),
+			),
+			array(
+				'titulo' => 'Incluye',
+				'items'  => array( 'Contrato en campamentos certificados', 'Hospedaje y alimentación', 'Estipendio económico', 'Seguro médico durante el programa' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Práctica constante del inglés', 'Liderazgo y trabajo en equipo', 'Experiencia cultural única' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'australia',
 		'etiqueta'    => 'Australia',
 		'icono'       => 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
 		'numero'      => '04 DE 07',
-		'titulo'      => 'Idiomas en Australia',
+		'titulo'      => 'Estudia y trabaja en Australia',
 		'ruta_origen' => 'GYE',
-		'ruta_destino' => 'SYD',
-		'descripcion' => 'Estudia inglés en Australia con opción a trabajar mientras aprendes, según el tipo de visa. Revisamos contigo la escuela, la duración y el presupuesto en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'ruta_destino' => 'AUS',
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-australia-programas-internacionales-interstudies.avif', 'pais' => 'Australia' ),
+		),
+		'descripcion' => 'Combina estudios de inglés con la posibilidad de trabajar legalmente. Con la visa de estudiante puedes inscribirte en cursos de inglés general e intensivo y acceder al mercado laboral australiano bajo las condiciones de inmigración.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Opciones de estudio',
+				'items'  => array( 'Inglés general e intensivo', 'Certificados y diplomados' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Permiso de trabajo durante los estudios', 'Alta calidad educativa', 'Entorno multicultural y seguro' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'canada',
 		'etiqueta'    => 'Canadá',
 		'icono'       => 'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',
 		'numero'      => '05 DE 07',
-		'titulo'      => 'Idiomas en Canadá',
+		'titulo'      => 'Canadá – Idiomas, Diplomados y Maestrías',
 		'ruta_origen' => 'GYE',
-		'ruta_destino' => 'YYZ',
-		'descripcion' => 'Programas de idiomas en Canadá con posibilidad de trabajo según la visa. Te orientamos sobre escuelas, ciudades y tiempos en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'ruta_destino' => 'CAN',
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-canada-programas-internacionales-interstudies.avif', 'pais' => 'Canadá' ),
+		),
+		'descripcion' => 'Canadá es uno de los destinos educativos más valorados gracias a la calidad de su sistema académico, su entorno multicultural y sus oportunidades para estudiantes internacionales. Hay programas desde mejorar tu idioma hasta avanzar con estudios superiores.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Programas disponibles',
+				'items'  => array( 'Idiomas (enfoque académico)', 'Diplomados (con opción de experiencia laboral)', 'Maestrías (nivel universitario)' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Educación reconocida internacionalmente', 'Posibles oportunidades laborales' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'espana',
 		'etiqueta'    => 'España',
 		'icono'       => 'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',
 		'numero'      => '06 DE 07',
-		'titulo'      => 'Idiomas en España',
+		'titulo'      => 'España – Pregrados, Diplomados y Maestrías',
 		'ruta_origen' => 'GYE',
-		'ruta_destino' => 'MAD',
-		'descripcion' => 'Estudia español o inglés en España con un programa adaptado a tu nivel y tus tiempos. Te damos el detalle completo en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'ruta_destino' => 'ESP',
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-espana-programas-internacionales-interstudies.avif', 'pais' => 'España' ),
+		),
+		'descripcion' => 'España es uno de los destinos educativos más atractivos de Europa gracias a su sistema universitario, su amplia oferta académica y su riqueza cultural. Hay programas desde estudios iniciales hasta especialización avanzada.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Áreas destacadas',
+				'items'  => array( 'Negocios y administración', 'Turismo y hospitalidad', 'Marketing y comunicación', 'Tecnología' ),
+			),
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Experiencia académica europea', 'Oportunidades de prácticas profesionales' ),
+			),
+		),
 	),
 	array(
 		'id'          => 'nueva-zelanda',
 		'etiqueta'    => 'Nueva Zelanda',
 		'icono'       => 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
 		'numero'      => '07 DE 07',
-		'titulo'      => 'Idiomas en Nueva Zelanda',
+		'titulo'      => 'Nueva Zelanda – Estudia y trabaja',
 		'ruta_origen' => 'GYE',
-		'ruta_destino' => 'AKL',
-		'descripcion' => 'Programas de idiomas en Nueva Zelanda, con opción a trabajar según el tipo de visa. Revisamos contigo requisitos y presupuesto en tu asesoría gratuita.',
-		'areas'       => array(),
-		'incluye'     => array(),
-		'beneficios'  => array(),
+		'ruta_destino' => 'NZL',
+		'paises'      => array(
+			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-nueva-zelanda-programas-internacionales-interstudies.avif', 'pais' => 'Nueva Zelanda' ),
+		),
+		'descripcion' => 'Estudia inglés y trabaja legalmente mientras vives una experiencia educativa y cultural en uno de los países más seguros y acogedores del mundo. Para quienes quieren mejorar su inglés y adquirir experiencia laboral internacional.',
+		'grupos'      => array(
+			array(
+				'titulo' => 'Beneficios',
+				'items'  => array( 'Educación de alta calidad', 'Permiso de trabajo según el programa', 'Excelente calidad de vida' ),
+			),
+		),
 	),
 );
 
@@ -335,38 +416,18 @@ get_header();
 					<h3><?php echo esc_html( $tab['titulo'] ); ?></h3>
 					<p><?php echo esc_html( $tab['descripcion'] ); ?></p>
 
-					<?php if ( $tab['areas'] || $tab['incluye'] || $tab['beneficios'] ) : ?>
-					<div class="programas__columnas">
-						<?php if ( $tab['areas'] ) : ?>
+					<?php if ( $tab['grupos'] ) : ?>
+					<div class="programas__columnas" style="grid-template-columns: repeat(<?php echo count( $tab['grupos'] ); ?>, minmax(0, 1fr));">
+						<?php foreach ( $tab['grupos'] as $grupo ) : ?>
 						<div>
-							<p class="programas__columna-titulo">Áreas de trabajo</p>
+							<p class="programas__columna-titulo"><?php echo esc_html( $grupo['titulo'] ); ?></p>
 							<ul class="lista-check">
-								<?php foreach ( $tab['areas'] as $item ) : ?>
+								<?php foreach ( $grupo['items'] as $item ) : ?>
 								<li><?php echo esc_html( $item ); ?></li>
 								<?php endforeach; ?>
 							</ul>
 						</div>
-						<?php endif; ?>
-						<?php if ( $tab['incluye'] ) : ?>
-						<div>
-							<p class="programas__columna-titulo">Incluye</p>
-							<ul class="lista-check">
-								<?php foreach ( $tab['incluye'] as $item ) : ?>
-								<li><?php echo esc_html( $item ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-						<?php endif; ?>
-						<?php if ( $tab['beneficios'] ) : ?>
-						<div>
-							<p class="programas__columna-titulo">Beneficios</p>
-							<ul class="lista-check">
-								<?php foreach ( $tab['beneficios'] as $item ) : ?>
-								<li><?php echo esc_html( $item ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-						<?php endif; ?>
+						<?php endforeach; ?>
 					</div>
 					<?php endif; ?>
 				</div>
@@ -377,7 +438,14 @@ get_header();
 						<span class="programas__ruta-origen"><?php echo esc_html( $tab['ruta_origen'] ); ?></span>
 						<span class="programas__ruta-flecha" aria-hidden="true">→</span>
 					</div>
-					<p class="programas__ruta-codigo"><?php echo esc_html( $tab['ruta_destino'] ); ?></p>
+					<p class="programas__ruta-codigo"<?php echo ! empty( $tab['ruta_destino_fs'] ) ? ' style="font-size:' . esc_attr( $tab['ruta_destino_fs'] ) . '"' : ''; ?>><?php echo esc_html( $tab['ruta_destino'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $tab['paises'] ) ) : $fis_varios_paises = count( $tab['paises'] ) > 1; ?>
+					<div class="programas__ruta-paises<?php echo $fis_varios_paises ? ' programas__ruta-paises--varios' : ''; ?>" style="grid-template-columns: repeat(<?php echo $fis_varios_paises ? 3 : 1; ?>, minmax(0, 1fr));">
+						<?php foreach ( $tab['paises'] as $pais ) : ?>
+						<img class="programas__ruta-bandera" src="<?php echo esc_url( $pais['bandera'] ); ?>" alt="<?php echo esc_attr( $pais['pais'] ); ?>" loading="lazy">
+						<?php endforeach; ?>
+					</div>
 					<?php endif; ?>
 					<div class="pase__barras" aria-hidden="true"></div>
 					<a class="btn" href="#formulario">Solicitar información</a>
