@@ -263,6 +263,7 @@ $fis_faqs = array(
 		'respuesta' => 'Mientras antes empieces el proceso, más opciones de fecha y de programa tienes disponibles. Te recomendamos iniciar con varios meses de anticipación.',
 	),
 );
+$fis_faq_columnas = array_chunk( $fis_faqs, (int) ceil( count( $fis_faqs ) / 2 ), true );
 
 $fis_hero_imagen     = get_theme_mod( 'fis_landing_hero_imagen' );
 $fis_hero_estilo     = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
@@ -559,29 +560,44 @@ get_header();
 <?php endif; ?>
 
 <section class="faq section" id="faq">
+	<span class="faq__marca" aria-hidden="true">?</span>
 	<div class="wrap">
-		<p class="eyebrow">Preguntas frecuentes</p>
-		<h2>Lo que necesitas saber <span class="resalte">antes de irte</span></h2>
+		<div class="faq__intro">
+			<p class="eyebrow">Preguntas frecuentes</p>
+			<h2>Lo que necesitas saber <span class="resalte">antes de irte</span></h2>
+		</div>
 
 		<div class="faq__lista">
-			<?php foreach ( $fis_faqs as $i => $faq ) : ?>
-			<details class="faq__item">
-				<summary>
-					<span class="faq__pregunta">
-						<span class="faq__numero"><?php echo str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ); ?></span>
-						<?php echo esc_html( $faq['pregunta'] ); ?>
-					</span>
-					<span class="faq__toggle" aria-hidden="true"></span>
-				</summary>
-				<p><?php echo esc_html( $faq['respuesta'] ); ?></p>
-			</details>
+			<?php foreach ( $fis_faq_columnas as $fis_faq_columna ) : ?>
+			<div class="faq__columna">
+				<?php foreach ( $fis_faq_columna as $i => $faq ) : ?>
+				<details class="faq__item" name="faq-acordeon">
+					<summary>
+						<span class="faq__pregunta">
+							<span class="faq__numero"><?php echo str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ); ?></span>
+							<?php echo esc_html( $faq['pregunta'] ); ?>
+						</span>
+						<span class="faq__toggle" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+						</span>
+					</summary>
+					<p><?php echo esc_html( $faq['respuesta'] ); ?></p>
+				</details>
+				<?php endforeach; ?>
+			</div>
 			<?php endforeach; ?>
 		</div>
 
 		<div class="faq__cta">
-			<p class="eyebrow">Tu duda no está aquí</p>
-			<p class="faq__cta-texto">Cuéntanos tu caso y te orientamos gratis.</p>
-			<a class="btn" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, tengo una duda sobre los programas de InterStudies.' ) ); ?>" rel="noopener">Escríbenos por WhatsApp</a>
+			<span class="faq__cta-sombra" aria-hidden="true"></span>
+			<div class="faq__cta-tarjeta">
+				<div class="faq__cta-texto">
+					<p class="eyebrow">¿Tu duda no está aquí?</p>
+					<h3>Cuéntanos tu caso y te orientamos gratis.</h3>
+					<a class="btn" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, tengo una duda sobre los programas de InterStudies.' ) ); ?>" rel="noopener">Escríbenos por WhatsApp</a>
+				</div>
+				<div class="faq__cta-talon" aria-hidden="true"></div>
+			</div>
 		</div>
 	</div>
 </section>

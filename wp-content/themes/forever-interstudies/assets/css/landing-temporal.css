@@ -710,68 +710,125 @@
 }
 
 /* FAQ */
+.faq.section { padding-block: clamp(4rem, 9vw, 7rem); }
 .faq {
-	background: var(--wp--preset--color--indigo-noche);
+	position: relative;
+	overflow: hidden;
+	background: var(--wp--preset--color--indigo);
 	color: #fff;
 }
 .faq .eyebrow { color: var(--wp--preset--color--ambar); }
+.faq__marca {
+	position: absolute;
+	right: clamp(1rem, 6vw, 5.625rem);
+	top: -3.125rem;
+	font-size: clamp(8rem, 22vw, 20.625rem);
+	line-height: 1;
+	font-weight: 700;
+	color: transparent;
+	-webkit-text-stroke: 3px rgba(255, 255, 255, .1);
+	pointer-events: none;
+}
+.faq__intro {
+	max-width: 640px;
+	margin: 0 auto var(--wp--preset--spacing--40);
+	text-align: center;
+}
+.faq__intro .eyebrow { margin: 0 0 .5rem; }
+.faq__intro h2 {
+	margin: 0;
+	font-size: clamp(2rem, 2vw + 1.75rem, 3.25rem);
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+}
 .faq__lista {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 1rem 2rem;
-	margin: var(--wp--preset--spacing--40) 0;
+	gap: 0 2rem;
 }
-.faq__item {
-	border-bottom: 1px solid rgba(255, 255, 255, .15);
-	padding-block: .9rem;
-}
+.faq__columna { border-top: 1px solid rgba(255, 255, 255, .2); }
+.faq__item { border-bottom: 1px solid rgba(255, 255, 255, .2); }
 .faq__item summary {
 	cursor: pointer;
-	font-weight: 500;
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--lg);
 	list-style: none;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: .75rem;
+	gap: 1.125rem;
+	padding-block: 1.5rem;
 }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__pregunta { display: flex; gap: .75rem; }
 .faq__numero { color: var(--wp--preset--color--ambar); font-weight: 700; }
 .faq__toggle {
-	flex: 0 0 auto;
-	position: relative;
-	width: 1.25rem;
-	height: 1.25rem;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--naranja);
+	color: var(--wp--preset--color--indigo);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform .2s ease;
 }
-.faq__toggle::before,
-.faq__toggle::after {
-	content: "";
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	background: var(--wp--preset--color--ambar);
-	transform: translate(-50%, -50%);
-}
-.faq__toggle::before { width: 100%; height: 2px; }
-.faq__toggle::after { width: 2px; height: 100%; transition: transform .2s ease; }
-.faq__item[open] .faq__toggle::after { transform: translate(-50%, -50%) scaleY(0); }
-.faq__item[open] summary { color: var(--wp--preset--color--ambar); }
+.faq__toggle svg { width: 18px; height: 18px; }
+.faq__item[open] .faq__toggle { transform: rotate(45deg); }
 .faq__item p {
-	margin: .75rem 0 0 2.1rem;
+	margin: 0 0 1.625rem 2.1rem;
 	color: rgba(255, 255, 255, .8);
-	font-size: var(--wp--preset--font-size--sm);
+	font-size: var(--wp--preset--font-size--md);
+	line-height: 1.65;
 }
 
-.faq__cta {
-	margin-top: var(--wp--preset--spacing--40);
-	padding: 1.5rem;
+.faq__cta { position: relative; margin-top: var(--wp--preset--spacing--40); }
+.faq__cta-sombra {
+	position: absolute;
+	inset: .625rem -.5rem -.625rem 1.5rem;
 	border-radius: var(--fis-radius);
+	background: var(--wp--preset--color--naranja);
+	transform: rotate(.8deg);
+}
+.faq__cta-tarjeta {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr minmax(140px, 190px);
+	border-radius: var(--fis-radius);
+	overflow: hidden;
 	background: var(--wp--preset--color--arena);
 	color: var(--wp--preset--color--indigo);
-	text-align: center;
 }
-.faq__cta .eyebrow { color: var(--wp--preset--color--naranja-texto); }
-.faq__cta-texto { font-size: var(--wp--preset--font-size--lg); font-weight: 700; margin: 0 0 1rem; }
+.faq__cta-texto {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .875rem;
+	padding: 2rem clamp(1.5rem, 4vw, 2.25rem);
+}
+.faq__cta-texto .eyebrow { margin: 0; color: var(--wp--preset--color--gris-indigo); font-weight: 500; }
+.faq__cta-texto h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.15; font-weight: 700; }
+.faq__cta-talon {
+	position: relative;
+	border-left: 3px dashed rgba(46, 42, 78, .18);
+	background-image: repeating-linear-gradient(90deg, var(--wp--preset--color--indigo) 0 2px, transparent 2px 5px, var(--wp--preset--color--indigo) 5px 6px, transparent 6px 10px, var(--wp--preset--color--indigo) 10px 13px, transparent 13px 15px);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: calc(100% - 2.75rem) 70px;
+}
+.faq__cta-talon::before,
+.faq__cta-talon::after {
+	content: "";
+	position: absolute;
+	left: -14px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--indigo);
+}
+.faq__cta-talon::before { top: -14px; }
+.faq__cta-talon::after { bottom: -14px; }
 
 /* Formulario de asesoría */
 .asesoria__grid {
@@ -933,7 +990,12 @@
 	.proceso__pasos { grid-template-columns: 1fr; gap: 2rem; }
 	.proceso__linea { display: none; }
 
+	.faq__marca { display: none; }
 	.faq__lista { grid-template-columns: 1fr; }
+	.faq__columna:last-child { border-top: none; }
+	.faq__cta-sombra { inset: .5rem -.375rem -.5rem 1rem; }
+	.faq__cta-tarjeta { grid-template-columns: 1fr; }
+	.faq__cta-talon { display: none; }
 
 	.campo-fila { grid-template-columns: 1fr; }
 
