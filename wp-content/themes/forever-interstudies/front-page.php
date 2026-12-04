@@ -270,13 +270,18 @@ $fis_programa_imagen = get_theme_mod( 'fis_landing_programa_imagen' );
 $fis_programa_estilo = $fis_programa_imagen ? 'background-image:url(' . esc_url( $fis_programa_imagen ) . ')' : '';
 
 $fis_galeria_fotos = array();
-for ( $fis_gi = 1; $fis_gi <= 7; $fis_gi++ ) {
+for ( $fis_gi = 1; $fis_gi <= 10; $fis_gi++ ) {
 	$fis_galeria_url = get_theme_mod( "fis_landing_galeria_{$fis_gi}" );
 	if ( $fis_galeria_url ) {
 		$fis_galeria_fotos[] = $fis_galeria_url;
 	}
 }
-$fis_galeria_restantes = get_theme_mod( 'fis_landing_galeria_restantes' );
+$fis_galeria_total    = count( $fis_galeria_fotos );
+$fis_galeria_visibles = array_slice( $fis_galeria_fotos, 0, 9 );
+$fis_galeria_ocultas  = $fis_galeria_total - count( $fis_galeria_visibles );
+$fis_galeria_columnas = $fis_galeria_visibles
+	? array_chunk( $fis_galeria_visibles, (int) ceil( count( $fis_galeria_visibles ) / 3 ) )
+	: array();
 
 get_header();
 ?>
@@ -483,24 +488,75 @@ get_header();
 
 <section class="galeria section">
 	<div class="wrap galeria__grid">
-		<?php if ( $fis_galeria_fotos ) : ?>
-		<div class="galeria__fotos" aria-hidden="true">
-			<?php foreach ( $fis_galeria_fotos as $fis_foto_url ) : ?>
-			<div class="galeria__foto" style="background-image:url(<?php echo esc_url( $fis_foto_url ); ?>)"></div>
-			<?php endforeach; ?>
-			<?php if ( $fis_galeria_restantes ) : ?>
-			<div class="galeria__foto galeria__foto--mas"><?php echo esc_html( $fis_galeria_restantes ); ?></div>
-			<?php endif; ?>
+		<?php if ( $fis_galeria_visibles ) : ?>
+		<div class="galeria__fotos" role="group" aria-label="Galería de fotos de participantes" data-fotos="<?php echo esc_attr( wp_json_encode( array_values( $fis_galeria_fotos ) ) ); ?>">
+			<?php
+			$fis_indice = 0;
+			foreach ( $fis_galeria_columnas as $fis_columna ) :
+				?>
+			<div class="galeria__columna">
+				<?php
+				foreach ( $fis_columna as $fis_foto_url ) :
+					$fis_es_ultima = ( $fis_indice === count( $fis_galeria_visibles ) - 1 );
+					?>
+				<a
+					href="<?php echo esc_url( $fis_foto_url ); ?>"
+					class="galeria__foto<?php echo $fis_es_ultima && $fis_galeria_ocultas > 0 ? ' galeria__foto--mas' : ''; ?>"
+					data-indice="<?php echo (int) $fis_indice; ?>"
+					aria-label="<?php echo esc_attr( sprintf( 'Ver foto %1$d de %2$d de la galería', $fis_indice + 1, $fis_galeria_total ) ); ?>"
+				>
+					<img
+						src="<?php echo esc_url( $fis_foto_url ); ?>"
+						alt="<?php echo esc_attr( sprintf( 'Foto %d de participantes de InterStudies en el extranjero', $fis_indice + 1 ) ); ?>"
+						loading="lazy"
+						decoding="async"
+					>
+					<?php if ( $fis_es_ultima && $fis_galeria_ocultas > 0 ) : ?>
+					<span class="galeria__foto-overlay" aria-hidden="true">
+						<span class="galeria__foto-overlay-num">+<?php echo (int) $fis_galeria_ocultas; ?></span>
+						<span class="galeria__foto-overlay-texto">fotos más</span>
+					</span>
+					<?php endif; ?>
+				</a>
+					<?php
+					++$fis_indice;
+				endforeach;
+				?>
+			</div>
+				<?php
+			endforeach;
+			?>
 		</div>
 		<?php endif; ?>
 		<p class="galeria__lema">
 			<span class="galeria__palabra galeria__palabra--1">Estudia.</span>
 			<span class="galeria__palabra galeria__palabra--2">Trabaja.</span>
 			<span class="galeria__palabra galeria__palabra--3">Viaja.</span>
-			<span class="galeria__palabra galeria__palabra--4">Vive.</span>
+			<span
+				class="galeria__palabra galeria__palabra--4"
+				<?php if ( $fis_galeria_fotos ) : ?>
+				style="background-image:url(<?php echo esc_url( $fis_galeria_fotos[0] ); ?>)"
+				<?php endif; ?>
+			>Vive.</span>
 		</p>
 	</div>
 </section>
+
+<?php if ( $fis_galeria_fotos ) : ?>
+<dialog class="galeria-modal">
+	<button type="button" class="galeria-modal__cerrar" aria-label="Cerrar galería">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+	</button>
+	<button type="button" class="galeria-modal__flecha galeria-modal__flecha--prev" aria-label="Foto anterior">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+	</button>
+	<img class="galeria-modal__img" src="" alt="">
+	<button type="button" class="galeria-modal__flecha galeria-modal__flecha--next" aria-label="Foto siguiente">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+	</button>
+	<p class="galeria-modal__contador"></p>
+</dialog>
+<?php endif; ?>
 
 <section class="faq section" id="faq">
 	<div class="wrap">
