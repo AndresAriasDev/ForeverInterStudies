@@ -213,6 +213,11 @@
 			if ( panel ) {
 				panel.hidden = false;
 				panel.classList.add( 'is-active' );
+
+				if ( window.innerWidth <= 760 ) {
+					var ficha = panel.querySelector( '.programas__ficha' );
+					if ( ficha ) ficha.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				}
 			}
 		} );
 	} );

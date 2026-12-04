@@ -1143,6 +1143,8 @@
 	.razones__puntos { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: 1.5rem; }
 
 	.programas h2 { max-width: none; }
+	.programas__tabs { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+	.programas__tab { height: 44px; padding: 0 1.125rem 0 .75rem; font-size: .9375rem; }
 	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }
 	.programas__panel::before { display: none; }
 	.programas__foto { min-height: 220px; }
@@ -1151,6 +1153,7 @@
 	.programas__ruta { border-left: none; border-top: 3px dashed #D7D4E2; }
 	.programas__ruta::before,
 	.programas__ruta::after { left: 50%; transform: translateX(-50%); }
+	.programas__ruta-paises { display: none; }
 
 	.proceso__pasos { grid-template-columns: 1fr; gap: 2rem; }
 	.proceso__linea { display: none; }
