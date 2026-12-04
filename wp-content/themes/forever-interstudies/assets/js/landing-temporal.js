@@ -216,7 +216,11 @@
 
 				if ( window.innerWidth <= 760 ) {
 					var ficha = panel.querySelector( '.programas__ficha' );
-					if ( ficha ) ficha.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+					if ( ficha ) {
+						var margen = 20;
+						var destino = ficha.getBoundingClientRect().top + window.pageYOffset - margen;
+						window.scrollTo( { top: destino, behavior: 'smooth' } );
+					}
 				}
 			}
 		} );
