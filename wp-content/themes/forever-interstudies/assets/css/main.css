@@ -1,7 +1,7 @@
 /* Forever InterStudies — CSS base. Los tokens vienen de theme.json (--wp--preset--*). */
 :root {
 	--fis-radius: 12px;
-	--fis-shadow-btn: 0 6px 18px rgba(196, 72, 30, .28);
+	--fis-shadow-btn: 0 4px 14px rgba(196, 72, 30, .2);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -54,11 +54,18 @@ img { max-width: 100%; height: auto; }
 /* Botón (D15): degradado profundo, texto blanco 500 */
 .btn {
 	display: inline-flex; align-items: center; gap: .5rem;
-	padding: .85rem 1.5rem; border-radius: 999px;
+	padding: .85rem 1.5rem; border: none; border-radius: var(--fis-radius);
 	background: var(--wp--preset--gradient--boton); color: #fff;
-	font-weight: 500; box-shadow: var(--fis-shadow-btn);
+	font: inherit; font-weight: 500; cursor: pointer;
+	box-shadow: var(--fis-shadow-btn);
+	transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.btn:hover { background: linear-gradient(135deg, #A34F0A 0%, #A93A16 100%); color: #fff; }
+.btn:hover {
+	background: linear-gradient(135deg, #A34F0A 0%, #A93A16 100%); color: #fff;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(196, 72, 30, .26);
+}
+.btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(196, 72, 30, .2); }
 
 /* Footer */
 .site-footer { background: var(--wp--preset--color--indigo-noche); color: #fff; padding-block: 2rem; }
