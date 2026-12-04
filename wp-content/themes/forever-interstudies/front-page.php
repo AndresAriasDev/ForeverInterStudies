@@ -13,19 +13,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $fis_razones = array(
 	array(
-		'icono'   => 'globo',
-		'titulo'  => 'Programas internacionales en destinos top',
-		'texto'   => 'Destinos reconocidos en América, Europa, Oceanía y Medio Oriente.',
+		'icono'  => 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
+		'titulo' => 'Programas internacionales en destinos top',
+		'texto'  => 'Destinos reconocidos en América, Europa, Oceanía y Medio Oriente.',
 	),
 	array(
-		'icono'   => 'escudo',
-		'titulo'  => 'Acompañamiento académico y migratorio',
-		'texto'   => 'Te guiamos con requisitos, documentos y visa en cada etapa.',
+		'icono'  => 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z M4 21V5',
+		'titulo' => 'Acompañamiento académico y migratorio',
+		'texto'  => 'Te guiamos con requisitos, documentos y visa en cada etapa.',
 	),
 	array(
-		'icono'   => 'perfil',
-		'titulo'  => 'Asesoría personalizada según tu perfil',
-		'texto'   => 'Analizamos tus metas y tu situación antes de recomendarte un programa.',
+		'icono'  => 'M12 3a9 9 0 100 18 9 9 0 000-18z M15.5 8.5l-2 5-5 2 2-5z',
+		'titulo' => 'Asesoría personalizada según tu perfil',
+		'texto'  => 'Analizamos tus metas y tu situación antes de recomendarte un programa.',
+	),
+	array(
+		'icono'  => 'M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2',
+		'titulo' => 'Opciones de estudio, trabajo y prácticas',
+		'texto'  => 'Elige entre idiomas, diplomados, maestrías, pasantías y experiencias laborales.',
+	),
+	array(
+		'icono'  => 'M9 11a3 3 0 100-6 3 3 0 000 6z M3 20c0-3 3-5 6-5s6 2 6 5 M17 11a2.5 2.5 0 100-5 M16 15c3 0 5 1.6 5 4',
+		'titulo' => 'Equipo especializado en educación internacional',
+		'texto'  => 'Personas reales que conocen cada programa y responden cuando las necesitas.',
 	),
 );
 
@@ -166,15 +176,6 @@ $fis_faqs = array(
 	),
 );
 
-function fis_icono_razon( string $nombre ): string {
-	$iconos = array(
-		'globo'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.8-3.8-9s1.3-6.4 3.8-9Z"/></svg>',
-		'escudo' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.2 3 7.2 7.5 9 4.5-1.8 7.5-4.8 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>',
-		'perfil' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>',
-	);
-	return $iconos[ $nombre ] ?? '';
-}
-
 $fis_hero_imagen     = get_theme_mod( 'fis_landing_hero_imagen' );
 $fis_hero_estilo     = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
 $fis_programa_imagen = get_theme_mod( 'fis_landing_programa_imagen' );
@@ -255,26 +256,41 @@ get_header();
 	</div>
 </section>
 
-<section class="razones section">
-	<div class="wrap">
-		<p class="eyebrow">Razones</p>
-		<h2>¿Por qué InterStudies?</h2>
-		<p class="section__lead">Tomar la decisión de irte es grande. Por eso te acompañamos con información clara y personas reales.</p>
+<section class="razones section" id="por-que">
+	<div class="razones__fondo" aria-hidden="true"></div>
+	<div class="wrap razones__wrap">
+		<div class="razones__intro">
+			<h2>¿Por qué <span class="resalte">InterStudies</span>?</h2>
+			<p class="section__lead">Tomar la decisión de irte es grande. Por eso te acompañamos con información clara y personas reales.</p>
+		</div>
 
 		<div class="razones__carrusel">
-			<button type="button" class="razones__flecha razones__flecha--prev" aria-label="Razón anterior">‹</button>
-			<ul class="razones__lista" tabindex="-1">
-				<?php foreach ( $fis_razones as $i => $razon ) : ?>
-				<li class="razon">
-					<span class="razon__icono" aria-hidden="true"><?php echo fis_icono_razon( $razon['icono'] ); ?></span>
-					<p class="razon__contador">Razón <?php echo (int) $i + 1; ?> de <?php echo count( $fis_razones ); ?></p>
-					<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
-					<p><?php echo esc_html( $razon['texto'] ); ?></p>
-					<div class="barras" aria-hidden="true"></div>
+			<button type="button" class="razones__flecha razones__flecha--prev" aria-label="Razón anterior">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+			</button>
+			<ul class="razones__lista" role="group" aria-roledescription="carrusel" aria-label="Razones para elegir InterStudies" aria-live="polite" data-razones="<?php echo esc_attr( wp_json_encode( $fis_razones ) ); ?>">
+				<?php foreach ( array_slice( $fis_razones, 0, 3 ) as $i => $razon ) : ?>
+				<li class="razon razon--<?php echo (int) $i; ?>">
+					<div class="razon__franja">
+						<span>Razón</span>
+						<span class="razon__num"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) . ' / ' . str_pad( (string) count( $fis_razones ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+					</div>
+					<div class="razon__cuerpo">
+						<span class="razon__icono" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $razon['icono'] ); ?>"/></svg>
+						</span>
+						<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
+						<p><?php echo esc_html( $razon['texto'] ); ?></p>
+					</div>
+					<div class="razon__pie">
+						<div class="razon__barras" aria-hidden="true"></div>
+					</div>
 				</li>
 				<?php endforeach; ?>
 			</ul>
-			<button type="button" class="razones__flecha razones__flecha--next" aria-label="Razón siguiente">›</button>
+			<button type="button" class="razones__flecha razones__flecha--next" aria-label="Razón siguiente">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+			</button>
 		</div>
 	</div>
 </section>
