@@ -17,9 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="site-footer__marca">
 				<?php $fis_logo_footer = get_theme_mod( 'fis_logo_footer' ); ?>
 				<?php if ( $fis_logo_footer ) : ?>
-				<img class="site-footer__logo-img" src="<?php echo esc_url( $fis_logo_footer ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<a class="site-footer__logo-enlace" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>, inicio">
+					<img class="site-footer__logo-img" src="<?php echo esc_url( $fis_logo_footer ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				</a>
 				<?php else : ?>
-				<p class="site-footer__logo"><?php bloginfo( 'name' ); ?></p>
+				<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 				<?php endif; ?>
 				<p class="site-footer__tagline">Idiomas, estudios y experiencias internacionales desde Guayaquil.</p>
 			</div>
