@@ -33,8 +33,19 @@ img { max-width: 100%; height: auto; }
 
 /* Hero provisional */
 .hero { background: var(--wp--preset--color--arena); padding-block: var(--wp--preset--spacing--50); }
-.hero h1 { max-width: 20ch; margin: 0 0 1rem; }
-.hero__lead { max-width: 60ch; font-size: var(--wp--preset--font-size--lg); color: var(--wp--preset--color--gris-indigo); }
+.hero h1 {
+	max-width: 620px;
+	margin: 0 0 1rem;
+	font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+}
+.hero__lead {
+	max-width: 500px;
+	font-size: 1.25rem;
+	line-height: 1.55;
+	color: var(--wp--preset--color--gris-indigo);
+}
 
 /* Botón (D15): degradado profundo, texto blanco 500 */
 .btn {

@@ -41,7 +41,7 @@
 /* Hero */
 .hero__logo { margin-bottom: var(--wp--preset--spacing--40); }
 .hero__logo img,
-.hero__logo .custom-logo { max-height: 44px; width: auto; display: block; }
+.hero__logo .custom-logo { max-height: 78px; width: auto; display: block; }
 .hero__logo-texto {
 	font-weight: 700;
 	font-size: var(--wp--preset--font-size--lg);
@@ -50,136 +50,151 @@
 
 .hero__grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 5fr 6fr;
 	gap: var(--wp--preset--spacing--40);
 	align-items: center;
 }
 .hero__lead { margin-bottom: 1.5rem; }
 
+/* Botón del hero: tamaño propio del mockup, sin tocar el .btn del resto del sitio */
+.hero .btn {
+	height: 60px;
+	padding: 0 1.5rem 0 1.875rem;
+	gap: .75rem;
+	font-size: 1.125rem;
+}
 .btn__icono { display: inline-flex; }
-.btn__icono svg { width: 18px; height: 18px; display: block; }
+.btn__icono svg { width: 20px; height: 20px; display: block; }
 
-/* Tarjetas decorativas detrás del pase de abordar */
-.pase__pila { position: relative; max-width: 380px; margin-inline: auto; }
+/* Tarjeta decorativa detrás del pase de abordar */
+.pase__pila { position: relative; max-width: 420px; margin-inline: auto; }
 .pase__capa {
 	position: absolute;
-	inset: 0;
-	border-radius: var(--fis-radius);
-	z-index: 0;
-}
-.pase__capa--1 {
-	background: var(--wp--preset--color--arena);
-	border: 1px solid rgba(46, 42, 78, .08);
-	transform: translate(16px, -16px);
-}
-.pase__capa--2 {
+	inset: 10px -10px 20px 110px;
 	background: var(--wp--preset--color--naranja);
-	transform: translate(28px, 20px);
+	border-radius: var(--fis-radius);
+	transform: rotate(4deg);
+	z-index: 0;
 }
 
 .pase {
 	position: relative;
 	z-index: 1;
-	display: flex;
-	align-items: stretch;
+	display: grid;
+	grid-template-columns: 1fr 110px;
 	border-radius: var(--fis-radius);
 	background: #fff;
 	box-shadow: 0 20px 40px rgba(46, 42, 78, .16);
+	transform: rotate(-2.5deg);
 	overflow: hidden;
 }
-.pase__cuerpo { flex: 1; min-width: 0; padding: 1.25rem; }
+.pase__cuerpo { display: flex; flex-direction: column; min-width: 0; }
 .pase__franja {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: .5rem;
-	margin: -1.25rem -1.25rem .9rem;
-	padding: .65rem 1.25rem;
+	padding: .875rem 1.625rem;
 	background: var(--wp--preset--color--indigo);
-	border-bottom: 3px solid var(--wp--preset--color--naranja);
 	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: .04em;
+	letter-spacing: .1em;
 	color: #fff;
+	white-space: nowrap;
 }
-.pase__franja span:last-child { font-weight: 700; color: var(--wp--preset--color--ambar); }
-.pase__ruta { margin-bottom: .75rem; }
-.pase__ruta-codigos {
+.pase__franja span:last-child { color: var(--wp--preset--color--ambar); }
+.pase__ruta {
 	display: flex;
 	align-items: center;
-	gap: .5rem;
-	font-size: var(--wp--preset--font-size--xl);
+	gap: .875rem;
+	padding: 1.625rem 1.625rem 0;
+}
+.pase__parada { display: flex; flex-direction: column; gap: .15rem; }
+.pase__parada--destino { align-items: flex-end; text-align: right; }
+.pase__codigo {
+	font-size: 2.25rem;
+	line-height: 1;
 	font-weight: 700;
+	letter-spacing: -.02em;
 	color: var(--wp--preset--color--indigo);
 }
-.pase__codigo { letter-spacing: .04em; }
 .pase__codigo--destino { color: var(--wp--preset--color--naranja-texto); }
+.pase__ciudad { font-size: var(--wp--preset--font-size--sm); color: var(--wp--preset--color--gris-indigo); }
 .pase__linea {
 	flex: 1;
-	position: relative;
-	height: 1px;
-	border-top: 2px dotted var(--wp--preset--color--naranja);
-}
-.pase__linea svg {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 18px;
-	height: 18px;
-	padding: 2px;
-	background: #fff;
-	color: var(--wp--preset--color--naranja);
-	transform: translate(-50%, -50%);
-}
-.pase__ruta-ciudades {
 	display: flex;
-	justify-content: space-between;
-	margin-top: .25rem;
-	font-size: var(--wp--preset--font-size--sm);
-	color: var(--wp--preset--color--gris-indigo);
+	align-items: center;
+	justify-content: center;
+	gap: .375rem;
+	align-self: stretch;
 }
-.pase__ruta-ciudades span:last-child { text-align: right; }
+.pase__linea::before,
+.pase__linea::after { content: ""; flex: 1; border-top: 3px dotted var(--wp--preset--color--naranja); }
+.pase__linea svg { flex: none; width: 24px; height: 24px; color: var(--wp--preset--color--naranja-texto); }
 .pase__foto {
+	margin: 1.375rem 1.625rem 0;
 	height: 160px;
-	border-radius: calc(var(--fis-radius) - 4px);
-	background: var(--wp--preset--gradient--marca);
+	border-radius: var(--fis-radius);
+	background: #3A3660;
 	background-size: cover;
-	background-position: center;
-	margin-bottom: .75rem;
+	background-position: 55% 40%;
 }
 .pase__datos {
 	display: flex;
 	justify-content: space-between;
-	gap: .5rem;
-	font-size: var(--wp--preset--font-size--sm);
+	gap: 1rem;
+	padding: 1.375rem 1.625rem 1.5rem;
 }
-.pase__datos span {
+.pase__datos span,
+.pase__talon-datos span {
 	display: block;
+	margin-bottom: .15rem;
+	font-size: .6875rem;
+	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: .03em;
+	letter-spacing: .1em;
 	color: var(--wp--preset--color--gris-indigo);
 }
-.pase__datos strong { color: var(--wp--preset--color--indigo); }
+.pase__datos strong,
+.pase__talon-datos strong {
+	font-size: 1.0625rem;
+	font-weight: 700;
+	color: var(--wp--preset--color--indigo);
+}
+.pase__dato--naranja { color: var(--wp--preset--color--naranja-texto); }
 
 .pase__talon {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	flex: 0 0 110px;
-	padding: 1.25rem .9rem;
+	padding: 1.375rem 1.125rem;
+	background: #FEF1E6;
+	border-left: 3px dashed #D7D4E2;
+}
+.pase__talon::before,
+.pase__talon::after {
+	content: "";
+	position: absolute;
+	left: -14px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
 	background: var(--wp--preset--color--arena);
-	border-left: 2px dashed rgba(46, 42, 78, .18);
 }
-.pase__talon-datos { display: flex; flex-direction: column; gap: .75rem; }
-.pase__talon-datos span {
-	display: block;
-	font-size: var(--wp--preset--font-size--sm);
-	text-transform: uppercase;
-	letter-spacing: .03em;
-	color: var(--wp--preset--color--gris-indigo);
+.pase__talon::before { top: -14px; }
+.pase__talon::after { bottom: -14px; }
+.pase__talon-datos { display: flex; flex-direction: column; gap: .875rem; }
+.pase__barras--talon {
+	height: 76px;
+	background-image: repeating-linear-gradient(
+		90deg,
+		#2E2A4E 0 2px, transparent 2px 5px,
+		#2E2A4E 5px 6px, transparent 6px 10px,
+		#2E2A4E 10px 13px, transparent 13px 15px
+	);
 }
-.pase__talon-datos strong { color: var(--wp--preset--color--indigo); }
-.pase__barras--talon { height: 70px; margin-top: 1rem; }
 
 /* Razones */
 .razones { background: var(--wp--preset--color--arena); }
@@ -610,7 +625,10 @@
 	.hero h1 { max-width: none; margin-inline: auto; }
 	.hero__lead { margin-inline: auto; }
 
-	.pase__talon { flex-basis: 90px; }
+	.pase { grid-template-columns: 1fr 90px; }
+	.pase__ruta { padding-inline: 1.125rem; }
+	.pase__foto { margin-inline: 1.125rem; }
+	.pase__datos { padding-inline: 1.125rem; }
 
 	.programas__ficha { grid-template-columns: 1fr; }
 	.programas__columnas { grid-template-columns: 1fr; }
