@@ -76,6 +76,8 @@
 	height: 160px;
 	border-radius: calc(var(--fis-radius) - 4px);
 	background: var(--wp--preset--gradient--marca);
+	background-size: cover;
+	background-position: center;
 	margin-bottom: .75rem;
 }
 .pase__datos {
