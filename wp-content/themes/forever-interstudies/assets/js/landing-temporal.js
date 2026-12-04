@@ -12,6 +12,15 @@
 		};
 		if ( prev ) prev.addEventListener( 'click', function () { desplazar( -1 ); } );
 		if ( next ) next.addEventListener( 'click', function () { desplazar( 1 ); } );
+
+		var actualizarFlechas = function () {
+			var maximo = lista.scrollWidth - lista.clientWidth - 1;
+			if ( prev ) prev.disabled = lista.scrollLeft <= 0;
+			if ( next ) next.disabled = lista.scrollLeft >= maximo;
+		};
+		lista.addEventListener( 'scroll', actualizarFlechas );
+		window.addEventListener( 'resize', actualizarFlechas );
+		actualizarFlechas();
 	}
 
 	var tabs = document.querySelectorAll( '.programas__tab' );

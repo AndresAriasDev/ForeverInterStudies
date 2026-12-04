@@ -29,9 +29,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <header class="site-header">
 	<div class="wrap site-header__inner">
-		<a class="site-header__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php bloginfo( 'name' ); ?>
-		</a>
+		<div class="site-header__brand">
+			<?php if ( has_custom_logo() ) : ?>
+				<?php the_custom_logo(); ?>
+			<?php else : ?>
+				<a class="site-header__brand-texto" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<?php bloginfo( 'name' ); ?>
+				</a>
+			<?php endif; ?>
+		</div>
 		<nav class="site-nav" aria-label="Principal">
 			<?php
 			wp_nav_menu(
