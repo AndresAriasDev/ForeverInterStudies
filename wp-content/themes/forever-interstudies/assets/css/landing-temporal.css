@@ -796,7 +796,7 @@
 	line-height: 1.65;
 }
 
-.faq__cta { position: relative; margin-top: var(--wp--preset--spacing--40); }
+.faq__cta { position: relative; margin-top: var(--wp--preset--spacing--50); }
 .faq__cta-sombra {
 	position: absolute;
 	inset: .625rem -.5rem -.625rem 1.5rem;
