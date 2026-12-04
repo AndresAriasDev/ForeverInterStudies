@@ -1082,7 +1082,7 @@
 
 /* Responsive */
 @media (max-width: 760px) {
-	.hero { overflow-x: hidden; }
+	.hero { overflow-x: hidden; padding-bottom: 4.5rem; }
 
 	.hero__grid,
 	.galeria__grid,
