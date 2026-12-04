@@ -51,6 +51,27 @@ add_action(
 
 		// Estilos "classic theme" de WordPress que este tema no necesita.
 		wp_dequeue_style( 'classic-theme-styles' );
+
+		// Landing temporal (milestone "1. Landing temporal"): se borra junto con front-page.php.
+		if ( is_front_page() ) {
+			wp_enqueue_style(
+				'fis-landing-temporal',
+				get_theme_file_uri( 'assets/css/landing-temporal.css' ),
+				array( 'fis-main' ),
+				FIS_THEME_VERSION
+			);
+
+			wp_enqueue_script(
+				'fis-landing-temporal',
+				get_theme_file_uri( 'assets/js/landing-temporal.js' ),
+				array(),
+				FIS_THEME_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	},
 	20
 );
