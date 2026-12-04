@@ -63,7 +63,7 @@ add_action(
 			)
 		);
 
-		for ( $fis_i = 1; $fis_i <= 7; $fis_i++ ) {
+		for ( $fis_i = 1; $fis_i <= 10; $fis_i++ ) {
 			$wp_customize->add_setting(
 				"fis_landing_galeria_{$fis_i}",
 				array(
@@ -84,24 +84,5 @@ add_action(
 				)
 			);
 		}
-
-		$wp_customize->add_setting(
-			'fis_landing_galeria_restantes',
-			array(
-				'default'           => '',
-				'sanitize_callback' => 'sanitize_text_field',
-				'transport'         => 'refresh',
-			)
-		);
-
-		$wp_customize->add_control(
-			'fis_landing_galeria_restantes',
-			array(
-				'type'        => 'text',
-				'label'       => 'Texto de "más fotos" en la galería',
-				'description' => 'Por ejemplo "+6". Vacío = no se muestra esa casilla.',
-				'section'     => 'fis_landing_temporal',
-			)
-		);
 	}
 );

@@ -13,5 +13,6 @@
 | Caché desactivada en el dominio de pruebas (`inc/sitio-pruebas.php`); `?ver=` de CSS/JS por `filemtime()` | El plugin y la caché de LiteSpeed de Hostinger ocultaban los archivos recién subidos por SFTP; el `?ver=` fijo tampoco cambiaba con cada subida |
 | Verificación visual en local (Local/LocalWP) antes de subir por SFTP; el sitio temporal sigue siendo solo `wp-content` vía SFTP, nunca un import completo | La caché de LiteSpeed de Hostinger hacía dudar si un cambio sí se había aplicado en cada subida; local da feedback inmediato sin esa caché. Un import completo del sitio arriesga pisar contenido o configuración que staging ya tiene y local no; local tampoco reproduce el comportamiento real de LiteSpeed, así que staging sigue siendo la prueba final |
 | Solo español, texto en "tú" | Mercado Ecuador |
+| Galería de la home: `<dialog>` nativo para el visor de fotos (sin librería de lightbox); columnas flex en vez de masonry calculado por JS | El navegador ya resuelve el modal (foco, `Esc`, backdrop) y el reparto en 3 columnas; menos JS, más rápido |
 
 El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
