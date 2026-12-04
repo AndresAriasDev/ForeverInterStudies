@@ -32,7 +32,11 @@ img { max-width: 100%; height: auto; }
 .site-nav a { color: var(--wp--preset--color--indigo); font-weight: 500; }
 
 /* Hero provisional */
-.hero { background: var(--wp--preset--color--arena); padding-block: var(--wp--preset--spacing--50); }
+.hero {
+	background: var(--wp--preset--color--arena);
+	padding-top: clamp(4.5rem, 9vw, 7rem);
+	padding-bottom: var(--wp--preset--spacing--50);
+}
 .hero h1 {
 	max-width: 620px;
 	margin: 0 0 1rem;
