@@ -180,6 +180,15 @@ $fis_hero_estilo     = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fi
 $fis_programa_imagen = get_theme_mod( 'fis_landing_programa_imagen' );
 $fis_programa_estilo = $fis_programa_imagen ? 'background-image:url(' . esc_url( $fis_programa_imagen ) . ')' : '';
 
+$fis_galeria_fotos = array();
+for ( $fis_gi = 1; $fis_gi <= 7; $fis_gi++ ) {
+	$fis_galeria_url = get_theme_mod( "fis_landing_galeria_{$fis_gi}" );
+	if ( $fis_galeria_url ) {
+		$fis_galeria_fotos[] = $fis_galeria_url;
+	}
+}
+$fis_galeria_restantes = get_theme_mod( 'fis_landing_galeria_restantes' );
+
 get_header();
 ?>
 
@@ -336,12 +345,16 @@ get_header();
 
 <section class="galeria section">
 	<div class="wrap galeria__grid">
+		<?php if ( $fis_galeria_fotos ) : ?>
 		<div class="galeria__fotos" aria-hidden="true">
-			<?php for ( $i = 0; $i < 6; $i++ ) : ?>
-			<div class="galeria__foto"></div>
-			<?php endfor; ?>
-			<div class="galeria__foto galeria__foto--mas">+6</div>
+			<?php foreach ( $fis_galeria_fotos as $fis_foto_url ) : ?>
+			<div class="galeria__foto" style="background-image:url(<?php echo esc_url( $fis_foto_url ); ?>)"></div>
+			<?php endforeach; ?>
+			<?php if ( $fis_galeria_restantes ) : ?>
+			<div class="galeria__foto galeria__foto--mas"><?php echo esc_html( $fis_galeria_restantes ); ?></div>
+			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 		<p class="galeria__lema">
 			<span class="galeria__palabra galeria__palabra--1">Estudia.</span>
 			<span class="galeria__palabra galeria__palabra--2">Trabaja.</span>
