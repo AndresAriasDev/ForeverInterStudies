@@ -1082,6 +1082,8 @@
 
 /* Responsive */
 @media (max-width: 760px) {
+	.hero { overflow-x: hidden; }
+
 	.hero__grid,
 	.galeria__grid,
 	.asesoria__grid { grid-template-columns: 1fr; }
@@ -1100,10 +1102,20 @@
 	.galeria-modal__flecha--prev { left: .5rem; }
 	.galeria-modal__flecha--next { right: .5rem; }
 
-	.pase { grid-template-columns: 1fr 90px; }
+	.pase__capa { inset: 16px -12px -10px 96px; }
+	.pase { grid-template-columns: 1fr; }
+	.pase__franja { padding-inline: 1.125rem; gap: .375rem; letter-spacing: .06em; font-size: .75rem; }
 	.pase__ruta { padding-inline: 1.125rem; }
 	.pase__foto { margin-inline: 1.125rem; }
-	.pase__datos { padding-inline: 1.125rem; }
+	.pase__datos { padding-inline: 1.125rem; background: #FEF1E6; }
+	.pase__talon {
+		border-left: none;
+		padding: 0 1.125rem 1.5rem;
+		background: #FEF1E6;
+	}
+	.pase__talon::before,
+	.pase__talon::after { display: none; }
+	.pase__talon-datos { display: none; }
 
 	.programas h2 { max-width: none; }
 	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }
