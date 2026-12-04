@@ -26,5 +26,11 @@ add_action(
 		}
 
 		nocache_headers();
+
+		// Hostinger corre LiteSpeed: esta cabecera apaga su caché de servidor aunque
+		// el plugin de caché esté desactivado o no la respete.
+		if ( ! headers_sent() ) {
+			header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		}
 	}
 );
