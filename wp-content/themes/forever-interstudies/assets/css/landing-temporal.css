@@ -39,6 +39,15 @@
 }
 
 /* Hero */
+.hero__logo { margin-bottom: var(--wp--preset--spacing--40); }
+.hero__logo img,
+.hero__logo .custom-logo { max-height: 44px; width: auto; display: block; }
+.hero__logo-texto {
+	font-weight: 700;
+	font-size: var(--wp--preset--font-size--lg);
+	color: var(--wp--preset--color--indigo);
+}
+
 .hero__grid {
 	display: grid;
 	gap: var(--wp--preset--spacing--40);
