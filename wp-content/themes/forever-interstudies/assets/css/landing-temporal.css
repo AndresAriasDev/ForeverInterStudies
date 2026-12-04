@@ -197,7 +197,7 @@
 }
 
 /* Razones */
-.razones { position: relative; overflow: hidden; background: var(--wp--preset--color--arena); }
+.razones { position: relative; overflow: hidden; background: var(--wp--preset--color--arena); padding-block: 100px; }
 .razones__fondo {
 	position: absolute;
 	inset-inline: -40px;
