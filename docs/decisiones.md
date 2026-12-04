@@ -11,6 +11,7 @@
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
 | Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
 | Caché desactivada en el dominio de pruebas (`inc/sitio-pruebas.php`); `?ver=` de CSS/JS por `filemtime()` | El plugin y la caché de LiteSpeed de Hostinger ocultaban los archivos recién subidos por SFTP; el `?ver=` fijo tampoco cambiaba con cada subida |
+| Verificación visual en local (Local/LocalWP) antes de subir por SFTP; el sitio temporal sigue siendo solo `wp-content` vía SFTP, nunca un import completo | La caché de LiteSpeed de Hostinger hacía dudar si un cambio sí se había aplicado en cada subida; local da feedback inmediato sin esa caché. Un import completo del sitio arriesga pisar contenido o configuración que staging ya tiene y local no; local tampoco reproduce el comportamiento real de LiteSpeed, así que staging sigue siendo la prueba final |
 | Solo español, texto en "tú" | Mercado Ecuador |
 
 El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
