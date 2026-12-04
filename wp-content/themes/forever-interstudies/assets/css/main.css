@@ -69,7 +69,6 @@ img { max-width: 100%; height: auto; }
 
 /* Footer */
 .site-footer { background: var(--wp--preset--color--indigo-noche); color: #fff; padding-block: 2rem; }
-.site-footer a { color: var(--wp--preset--color--ambar); }
 
 /* WhatsApp flotante */
 .wa-float {
