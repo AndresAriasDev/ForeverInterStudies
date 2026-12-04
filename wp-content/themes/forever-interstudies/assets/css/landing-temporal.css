@@ -329,6 +329,19 @@
 .razones__flecha--next { right: 0; transform: translate(50%, calc(-50% - 18px)); }
 .razones__flecha:hover { background: var(--wp--preset--color--indigo-noche); }
 
+/* Puntos de paginación: solo se usan en el carrusel de una tarjeta en móvil */
+.razones__puntos { display: none; }
+.razones__punto {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: #D7D4E2;
+	cursor: pointer;
+}
+.razones__punto.is-activo { width: 24px; background: var(--wp--preset--color--indigo); }
+
 /* Programas */
 .programas { position: relative; overflow: hidden; padding-block: clamp(3rem, 7vw, 5rem); }
 .programas h2 {
@@ -1118,6 +1131,16 @@
 	.pase__talon::before,
 	.pase__talon::after { display: none; }
 	.pase__talon-datos { display: none; }
+
+	.razones { padding-top: 0; padding-bottom: 3.5rem; }
+	.razones__fondo { top: 56%; height: 150px; }
+	.razones__carrusel { margin-top: 2.5rem; }
+	.razones__lista { grid-template-columns: 1fr; padding: 0; }
+	.razon--0,
+	.razon--2 { display: none; }
+	.razon--1 { width: 94%; height: 370px; margin-inline: auto; transform: none; }
+	.razones__flecha { display: none; }
+	.razones__puntos { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: 1.5rem; }
 
 	.programas h2 { max-width: none; }
 	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }

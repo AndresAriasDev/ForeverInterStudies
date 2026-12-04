@@ -386,6 +386,12 @@ get_header();
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
 			</button>
 		</div>
+
+		<div class="razones__puntos" role="tablist" aria-label="Seleccionar razón">
+			<?php foreach ( $fis_razones as $i => $razon ) : ?>
+			<button type="button" class="razones__punto<?php echo 0 === $i ? ' is-activo' : ''; ?>" data-indice="<?php echo (int) $i; ?>" aria-label="Ver razón <?php echo esc_attr( $i + 1 ); ?>"></button>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </section>
 
