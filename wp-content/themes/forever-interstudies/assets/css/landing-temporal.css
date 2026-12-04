@@ -1028,7 +1028,7 @@
 .asesoria-modal__boton { display: inline-flex; margin: 0 auto; }
 
 /* Footer extendido */
-.site-footer { position: relative; overflow: hidden; padding-block: clamp(3rem, 8vw, 4.5rem) clamp(1.75rem, 4vw, 2.5rem); }
+.site-footer { position: relative; overflow: hidden; padding-block: clamp(3rem, 8vw, 4.5rem) 0; }
 .site-footer__inner { display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 3rem); }
 .site-footer__grid {
 	display: grid;
@@ -1038,7 +1038,7 @@
 }
 .site-footer__marca { display: flex; flex-direction: column; gap: 1.125rem; }
 .site-footer__logo { font-weight: 700; font-size: var(--wp--preset--font-size--lg); margin: 0; }
-.site-footer__logo-img { max-height: 44px; width: auto; display: block; }
+.site-footer__logo-img { display: block; height: 44px; width: auto; max-width: 190px; object-fit: contain; object-position: left center; }
 .site-footer__tagline { margin: 0; font-size: var(--wp--preset--font-size--md); line-height: 1.6; color: rgba(255, 255, 255, .8); max-width: 300px; }
 .site-footer__col { display: flex; flex-direction: column; gap: .875rem; }
 .site-footer__titulo {
@@ -1074,7 +1074,7 @@
 	margin: 0;
 	font-size: var(--wp--preset--font-size--sm);
 	color: rgba(255, 255, 255, .72);
-	padding-top: 1.5rem;
+	padding-block: 1.5rem;
 	border-top: 1px solid rgba(255, 255, 255, .16);
 }
 .site-footer__legal-link { color: rgba(255, 255, 255, .72); font-weight: 500; }
