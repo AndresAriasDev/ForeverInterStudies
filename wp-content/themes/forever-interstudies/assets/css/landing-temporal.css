@@ -330,10 +330,17 @@
 .razones__flecha:hover { background: var(--wp--preset--color--indigo-noche); }
 
 /* Programas */
+.programas h2 {
+	max-width: 733px;
+	margin-inline: auto;
+	font-size: clamp(2.25rem, 2vw + 2rem, 3.25rem);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
 .programas__tabs {
 	display: flex;
 	flex-wrap: nowrap;
-	gap: .5rem;
+	gap: .625rem;
 	margin: var(--wp--preset--spacing--40) 0;
 	overflow-x: auto;
 	scrollbar-width: none;
@@ -342,49 +349,86 @@
 .programas__tabs::-webkit-scrollbar { display: none; }
 .programas__tab {
 	flex: 0 0 auto;
-	padding: .6rem 1.1rem;
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	height: 52px;
+	padding: 0 1.375rem 0 .875rem;
 	border-radius: 999px;
-	border: 1px solid #ece9e2;
+	border: 1.5px solid #D7D4E2;
 	background: #fff;
-	color: var(--wp--preset--color--gris-indigo);
+	color: var(--wp--preset--color--indigo);
 	font-weight: 500;
-	font-size: var(--wp--preset--font-size--sm);
+	font-size: 1rem;
 	white-space: nowrap;
 	cursor: pointer;
 }
+.programas__tab svg { flex: none; color: var(--wp--preset--color--naranja-texto); }
 .programas__tab.is-active {
-	background: var(--wp--preset--color--indigo);
 	border-color: var(--wp--preset--color--indigo);
+	background: var(--wp--preset--color--indigo);
 	color: #fff;
+	font-weight: 700;
 }
+.programas__tab.is-active svg { color: var(--wp--preset--color--ambar); }
 
+.programas__panel { position: relative; }
 .programas__ficha {
+	position: relative;
 	display: grid;
-	grid-template-columns: 1.1fr 1.4fr .8fr;
-	gap: 1.5rem;
-	align-items: start;
+	grid-template-columns: 300px 1fr 250px;
+	min-height: 528px;
+	border-radius: var(--fis-radius);
+	background: #fff;
+	overflow: hidden;
+}
+.programas__ficha::before {
+	content: "";
+	position: absolute;
+	left: 26px;
+	right: -10px;
+	top: 18px;
+	bottom: -12px;
+	z-index: -1;
+	border-radius: var(--fis-radius);
+	background: var(--wp--preset--color--gris-indigo);
+	transform: rotate(1deg);
 }
 .programas__foto {
-	min-height: 220px;
-	border-radius: var(--fis-radius);
-	background: var(--wp--preset--gradient--marca);
+	background: #3A3660 var(--wp--preset--gradient--marca);
 	background-size: cover;
 	background-position: center;
 }
-.programas__info h3 { margin-top: .25rem; }
+.programas__info {
+	padding: 2.5rem 2.5rem 2.5rem 2.25rem;
+}
+.programas__info .eyebrow { font-weight: 500; margin-bottom: 1.25rem; }
+.programas__info h3 {
+	margin: 0 0 1.25rem;
+	font-size: 1.875rem;
+	letter-spacing: -0.01em;
+}
+.programas__info > p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--md);
+	line-height: 1.6;
+	color: var(--wp--preset--color--gris-indigo);
+}
 .programas__columnas {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 1rem;
-	margin-top: 1.25rem;
+	gap: 1.5rem;
+	margin-top: 1.75rem;
+	padding-top: 1.25rem;
+	border-top: 3px dotted #F5C9A0;
 }
 .programas__columna-titulo {
-	font-size: var(--wp--preset--font-size--sm);
-	font-weight: 700;
+	font-size: .8125rem;
+	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: .04em;
-	color: var(--wp--preset--color--indigo);
-	margin-bottom: .5rem;
+	letter-spacing: .08em;
+	color: var(--wp--preset--color--naranja-texto);
+	margin-bottom: .625rem;
 }
 .lista-check { list-style: none; margin: 0; padding: 0; }
 .lista-check li {
@@ -392,6 +436,8 @@
 	position: relative;
 	margin-bottom: .4rem;
 	font-size: var(--wp--preset--font-size--sm);
+	line-height: 1.45;
+	color: var(--wp--preset--color--indigo);
 }
 .lista-check li::before {
 	content: "✓";
@@ -400,17 +446,62 @@
 	color: var(--wp--preset--color--naranja-texto);
 }
 .programas__ruta {
-	background: var(--wp--preset--color--arena);
-	border-radius: var(--fis-radius);
-	padding: 1.25rem;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: #FEF1E6;
+	border-left: 3px dashed #D7D4E2;
+	padding: 1.75rem 1.375rem;
 }
-.programas__ruta-codigos {
-	font-size: var(--wp--preset--font-size--xl);
+.programas__ruta::before,
+.programas__ruta::after {
+	content: "";
+	position: absolute;
+	left: -14px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: #F8F6F2;
+}
+.programas__ruta::before { top: -14px; }
+.programas__ruta::after { bottom: -14px; }
+.programas__ruta .eyebrow {
+	font-size: .6875rem;
+	font-weight: 500;
+	letter-spacing: .14em;
+	color: var(--wp--preset--color--gris-indigo);
+	margin-bottom: .375rem;
+}
+.programas__ruta-linea {
+	display: flex;
+	align-items: baseline;
+	gap: .5rem;
+	flex-wrap: wrap;
+}
+.programas__ruta-origen { font-size: 1.625rem; font-weight: 700; color: var(--wp--preset--color--indigo); }
+.programas__ruta-flecha { color: var(--wp--preset--color--naranja-texto); font-weight: 700; }
+.programas__ruta-codigo {
+	margin: 0;
+	font-size: 2.75rem;
+	line-height: 1.1;
 	font-weight: 700;
-	color: var(--wp--preset--color--indigo);
-	margin: 0 0 1rem;
+	letter-spacing: -0.02em;
+	color: var(--wp--preset--color--naranja-texto);
 }
-.programas__ruta .pase__barras { margin-bottom: 1rem; }
+.programas__ruta .pase__barras {
+	margin-top: auto;
+	margin-bottom: 1.875rem;
+	height: 60px;
+	opacity: 1;
+	color: var(--wp--preset--color--indigo);
+	background-image: repeating-linear-gradient(
+		90deg,
+		currentColor 0 2px, transparent 2px 5px,
+		currentColor 5px 6px, transparent 6px 10px,
+		currentColor 10px 13px, transparent 13px 15px
+	);
+}
+.programas__ruta .btn { width: 100%; justify-content: center; padding: .875rem 1.125rem; font-size: 1rem; }
 
 /* Proceso */
 .proceso { background: var(--wp--preset--color--arena); }
@@ -695,8 +786,15 @@
 	.pase__foto { margin-inline: 1.125rem; }
 	.pase__datos { padding-inline: 1.125rem; }
 
-	.programas__ficha { grid-template-columns: 1fr; }
+	.programas h2 { max-width: none; }
+	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }
+	.programas__ficha::before { display: none; }
+	.programas__foto { min-height: 220px; }
+	.programas__info { padding: 1.75rem 1.5rem; }
 	.programas__columnas { grid-template-columns: 1fr; }
+	.programas__ruta { border-left: none; border-top: 3px dashed #D7D4E2; }
+	.programas__ruta::before,
+	.programas__ruta::after { left: 50%; transform: translateX(-50%); }
 
 	.proceso__pasos { grid-template-columns: 1fr; }
 	.proceso__pasos::before { display: none; }

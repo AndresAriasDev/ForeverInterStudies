@@ -43,6 +43,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'work-and-travel',
 		'etiqueta'    => 'Work and Travel',
+		'icono'       => 'M21 3L3 11l7 3 3 7z',
 		'numero'      => '01 DE 07',
 		'titulo'      => 'Work and Travel – Estados Unidos',
 		'ruta_origen' => 'GYE',
@@ -55,6 +56,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'pasantias',
 		'etiqueta'    => 'Pasantías',
+		'icono'       => 'M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2',
 		'numero'      => '02 DE 07',
 		'titulo'      => 'Pasantías profesionales',
 		'ruta_origen' => 'GYE',
@@ -67,6 +69,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'camps',
 		'etiqueta'    => 'Camps',
+		'icono'       => 'M3 20L12 4l9 16z M9 20l3-6 3 6',
 		'numero'      => '03 DE 07',
 		'titulo'      => 'Camp Counselor',
 		'ruta_origen' => 'GYE',
@@ -79,6 +82,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'australia',
 		'etiqueta'    => 'Australia',
+		'icono'       => 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
 		'numero'      => '04 DE 07',
 		'titulo'      => 'Idiomas en Australia',
 		'ruta_origen' => 'GYE',
@@ -91,6 +95,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'canada',
 		'etiqueta'    => 'Canadá',
+		'icono'       => 'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',
 		'numero'      => '05 DE 07',
 		'titulo'      => 'Idiomas en Canadá',
 		'ruta_origen' => 'GYE',
@@ -103,6 +108,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'espana',
 		'etiqueta'    => 'España',
+		'icono'       => 'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',
 		'numero'      => '06 DE 07',
 		'titulo'      => 'Idiomas en España',
 		'ruta_origen' => 'GYE',
@@ -115,6 +121,7 @@ $fis_programas_tabs = array(
 	array(
 		'id'          => 'nueva-zelanda',
 		'etiqueta'    => 'Nueva Zelanda',
+		'icono'       => 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
 		'numero'      => '07 DE 07',
 		'titulo'      => 'Idiomas en Nueva Zelanda',
 		'ruta_origen' => 'GYE',
@@ -307,7 +314,10 @@ get_header();
 				role="tab"
 				aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"
 				data-panel="<?php echo esc_attr( $tab['id'] ); ?>"
-			><?php echo esc_html( $tab['etiqueta'] ); ?></button>
+			>
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="<?php echo esc_attr( $tab['icono'] ); ?>"></path></svg>
+				<?php echo esc_html( $tab['etiqueta'] ); ?>
+			</button>
 			<?php endforeach; ?>
 		</div>
 
@@ -363,10 +373,14 @@ get_header();
 				<div class="programas__ruta">
 					<?php if ( $tab['ruta_destino'] ) : ?>
 					<p class="eyebrow">Ruta</p>
-					<p class="programas__ruta-codigos"><?php echo esc_html( $tab['ruta_origen'] ); ?> <span aria-hidden="true">→</span> <?php echo esc_html( $tab['ruta_destino'] ); ?></p>
+					<div class="programas__ruta-linea">
+						<span class="programas__ruta-origen"><?php echo esc_html( $tab['ruta_origen'] ); ?></span>
+						<span class="programas__ruta-flecha" aria-hidden="true">→</span>
+					</div>
+					<p class="programas__ruta-codigo"><?php echo esc_html( $tab['ruta_destino'] ); ?></p>
 					<?php endif; ?>
 					<div class="pase__barras" aria-hidden="true"></div>
-					<a class="btn btn--pequeno" href="#formulario">Solicitar información</a>
+					<a class="btn" href="#formulario">Solicitar información</a>
 				</div>
 			</div>
 		</article>
