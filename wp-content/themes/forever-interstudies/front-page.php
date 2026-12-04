@@ -373,8 +373,11 @@ get_header();
 			<?php foreach ( $fis_faqs as $i => $faq ) : ?>
 			<details class="faq__item">
 				<summary>
-					<span class="faq__numero"><?php echo str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ); ?></span>
-					<?php echo esc_html( $faq['pregunta'] ); ?>
+					<span class="faq__pregunta">
+						<span class="faq__numero"><?php echo str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ); ?></span>
+						<?php echo esc_html( $faq['pregunta'] ); ?>
+					</span>
+					<span class="faq__toggle" aria-hidden="true"></span>
 				</summary>
 				<p><?php echo esc_html( $faq['respuesta'] ); ?></p>
 			</details>
