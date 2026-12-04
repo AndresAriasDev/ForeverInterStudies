@@ -41,5 +41,26 @@ add_action(
 				)
 			)
 		);
+
+		$wp_customize->add_setting(
+			'fis_landing_programa_imagen',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'esc_url_raw',
+				'transport'         => 'refresh',
+			)
+		);
+
+		$wp_customize->add_control(
+			new WP_Customize_Image_Control(
+				$wp_customize,
+				'fis_landing_programa_imagen',
+				array(
+					'label'       => 'Foto de ejemplo para "Nuestros programas"',
+					'description' => 'Se usa en todas las pestañas mientras no haya una foto por destino.',
+					'section'     => 'fis_landing_temporal',
+				)
+			)
+		);
 	}
 );

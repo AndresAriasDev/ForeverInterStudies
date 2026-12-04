@@ -166,8 +166,10 @@ $fis_faqs = array(
 	),
 );
 
-$fis_hero_imagen = get_theme_mod( 'fis_landing_hero_imagen' );
-$fis_hero_estilo = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
+$fis_hero_imagen     = get_theme_mod( 'fis_landing_hero_imagen' );
+$fis_hero_estilo     = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
+$fis_programa_imagen = get_theme_mod( 'fis_landing_programa_imagen' );
+$fis_programa_estilo = $fis_programa_imagen ? 'background-image:url(' . esc_url( $fis_programa_imagen ) . ')' : '';
 
 get_header();
 ?>
@@ -250,7 +252,7 @@ get_header();
 			<?php echo 0 !== $i ? 'hidden' : ''; ?>
 		>
 			<div class="programas__ficha">
-				<div class="programas__foto" aria-hidden="true"></div>
+				<div class="programas__foto" aria-hidden="true"<?php echo $fis_programa_estilo ? ' style="' . esc_attr( $fis_programa_estilo ) . '"' : ''; ?>></div>
 				<div class="programas__info">
 					<p class="eyebrow">Programa <?php echo esc_html( $tab['numero'] ); ?></p>
 					<h3><?php echo esc_html( $tab['titulo'] ); ?></h3>

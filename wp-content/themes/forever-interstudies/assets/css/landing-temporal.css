@@ -151,17 +151,24 @@
 /* Programas */
 .programas__tabs {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: .5rem;
 	margin: var(--wp--preset--spacing--40) 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+	padding-bottom: .25rem;
 }
+.programas__tabs::-webkit-scrollbar { display: none; }
 .programas__tab {
+	flex: 0 0 auto;
 	padding: .6rem 1.1rem;
 	border-radius: 999px;
 	border: 1px solid #ece9e2;
 	background: #fff;
 	color: var(--wp--preset--color--gris-indigo);
 	font-weight: 500;
+	font-size: var(--wp--preset--font-size--sm);
+	white-space: nowrap;
 	cursor: pointer;
 }
 .programas__tab.is-active {
@@ -180,6 +187,8 @@
 	min-height: 220px;
 	border-radius: var(--fis-radius);
 	background: var(--wp--preset--gradient--marca);
+	background-size: cover;
+	background-position: center;
 }
 .programas__info h3 { margin-top: .25rem; }
 .programas__columnas {
