@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+<?php if ( ! is_front_page() ) : ?>
 <div class="topbar">
 	<div class="wrap topbar__inner">
 		<a href="mailto:<?php echo esc_attr( FIS_EMAIL ); ?>"><?php echo esc_html( FIS_EMAIL ); ?></a>
@@ -52,5 +53,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</nav>
 	</div>
 </header>
+<?php endif; ?>
 
 <main id="contenido">
