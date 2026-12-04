@@ -1,8 +1,8 @@
 <?php
 /**
- * Home / landing temporal.
- * Por ahora solo estructura: las secciones reales se añaden cuando se apruebe el diseño.
- * Regla: una sección sin datos reales no se muestra.
+ * Landing temporal (milestone "1. Landing temporal", issues #5, #6, #7).
+ * Página única mientras se construyen las plantillas reales con los CPT.
+ * Se reemplaza por completo cuando la home definitiva esté lista.
  *
  * @package forever-interstudies
  */
@@ -11,14 +11,442 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$fis_razones = array(
+	array(
+		'icono'   => 'globo',
+		'titulo'  => 'Programas internacionales en destinos top',
+		'texto'   => 'Destinos reconocidos en América, Europa, Oceanía y Medio Oriente.',
+	),
+	array(
+		'icono'   => 'escudo',
+		'titulo'  => 'Acompañamiento académico y migratorio',
+		'texto'   => 'Te guiamos con requisitos, documentos y visa en cada etapa.',
+	),
+	array(
+		'icono'   => 'perfil',
+		'titulo'  => 'Asesoría personalizada según tu perfil',
+		'texto'   => 'Analizamos tus metas y tu situación antes de recomendarte un programa.',
+	),
+);
+
+$fis_programas_tabs = array(
+	array(
+		'id'          => 'work-and-travel',
+		'etiqueta'    => 'Work and Travel',
+		'numero'      => '01 DE 07',
+		'titulo'      => 'Work and Travel – Estados Unidos',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'USA',
+		'descripcion' => 'Programa de intercambio cultural dirigido a estudiantes universitarios que desean trabajar legalmente en Estados Unidos durante sus vacaciones académicas. Combina una inmersión cultural completa, normalmente en áreas turísticas y de servicios.',
+		'areas'       => array( 'Hoteles y resorts', 'Restaurantes y cafeterías', 'Parques de diversiones', 'Centros turísticos y recreativos' ),
+		'incluye'     => array( 'Contrato de trabajo previo al viaje', 'Empleo legal y remunerado', 'Orientación antes, durante y después del viaje' ),
+		'beneficios'  => array( 'Mejora real del inglés', 'Experiencia laboral internacional', 'Crecimiento personal e independencia', 'Posibilidad de viajar por EE. UU. al terminar' ),
+	),
+	array(
+		'id'          => 'pasantias',
+		'etiqueta'    => 'Pasantías',
+		'numero'      => '02 DE 07',
+		'titulo'      => 'Pasantías profesionales',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => '',
+		'descripcion' => 'Prácticas profesionales remuneradas en el exterior para sumar experiencia internacional a tu perfil. Revisamos contigo el país, el área y los requisitos en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+	array(
+		'id'          => 'camps',
+		'etiqueta'    => 'Camps',
+		'numero'      => '03 DE 07',
+		'titulo'      => 'Camp Counselor',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'USA',
+		'descripcion' => 'Trabaja como consejero en campamentos de verano en Estados Unidos, acompañando actividades recreativas y educativas. Te contamos el detalle completo en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+	array(
+		'id'          => 'australia',
+		'etiqueta'    => 'Australia',
+		'numero'      => '04 DE 07',
+		'titulo'      => 'Idiomas en Australia',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'SYD',
+		'descripcion' => 'Estudia inglés en Australia con opción a trabajar mientras aprendes, según el tipo de visa. Revisamos contigo la escuela, la duración y el presupuesto en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+	array(
+		'id'          => 'canada',
+		'etiqueta'    => 'Canadá',
+		'numero'      => '05 DE 07',
+		'titulo'      => 'Idiomas en Canadá',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'YYZ',
+		'descripcion' => 'Programas de idiomas en Canadá con posibilidad de trabajo según la visa. Te orientamos sobre escuelas, ciudades y tiempos en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+	array(
+		'id'          => 'espana',
+		'etiqueta'    => 'España',
+		'numero'      => '06 DE 07',
+		'titulo'      => 'Idiomas en España',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'MAD',
+		'descripcion' => 'Estudia español o inglés en España con un programa adaptado a tu nivel y tus tiempos. Te damos el detalle completo en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+	array(
+		'id'          => 'nueva-zelanda',
+		'etiqueta'    => 'Nueva Zelanda',
+		'numero'      => '07 DE 07',
+		'titulo'      => 'Idiomas en Nueva Zelanda',
+		'ruta_origen' => 'GYE',
+		'ruta_destino' => 'AKL',
+		'descripcion' => 'Programas de idiomas en Nueva Zelanda, con opción a trabajar según el tipo de visa. Revisamos contigo requisitos y presupuesto en tu asesoría gratuita.',
+		'areas'       => array(),
+		'incluye'     => array(),
+		'beneficios'  => array(),
+	),
+);
+
+$fis_pasos = array(
+	array(
+		'titulo' => 'Asesoría personalizada',
+		'texto'  => 'Conversamos sobre lo que quieres lograr.',
+	),
+	array(
+		'titulo' => 'Evaluación de perfil',
+		'texto'  => 'Revisamos tu perfil académico, tu nivel de idioma y tus objetivos.',
+	),
+	array(
+		'titulo' => 'Elección del programa ideal',
+		'texto'  => 'Te proponemos el programa y destino que mejor encajen contigo.',
+	),
+	array(
+		'titulo' => 'Proceso de aplicación y visa',
+		'texto'  => 'Te acompañamos con la postulación, los documentos y la visa.',
+	),
+	array(
+		'titulo' => 'Preparación antes del viaje',
+		'texto'  => 'Te orientamos para que llegues listo a tu destino.',
+	),
+);
+
+$fis_faqs = array(
+	array(
+		'pregunta'  => '¿Necesito hablar inglés para aplicar?',
+		'respuesta' => 'Depende del programa. Algunos piden un nivel básico o intermedio; en otros aprendes el idioma ya en el destino. Lo revisamos juntos en tu asesoría gratuita.',
+	),
+	array(
+		'pregunta'  => '¿Cuánto cuesta estudiar o trabajar en el extranjero?',
+		'respuesta' => 'El costo varía según el programa, el destino y la duración. Te damos un estimado real y sin compromiso en tu asesoría gratuita.',
+	),
+	array(
+		'pregunta'  => '¿Me ayudan con la visa?',
+		'respuesta' => 'Sí. Te acompañamos con los requisitos, los documentos y el proceso migratorio según el país y el programa que elijas.',
+	),
+	array(
+		'pregunta'  => '¿Desde qué edad puedo aplicar?',
+		'respuesta' => 'Cada programa tiene su propio rango de edad. Te decimos el rango exacto según el programa que te interese en tu asesoría gratuita.',
+	),
+	array(
+		'pregunta'  => '¿Puedo trabajar mientras estudio?',
+		'respuesta' => 'En varios programas sí, según el país y el tipo de visa. Te explicamos qué aplica a tu caso en la asesoría.',
+	),
+	array(
+		'pregunta'  => '¿Con cuánto tiempo de anticipación debo empezar?',
+		'respuesta' => 'Mientras antes empieces el proceso, más opciones de fecha y de programa tienes disponibles. Te recomendamos iniciar con varios meses de anticipación.',
+	),
+);
+
 get_header();
 ?>
-<section class="hero">
-	<div class="wrap">
-		<h1>Programas para estudiar y trabajar en el extranjero desde Ecuador</h1>
-		<p class="hero__lead">Te asesoramos de forma gratuita en idiomas, pasantías pagadas, Work and Travel, Au Pair, diplomados y maestrías.</p>
-		<a class="btn" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, quiero asesoría sobre los programas de InterStudies.' ) ); ?>" rel="noopener">Quiero mi asesoría</a>
+
+<section class="hero section" id="inicio">
+	<div class="wrap hero__grid">
+		<div class="hero__texto">
+			<h1>Idiomas, estudios y experiencias internacionales</h1>
+			<p class="hero__lead">Te acompañamos a estudiar, trabajar y vivir en el exterior. Asesoría gratuita desde Guayaquil.</p>
+			<a class="btn" href="#formulario">Solicita tu asesoría gratuita</a>
+		</div>
+		<div class="hero__visual" aria-hidden="true">
+			<div class="pase">
+				<div class="pase__franja">
+					<span>Pase de abordar</span>
+					<span>Clase: profesional</span>
+				</div>
+				<div class="pase__ruta">
+					<span class="pase__codigo">GYE</span>
+					<span class="pase__avion">✈</span>
+					<span class="pase__codigo">TÚ</span>
+				</div>
+				<div class="pase__foto"></div>
+				<div class="pase__datos">
+					<div><span>Pasajero</span><strong>Tú</strong></div>
+					<div><span>Puerta</span><strong>Asesoría gratuita</strong></div>
+					<div><span>Estado</span><strong>Listo para despegar</strong></div>
+				</div>
+				<div class="pase__barras"></div>
+			</div>
+		</div>
 	</div>
 </section>
+
+<section class="razones section">
+	<div class="wrap">
+		<p class="eyebrow">Razones</p>
+		<h2>¿Por qué InterStudies?</h2>
+		<p class="section__lead">Tomar la decisión de irte es grande. Por eso te acompañamos con información clara y personas reales.</p>
+
+		<div class="razones__carrusel">
+			<button type="button" class="razones__flecha razones__flecha--prev" aria-label="Razón anterior">‹</button>
+			<ul class="razones__lista" tabindex="-1">
+				<?php foreach ( $fis_razones as $i => $razon ) : ?>
+				<li class="razon">
+					<span class="razon__icono razon__icono--<?php echo esc_attr( $razon['icono'] ); ?>" aria-hidden="true"></span>
+					<p class="razon__contador">Razón <?php echo (int) $i + 1; ?> de <?php echo count( $fis_razones ); ?></p>
+					<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
+					<p><?php echo esc_html( $razon['texto'] ); ?></p>
+					<div class="barras" aria-hidden="true"></div>
+				</li>
+				<?php endforeach; ?>
+			</ul>
+			<button type="button" class="razones__flecha razones__flecha--next" aria-label="Razón siguiente">›</button>
+		</div>
+	</div>
+</section>
+
+<section class="programas section" id="programas">
+	<div class="wrap">
+		<h2>Nuestros <span class="resalte">programas internacionales</span></h2>
+
+		<div class="programas__tabs" role="tablist" aria-label="Programas internacionales">
+			<?php foreach ( $fis_programas_tabs as $i => $tab ) : ?>
+			<button
+				type="button"
+				class="programas__tab<?php echo 0 === $i ? ' is-active' : ''; ?>"
+				role="tab"
+				aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"
+				data-panel="<?php echo esc_attr( $tab['id'] ); ?>"
+			><?php echo esc_html( $tab['etiqueta'] ); ?></button>
+			<?php endforeach; ?>
+		</div>
+
+		<?php foreach ( $fis_programas_tabs as $i => $tab ) : ?>
+		<article
+			class="programas__panel<?php echo 0 === $i ? ' is-active' : ''; ?>"
+			id="panel-<?php echo esc_attr( $tab['id'] ); ?>"
+			role="tabpanel"
+			<?php echo 0 !== $i ? 'hidden' : ''; ?>
+		>
+			<div class="programas__ficha">
+				<div class="programas__foto" aria-hidden="true"></div>
+				<div class="programas__info">
+					<p class="eyebrow">Programa <?php echo esc_html( $tab['numero'] ); ?></p>
+					<h3><?php echo esc_html( $tab['titulo'] ); ?></h3>
+					<p><?php echo esc_html( $tab['descripcion'] ); ?></p>
+
+					<?php if ( $tab['areas'] || $tab['incluye'] || $tab['beneficios'] ) : ?>
+					<div class="programas__columnas">
+						<?php if ( $tab['areas'] ) : ?>
+						<div>
+							<p class="programas__columna-titulo">Áreas de trabajo</p>
+							<ul class="lista-check">
+								<?php foreach ( $tab['areas'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<?php endif; ?>
+						<?php if ( $tab['incluye'] ) : ?>
+						<div>
+							<p class="programas__columna-titulo">Incluye</p>
+							<ul class="lista-check">
+								<?php foreach ( $tab['incluye'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<?php endif; ?>
+						<?php if ( $tab['beneficios'] ) : ?>
+						<div>
+							<p class="programas__columna-titulo">Beneficios</p>
+							<ul class="lista-check">
+								<?php foreach ( $tab['beneficios'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<?php endif; ?>
+					</div>
+					<?php endif; ?>
+				</div>
+				<div class="programas__ruta">
+					<?php if ( $tab['ruta_destino'] ) : ?>
+					<p class="eyebrow">Ruta</p>
+					<p class="programas__ruta-codigos"><?php echo esc_html( $tab['ruta_origen'] ); ?> <span aria-hidden="true">→</span> <?php echo esc_html( $tab['ruta_destino'] ); ?></p>
+					<?php endif; ?>
+					<div class="pase__barras" aria-hidden="true"></div>
+					<a class="btn btn--pequeno" href="#formulario">Solicitar información</a>
+				</div>
+			</div>
+		</article>
+		<?php endforeach; ?>
+	</div>
+</section>
+
+<section class="proceso section" id="proceso">
+	<div class="wrap">
+		<p class="eyebrow">Cómo funciona</p>
+		<h2>¿Cómo es el proceso?</h2>
+		<p class="section__lead">Cinco pasos claros, de la primera conversación al día del viaje.</p>
+
+		<ol class="proceso__pasos">
+			<?php foreach ( $fis_pasos as $i => $paso ) : ?>
+			<li class="proceso__paso">
+				<span class="proceso__numero"><?php echo (int) $i + 1; ?></span>
+				<h3><?php echo esc_html( $paso['titulo'] ); ?></h3>
+				<p><?php echo esc_html( $paso['texto'] ); ?></p>
+			</li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+</section>
+
+<section class="galeria section">
+	<div class="wrap galeria__grid">
+		<div class="galeria__fotos" aria-hidden="true">
+			<?php for ( $i = 0; $i < 6; $i++ ) : ?>
+			<div class="galeria__foto"></div>
+			<?php endfor; ?>
+			<div class="galeria__foto galeria__foto--mas">+6</div>
+		</div>
+		<p class="galeria__lema">
+			<span class="galeria__palabra galeria__palabra--1">Estudia.</span>
+			<span class="galeria__palabra galeria__palabra--2">Trabaja.</span>
+			<span class="galeria__palabra galeria__palabra--3">Viaja.</span>
+			<span class="galeria__palabra galeria__palabra--4">Vive.</span>
+		</p>
+	</div>
+</section>
+
+<section class="faq section" id="faq">
+	<div class="wrap">
+		<p class="eyebrow">Preguntas frecuentes</p>
+		<h2>Lo que necesitas saber <span class="resalte">antes de irte</span></h2>
+
+		<div class="faq__lista">
+			<?php foreach ( $fis_faqs as $i => $faq ) : ?>
+			<details class="faq__item">
+				<summary>
+					<span class="faq__numero"><?php echo str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ); ?></span>
+					<?php echo esc_html( $faq['pregunta'] ); ?>
+				</summary>
+				<p><?php echo esc_html( $faq['respuesta'] ); ?></p>
+			</details>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="faq__cta">
+			<p class="eyebrow">Tu duda no está aquí</p>
+			<p class="faq__cta-texto">Cuéntanos tu caso y te orientamos gratis.</p>
+			<a class="btn" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, tengo una duda sobre los programas de InterStudies.' ) ); ?>" rel="noopener">Escríbenos por WhatsApp</a>
+		</div>
+	</div>
+</section>
+
+<section class="asesoria section" id="formulario">
+	<div class="wrap asesoria__grid">
+		<div class="asesoria__texto">
+			<p class="etiqueta">Asesoría gratuita</p>
+			<h2>Tu próximo destino <span class="resalte">empieza aquí</span></h2>
+			<p class="section__lead">Déjanos tus datos y uno de nuestros asesores se comunicará contigo.</p>
+			<ol class="asesoria__pasos">
+				<li><strong>Déjanos tus datos.</strong> Completa el formulario, solo toma un momento.</li>
+				<li><strong>Un asesor te escribe.</strong> Te contactamos por WhatsApp o correo.</li>
+				<li><strong>Eliges tu programa.</strong> Te orientamos hacia tu destino ideal.</li>
+			</ol>
+		</div>
+
+		<div class="asesoria__form">
+			<?php $fis_estado_asesoria = isset( $_GET['asesoria'] ) ? sanitize_text_field( wp_unslash( $_GET['asesoria'] ) ) : ''; ?>
+			<?php if ( 'ok' === $fis_estado_asesoria ) : ?>
+			<p class="aviso aviso--ok" role="status">Gracias. Recibimos tus datos y un asesor te escribirá pronto.</p>
+			<?php elseif ( 'error' === $fis_estado_asesoria ) : ?>
+			<p class="aviso aviso--error" role="alert">No pudimos enviar el formulario. Revisa los datos e inténtalo de nuevo.</p>
+			<?php endif; ?>
+
+			<h3>Solicita tu asesoría gratuita</h3>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="fis_asesoria">
+				<input type="hidden" name="fis_ts" value="<?php echo esc_attr( time() ); ?>">
+				<p class="campo-trampa" aria-hidden="true">
+					<label for="fis_web">Sitio web</label>
+					<input type="text" id="fis_web" name="fis_web" tabindex="-1" autocomplete="off">
+				</p>
+				<?php wp_nonce_field( 'fis_asesoria', 'fis_asesoria_nonce' ); ?>
+
+				<div class="campo-fila">
+					<p class="campo">
+						<label for="fis_nombres">Nombres *</label>
+						<input type="text" id="fis_nombres" name="fis_nombres" placeholder="Tu nombre" required>
+					</p>
+					<p class="campo">
+						<label for="fis_apellidos">Apellidos *</label>
+						<input type="text" id="fis_apellidos" name="fis_apellidos" placeholder="Tus apellidos" required>
+					</p>
+				</div>
+
+				<div class="campo-fila">
+					<p class="campo">
+						<label for="fis_celular">Celular / WhatsApp *</label>
+						<input type="tel" id="fis_celular" name="fis_celular" placeholder="099 XXX XXXX" required>
+					</p>
+					<p class="campo">
+						<label for="fis_correo">Correo electrónico *</label>
+						<input type="email" id="fis_correo" name="fis_correo" placeholder="tucorreo@ejemplo.com" required>
+					</p>
+				</div>
+
+				<p class="campo">
+					<label for="fis_programa">Programa de interés</label>
+					<select id="fis_programa" name="fis_programa">
+						<option value="">Elige un programa</option>
+						<option>Work and Travel</option>
+						<option>Pasantías</option>
+						<option>Idiomas</option>
+						<option>Diplomados</option>
+						<option>Maestrías</option>
+						<option>Au Pair</option>
+						<option>Camp Counselor</option>
+						<option>Pregrados</option>
+					</select>
+				</p>
+
+				<p class="campo">
+					<label for="fis_mensaje">Cuéntanos un poco más (opcional)</label>
+					<textarea id="fis_mensaje" name="fis_mensaje" rows="3" placeholder="¿Tienes alguna duda?"></textarea>
+				</p>
+
+				<p class="campo campo--check">
+					<label>
+						<input type="checkbox" name="fis_acepta" value="1" required>
+						Acepto que InterStudies me contacte *
+					</label>
+				</p>
+
+				<button type="submit" class="btn btn--ancho">Solicita tu asesoría gratuita</button>
+			</form>
+		</div>
+	</div>
+</section>
+
 <?php
 get_footer();
