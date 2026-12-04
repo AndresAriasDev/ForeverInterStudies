@@ -1104,7 +1104,7 @@
 	.galeria-modal__flecha--next { right: .5rem; }
 
 	.pase__pila { width: 94%; margin-inline: auto; }
-	.pase__capa { inset: 16px -12px -10px 96px; }
+	.pase__capa { inset: 16px 4px -2px 96px; }
 	.pase { grid-template-columns: 1fr; }
 	.pase__franja { padding-inline: 1.125rem; gap: .375rem; letter-spacing: .06em; font-size: .75rem; }
 	.pase__ruta { padding-inline: 1.125rem; }
