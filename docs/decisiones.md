@@ -10,6 +10,7 @@
 | CPT `programa` jerárquico | Una URL por intención de búsqueda; hubs y países sin competir |
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
 | Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
+| Caché desactivada en el dominio de pruebas (`inc/sitio-pruebas.php`) | El plugin de caché ocultaba los archivos recién subidos por SFTP durante la revisión |
 | Solo español, texto en "tú" | Mercado Ecuador |
 
 El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
