@@ -11,6 +11,7 @@
 		}
 		var total = datos.length;
 		var tarjetas = lista.querySelectorAll( '.razon' );
+		var puntos = document.querySelectorAll( '.razones__punto' );
 		var inicio = 0;
 
 		var pintar = function () {
@@ -23,12 +24,26 @@
 				tarjeta.querySelector( '.razon__cuerpo h3' ).textContent = dato.titulo;
 				tarjeta.querySelector( '.razon__cuerpo p' ).textContent = dato.texto;
 			} );
+
+			var activa = ( inicio + 1 ) % total;
+			puntos.forEach( function ( punto, i ) {
+				punto.classList.toggle( 'is-activo', i === activa );
+			} );
 		};
 
 		var prev = document.querySelector( '.razones__flecha--prev' );
 		var next = document.querySelector( '.razones__flecha--next' );
 		if ( prev ) prev.addEventListener( 'click', function () { inicio = ( inicio - 1 + total ) % total; pintar(); } );
 		if ( next ) next.addEventListener( 'click', function () { inicio = ( inicio + 1 ) % total; pintar(); } );
+
+		puntos.forEach( function ( punto, i ) {
+			punto.addEventListener( 'click', function () {
+				inicio = ( i - 1 + total ) % total;
+				pintar();
+			} );
+		} );
+
+		pintar();
 	}
 
 	var galeria = document.querySelector( '.galeria__fotos' );
