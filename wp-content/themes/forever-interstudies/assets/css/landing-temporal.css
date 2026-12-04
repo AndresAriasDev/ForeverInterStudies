@@ -421,6 +421,7 @@
 	padding-block: 2.5rem;
 }
 .site-footer__logo { font-weight: 700; font-size: var(--wp--preset--font-size--lg); margin: 0 0 .5rem; }
+.site-footer__logo-img { max-height: 36px; width: auto; display: block; margin: 0 0 .5rem; }
 .site-footer__titulo { font-weight: 700; margin: 0 0 .75rem; }
 .site-footer__col ul { list-style: none; margin: 0; padding: 0; }
 .site-footer__col li { margin-bottom: .5rem; }
