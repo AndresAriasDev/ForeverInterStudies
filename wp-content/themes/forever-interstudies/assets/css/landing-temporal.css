@@ -201,7 +201,7 @@
 .razones__fondo {
 	position: absolute;
 	inset-inline: -40px;
-	top: 50%;
+	top: 62%;
 	height: 190px;
 	background: var(--wp--preset--color--naranja);
 	transform: translateY(-50%) rotate(-2deg);
@@ -330,9 +330,11 @@
 .razones__flecha:hover { background: var(--wp--preset--color--indigo-noche); }
 
 /* Programas */
+.programas { position: relative; overflow: hidden; padding-block: clamp(3rem, 7vw, 5rem); }
 .programas h2 {
 	max-width: 733px;
 	margin-inline: auto;
+	text-align: center;
 	font-size: clamp(2.25rem, 2vw + 2rem, 3.25rem);
 	line-height: 1.08;
 	letter-spacing: -0.03em;
@@ -373,26 +375,27 @@
 .programas__tab.is-active svg { color: var(--wp--preset--color--ambar); }
 
 .programas__panel { position: relative; }
-.programas__ficha {
-	position: relative;
-	display: grid;
-	grid-template-columns: 300px 1fr 250px;
-	min-height: 528px;
-	border-radius: var(--fis-radius);
-	background: #fff;
-	overflow: hidden;
-}
-.programas__ficha::before {
+.programas__panel::before {
 	content: "";
 	position: absolute;
 	left: 26px;
 	right: -10px;
 	top: 18px;
 	bottom: -12px;
-	z-index: -1;
+	z-index: 0;
 	border-radius: var(--fis-radius);
 	background: var(--wp--preset--color--gris-indigo);
 	transform: rotate(1deg);
+}
+.programas__ficha {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 300px 1fr 250px;
+	min-height: 528px;
+	border-radius: var(--fis-radius);
+	background: #fff;
+	overflow: hidden;
 }
 .programas__foto {
 	background: #3A3660 var(--wp--preset--gradient--marca);
@@ -402,7 +405,7 @@
 .programas__info {
 	padding: 2.5rem 2.5rem 2.5rem 2.25rem;
 }
-.programas__info .eyebrow { font-weight: 500; margin-bottom: 1.25rem; }
+.programas__info .eyebrow { font-weight: 500; margin-bottom: 1.25rem; color: var(--wp--preset--color--naranja-texto); }
 .programas__info h3 {
 	margin: 0 0 1.25rem;
 	font-size: 1.875rem;
@@ -788,7 +791,7 @@
 
 	.programas h2 { max-width: none; }
 	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }
-	.programas__ficha::before { display: none; }
+	.programas__panel::before { display: none; }
 	.programas__foto { min-height: 220px; }
 	.programas__info { padding: 1.75rem 1.5rem; }
 	.programas__columnas { grid-template-columns: 1fr; }
