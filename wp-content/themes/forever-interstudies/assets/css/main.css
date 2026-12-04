@@ -24,7 +24,10 @@ img { max-width: 100%; height: auto; }
 /* Header */
 .site-header { background: #fff; border-bottom: 1px solid #ece9e2; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; }
-.site-header__brand { font-weight: 700; font-size: var(--wp--preset--font-size--lg); color: var(--wp--preset--color--indigo); }
+.site-header__brand { display: flex; align-items: center; }
+.site-header__brand-texto { font-weight: 700; font-size: var(--wp--preset--font-size--lg); color: var(--wp--preset--color--indigo); }
+.site-header__brand img,
+.site-header__brand .custom-logo { max-height: 44px; width: auto; display: block; }
 .site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a { color: var(--wp--preset--color--indigo); font-weight: 500; }
 

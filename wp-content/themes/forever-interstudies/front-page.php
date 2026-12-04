@@ -166,8 +166,19 @@ $fis_faqs = array(
 	),
 );
 
-$fis_hero_imagen = get_theme_mod( 'fis_landing_hero_imagen' );
-$fis_hero_estilo = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
+function fis_icono_razon( string $nombre ): string {
+	$iconos = array(
+		'globo'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.8 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.8-3.8-9s1.3-6.4 3.8-9Z"/></svg>',
+		'escudo' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.2 3 7.2 7.5 9 4.5-1.8 7.5-4.8 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+		'perfil' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>',
+	);
+	return $iconos[ $nombre ] ?? '';
+}
+
+$fis_hero_imagen     = get_theme_mod( 'fis_landing_hero_imagen' );
+$fis_hero_estilo     = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
+$fis_programa_imagen = get_theme_mod( 'fis_landing_programa_imagen' );
+$fis_programa_estilo = $fis_programa_imagen ? 'background-image:url(' . esc_url( $fis_programa_imagen ) . ')' : '';
 
 $fis_galeria_fotos = array();
 for ( $fis_gi = 1; $fis_gi <= 7; $fis_gi++ ) {
@@ -222,7 +233,7 @@ get_header();
 			<ul class="razones__lista" tabindex="-1">
 				<?php foreach ( $fis_razones as $i => $razon ) : ?>
 				<li class="razon">
-					<span class="razon__icono razon__icono--<?php echo esc_attr( $razon['icono'] ); ?>" aria-hidden="true"></span>
+					<span class="razon__icono" aria-hidden="true"><?php echo fis_icono_razon( $razon['icono'] ); ?></span>
 					<p class="razon__contador">Razón <?php echo (int) $i + 1; ?> de <?php echo count( $fis_razones ); ?></p>
 					<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
 					<p><?php echo esc_html( $razon['texto'] ); ?></p>
@@ -259,7 +270,7 @@ get_header();
 			<?php echo 0 !== $i ? 'hidden' : ''; ?>
 		>
 			<div class="programas__ficha">
-				<div class="programas__foto" aria-hidden="true"></div>
+				<div class="programas__foto" aria-hidden="true"<?php echo $fis_programa_estilo ? ' style="' . esc_attr( $fis_programa_estilo ) . '"' : ''; ?>></div>
 				<div class="programas__info">
 					<p class="eyebrow">Programa <?php echo esc_html( $tab['numero'] ); ?></p>
 					<h3><?php echo esc_html( $tab['titulo'] ); ?></h3>
