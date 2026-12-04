@@ -603,15 +603,34 @@ get_header();
 </section>
 
 <section class="asesoria section" id="formulario">
+	<span class="asesoria__franja" aria-hidden="true"></span>
 	<div class="wrap asesoria__grid">
 		<div class="asesoria__texto">
 			<p class="etiqueta">Asesoría gratuita</p>
 			<h2>Tu próximo destino <span class="resalte">empieza aquí</span></h2>
 			<p class="section__lead">Déjanos tus datos y uno de nuestros asesores se comunicará contigo.</p>
 			<ol class="asesoria__pasos">
-				<li><strong>Déjanos tus datos.</strong> Completa el formulario, solo toma un momento.</li>
-				<li><strong>Un asesor te escribe.</strong> Te contactamos por WhatsApp o correo.</li>
-				<li><strong>Eliges tu programa.</strong> Te orientamos hacia tu destino ideal.</li>
+				<li>
+					<span class="asesoria__numero">1</span>
+					<span class="asesoria__paso-texto">
+						<strong>Déjanos tus datos</strong>
+						<span>Completa el formulario, solo toma un momento.</span>
+					</span>
+				</li>
+				<li>
+					<span class="asesoria__numero">2</span>
+					<span class="asesoria__paso-texto">
+						<strong>Un asesor te escribe</strong>
+						<span>Te contactamos por WhatsApp o correo.</span>
+					</span>
+				</li>
+				<li>
+					<span class="asesoria__numero asesoria__numero--destacado">3</span>
+					<span class="asesoria__paso-texto">
+						<strong>Eliges tu programa</strong>
+						<span>Te orientamos hacia tu destino ideal.</span>
+					</span>
+				</li>
 			</ol>
 		</div>
 
@@ -624,7 +643,7 @@ get_header();
 			<?php endif; ?>
 
 			<h3>Solicita tu asesoría gratuita</h3>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fis-asesoria-form" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" novalidate>
 				<input type="hidden" name="action" value="fis_asesoria">
 				<input type="hidden" name="fis_ts" value="<?php echo esc_attr( time() ); ?>">
 				<p class="campo-trampa" aria-hidden="true">
@@ -635,12 +654,14 @@ get_header();
 
 				<div class="campo-fila">
 					<p class="campo">
-						<label for="fis_nombres">Nombres *</label>
+						<label for="fis_nombres">Nombre *</label>
 						<input type="text" id="fis_nombres" name="fis_nombres" placeholder="Tu nombre" required>
+						<span class="campo__error" id="fis_nombres_error" role="alert"></span>
 					</p>
 					<p class="campo">
 						<label for="fis_apellidos">Apellidos *</label>
 						<input type="text" id="fis_apellidos" name="fis_apellidos" placeholder="Tus apellidos" required>
+						<span class="campo__error" id="fis_apellidos_error" role="alert"></span>
 					</p>
 				</div>
 
@@ -648,16 +669,18 @@ get_header();
 					<p class="campo">
 						<label for="fis_celular">Celular / WhatsApp *</label>
 						<input type="tel" id="fis_celular" name="fis_celular" placeholder="099 XXX XXXX" required>
+						<span class="campo__error" id="fis_celular_error" role="alert"></span>
 					</p>
 					<p class="campo">
 						<label for="fis_correo">Correo electrónico *</label>
 						<input type="email" id="fis_correo" name="fis_correo" placeholder="tucorreo@ejemplo.com" required>
+						<span class="campo__error" id="fis_correo_error" role="alert"></span>
 					</p>
 				</div>
 
 				<p class="campo">
-					<label for="fis_programa">Programa de interés</label>
-					<select id="fis_programa" name="fis_programa">
+					<label for="fis_programa">Programa de interés *</label>
+					<select id="fis_programa" name="fis_programa" required>
 						<option value="">Elige un programa</option>
 						<option>Work and Travel</option>
 						<option>Pasantías</option>
@@ -668,6 +691,7 @@ get_header();
 						<option>Camp Counselor</option>
 						<option>Pregrados</option>
 					</select>
+					<span class="campo__error" id="fis_programa_error" role="alert"></span>
 				</p>
 
 				<p class="campo">
@@ -677,15 +701,35 @@ get_header();
 
 				<p class="campo campo--check">
 					<label>
-						<input type="checkbox" name="fis_acepta" value="1" required>
-						Acepto que InterStudies me contacte *
+						<input type="checkbox" id="fis_acepta" name="fis_acepta" value="1" required>
+						Acepto que InterStudies me contacte. *
 					</label>
+					<span class="campo__error" id="fis_acepta_error" role="alert"></span>
 				</p>
 
-				<button type="submit" class="btn btn--ancho">Solicita tu asesoría gratuita</button>
+				<p class="campo__general-error" id="fis_general_error" role="alert"></p>
+
+				<button type="submit" class="btn btn--ancho">
+					Solicita tu asesoría gratuita
+					<span class="btn__icono" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+					</span>
+				</button>
 			</form>
 		</div>
 	</div>
+
+	<dialog class="asesoria-modal" id="fis-asesoria-modal">
+		<button type="button" class="asesoria-modal__cerrar" aria-label="Cerrar">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+		</button>
+		<span class="asesoria-modal__icono" aria-hidden="true">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+		</span>
+		<p class="asesoria-modal__titulo">Formulario enviado con éxito</p>
+		<p class="asesoria-modal__texto">Recibimos tus datos. Un asesor te escribirá muy pronto por WhatsApp o correo.</p>
+		<button type="button" class="btn asesoria-modal__boton">Entendido</button>
+	</dialog>
 </section>
 
 <?php
