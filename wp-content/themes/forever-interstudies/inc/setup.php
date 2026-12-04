@@ -37,6 +37,19 @@ add_action(
 	}
 );
 
+/**
+ * Versión de un asset del tema para el parámetro `?ver=`. Usa la fecha de
+ * modificación del archivo: cambia solo (y siempre) cuando el archivo cambia,
+ * sin depender de acordarse de subir FIS_THEME_VERSION a mano — eso es lo que
+ * hacía que el sitio de pruebas siguiera sirviendo CSS/JS viejos con cada subida.
+ */
+function fis_asset_version( string $ruta_relativa ): string {
+	$ruta_absoluta = get_theme_file_path( $ruta_relativa );
+	$fecha         = file_exists( $ruta_absoluta ) ? filemtime( $ruta_absoluta ) : false;
+
+	return $fecha ? (string) $fecha : FIS_THEME_VERSION;
+}
+
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
@@ -44,14 +57,14 @@ add_action(
 			'fis-main',
 			get_theme_file_uri( 'assets/css/main.css' ),
 			array(),
-			FIS_THEME_VERSION
+			fis_asset_version( 'assets/css/main.css' )
 		);
 
 		wp_enqueue_script(
 			'fis-main',
 			get_theme_file_uri( 'assets/js/main.js' ),
 			array(),
-			FIS_THEME_VERSION,
+			fis_asset_version( 'assets/js/main.js' ),
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -67,14 +80,14 @@ add_action(
 				'fis-landing-temporal',
 				get_theme_file_uri( 'assets/css/landing-temporal.css' ),
 				array( 'fis-main' ),
-				FIS_THEME_VERSION
+				fis_asset_version( 'assets/css/landing-temporal.css' )
 			);
 
 			wp_enqueue_script(
 				'fis-landing-temporal',
 				get_theme_file_uri( 'assets/js/landing-temporal.js' ),
 				array(),
-				FIS_THEME_VERSION,
+				fis_asset_version( 'assets/js/landing-temporal.js' ),
 				array(
 					'in_footer' => true,
 					'strategy'  => 'defer',
