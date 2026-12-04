@@ -14,7 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <footer class="site-footer">
 	<div class="wrap site-footer__grid">
 		<div class="site-footer__marca">
+			<?php $fis_logo_footer = get_theme_mod( 'fis_logo_footer' ); ?>
+			<?php if ( $fis_logo_footer ) : ?>
+			<img class="site-footer__logo-img" src="<?php echo esc_url( $fis_logo_footer ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			<?php else : ?>
 			<p class="site-footer__logo"><?php bloginfo( 'name' ); ?></p>
+			<?php endif; ?>
 			<p>Idiomas, estudios y experiencias internacionales desde Guayaquil.</p>
 		</div>
 
