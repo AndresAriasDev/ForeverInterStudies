@@ -50,37 +50,95 @@
 
 .hero__grid {
 	display: grid;
+	grid-template-columns: 1fr 1fr;
 	gap: var(--wp--preset--spacing--40);
 	align-items: center;
 }
 .hero__lead { margin-bottom: 1.5rem; }
 
+.btn__icono { display: inline-flex; }
+.btn__icono svg { width: 18px; height: 18px; display: block; }
+
+/* Tarjetas decorativas detrás del pase de abordar */
+.pase__pila { position: relative; max-width: 380px; margin-inline: auto; }
+.pase__capa {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--fis-radius);
+	z-index: 0;
+}
+.pase__capa--1 {
+	background: var(--wp--preset--color--arena);
+	border: 1px solid rgba(46, 42, 78, .08);
+	transform: translate(16px, -16px);
+}
+.pase__capa--2 {
+	background: var(--wp--preset--color--naranja);
+	transform: translate(28px, 20px);
+}
+
 .pase {
-	max-width: 360px;
-	margin-inline: auto;
-	padding: 1.25rem;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: stretch;
 	border-radius: var(--fis-radius);
 	background: #fff;
-	box-shadow: 0 20px 40px rgba(46, 42, 78, .12);
+	box-shadow: 0 20px 40px rgba(46, 42, 78, .16);
+	overflow: hidden;
 }
+.pase__cuerpo { flex: 1; min-width: 0; padding: 1.25rem; }
 .pase__franja {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
+	gap: .5rem;
+	margin: -1.25rem -1.25rem .9rem;
+	padding: .65rem 1.25rem;
+	background: var(--wp--preset--color--indigo);
+	border-bottom: 3px solid var(--wp--preset--color--naranja);
 	font-size: var(--wp--preset--font-size--sm);
-	color: var(--wp--preset--color--gris-indigo);
-	margin-bottom: .75rem;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #fff;
 }
-.pase__ruta {
+.pase__franja span:last-child { font-weight: 700; color: var(--wp--preset--color--ambar); }
+.pase__ruta { margin-bottom: .75rem; }
+.pase__ruta-codigos {
 	display: flex;
 	align-items: center;
-	gap: .75rem;
+	gap: .5rem;
 	font-size: var(--wp--preset--font-size--xl);
 	font-weight: 700;
 	color: var(--wp--preset--color--indigo);
-	margin-bottom: .75rem;
 }
-.pase__avion { color: var(--wp--preset--color--naranja); }
 .pase__codigo { letter-spacing: .04em; }
+.pase__codigo--destino { color: var(--wp--preset--color--naranja-texto); }
+.pase__linea {
+	flex: 1;
+	position: relative;
+	height: 1px;
+	border-top: 2px dotted var(--wp--preset--color--naranja);
+}
+.pase__linea svg {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 18px;
+	height: 18px;
+	padding: 2px;
+	background: #fff;
+	color: var(--wp--preset--color--naranja);
+	transform: translate(-50%, -50%);
+}
+.pase__ruta-ciudades {
+	display: flex;
+	justify-content: space-between;
+	margin-top: .25rem;
+	font-size: var(--wp--preset--font-size--sm);
+	color: var(--wp--preset--color--gris-indigo);
+}
+.pase__ruta-ciudades span:last-child { text-align: right; }
 .pase__foto {
 	height: 160px;
 	border-radius: calc(var(--fis-radius) - 4px);
@@ -94,10 +152,34 @@
 	justify-content: space-between;
 	gap: .5rem;
 	font-size: var(--wp--preset--font-size--sm);
-	margin-bottom: .75rem;
 }
-.pase__datos span { display: block; color: var(--wp--preset--color--gris-indigo); }
+.pase__datos span {
+	display: block;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: var(--wp--preset--color--gris-indigo);
+}
 .pase__datos strong { color: var(--wp--preset--color--indigo); }
+
+.pase__talon {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	flex: 0 0 110px;
+	padding: 1.25rem .9rem;
+	background: var(--wp--preset--color--arena);
+	border-left: 2px dashed rgba(46, 42, 78, .18);
+}
+.pase__talon-datos { display: flex; flex-direction: column; gap: .75rem; }
+.pase__talon-datos span {
+	display: block;
+	font-size: var(--wp--preset--font-size--sm);
+	text-transform: uppercase;
+	letter-spacing: .03em;
+	color: var(--wp--preset--color--gris-indigo);
+}
+.pase__talon-datos strong { color: var(--wp--preset--color--indigo); }
+.pase__barras--talon { height: 70px; margin-top: 1rem; }
 
 /* Razones */
 .razones { background: var(--wp--preset--color--arena); }
@@ -523,7 +605,12 @@
 	.galeria__grid,
 	.asesoria__grid { grid-template-columns: 1fr; }
 
-	.hero__visual { order: -1; }
+	.hero__logo { display: flex; justify-content: center; }
+	.hero__texto { text-align: center; }
+	.hero h1 { max-width: none; margin-inline: auto; }
+	.hero__lead { margin-inline: auto; }
+
+	.pase__talon { flex-basis: 90px; }
 
 	.programas__ficha { grid-template-columns: 1fr; }
 	.programas__columnas { grid-template-columns: 1fr; }

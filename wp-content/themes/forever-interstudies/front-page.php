@@ -206,28 +206,53 @@ get_header();
 	</div>
 	<div class="wrap hero__grid">
 		<div class="hero__texto">
-			<h1>Idiomas, estudios y experiencias internacionales</h1>
+			<h1>Idiomas, estudios y <span class="resalte">experiencias internacionales</span></h1>
 			<p class="hero__lead">Te acompañamos a estudiar, trabajar y vivir en el exterior. Asesoría gratuita desde Guayaquil.</p>
-			<a class="btn" href="#formulario">Solicita tu asesoría gratuita</a>
+			<a class="btn" href="#formulario">
+				Solicita tu asesoría gratuita
+				<span class="btn__icono" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+				</span>
+			</a>
 		</div>
 		<div class="hero__visual" aria-hidden="true">
-			<div class="pase">
-				<div class="pase__franja">
-					<span>Pase de abordar</span>
-					<span>Clase: profesional</span>
+			<div class="pase__pila">
+				<span class="pase__capa pase__capa--1"></span>
+				<span class="pase__capa pase__capa--2"></span>
+				<div class="pase">
+					<div class="pase__cuerpo">
+						<div class="pase__franja">
+							<span>Pase de abordar</span>
+							<span>Clase: profesional</span>
+						</div>
+						<div class="pase__ruta">
+							<div class="pase__ruta-codigos">
+								<span class="pase__codigo">GYE</span>
+								<span class="pase__linea">
+									<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2 7L21 3Z"/></svg>
+								</span>
+								<span class="pase__codigo pase__codigo--destino">TÚ</span>
+							</div>
+							<div class="pase__ruta-ciudades">
+								<span>Guayaquil</span>
+								<span>Tu próximo destino</span>
+							</div>
+						</div>
+						<div class="pase__foto"<?php echo $fis_hero_estilo ? ' style="' . esc_attr( $fis_hero_estilo ) . '"' : ''; ?>></div>
+						<div class="pase__datos">
+							<div><span>Pasajero</span><strong>Tú</strong></div>
+							<div><span>Puerta</span><strong>Asesoría gratuita</strong></div>
+							<div><span>Estado</span><strong>Listo para despegar</strong></div>
+						</div>
+					</div>
+					<div class="pase__talon">
+						<div class="pase__talon-datos">
+							<div><span>Asiento</span><strong>1A</strong></div>
+							<div><span>Salida</span><strong>Hoy</strong></div>
+						</div>
+						<div class="pase__barras pase__barras--talon"></div>
+					</div>
 				</div>
-				<div class="pase__ruta">
-					<span class="pase__codigo">GYE</span>
-					<span class="pase__avion">✈</span>
-					<span class="pase__codigo">TÚ</span>
-				</div>
-				<div class="pase__foto"<?php echo $fis_hero_estilo ? ' style="' . esc_attr( $fis_hero_estilo ) . '"' : ''; ?>></div>
-				<div class="pase__datos">
-					<div><span>Pasajero</span><strong>Tú</strong></div>
-					<div><span>Puerta</span><strong>Asesoría gratuita</strong></div>
-					<div><span>Estado</span><strong>Listo para despegar</strong></div>
-				</div>
-				<div class="pase__barras"></div>
 			</div>
 		</div>
 	</div>
