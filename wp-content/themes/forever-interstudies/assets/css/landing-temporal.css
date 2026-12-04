@@ -796,7 +796,7 @@
 	line-height: 1.65;
 }
 
-.faq__cta { position: relative; margin-top: var(--wp--preset--spacing--40); }
+.faq__cta { position: relative; margin-top: var(--wp--preset--spacing--50); }
 .faq__cta-sombra {
 	position: absolute;
 	inset: .625rem -.5rem -.625rem 1.5rem;
@@ -1207,11 +1207,29 @@
 	}
 
 	.faq__marca { display: none; }
+	.faq__intro { text-align: left; margin-inline: 0; max-width: none; }
 	.faq__lista { grid-template-columns: 1fr; }
+	.faq__columna { border-top: 1px dashed rgba(255, 255, 255, .2); }
 	.faq__columna:last-child { border-top: none; }
+	.faq__item { border-bottom: 1px dashed rgba(255, 255, 255, .2); }
+	.faq__item p { margin-left: 0; }
 	.faq__cta-sombra { inset: .5rem -.375rem -.5rem 1rem; }
 	.faq__cta-tarjeta { grid-template-columns: 1fr; }
-	.faq__cta-talon { display: none; }
+	.faq__cta-talon {
+		display: block;
+		border-left: none;
+		border-top: 3px dashed rgba(46, 42, 78, .18);
+		height: 60px;
+		background-size: calc(100% - 2.75rem) 40px;
+		background-position: center;
+	}
+	.faq__cta-talon::before,
+	.faq__cta-talon::after {
+		top: -13px;
+		bottom: auto;
+		left: -13px;
+	}
+	.faq__cta-talon::after { left: auto; right: -13px; }
 
 	.campo-fila { grid-template-columns: 1fr; }
 	.asesoria__franja { display: none; }
