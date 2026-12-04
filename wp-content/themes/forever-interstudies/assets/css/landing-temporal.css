@@ -93,7 +93,7 @@
 .razones__carrusel {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 1.5rem;
 	margin-top: var(--wp--preset--spacing--40);
 }
 .razones__lista {
@@ -117,12 +117,16 @@
 }
 .razon__icono {
 	display: inline-flex;
-	width: 2.5rem;
-	height: 2.5rem;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: 50%;
 	background: var(--wp--preset--color--arena);
+	color: var(--wp--preset--color--naranja-texto);
 	margin-bottom: .75rem;
 }
+.razon__icono svg { width: 1.4rem; height: 1.4rem; }
 .razon__contador {
 	font-size: var(--wp--preset--font-size--sm);
 	color: var(--wp--preset--color--naranja-texto);
@@ -145,6 +149,12 @@
 	cursor: pointer;
 }
 .razones__flecha:hover { background: var(--wp--preset--color--indigo-noche); }
+.razones__flecha:disabled {
+	background: var(--wp--preset--color--arena);
+	color: var(--wp--preset--color--gris-indigo);
+	cursor: default;
+	opacity: .6;
+}
 
 /* Programas */
 .programas__tabs {
