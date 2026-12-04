@@ -166,6 +166,9 @@ $fis_faqs = array(
 	),
 );
 
+$fis_hero_imagen = get_theme_mod( 'fis_landing_hero_imagen' );
+$fis_hero_estilo = $fis_hero_imagen ? 'background-image:url(' . esc_url( $fis_hero_imagen ) . ')' : '';
+
 get_header();
 ?>
 
@@ -187,7 +190,7 @@ get_header();
 					<span class="pase__avion">✈</span>
 					<span class="pase__codigo">TÚ</span>
 				</div>
-				<div class="pase__foto"></div>
+				<div class="pase__foto"<?php echo $fis_hero_estilo ? ' style="' . esc_attr( $fis_hero_estilo ) . '"' : ''; ?>></div>
 				<div class="pase__datos">
 					<div><span>Pasajero</span><strong>Tú</strong></div>
 					<div><span>Puerta</span><strong>Asesoría gratuita</strong></div>
