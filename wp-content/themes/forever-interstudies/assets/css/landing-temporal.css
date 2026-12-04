@@ -1142,15 +1142,37 @@
 	.razones__flecha { display: none; }
 	.razones__puntos { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: 1.5rem; }
 
-	.programas h2 { max-width: none; }
+	.programas { padding-top: 3.5rem; }
+	.programas h2 { max-width: none; text-align: left; margin-inline: 0; margin-top: 0; }
+	.programas__tabs { flex-wrap: wrap; justify-content: flex-start; overflow-x: visible; margin-bottom: 2.75rem; }
+	.programas__tab { height: 44px; padding: 0 1.125rem 0 .75rem; font-size: .9375rem; }
 	.programas__ficha { grid-template-columns: 1fr; min-height: 0; }
-	.programas__panel::before { display: none; }
 	.programas__foto { min-height: 220px; }
 	.programas__info { padding: 1.75rem 1.5rem; }
 	.programas__columnas { grid-template-columns: 1fr !important; }
-	.programas__ruta { border-left: none; border-top: 3px dashed #D7D4E2; }
+	.programas__ruta {
+		border-left: none;
+		border-top: 3px dashed #D7D4E2;
+		display: grid;
+		grid-template-columns: auto auto 1fr;
+		align-items: baseline;
+		column-gap: .625rem;
+		row-gap: 1rem;
+	}
 	.programas__ruta::before,
 	.programas__ruta::after { left: 50%; transform: translateX(-50%); }
+	.programas__ruta .eyebrow { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+	.programas__ruta-linea { grid-column: 1; grid-row: 2; }
+	.programas__ruta-codigo { grid-column: 2; grid-row: 2; font-size: 1.625rem; }
+	.programas__ruta-paises { display: none; }
+	.programas__ruta .pase__barras {
+		grid-column: 3;
+		grid-row: 2;
+		align-self: center;
+		margin: 0;
+		height: 40px;
+	}
+	.programas__ruta .btn { grid-column: 1 / -1; grid-row: 3; }
 
 	.proceso__pasos { grid-template-columns: 1fr; gap: 2rem; }
 	.proceso__linea { display: none; }
