@@ -1107,9 +1107,9 @@
 	.hero h1 { max-width: none; margin-inline: auto; }
 	.hero__lead { margin-inline: auto; }
 
-	.galeria__fotos { gap: .4rem; margin-inline: auto; }
+	.galeria__fotos { gap: .4rem; margin-inline: auto; order: 1; }
 	.galeria__columna { gap: .4rem; }
-	.galeria__lema { text-align: center; margin-top: 1.5rem; }
+	.galeria__lema { order: 0; text-align: center; margin-top: 0; margin-bottom: 1.75rem; }
 	.galeria-modal__cerrar,
 	.galeria-modal__flecha { width: 38px; height: 38px; }
 	.galeria-modal__cerrar { top: .75rem; right: .75rem; }
