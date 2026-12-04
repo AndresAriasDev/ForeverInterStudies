@@ -458,19 +458,26 @@ get_header();
 
 <section class="proceso section" id="proceso">
 	<div class="wrap">
-		<p class="eyebrow">Cómo funciona</p>
-		<h2>¿Cómo es el proceso?</h2>
-		<p class="section__lead">Cinco pasos claros, de la primera conversación al día del viaje.</p>
+		<div class="proceso__intro">
+			<p class="eyebrow">Cómo funciona</p>
+			<h2>¿Cómo es el proceso?</h2>
+			<p class="section__lead">Cinco pasos claros, de la primera conversación al día del viaje.</p>
+		</div>
 
-		<ol class="proceso__pasos">
-			<?php foreach ( $fis_pasos as $i => $paso ) : ?>
-			<li class="proceso__paso">
-				<span class="proceso__numero"><?php echo (int) $i + 1; ?></span>
-				<h3><?php echo esc_html( $paso['titulo'] ); ?></h3>
-				<p><?php echo esc_html( $paso['texto'] ); ?></p>
-			</li>
-			<?php endforeach; ?>
-		</ol>
+		<div class="proceso__pasos-wrap">
+			<svg class="proceso__linea" width="100%" height="60" viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true">
+				<path d="M120 30C250 -5 350 65 516 30S780 -5 930 30 1060 55 1120 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" />
+			</svg>
+			<ol class="proceso__pasos">
+				<?php foreach ( $fis_pasos as $i => $paso ) : ?>
+				<li class="proceso__paso<?php echo ( $i === count( $fis_pasos ) - 1 ) ? ' proceso__paso--destacado' : ''; ?>">
+					<span class="proceso__numero"><?php echo (int) $i + 1; ?></span>
+					<h3><?php echo esc_html( $paso['titulo'] ); ?></h3>
+					<p><?php echo esc_html( $paso['texto'] ); ?></p>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
 	</div>
 </section>
 

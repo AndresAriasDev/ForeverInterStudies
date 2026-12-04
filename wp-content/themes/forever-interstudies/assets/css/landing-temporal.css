@@ -522,41 +522,61 @@
 .programas__ruta .btn { width: 100%; justify-content: center; padding: .875rem 1.125rem; font-size: 1rem; }
 
 /* Proceso */
-.proceso { background: var(--wp--preset--color--arena); }
+.proceso { background: var(--wp--preset--color--arena); padding-block: clamp(3rem, 8vw, 7rem); }
+.proceso__intro {
+	max-width: 760px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .75rem;
+	text-align: center;
+}
+.proceso__intro .eyebrow,
+.proceso__intro h2,
+.proceso__intro .section__lead { margin: 0; }
+.proceso__intro h2 {
+	font-size: clamp(1.75rem, 2vw + 1.5rem, 2.5rem);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+.proceso__pasos-wrap { position: relative; margin-top: 3.5rem; }
+.proceso__linea {
+	position: absolute;
+	top: 4px;
+	left: 0;
+	display: block;
+	width: 100%;
+	height: 60px;
+	color: var(--wp--preset--color--naranja);
+	pointer-events: none;
+}
 .proceso__pasos {
 	position: relative;
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
-	gap: 1.5rem;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 1.75rem;
 	list-style: none;
-	margin: var(--wp--preset--spacing--40) 0 0;
+	margin: 0;
 	padding: 0;
+	text-align: center;
 }
-.proceso__pasos::before {
-	content: "";
-	position: absolute;
-	top: 1.125rem;
-	left: 1.125rem;
-	right: 1.125rem;
-	border-top: 2px dashed var(--wp--preset--color--naranja);
-	z-index: 0;
-}
+.proceso__paso { display: flex; flex-direction: column; align-items: center; gap: .875rem; }
 .proceso__numero {
-	position: relative;
-	z-index: 1;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.25rem;
-	height: 2.25rem;
-	border-radius: 50%;
+	width: 64px;
+	height: 64px;
+	border-radius: 12px;
 	background: var(--wp--preset--color--indigo);
 	color: #fff;
+	font-size: 1.5rem;
 	font-weight: 700;
-	margin-bottom: .75rem;
 }
-.proceso__paso h3 { font-size: var(--wp--preset--font-size--md); margin: 0 0 .4rem; }
-.proceso__paso p { font-size: var(--wp--preset--font-size--sm); color: var(--wp--preset--color--gris-indigo); margin: 0; }
+.proceso__paso--destacado .proceso__numero { background: var(--wp--preset--color--naranja); color: var(--wp--preset--color--indigo); }
+.proceso__paso h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; margin: 0; }
+.proceso__paso p { font-size: var(--wp--preset--font-size--sm); line-height: 1.55; color: var(--wp--preset--color--gris-indigo); margin: 0; }
 
 /* Galería */
 .galeria__grid {
@@ -814,8 +834,8 @@
 	.programas__ruta::before,
 	.programas__ruta::after { left: 50%; transform: translateX(-50%); }
 
-	.proceso__pasos { grid-template-columns: 1fr; }
-	.proceso__pasos::before { display: none; }
+	.proceso__pasos { grid-template-columns: 1fr; gap: 2rem; }
+	.proceso__linea { display: none; }
 
 	.faq__lista { grid-template-columns: 1fr; }
 
