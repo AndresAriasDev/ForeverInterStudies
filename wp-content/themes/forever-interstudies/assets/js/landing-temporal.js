@@ -1,6 +1,8 @@
 /* Landing temporal: carrusel de razones y tabs de programas. Vanilla, sin librerías. */
 
 (function () {
+	var sinMovimiento = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
 	var lista = document.querySelector( '.razones__lista' );
 	if ( lista ) {
 		var datos = [];
@@ -14,7 +16,7 @@
 		var puntos = document.querySelectorAll( '.razones__punto' );
 		var inicio = 0;
 
-		var pintar = function () {
+		var pintarAhora = function () {
 			tarjetas.forEach( function ( tarjeta, i ) {
 				var k = ( inicio + i ) % total;
 				var dato = datos[ k ];
@@ -31,19 +33,36 @@
 			} );
 		};
 
+		var pintar = function ( direccion ) {
+			if ( sinMovimiento || ! direccion ) {
+				pintarAhora();
+				return;
+			}
+			tarjetas.forEach( function ( tarjeta ) {
+				tarjeta.style.setProperty( '--razon-desplazamiento', direccion === 'siguiente' ? '-10px' : '10px' );
+				tarjeta.classList.add( 'is-cambiando' );
+			} );
+			window.setTimeout( function () {
+				pintarAhora();
+				tarjetas.forEach( function ( tarjeta ) { tarjeta.classList.remove( 'is-cambiando' ); } );
+			}, 160 );
+		};
+
 		var prev = document.querySelector( '.razones__flecha--prev' );
 		var next = document.querySelector( '.razones__flecha--next' );
-		if ( prev ) prev.addEventListener( 'click', function () { inicio = ( inicio - 1 + total ) % total; pintar(); } );
-		if ( next ) next.addEventListener( 'click', function () { inicio = ( inicio + 1 ) % total; pintar(); } );
+		if ( prev ) prev.addEventListener( 'click', function () { inicio = ( inicio - 1 + total ) % total; pintar( 'anterior' ); } );
+		if ( next ) next.addEventListener( 'click', function () { inicio = ( inicio + 1 ) % total; pintar( 'siguiente' ); } );
 
 		puntos.forEach( function ( punto, i ) {
 			punto.addEventListener( 'click', function () {
-				inicio = ( i - 1 + total ) % total;
-				pintar();
+				var destino = ( i - 1 + total ) % total;
+				var direccion = destino === ( inicio + 1 ) % total ? null : ( destino > inicio ? 'siguiente' : 'anterior' );
+				inicio = destino;
+				pintar( direccion );
 			} );
 		} );
 
-		pintar();
+		pintarAhora();
 	}
 
 	var galeria = document.querySelector( '.galeria__fotos' );
@@ -62,9 +81,22 @@
 		var mostrar = function ( indice ) {
 			if ( ! fotos.length ) return;
 			indiceActual = ( indice + fotos.length ) % fotos.length;
-			modalImg.src = fotos[ indiceActual ];
-			modalImg.alt = 'Foto ' + ( indiceActual + 1 ) + ' de ' + fotos.length + ' de la galería';
-			modalContador.textContent = ( indiceActual + 1 ) + ' / ' + fotos.length;
+
+			var actualizar = function () {
+				modalImg.src = fotos[ indiceActual ];
+				modalImg.alt = 'Foto ' + ( indiceActual + 1 ) + ' de ' + fotos.length + ' de la galería';
+				modalContador.textContent = ( indiceActual + 1 ) + ' / ' + fotos.length;
+			};
+
+			if ( sinMovimiento ) {
+				actualizar();
+				return;
+			}
+			modalImg.style.opacity = '0';
+			window.setTimeout( function () {
+				actualizar();
+				modalImg.style.opacity = '1';
+			}, 140 );
 		};
 
 		galeria.querySelectorAll( '.galeria__foto' ).forEach( function ( enlace ) {
@@ -211,8 +243,16 @@
 			} );
 			var panel = document.getElementById( 'panel-' + tab.dataset.panel );
 			if ( panel ) {
+				if ( ! sinMovimiento ) {
+					panel.classList.add( 'fis-entrando' );
+				}
 				panel.hidden = false;
 				panel.classList.add( 'is-active' );
+				if ( ! sinMovimiento ) {
+					requestAnimationFrame( function () {
+						requestAnimationFrame( function () { panel.classList.remove( 'fis-entrando' ); } );
+					} );
+				}
 
 				if ( window.innerWidth <= 760 ) {
 					var ficha = panel.querySelector( '.programas__ficha' );
@@ -225,4 +265,27 @@
 			}
 		} );
 	} );
+
+	if ( ! sinMovimiento && 'IntersectionObserver' in window ) {
+		var simples = document.querySelectorAll(
+			'.razones__intro, .razones__carrusel, .programas h2, .programas__tabs, ' +
+			'.proceso__intro, .galeria__fotos, .galeria__lema, .faq__intro, .faq__cta, ' +
+			'.asesoria__texto, .asesoria__form'
+		);
+		var grupos = document.querySelectorAll( '.proceso__pasos, .faq__lista' );
+
+		simples.forEach( function ( el ) { el.classList.add( 'fis-reveal' ); } );
+		grupos.forEach( function ( el ) { el.classList.add( 'fis-reveal-grupo' ); } );
+
+		var revelar = function ( entradas, observador ) {
+			entradas.forEach( function ( entrada ) {
+				if ( ! entrada.isIntersecting ) return;
+				entrada.target.classList.add( 'is-visible' );
+				observador.unobserve( entrada.target );
+			} );
+		};
+		var observador = new IntersectionObserver( revelar, { threshold: .15, rootMargin: '0px 0px -60px 0px' } );
+		simples.forEach( function ( el ) { observador.observe( el ); } );
+		grupos.forEach( function ( el ) { observador.observe( el ); } );
+	}
 })();
