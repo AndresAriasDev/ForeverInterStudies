@@ -1232,7 +1232,7 @@
 	.faq__cta-talon::after { left: auto; right: -13px; }
 
 	.campo-fila { grid-template-columns: 1fr; }
-	.asesoria__franja { display: none; }
+	.asesoria__franja { top: 9rem; height: 3.25rem; }
 	.asesoria__form { max-width: none; }
 
 	.site-footer__grid { grid-template-columns: 1fr 1fr; }
