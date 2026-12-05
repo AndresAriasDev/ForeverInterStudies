@@ -38,14 +38,19 @@
 				pintarAhora();
 				return;
 			}
-			tarjetas.forEach( function ( tarjeta ) {
-				tarjeta.style.setProperty( '--razon-desplazamiento', direccion === 'siguiente' ? '-10px' : '10px' );
-				tarjeta.classList.add( 'is-cambiando' );
-			} );
+			var distancia = 72;
+			var signo = direccion === 'siguiente' ? -1 : 1;
+
+			lista.style.transform = 'translateX(' + ( signo * distancia ) + 'px)';
+
 			window.setTimeout( function () {
 				pintarAhora();
-				tarjetas.forEach( function ( tarjeta ) { tarjeta.classList.remove( 'is-cambiando' ); } );
-			}, 160 );
+				lista.style.transition = 'none';
+				lista.style.transform = 'translateX(' + ( -signo * distancia ) + 'px)';
+				void lista.offsetWidth;
+				lista.style.transition = '';
+				lista.style.transform = 'translateX(0)';
+			}, 320 );
 		};
 
 		var prev = document.querySelector( '.razones__flecha--prev' );

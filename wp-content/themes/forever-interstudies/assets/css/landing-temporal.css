@@ -236,6 +236,7 @@
 	list-style: none;
 	margin: 0;
 	padding: 0 4.5rem;
+	transition: transform .32s cubic-bezier(.22, .9, .3, 1);
 }
 .razon {
 	position: relative;
@@ -287,12 +288,13 @@
 .razon__icono svg { width: 26px; height: 26px; }
 .razon__cuerpo h3 {
 	margin: 0;
+	min-height: calc(1.25em * 2);
 	font-size: 1.3125rem;
 	line-height: 1.25;
 	font-weight: 700;
 	color: var(--wp--preset--color--indigo);
 }
-.razon__cuerpo p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--wp--preset--color--gris-indigo); }
+.razon__cuerpo p { margin: 0; min-height: calc(1.55em * 3); font-size: 1rem; line-height: 1.55; color: var(--wp--preset--color--gris-indigo); }
 
 .razon__pie { position: relative; border-top: 3px dashed #D7D4E2; background: #FEF1E6; padding: .875rem 1.5rem; }
 .razon__pie::before,
@@ -367,7 +369,7 @@
 	margin: var(--wp--preset--spacing--40) 0;
 	overflow-x: auto;
 	scrollbar-width: none;
-	padding-bottom: .25rem;
+	padding: .25rem 0;
 }
 .programas__tabs::-webkit-scrollbar { display: none; }
 .programas__tab {
@@ -1111,13 +1113,6 @@
 .site-footer__legal-link { color: rgba(255, 255, 255, .72); font-weight: 500; }
 
 /* Animaciones y transiciones (issue #24) */
-.razon__num,
-.razon__cuerpo { transition: opacity .18s ease, transform .18s ease; }
-.razon.is-cambiando .razon__num,
-.razon.is-cambiando .razon__cuerpo {
-	opacity: 0;
-	transform: translateX(var(--razon-desplazamiento, 10px));
-}
 
 @media (prefers-reduced-motion: no-preference) {
 	.fis-reveal {
@@ -1146,8 +1141,7 @@
 	.galeria__foto img { transition: none; }
 	.galeria__foto:hover img, .galeria__foto:focus-visible img { transform: none; }
 	.razon,
-	.razon__num,
-	.razon__cuerpo,
+	.razones__lista,
 	.programas__tab,
 	.programas__panel,
 	.proceso__numero,

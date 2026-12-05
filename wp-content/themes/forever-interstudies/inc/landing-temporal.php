@@ -56,12 +56,44 @@ add_action(
 				$wp_customize,
 				'fis_landing_programa_imagen',
 				array(
-					'label'       => 'Foto de ejemplo para "Nuestros programas"',
-					'description' => 'Se usa en todas las pestañas mientras no haya una foto por destino.',
+					'label'       => 'Foto de respaldo para "Nuestros programas"',
+					'description' => 'Se usa en la pestaña que no tenga su propia foto más abajo.',
 					'section'     => 'fis_landing_temporal',
 				)
 			)
 		);
+
+		$fis_programas_fotos = array(
+			'work-and-travel' => 'Work and Travel',
+			'pasantias'       => 'Pasantías',
+			'camps'           => 'Camps',
+			'australia'       => 'Australia',
+			'canada'          => 'Canadá',
+			'espana'          => 'España',
+			'nueva-zelanda'   => 'Nueva Zelanda',
+		);
+
+		foreach ( $fis_programas_fotos as $fis_programa_id => $fis_programa_etiqueta ) {
+			$wp_customize->add_setting(
+				"fis_landing_programa_imagen_{$fis_programa_id}",
+				array(
+					'default'           => '',
+					'sanitize_callback' => 'esc_url_raw',
+					'transport'         => 'refresh',
+				)
+			);
+
+			$wp_customize->add_control(
+				new WP_Customize_Image_Control(
+					$wp_customize,
+					"fis_landing_programa_imagen_{$fis_programa_id}",
+					array(
+						'label'   => "Foto de portada — {$fis_programa_etiqueta}",
+						'section' => 'fis_landing_temporal',
+					)
+				)
+			);
+		}
 
 		for ( $fis_i = 1; $fis_i <= 10; $fis_i++ ) {
 			$wp_customize->add_setting(
