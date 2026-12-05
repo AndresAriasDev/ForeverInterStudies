@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z M3 7l9 6 9-6"/></svg>
 					<span><?php echo esc_html( FIS_EMAIL ); ?></span>
 				</a>
-				<a class="site-footer__link site-footer__link--icono" href="https://maps.app.goo.gl/CFqVUWjnZe6vsKDj8" target="_blank" rel="noopener noreferrer">
+				<a class="site-footer__link site-footer__link--icono" href="<?php echo esc_url( FIS_MAPA_URL ); ?>" target="_blank" rel="noopener noreferrer">
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z M12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>
 					<span>Guayaquil, Ecuador</span>
 				</a>
