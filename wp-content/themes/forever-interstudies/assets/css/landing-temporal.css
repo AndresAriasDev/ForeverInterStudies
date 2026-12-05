@@ -1235,6 +1235,26 @@
 	.asesoria__franja { top: 9rem; height: 3.25rem; }
 	.asesoria__form { max-width: none; }
 
-	.site-footer__grid { grid-template-columns: 1fr 1fr; }
-	.site-footer__marca { grid-column: 1 / -1; }
+	.site-footer__inner { gap: 1.75rem; }
+	.site-footer__grid { display: contents; }
+	.site-footer__marca { order: 1; align-items: center; text-align: center; }
+	.site-footer__logo-enlace { align-self: center; }
+	.site-footer__tagline { display: none; }
+	.site-footer__fondo { order: 2; white-space: normal; font-size: 2.5rem; line-height: 1.08; }
+	.site-footer__col:nth-child(2),
+	.site-footer__col:nth-child(4) { display: none; }
+	.site-footer__col:nth-child(3) { order: 3; }
+	.site-footer__legal {
+		order: 4;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: .375rem;
+		margin-inline: calc(50% - 50vw);
+		padding: 1.25rem 1.5rem;
+		border-top: none;
+		background: var(--wp--preset--color--naranja);
+		color: var(--wp--preset--color--indigo);
+	}
+	.site-footer__legal-link { color: var(--wp--preset--color--indigo); }
 }
