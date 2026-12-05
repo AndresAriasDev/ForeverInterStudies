@@ -71,8 +71,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </footer>
 
-<a class="wa-float" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, quiero asesoría sobre los programas de InterStudies.' ) ); ?>" rel="noopener" aria-label="Escríbenos por WhatsApp">
-	WhatsApp
+<a class="wa-float" href="<?php echo esc_url( fis_whatsapp_url( 'Hola, quiero asesoría sobre los programas de InterStudies.' ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+	<img src="/wp-content/uploads/2026/12/icono-de-whatsapp-interstudies.png" alt="" width="32" height="32">
+	<span class="wa-float__tooltip" aria-hidden="true">Escríbenos por WhatsApp</span>
 </a>
 
 <?php wp_footer(); ?>
