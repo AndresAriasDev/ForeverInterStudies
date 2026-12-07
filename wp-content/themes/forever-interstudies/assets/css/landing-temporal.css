@@ -868,7 +868,7 @@
 .faq__cta-talon::after { bottom: -14px; }
 
 /* Formulario de asesoría */
-.asesoria.section { padding-block: clamp(4rem, 9vw, 7rem); }
+.asesoria.section { padding-block: clamp(4rem, 9vw, 7rem); scroll-margin-top: 1.5rem; }
 .asesoria { position: relative; overflow: hidden; }
 .asesoria__grid {
 	position: relative;
