@@ -8,6 +8,11 @@
 body { margin: 0; }
 img { max-width: 100%; height: auto; }
 
+/* Desplazamiento animado al pulsar los botones que llevan a una sección (p. ej. "#formulario"). */
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+}
+
 .wrap { width: min(100% - 2rem, 1240px); margin-inline: auto; }
 .section { padding-block: var(--wp--preset--spacing--50); }
 
