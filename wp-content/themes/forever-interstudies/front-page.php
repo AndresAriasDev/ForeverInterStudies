@@ -367,26 +367,28 @@ get_header();
 			<button type="button" class="razones__flecha razones__flecha--prev" aria-label="Razón anterior">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 			</button>
-			<ul class="razones__lista" role="group" aria-roledescription="carrusel" aria-label="Razones para elegir InterStudies" aria-live="polite" data-razones="<?php echo esc_attr( wp_json_encode( $fis_razones ) ); ?>">
-				<?php foreach ( array_slice( $fis_razones, 0, 3 ) as $i => $razon ) : ?>
-				<li class="razon razon--<?php echo (int) $i; ?>">
-					<div class="razon__franja">
-						<span>Razón</span>
-						<span class="razon__num"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) . ' / ' . str_pad( (string) count( $fis_razones ), 2, '0', STR_PAD_LEFT ) ); ?></span>
-					</div>
-					<div class="razon__cuerpo">
-						<span class="razon__icono" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $razon['icono'] ); ?>"/></svg>
-						</span>
-						<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
-						<p><?php echo esc_html( $razon['texto'] ); ?></p>
-					</div>
-					<div class="razon__pie">
-						<div class="razon__barras" aria-hidden="true"></div>
-					</div>
-				</li>
-				<?php endforeach; ?>
-			</ul>
+			<div class="razones__viewport">
+				<ul class="razones__lista" role="group" aria-roledescription="carrusel" aria-label="Razones para elegir InterStudies">
+					<?php foreach ( $fis_razones as $i => $razon ) : ?>
+					<li class="razon">
+						<div class="razon__franja">
+							<span>Razón</span>
+							<span class="razon__num"><?php echo esc_html( str_pad( (string) ( $i + 1 ), 2, '0', STR_PAD_LEFT ) . ' / ' . str_pad( (string) count( $fis_razones ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+						</div>
+						<div class="razon__cuerpo">
+							<span class="razon__icono" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="<?php echo esc_attr( $razon['icono'] ); ?>"/></svg>
+							</span>
+							<h3><?php echo esc_html( $razon['titulo'] ); ?></h3>
+							<p><?php echo esc_html( $razon['texto'] ); ?></p>
+						</div>
+						<div class="razon__pie">
+							<div class="razon__barras" aria-hidden="true"></div>
+						</div>
+					</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 			<button type="button" class="razones__flecha razones__flecha--next" aria-label="Razón siguiente">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
 			</button>
