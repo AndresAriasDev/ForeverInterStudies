@@ -5,13 +5,13 @@ Paleta sacada del logo, con el azul (`indigo`) ajustado a pedido del cliente a #
 | Slug | HEX | Uso |
 |---|---|---|
 | `indigo` | #17194F | Títulos, texto, header |
-| `indigo-noche` | #0D0F37 | Footer, barra superior, secciones oscuras |
+| `indigo-noche` | #17194F | Footer, barra superior, secciones oscuras (mismo código que `indigo`, sin variación) |
 | `naranja` | #F28A3C | Íconos y detalles. **No** como fondo de texto blanco (2.5:1) |
 | `ambar` | #F3A83C | Degradados, etiquetas sobre oscuro, foco de teclado |
 | `sol` | #FED207 | Detalles puntuales |
 | `naranja-texto` | #B84E17 | Links y texto naranja sobre claro (5.1:1) |
 | `arena` | #F8F6F2 | Fondos de sección alternos |
-| `gris-indigo` | #41436B | Texto secundario |
+| `gris-indigo` | #17194F | Texto secundario |
 | `blanco` | #FFFFFF | Fondo base |
 
 - Degradado de marca (`marca`): `135deg, #F3A83C → #F2703C`. Solo en detalles.
