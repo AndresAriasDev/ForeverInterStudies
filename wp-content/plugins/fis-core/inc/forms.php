@@ -102,7 +102,7 @@ function fis_asesoria_enviar_correo( array $datos ): void {
 		. '<a href="' . $whatsapp_url . '" style="background:#F28A3C;color:#ffffff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;">Responder por WhatsApp</a>'
 		. '</p>'
 		. '</td></tr>'
-		. '<tr><td style="padding:16px 32px;background:#F8F6F2;font-size:12px;color:#41436B;">Enviado desde el formulario de asesoría de foreverinterstudies.com</td></tr>'
+		. '<tr><td style="padding:16px 32px;background:#F8F6F2;font-size:12px;color:#17194F;">Enviado desde el formulario de asesoría de foreverinterstudies.com</td></tr>'
 		. '</table></td></tr></table></body></html>';
 
 	wp_mail(
