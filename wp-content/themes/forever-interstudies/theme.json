@@ -8,14 +8,14 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{ "slug": "indigo", "name": "Índigo", "color": "#2E2A4E" },
-				{ "slug": "indigo-noche", "name": "Índigo noche", "color": "#1E1B36" },
+				{ "slug": "indigo", "name": "Índigo", "color": "#17194F" },
+				{ "slug": "indigo-noche", "name": "Índigo noche", "color": "#0D0F37" },
 				{ "slug": "naranja", "name": "Naranja", "color": "#F28A3C" },
 				{ "slug": "ambar", "name": "Ámbar", "color": "#F3A83C" },
 				{ "slug": "sol", "name": "Sol", "color": "#FED207" },
 				{ "slug": "naranja-texto", "name": "Naranja texto", "color": "#B84E17" },
 				{ "slug": "arena", "name": "Arena", "color": "#F8F6F2" },
-				{ "slug": "gris-indigo", "name": "Gris índigo", "color": "#5B5873" },
+				{ "slug": "gris-indigo", "name": "Gris índigo", "color": "#41436B" },
 				{ "slug": "blanco", "name": "Blanco", "color": "#FFFFFF" }
 			],
 			"gradients": [

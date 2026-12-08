@@ -73,14 +73,14 @@ function fis_asesoria_enviar_correo( array $datos ): void {
 	$filas_html = '';
 	foreach ( $filas as $etiqueta => $valor ) {
 		$filas_html .= '<tr>'
-			. '<td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:700;color:#2E2A4E;width:170px;">' . esc_html( $etiqueta ) . '</td>'
-			. '<td style="padding:10px 0;border-bottom:1px solid #eee;color:#2E2A4E;">' . esc_html( $valor ) . '</td>'
+			. '<td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:700;color:#17194F;width:170px;">' . esc_html( $etiqueta ) . '</td>'
+			. '<td style="padding:10px 0;border-bottom:1px solid #eee;color:#17194F;">' . esc_html( $valor ) . '</td>'
 			. '</tr>';
 	}
 
 	$mensaje_html = '';
 	if ( '' !== $datos['mensaje'] ) {
-		$mensaje_html = '<p style="margin:20px 0 0;color:#2E2A4E;line-height:1.6;">'
+		$mensaje_html = '<p style="margin:20px 0 0;color:#17194F;line-height:1.6;">'
 			. '<strong>Mensaje:</strong><br>' . nl2br( esc_html( $datos['mensaje'] ) )
 			. '</p>';
 	}
@@ -91,7 +91,7 @@ function fis_asesoria_enviar_correo( array $datos ): void {
 		. '<body style="margin:0;padding:0;background:#F8F6F2;font-family:Arial,Helvetica,sans-serif;">'
 		. '<table role="presentation" width="100%" style="background:#F8F6F2;padding:32px 0;"><tr><td align="center">'
 		. '<table role="presentation" width="600" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">'
-		. '<tr><td style="background:#2E2A4E;padding:24px 32px;">'
+		. '<tr><td style="background:#17194F;padding:24px 32px;">'
 		. '<span style="color:#ffffff;font-size:20px;font-weight:700;">InterStudies</span><br>'
 		. '<span style="color:#F3A83C;font-size:14px;">Nueva solicitud de asesoría gratuita</span>'
 		. '</td></tr>'
@@ -102,7 +102,7 @@ function fis_asesoria_enviar_correo( array $datos ): void {
 		. '<a href="' . $whatsapp_url . '" style="background:#F28A3C;color:#ffffff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;">Responder por WhatsApp</a>'
 		. '</p>'
 		. '</td></tr>'
-		. '<tr><td style="padding:16px 32px;background:#F8F6F2;font-size:12px;color:#5B5873;">Enviado desde el formulario de asesoría de foreverinterstudies.com</td></tr>'
+		. '<tr><td style="padding:16px 32px;background:#F8F6F2;font-size:12px;color:#41436B;">Enviado desde el formulario de asesoría de foreverinterstudies.com</td></tr>'
 		. '</table></td></tr></table></body></html>';
 
 	wp_mail(
