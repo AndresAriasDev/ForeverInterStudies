@@ -136,7 +136,7 @@
 	margin: 1.375rem 1.625rem 0;
 	height: 190px;
 	border-radius: var(--fis-radius);
-	background: #3A3660;
+	background: var(--wp--preset--color--indigo);
 	background-size: cover;
 	background-position: 55% 40%;
 }
@@ -431,7 +431,7 @@
 	overflow: hidden;
 }
 .programas__foto {
-	background: #3A3660 var(--wp--preset--gradient--marca);
+	background: var(--wp--preset--color--indigo) var(--wp--preset--gradient--marca);
 	background-size: cover;
 	background-position: center;
 }
