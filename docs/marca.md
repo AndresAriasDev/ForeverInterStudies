@@ -1,17 +1,17 @@
 # Marca (provisional)
 
-Paleta sacada del logo. Se reemplaza cuando el cliente entregue su manual de marca. Todo vive en `theme.json`: cambiarla es editar un archivo.
+Paleta sacada del logo, con el azul (`indigo`) ajustado a pedido del cliente a #17194F (issue #87) para que no se perciba morado. Se reemplaza cuando el cliente entregue su manual de marca definitivo. Todo vive en `theme.json`: cambiarla es editar un archivo.
 
 | Slug | HEX | Uso |
 |---|---|---|
-| `indigo` | #2E2A4E | Títulos, texto, header |
-| `indigo-noche` | #1E1B36 | Footer, barra superior, secciones oscuras |
+| `indigo` | #17194F | Títulos, texto, header |
+| `indigo-noche` | #0D0F37 | Footer, barra superior, secciones oscuras |
 | `naranja` | #F28A3C | Íconos y detalles. **No** como fondo de texto blanco (2.5:1) |
 | `ambar` | #F3A83C | Degradados, etiquetas sobre oscuro, foco de teclado |
 | `sol` | #FED207 | Detalles puntuales |
 | `naranja-texto` | #B84E17 | Links y texto naranja sobre claro (5.1:1) |
 | `arena` | #F8F6F2 | Fondos de sección alternos |
-| `gris-indigo` | #5B5873 | Texto secundario |
+| `gris-indigo` | #41436B | Texto secundario |
 | `blanco` | #FFFFFF | Fondo base |
 
 - Degradado de marca (`marca`): `135deg, #F3A83C → #F2703C`. Solo en detalles.
