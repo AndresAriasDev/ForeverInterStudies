@@ -81,7 +81,7 @@ $fis_programas_tabs = array(
 			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-estados-unidos-programas-internacionales-interstudies.avif', 'pais' => 'Estados Unidos' ),
 			array( 'bandera' => '/wp-content/uploads/2026/12/bandera-emiratos-arabes-unidos-dubai-interstudies.avif', 'pais' => 'Emiratos Árabes' ),
 		),
-		'descripcion' => 'Programas para estudiantes universitarios o recién graduados que quieren adquirir experiencia profesional en el exterior. Dirigido a estudiantes, egresados o graduados de institutos, tecnológicos o universidades: permite vivir y trabajar legalmente en el área de estudios o áreas afines.',
+		'descripcion' => 'Programas para estudiantes universitarios o recién graduados que quieren adquirir experiencia profesional en el exterior. Dirigido a estudiantes, egresados o graduados de institutos, tecnológicos o universidades: permite vivir y trabajar legalmente en áreas de hospitalidad, como gastronomía, hotelería y turismo.',
 		'grupos'      => array(
 			array(
 				'titulo' => 'Destinos disponibles',
