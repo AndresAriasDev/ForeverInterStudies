@@ -1092,6 +1092,8 @@
 .site-footer__link:hover { color: var(--wp--preset--color--ambar); }
 .site-footer__link--icono { display: flex; align-items: center; gap: .625rem; }
 .site-footer__link--icono svg { flex: none; color: var(--wp--preset--color--ambar); }
+.site-footer__link--direccion { align-items: flex-start; }
+.site-footer__link--direccion svg { margin-top: .15em; }
 .site-footer__cta { align-self: flex-start; }
 .site-footer__fondo {
 	margin: 0;
