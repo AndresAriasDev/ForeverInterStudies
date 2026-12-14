@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const FIS_EMAIL    = 'interstudies.cultural@gmail.com';
+const FIS_EMAIL    = 'info@interstudiescultural.com';
 const FIS_WHATSAPP = '593989540146';
 const FIS_MAPA_URL = 'https://maps.app.goo.gl/bFNfBxNai7Z4YkJL9';
 
