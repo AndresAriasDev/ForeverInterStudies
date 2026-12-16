@@ -648,29 +648,10 @@ get_header();
 		</div>
 
 		<div class="asesoria__form">
-			<?php $fis_estado_asesoria = isset( $_GET['asesoria'] ) ? sanitize_text_field( wp_unslash( $_GET['asesoria'] ) ) : ''; ?>
-			<?php if ( 'ok' === $fis_estado_asesoria ) : ?>
-			<p class="aviso aviso--ok" role="status">Gracias. Recibimos tus datos y un asesor te escribirá pronto.</p>
-			<?php elseif ( 'error' === $fis_estado_asesoria ) : ?>
-			<p class="aviso aviso--error" role="alert">No pudimos enviar el formulario. Revisa los datos e inténtalo de nuevo.</p>
-			<?php endif; ?>
-
 			<h3>Solicita tu asesoría gratuita</h3>
 			<?php get_template_part( 'parts/formulario-zoho' ); ?>
 		</div>
 	</div>
-
-	<dialog class="asesoria-modal" id="fis-asesoria-modal">
-		<button type="button" class="asesoria-modal__cerrar" aria-label="Cerrar">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-		</button>
-		<span class="asesoria-modal__icono" aria-hidden="true">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-		</span>
-		<p class="asesoria-modal__titulo">Formulario enviado con éxito</p>
-		<p class="asesoria-modal__texto">Recibimos tus datos. Un asesor te escribirá muy pronto por WhatsApp o correo.</p>
-		<button type="button" class="btn asesoria-modal__boton">Entendido</button>
-	</dialog>
 </section>
 
 <?php

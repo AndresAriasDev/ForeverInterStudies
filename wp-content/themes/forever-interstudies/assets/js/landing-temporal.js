@@ -252,9 +252,8 @@
 		} );
 	}
 
-	// Formulario de Zoho: envío nativo a Zoho, que devuelve a /?asesoria=ok.
+	// Formulario de Zoho: envío nativo; Zoho redirige a /gracias/.
 	var asesoriaForm = document.getElementById( 'webform7527626000010027002' );
-	var asesoriaModal = document.getElementById( 'fis-asesoria-modal' );
 	if ( asesoriaForm ) {
 		var zohoCargado = false;
 		var cargarZoho = function () {
@@ -310,25 +309,6 @@
 		window.addEventListener( 'pageshow', function () {
 			document.getElementById( 'formsubmit' ).disabled = false;
 		} );
-
-		var parametros = new URLSearchParams( window.location.search );
-		if ( parametros.get( 'asesoria' ) === 'ok' && asesoriaModal && typeof asesoriaModal.showModal === 'function' ) {
-			asesoriaModal.showModal();
-			parametros.delete( 'asesoria' );
-			var resto = parametros.toString();
-			history.replaceState( null, '', window.location.pathname + ( resto ? '?' + resto : '' ) + window.location.hash );
-		}
-
-		if ( asesoriaModal ) {
-			var cerrarAsesoriaModal = function () { asesoriaModal.close(); };
-			var asesoriaModalCerrar = asesoriaModal.querySelector( '.asesoria-modal__cerrar' );
-			var asesoriaModalBoton = asesoriaModal.querySelector( '.asesoria-modal__boton' );
-			if ( asesoriaModalCerrar ) asesoriaModalCerrar.addEventListener( 'click', cerrarAsesoriaModal );
-			if ( asesoriaModalBoton ) asesoriaModalBoton.addEventListener( 'click', cerrarAsesoriaModal );
-			asesoriaModal.addEventListener( 'click', function ( evento ) {
-				if ( evento.target === asesoriaModal ) cerrarAsesoriaModal();
-			} );
-		}
 	}
 
 	var tabs = document.querySelectorAll( '.programas__tab' );

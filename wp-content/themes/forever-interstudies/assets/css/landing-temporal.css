@@ -1020,51 +1020,6 @@
 .aviso--ok { background: #e7f6ec; color: #1e6b3a; }
 .aviso--error { background: #fbe9e7; color: #a93a16; }
 
-/* Modal de éxito del formulario */
-.asesoria-modal {
-	border: none;
-	border-radius: var(--fis-radius);
-	padding: clamp(2rem, 4vw, 2.75rem);
-	max-width: 420px;
-	width: calc(100% - 2.5rem);
-	text-align: center;
-	box-shadow: 0 30px 60px rgba(23, 25, 79, .25);
-}
-.asesoria-modal::backdrop { background: rgba(23, 25, 79, .55); }
-.asesoria-modal__cerrar {
-	position: absolute;
-	top: 1rem;
-	right: 1rem;
-	width: 32px;
-	height: 32px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border: none;
-	border-radius: 50%;
-	background: var(--wp--preset--color--arena);
-	color: var(--wp--preset--color--gris-indigo);
-	cursor: pointer;
-	transition: transform .2s ease, background .2s ease;
-}
-.asesoria-modal__cerrar:hover { background: #efece4; transform: scale(1.08); }
-.asesoria-modal__cerrar svg { width: 18px; height: 18px; }
-.asesoria-modal__icono {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 3.5rem;
-	height: 3.5rem;
-	margin: 0 auto 1.25rem;
-	border-radius: 50%;
-	background: #e7f6ec;
-	color: #1e6b3a;
-}
-.asesoria-modal__icono svg { width: 28px; height: 28px; }
-.asesoria-modal__titulo { margin: 0 0 .5rem; font-size: var(--wp--preset--font-size--lg); font-weight: 700; color: var(--wp--preset--color--indigo); }
-.asesoria-modal__texto { margin: 0 0 1.5rem; color: var(--wp--preset--color--gris-indigo); line-height: 1.55; }
-.asesoria-modal__boton { display: inline-flex; margin: 0 auto; }
-
 /* Footer extendido */
 .site-footer { position: relative; overflow: hidden; padding-block: clamp(3rem, 8vw, 4.5rem) 0; }
 .site-footer__inner { display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 3rem); }
@@ -1158,14 +1113,12 @@
 	.galeria-modal__flecha--prev,
 	.galeria-modal__flecha--next,
 	.galeria-modal__img,
-	.asesoria-modal__cerrar,
 	.faq__item summary,
 	.site-footer__link { transition: none; }
 	.razon:hover,
 	.razon:focus-within { transform: none; }
 	.programas__tab:hover:not(.is-active),
-	.proceso__paso:hover .proceso__numero,
-	.asesoria-modal__cerrar:hover { transform: none; }
+	.proceso__paso:hover .proceso__numero { transform: none; }
 	.galeria-modal__flecha--prev,
 	.galeria-modal__flecha--prev:hover { transform: translateY(-50%); }
 	.galeria-modal__flecha--next,

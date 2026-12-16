@@ -74,6 +74,22 @@ add_action(
 		// Estilos "classic theme" de WordPress que este tema no necesita.
 		wp_dequeue_style( 'classic-theme-styles' );
 
+		if ( is_page( 'gracias' ) ) {
+			// Reutiliza los estilos de la landing (tarjeta, pasos y footer), sin su JS.
+			wp_enqueue_style(
+				'fis-landing-temporal',
+				get_theme_file_uri( 'assets/css/landing-temporal.css' ),
+				array( 'fis-main' ),
+				fis_asset_version( 'assets/css/landing-temporal.css' )
+			);
+			wp_enqueue_style(
+				'fis-gracias',
+				get_theme_file_uri( 'assets/css/gracias.css' ),
+				array( 'fis-landing-temporal' ),
+				fis_asset_version( 'assets/css/gracias.css' )
+			);
+		}
+
 		// Landing temporal (milestone "1. Landing temporal"): se borra junto con front-page.php.
 		if ( is_front_page() ) {
 			wp_enqueue_style(
@@ -146,3 +162,14 @@ remove_action( 'wp_head', 'rsd_link' );
 remove_action( 'wp_head', 'wp_shortlink_wp_head' );
 remove_action( 'wp_head', 'rest_output_link_wp_head' );
 remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+
+/* La página de gracias solo tiene sentido después de enviar un formulario: fuera de buscadores. */
+add_filter(
+	'wp_robots',
+	static function ( array $robots ): array {
+		if ( is_page( 'gracias' ) ) {
+			$robots['noindex'] = true;
+		}
+		return $robots;
+	}
+);

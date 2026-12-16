@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<input type="hidden" name="zc_gad" id="zc_gad" value="">
 	<input type="text" style="display:none;" name="xmIwtLD" value="ef75ae8e04d71c181fc9f8e0c77513e499de6caf921b6e985fe39d077258bcc7e9c9a2c1168723746c39927cab3308e9">
 	<input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
-	<input type="text" style="display:none;" name="returnURL" value="<?php echo esc_url( home_url( '/?asesoria=ok#formulario' ) ); ?>">
+	<input type="text" style="display:none;" name="returnURL" value="<?php echo esc_url( home_url( '/gracias/' ) ); ?>">
 	<input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
 
 	<div class="campo-fila">
