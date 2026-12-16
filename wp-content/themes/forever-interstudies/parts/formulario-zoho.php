@@ -12,13 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div id="crmWebToEntityForm" class="crmWebToEntityForm">
-<form id="webform7527626000010027002" action="https://crm.zoho.com/crm/WebToLeadForm" name="WebToLeads7527626000010027002" method="POST" data-wf-submit="checkMandatory7527626000010027002" accept-charset="UTF-8" data-zoho-runtime="https://crm.zoho.com/crm/javascript/webform-runtime.js" data-zoho-analitica="https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=abdbad4a99dcad472484bf041833c4521b3bc7531a6b0783773e1dc813dd88ed3d5d3a1a61504b737de105b467037f02gid3c4b426b595c00bf59c0d54ba354c2878ae6fdfcff76c10f830b0778c95d0598gid02a6572e7f13988b38ebda2fedbcee0f05ede9b575f7a98f35a73b4190549f7dgidca0101bfd8650c96d3762bb3a3d7f3b5729be8d6f1fc15aec7f93902d55c0645&tw=f3ed71e4854547c43b47d7c0205b13585e03f6f1736cb518a53e03e96dc45734&version=v2" novalidate>
+<form id="webform7527626000010027002" action="https://crm.zoho.com/crm/WebToLeadForm" name="WebToLeads7527626000010027002" method="POST" data-wf-submit="checkMandatory7527626000010027002" accept-charset="UTF-8" data-zoho-runtime="https://crm.zoho.com/crm/javascript/webform-runtime.js" data-zoho-analitica="https://crm.zohopublic.com/crm/WebFormAnalyticsServeServlet?rid=30e875b52a53d89e98573ef8e3badd320c6102406f56554f227f31b6c36c2f372d282c6efff21cce8a0f51030b9bd5f1gid43fe51280d816bdbd7de434765047d0b490f574c511300b4de67e21078426893gid28cbf5a8364930750946b8521beaa794a707c211dbd39162bc699fc0b98432a6giddeaeecde69cc263d3a65d2ab7ddc04e9a9a0f7a2478d5a6febf854d582dade95&tw=106a395082a0e2415f7b9c5b69b092ea8b8332a89e889ae040af07393a809dfd&version=v2" novalidate>
 	<!-- Campos de Zoho: no quitar -->
-	<input type="text" style="display:none;" name="xnQsjsdp" value="e5a7e1ff04f4642cb49676d881f73d33027bd2f1029edc9cf3fc5857fcb87c30">
+	<input type="text" style="display:none;" name="xnQsjsdp" value="357738c4c0a18955bc12e54996af698103486e4c8d422f8cedce8d00cd69a8f3">
 	<input type="hidden" name="zc_gad" id="zc_gad" value="">
-	<input type="text" style="display:none;" name="xmIwtLD" value="ef75ae8e04d71c181fc9f8e0c77513e499de6caf921b6e985fe39d077258bcc7e9c9a2c1168723746c39927cab3308e9">
+	<input type="text" style="display:none;" name="xmIwtLD" value="c26f82c9c643f4bf322cb9b71df939a964750b6bd33a8a49d3590c2d8b9f6f5fbf704ef6b10abbba16ceec105a3babca">
 	<input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
-	<input type="text" style="display:none;" name="returnURL" value="<?php echo esc_url( home_url( '/gracias/' ) ); ?>">
+	<input type="text" style="display:none;" name="returnURL" value="https://interstudiescultural.com/gracias/">
 	<input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
 
 	<div class="campo-fila">
@@ -98,6 +98,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</span>
 	</button>
 
-	<span id="wfConfig7527626000010027002" class="wfaWebformConfigAnchor" data-wf-config='{&#34;formId&#34;:&#34;7527626000010027002&#34;,&#34;actiononsubmit&#34;:2,&#34;msgs&#34;:{&#34;validEmail&#34;:&#34;Introduzca una dirección de correo electrónico válida.&#34;,&#34;cannotEmpty&#34;:&#34;no puede estar vacío.&#34;,&#34;fileUpload&#34;:&#34;Seleccione un archivo para cargar.&#34;,&#34;cannotNone&#34;:&#34;no puede ser nulo.&#34;},&#34;mndFields&#34;:[{&#34;name&#34;:&#34;Last Name&#34;,&#34;label&#34;:&#34;Apellidos&#34;}],&#34;isReCaptchaEnabled&#34;:false,&#34;isNumberFieldUsed&#34;:false,&#34;isCheckboxPresent&#34;:false,&#34;isPrivacyTool&#34;:false,&#34;isInvFieldUsed&#34;:true,&#34;isDateFieldUsed&#34;:false,&#34;type&#34;:0,&#34;bindCaptchaFocusListener&#34;:false,&#34;isCookieConsentFlowEnabled&#34;:true,&#34;isCaptcha&#34;:false,&#34;isfileUp&#34;:false,&#34;isWebformsActionEnabled&#34;:true,&#34;htmlFormName&#34;:&#34;WebToLeads7527626000010027002&#34;,&#34;picklistPresent&#34;:true,&#34;isZLiveDeskTracking&#34;:false}' data-ajax-replace-pending="true"></span>
+	<span id="wfConfig7527626000010027002" class="wfaWebformConfigAnchor" data-wf-config='{&#34;formId&#34;:&#34;7527626000010027002&#34;,&#34;actiononsubmit&#34;:0,&#34;msgs&#34;:{&#34;validEmail&#34;:&#34;Introduzca una dirección de correo electrónico válida.&#34;,&#34;cannotEmpty&#34;:&#34;no puede estar vacío.&#34;,&#34;fileUpload&#34;:&#34;Seleccione un archivo para cargar.&#34;,&#34;cannotNone&#34;:&#34;no puede ser nulo.&#34;},&#34;mndFields&#34;:[{&#34;name&#34;:&#34;Last Name&#34;,&#34;label&#34;:&#34;Apellidos&#34;}],&#34;isReCaptchaEnabled&#34;:false,&#34;isNumberFieldUsed&#34;:false,&#34;isCheckboxPresent&#34;:false,&#34;isPrivacyTool&#34;:false,&#34;isInvFieldUsed&#34;:true,&#34;isDateFieldUsed&#34;:false,&#34;type&#34;:0,&#34;bindCaptchaFocusListener&#34;:false,&#34;isCookieConsentFlowEnabled&#34;:true,&#34;isCaptcha&#34;:false,&#34;isfileUp&#34;:false,&#34;isWebformsActionEnabled&#34;:true,&#34;htmlFormName&#34;:&#34;WebToLeads7527626000010027002&#34;,&#34;picklistPresent&#34;:true,&#34;isZLiveDeskTracking&#34;:false}' data-ajax-replace-pending="true"></span>
 </form>
 </div>
