@@ -66,7 +66,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<p class="site-footer__legal">
 			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. Todos los derechos reservados.</span>
-			<span>Desarrollado por <a class="site-footer__legal-link" href="https://www.jeykdigital.com/" target="_blank" rel="noopener noreferrer">JeykDigital</a></span>
+			<span>Desarrollado por <a class="site-footer__legal-link" href="https://www.jeykdigital.com/" target="_blank" rel="noopener noreferrer">Jeyk Digital</a></span>
 		</p>
 	</div>
 </footer>
