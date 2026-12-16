@@ -648,101 +648,10 @@ get_header();
 		</div>
 
 		<div class="asesoria__form">
-			<?php $fis_estado_asesoria = isset( $_GET['asesoria'] ) ? sanitize_text_field( wp_unslash( $_GET['asesoria'] ) ) : ''; ?>
-			<?php if ( 'ok' === $fis_estado_asesoria ) : ?>
-			<p class="aviso aviso--ok" role="status">Gracias. Recibimos tus datos y un asesor te escribirá pronto.</p>
-			<?php elseif ( 'error' === $fis_estado_asesoria ) : ?>
-			<p class="aviso aviso--error" role="alert">No pudimos enviar el formulario. Revisa los datos e inténtalo de nuevo.</p>
-			<?php endif; ?>
-
 			<h3>Solicita tu asesoría gratuita</h3>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="fis-asesoria-form" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" novalidate>
-				<input type="hidden" name="action" value="fis_asesoria">
-				<input type="hidden" name="fis_ts" value="<?php echo esc_attr( time() ); ?>">
-				<p class="campo-trampa" aria-hidden="true">
-					<label for="fis_web">Sitio web</label>
-					<input type="text" id="fis_web" name="fis_web" tabindex="-1" autocomplete="off">
-				</p>
-				<?php wp_nonce_field( 'fis_asesoria', 'fis_asesoria_nonce' ); ?>
-
-				<div class="campo-fila">
-					<p class="campo">
-						<label for="fis_nombres">Nombre *</label>
-						<input type="text" id="fis_nombres" name="fis_nombres" placeholder="Tu nombre" required>
-						<span class="campo__error" id="fis_nombres_error" role="alert"></span>
-					</p>
-					<p class="campo">
-						<label for="fis_apellidos">Apellidos *</label>
-						<input type="text" id="fis_apellidos" name="fis_apellidos" placeholder="Tus apellidos" required>
-						<span class="campo__error" id="fis_apellidos_error" role="alert"></span>
-					</p>
-				</div>
-
-				<div class="campo-fila">
-					<p class="campo">
-						<label for="fis_celular">Celular / WhatsApp *</label>
-						<input type="tel" id="fis_celular" name="fis_celular" placeholder="099 XXX XXXX" required>
-						<span class="campo__error" id="fis_celular_error" role="alert"></span>
-					</p>
-					<p class="campo">
-						<label for="fis_correo">Correo electrónico *</label>
-						<input type="email" id="fis_correo" name="fis_correo" placeholder="tucorreo@ejemplo.com" required>
-						<span class="campo__error" id="fis_correo_error" role="alert"></span>
-					</p>
-				</div>
-
-				<p class="campo">
-					<label for="fis_programa">Programa de interés *</label>
-					<select id="fis_programa" name="fis_programa" required>
-						<option value="">Elige un programa</option>
-						<option>Work and Travel</option>
-						<option>Pasantías</option>
-						<option>Idiomas</option>
-						<option>Diplomados</option>
-						<option>Maestrías</option>
-						<option>Au Pair</option>
-						<option>Camp Counselor</option>
-						<option>Pregrados</option>
-					</select>
-					<span class="campo__error" id="fis_programa_error" role="alert"></span>
-				</p>
-
-				<p class="campo">
-					<label for="fis_mensaje">Cuéntanos un poco más (opcional)</label>
-					<textarea id="fis_mensaje" name="fis_mensaje" rows="3" placeholder="¿Tienes alguna duda?"></textarea>
-				</p>
-
-				<p class="campo campo--check">
-					<label>
-						<input type="checkbox" id="fis_acepta" name="fis_acepta" value="1" required>
-						Acepto que InterStudies me contacte. *
-					</label>
-					<span class="campo__error" id="fis_acepta_error" role="alert"></span>
-				</p>
-
-				<p class="campo__general-error" id="fis_general_error" role="alert"></p>
-
-				<button type="submit" class="btn btn--ancho">
-					Solicita tu asesoría gratuita
-					<span class="btn__icono" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
-					</span>
-				</button>
-			</form>
+			<?php get_template_part( 'parts/formulario-zoho' ); ?>
 		</div>
 	</div>
-
-	<dialog class="asesoria-modal" id="fis-asesoria-modal">
-		<button type="button" class="asesoria-modal__cerrar" aria-label="Cerrar">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-		</button>
-		<span class="asesoria-modal__icono" aria-hidden="true">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-		</span>
-		<p class="asesoria-modal__titulo">Formulario enviado con éxito</p>
-		<p class="asesoria-modal__texto">Recibimos tus datos. Un asesor te escribirá muy pronto por WhatsApp o correo.</p>
-		<button type="button" class="btn asesoria-modal__boton">Entendido</button>
-	</dialog>
 </section>
 
 <?php
