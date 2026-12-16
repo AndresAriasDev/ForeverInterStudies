@@ -25,31 +25,7 @@ get_header();
 			</span>
 			<p class="etiqueta">Solicitud enviada</p>
 			<h1>¡Gracias! Tu próximo destino <span class="resalte">ya está más cerca</span></h1>
-			<p class="section__lead">Recibimos tus datos. Esto es lo que sigue:</p>
-
-			<ol class="asesoria__pasos gracias__pasos">
-				<li>
-					<span class="asesoria__numero">1</span>
-					<span class="asesoria__paso-texto">
-						<strong>Revisamos tu solicitud</strong>
-						<span>Vemos el programa y el destino que te interesan.</span>
-					</span>
-				</li>
-				<li>
-					<span class="asesoria__numero">2</span>
-					<span class="asesoria__paso-texto">
-						<strong>Un asesor te escribe</strong>
-						<span>Te contactamos por WhatsApp o correo.</span>
-					</span>
-				</li>
-				<li>
-					<span class="asesoria__numero asesoria__numero--destacado">3</span>
-					<span class="asesoria__paso-texto">
-						<strong>Eliges tu programa</strong>
-						<span>Te orientamos hacia tu destino ideal.</span>
-					</span>
-				</li>
-			</ol>
+			<p class="section__lead">Recibimos tus datos. Un asesor te escribirá muy pronto por WhatsApp o correo.</p>
 
 			<div class="gracias__acciones">
 				<a class="btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">Volver al inicio</a>

@@ -1,5 +1,5 @@
-/* Página de gracias. Reutiliza tarjeta, franja y pasos de la sección de asesoría. */
-.gracias__contenido { position: relative; max-width: 780px; text-align: center; }
+/* Página de gracias. Reutiliza tarjeta y franja de la sección de asesoría. */
+.gracias__contenido { position: relative; max-width: 640px; text-align: center; }
 .gracias__logo { display: flex; justify-content: center; margin-bottom: 2rem; }
 .gracias__logo img { display: block; width: auto; max-height: 64px; }
 .gracias .asesoria__form.gracias__tarjeta { max-width: none; margin-inline: auto; padding: clamp(1.75rem, 5vw, 3rem); }
@@ -17,18 +17,7 @@
 	font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
 	line-height: 1.15; letter-spacing: -.02em; text-wrap: balance;
 }
-.gracias .section__lead { margin: 0 auto; }
-.gracias .asesoria__pasos.gracias__pasos {
-	display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
-	margin: 2rem 0; padding: 0;
-}
-.gracias .gracias__pasos li {
-	display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .75rem;
-	margin: 0; padding: 1.5rem .875rem;
-	background: var(--wp--preset--color--arena); border-radius: var(--fis-radius);
-	text-align: center;
-}
-.gracias .gracias__pasos .asesoria__paso-texto { align-items: center; gap: .35rem; line-height: 1.4; text-wrap: balance; }
+.gracias .section__lead { max-width: 26em; margin: 0 auto 2rem; text-wrap: balance; }
 .gracias__acciones {
 	display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
 	max-width: 540px; margin-inline: auto;
@@ -41,7 +30,5 @@
 }
 .gracias__secundario:hover { background: var(--wp--preset--color--arena); }
 @media (max-width: 700px) {
-	.gracias .asesoria__pasos.gracias__pasos { grid-template-columns: 1fr; }
-	.gracias .gracias__pasos li { padding: 1.25rem 1rem; }
 	.gracias__acciones { grid-template-columns: 1fr; }
 }
