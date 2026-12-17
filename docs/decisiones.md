@@ -3,18 +3,21 @@
 | Decisión | Motivo |
 |---|---|
 | Sin Divi, Elementor ni constructores | Velocidad y control del código |
-| Tema (diseño) + plugin (datos) separados | Cambiar de diseño sin perder tipos de contenido ni campos |
+| Tema (diseño) + plugin `fis-core` (contenido) + plugin `fis-forms` (formularios) | Cambiar diseño o formularios sin perder programas ni destinos |
 | Sin ACF; `register_post_meta()` | Sin licencias ni dependencias |
 | CSS puro + `theme.json`; JS vanilla | Peso mínimo |
 | Sin Node ni compilación (D24) | Lo que está en el repo es lo que corre en el servidor |
-| CPT `programa` jerárquico | Una URL por intención de búsqueda; hubs y países sin competir |
+| CPT `programa` jerárquico, `destino` aparte | Una URL por intención de búsqueda; hubs y países sin competir |
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
-| Entorno: WSL + GitHub + SFTP al sitio temporal (D23) | Hostinger accesible por FTP; un solo entorno |
-| Caché desactivada en el dominio de pruebas (`inc/sitio-pruebas.php`); `?ver=` de CSS/JS por `filemtime()` | El plugin y la caché de LiteSpeed de Hostinger ocultaban los archivos recién subidos por SFTP; el `?ver=` fijo tampoco cambiaba con cada subida |
-| Verificación visual en local (Local/LocalWP) antes de subir por SFTP; el sitio temporal sigue siendo solo `wp-content` vía SFTP, nunca un import completo | La caché de LiteSpeed de Hostinger hacía dudar si un cambio sí se había aplicado en cada subida; local da feedback inmediato sin esa caché. Un import completo del sitio arriesga pisar contenido o configuración que staging ya tiene y local no; local tampoco reproduce el comportamiento real de LiteSpeed, así que staging sigue siendo la prueba final |
+| Entorno: WSL + GitHub, todo en local, sin SFTP. Subida con All-in-One WP Migration (D33, reemplaza D23) | Feedback inmediato; migración completa mientras no haya sitio publicado con datos |
 | Solo español, texto en "tú" | Mercado Ecuador |
-| Galería de la home: `<dialog>` nativo para el visor de fotos (sin librería de lightbox); columnas flex en vez de masonry calculado por JS | El navegador ya resuelve el modal (foco, `Esc`, backdrop) y el reparto en 3 columnas; menos JS, más rápido |
-| Formulario de asesoría: Web-to-Lead de Zoho CRM con marcado propio (`parts/formulario-zoho.php`); scripts de Zoho cargados al acercarse al formulario; tras enviar, Zoho redirige a `/gracias/` (`page-gracias.php`, noindex) | Los leads deben llegar al CRM del cliente. Se conserva el diseño del sitio sin el CSS de Zoho y los scripts externos no pesan en la carga inicial |
+| Tres formularios con shortcodes propios (D27) | Liviano; no intimida; un solo código por dentro |
+| Plugin aparte `fis-forms` (D28) | Datos personales y CRM separados del contenido |
+| Formularios a Zoho CRM: primero en local, luego se reemplaza el envío por el código de Zoho | Los leads llegan al CRM del cliente sin frenar el diseño |
+| SEO con Yoast gratis (D30); el código no imprime metadatos | El administrador edita título, descripción y frase clave sin tocar código |
+| Contenido editable desde el admin; diseño y orden fijos | Cambios sin desarrollador, sin romper el diseño |
+| Eventos, Convenios, Plataforma, testimonios, cifras y logos de aliados fuera por ahora | Sin datos reales no se muestran |
+| Skills de diseño: Impeccable + Emil Kowalski, con `PRODUCT.md` y `DESIGN.md` (D25) | Evitar el aspecto genérico sin reglas que se contradigan |
+| Primero planificar y documentar; luego issues (D29) | Trabajar en orden |
 
-
-El registro completo, con fechas, está en el Project de documentación del proyecto (`contexto/06-pendientes-y-decisiones.md`).
+Registro completo con fechas: Project de documentación (`contexto/06-pendientes-y-decisiones.md`).

@@ -1,0 +1,39 @@
+# Plantillas: secciones por tipo de página
+
+El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo cambia el contenido. Si una sección no tiene datos, no se muestra.
+
+## Programa en país `/programas/<programa>/<pais>/` (piloto: Idiomas en Australia)
+1. Hero: bandera, migas, **H1**, subtítulo en `<p>`, datos clave (duración, edad, idioma, temporada), botones Quiero aplicar y WhatsApp
+2. Resumen (H2): 2–3 párrafos propios del país
+3. Lo que vas a vivir (H2): una lista de máx. 6 ítems + fotos reales
+4. Qué incluye (H2)
+5. Duración y fechas (H2): 3 tarjetas (mínimo, más elegida, extensión)
+6. Requisitos (H2); subgrupos en H3 (migratorios; Internship vs. Trainee como tabla)
+7. Galería de fotos reales
+8. Cómo te acompañamos (H2): **bloque global**, se edita una vez
+9. Preguntas frecuentes (H2): 3–5 propias de la página, con schema
+10. Relacionados (H2): otros países del programa y otros programas del país (automático)
+11. CTA + `[fis_form_programa]` con programa y país ya elegidos
+
+## Hub de programa `/programas/<programa>/`
+Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · grilla de países (automática) · tabla comparativa (automática desde campos) · bloque global · FAQ · CTA con `[fis_form_programa]` o `[fis_form_general]`.
+
+## Programa de un solo país
+Misma plantilla del programa en país, sin hub ni "otros países".
+
+## Destino `/destinos/<pais>/`
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[fis_form_destino]`.
+
+## Listados `/programas/` y `/destinos/`
+Grilla automática desde los CPT, con filtro simple.
+
+## Inicio, Nosotros, Contacto
+Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[fis_form_general]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+
+## Blog
+Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.
+
+## Reglas de las páginas
+- Un solo H1 por página, jerarquía de encabezados limpia.
+- Largo orientativo: 600–1.000 palabras por país, 400–700 por hub.
+- Sin "los mejores", "número uno" ni "visa garantizada".
