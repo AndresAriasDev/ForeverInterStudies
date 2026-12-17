@@ -1,16 +1,8 @@
 <?php
-/**
- * Pie de página y botón flotante de WhatsApp.
- *
- * @package forever-interstudies
- */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Fuera de la landing, los enlaces a sus secciones deben llevar primero al inicio.
-$fis_ancla_base = is_front_page() ? '' : home_url( '/' );
 ?>
 </main>
 
@@ -31,10 +23,8 @@ $fis_ancla_base = is_front_page() ? '' : home_url( '/' );
 
 			<div class="site-footer__col">
 				<p class="site-footer__titulo">Explora</p>
-				<a class="site-footer__link" href="<?php echo esc_url( $fis_ancla_base . '#programas' ); ?>">Programas</a>
-				<a class="site-footer__link" href="<?php echo esc_url( $fis_ancla_base . '#proceso' ); ?>">Cómo funciona</a>
-				<a class="site-footer__link" href="<?php echo esc_url( $fis_ancla_base . '#faq' ); ?>">Preguntas frecuentes</a>
-				<a class="site-footer__link" href="<?php echo esc_url( $fis_ancla_base . '#formulario' ); ?>">Asesoría gratuita</a>
+				<a class="site-footer__link" href="<?php echo esc_url( home_url( '/programas/' ) ); ?>">Programas</a>
+				<a class="site-footer__link" href="<?php echo esc_url( home_url( '/asesoria-gratuita/' ) ); ?>">Asesoría gratuita</a>
 			</div>
 
 			<div class="site-footer__col">
@@ -56,7 +46,7 @@ $fis_ancla_base = is_front_page() ? '' : home_url( '/' );
 			<div class="site-footer__col">
 				<p class="site-footer__titulo">Asesoría gratuita</p>
 				<p class="site-footer__tagline">Cuéntanos qué quieres lograr y te orientamos.</p>
-				<a class="btn btn--pequeno site-footer__cta" href="<?php echo esc_url( $fis_ancla_base . '#formulario' ); ?>">
+				<a class="btn btn--pequeno site-footer__cta" href="<?php echo esc_url( home_url( '/asesoria-gratuita/' ) ); ?>">
 					Solicitar asesoría
 					<span class="btn__icono" aria-hidden="true">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>

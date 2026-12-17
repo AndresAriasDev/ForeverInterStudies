@@ -1,9 +1,4 @@
 <?php
-/**
- * Configuración base, estilos y limpieza del <head>.
- *
- * @package forever-interstudies
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,12 +32,6 @@ add_action(
 	}
 );
 
-/**
- * Versión de un asset del tema para el parámetro `?ver=`. Usa la fecha de
- * modificación del archivo: cambia solo (y siempre) cuando el archivo cambia,
- * sin depender de acordarse de subir FIS_THEME_VERSION a mano — eso es lo que
- * hacía que el sitio de pruebas siguiera sirviendo CSS/JS viejos con cada subida.
- */
 function fis_asset_version( string $ruta_relativa ): string {
 	$ruta_absoluta = get_theme_file_path( $ruta_relativa );
 	$fecha         = file_exists( $ruta_absoluta ) ? filemtime( $ruta_absoluta ) : false;
@@ -71,16 +60,8 @@ add_action(
 			)
 		);
 
-		// Estilos "classic theme" de WordPress que este tema no necesita.
 		wp_dequeue_style( 'classic-theme-styles' );
 
-		// El footer y los botones todavía dependen de esta hoja de estilos.
-		wp_enqueue_style(
-			'fis-landing-temporal',
-			get_theme_file_uri( 'assets/css/landing-temporal.css' ),
-			array( 'fis-main' ),
-			fis_asset_version( 'assets/css/landing-temporal.css' )
-		);
 	},
 	20
 );
@@ -96,7 +77,6 @@ add_action(
 	1
 );
 
-/* Logo claro para el footer (fondo oscuro): control adicional en Identidad del sitio. */
 add_action(
 	'customize_register',
 	static function ( WP_Customize_Manager $wp_customize ) {
@@ -124,7 +104,6 @@ add_action(
 	}
 );
 
-/* Limpieza del <head>: menos peticiones y menos ruido. */
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_head', 'wp_generator' );
