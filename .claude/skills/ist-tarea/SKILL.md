@@ -12,6 +12,7 @@ description: Flujo de cada tarea del sitio InterStudies: issue, rama, commits, P
 5. **Prueba en local.** No hay conexión SFTP. Subir al hosting se hace con All-in-One WP Migration, y no sobre un sitio publicado que ya recibe solicitudes.
 6. **PR** con `Closes #n` en el cuerpo. Un PR por issue.
 7. **Si cambió una decisión** de arquitectura, actualiza `docs/decisiones.md`. Si cambió un campo o una plantilla, actualiza `docs/arquitectura.md` o `docs/plantillas.md`.
+8. **Manual**: si la tarea cambia cómo se usa o se mantiene el sitio, actualiza `docs/manual.md` en el mismo PR, incluida la tabla "Estado del proyecto".
 
 ## Autoría (sin excepciones)
 - Autor y committer: `Andrés Arias <andresariasdev02@gmail.com>`.
