@@ -207,7 +207,7 @@ QUÉ TE LLEVAS DE TU ASESORÍA
 • Qué incluye cada opción y los siguientes pasos
 
 CAMPOS  
-[fis_form_general] (pestaña Formularios): nombre y apellido · WhatsApp · correo · cuándo te gustaría viajar · programa de interés  
+[ist_form_general] (pestaña Formularios): nombre y apellido · WhatsApp · correo · cuándo te gustaría viajar · programa de interés  
 Casilla: Acepto la política de privacidad y que InterStudies me contacte.  
 Botón: Quiero mi asesoría gratuita
 

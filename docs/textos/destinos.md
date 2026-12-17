@@ -7,7 +7,7 @@ Tarjeta: bandera · foto del país · nombre del país · número de programas �
 Cierre: ¿Dudas entre dos países? Te ayudamos a compararlos sin costo. Botón: Comparar con un asesor
 
 CADA PAÍS LLEVA  
-1. Portada con bandera, título y texto. 2. Programas disponibles, con enlace a su página. 3. Para quién es. 4. Datos rápidos. 5. Formulario: [fis_form_destino] (pestaña Formularios).
+1. Portada con bandera, título y texto. 2. Programas disponibles, con enlace a su página. 3. Para quién es. 4. Datos rápidos. 5. Formulario: [ist_form_destino] (pestaña Formularios).
 
 ESTADOS UNIDOS  
 Título: Estudiar y trabajar en Estados Unidos  

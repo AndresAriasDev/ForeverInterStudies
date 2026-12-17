@@ -1,5 +1,5 @@
 ---
-name: fis-tarea
+name: ist-tarea
 description: Flujo de cada tarea del sitio InterStudies: issue, rama, commits, PR, comprobación de autoría y resumen final. Úsala al empezar, commitear, abrir un PR o cerrar cualquier tarea de código o documentación del repo.
 ---
 
@@ -20,7 +20,7 @@ description: Flujo de cada tarea del sitio InterStudies: issue, rama, commits, P
 - Repo público: nunca credenciales ni claves.
 
 ## Checklist de código
-- Salida escapada, entrada saneada, nonces, prefijo `fis_`/`fis-`.
+- Salida escapada, entrada saneada, nonces, prefijo `ist_`/`ist-`.
 - Sin Node, sin ACF, sin jQuery, sin librerías para lo que el navegador ya hace.
 - Texto importante editable desde el admin; sin cifras ni datos inventados.
 - No imprimir título, descripción, canónica ni Open Graph (lo hace Yoast).

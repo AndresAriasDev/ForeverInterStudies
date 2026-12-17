@@ -18,7 +18,7 @@ El tema y los plugins propios **no** imprimen `<title>`, descripción, canónica
 - Si algo del desarrollo ayuda al SEO (velocidad, enlazado, imágenes, semántica), se hace.
 
 ## Duplicar páginas (propuesta por aprobar)
-Acción "Duplicar" en `fis-core` (aún no existe). La copia queda en **borrador**, con textos, imágenes, campos y programa padre; **URL y frase clave vacías**; título SEO y descripción salen de la plantilla de Yoast. Conectar los campos propios con el análisis de contenido de Yoast para que cuenten como texto.
+Acción "Duplicar" en `ist-core` (aún no existe). La copia queda en **borrador**, con textos, imágenes, campos y programa padre; **URL y frase clave vacías**; título SEO y descripción salen de la plantilla de Yoast. Conectar los campos propios con el análisis de contenido de Yoast para que cuenten como texto.
 
 ## Configurar al instalar
 Plantillas de título y descripción de Yoast para programas, destinos y blog. Al publicar en el dominio definitivo, desmarcar "disuadir a los buscadores". Redirecciones 301 desde interstudiescultural.com si se reemplaza ese dominio.

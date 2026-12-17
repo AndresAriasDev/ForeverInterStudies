@@ -1,11 +1,11 @@
-# Formularios (`fis-forms`)
+# Formularios (`ist-forms`)
 
 ## Tres shortcodes
 | Shortcode | Dónde | Selector |
 |---|---|---|
-| `[fis_form_programa]` | Programas y países | Ninguno: ya sabe programa y país |
-| `[fis_form_destino]` | Destinos | Programas disponibles en ese país |
-| `[fis_form_general]` | Inicio, Nosotros, Blog, Contacto | Programa, o "Todavía no sé" |
+| `[ist_form_programa]` | Programas y países | Ninguno: ya sabe programa y país |
+| `[ist_form_destino]` | Destinos | Programas disponibles en ese país |
+| `[ist_form_general]` | Inicio, Nosotros, Blog, Contacto | Programa, o "Todavía no sé" |
 
 Por dentro comparten el mismo código para validar, guardar y enviar.
 
@@ -13,7 +13,7 @@ Por dentro comparten el mismo código para validar, guardar y enviar.
 Nombre y apellido · WhatsApp · correo · ¿Cuándo te gustaría viajar? (En los próximos 6 meses · En 6 a 12 meses · En más de un año · Todavía no sé) · casilla de privacidad. **Todos obligatorios. Sin preguntas opcionales** (las hace el asesor). Máximo un selector. Sin cédula, nacimiento, presupuesto, documentos ni mensaje.
 
 ## Cómo funciona
-- Las opciones del selector se arman en el servidor leyendo `fis-core`. Si `fis-core` está apagado, el formulario sigue sin selector.
+- Las opciones del selector se arman en el servidor leyendo `ist-core`. Si `ist-core` está apagado, el formulario sigue sin selector.
 - **Guarda primero y envía después.** Si el correo o Zoho fallan, el contacto no se pierde.
 - Antispam: campo trampa + límite de envíos. Sin captcha externo ni librerías.
 - Menú "Formularios" en el admin: Solicitudes (buscar, filtrar, exportar CSV; estado Nueva, Contactada, Cerrada), Ajustes (correos, WhatsApp, página de gracias, textos de mensajes, datos de Zoho).

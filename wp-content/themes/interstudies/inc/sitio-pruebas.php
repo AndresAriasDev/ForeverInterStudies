@@ -5,7 +5,7 @@
  * desactiva por completo, solo para ese dominio. Se borra cuando el sitio pase
  * a producción.
  *
- * @package forever-interstudies
+ * @package interstudies
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'send_headers',
 	static function () {
-		$fis_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+		$ist_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
 
-		if ( ! str_ends_with( $fis_host, 'hostingersite.com' ) ) {
+		if ( ! str_ends_with( $ist_host, 'hostingersite.com' ) ) {
 			return;
 		}
 

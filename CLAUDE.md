@@ -10,17 +10,17 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 - Antes de crear un archivo, busca si ya existe. No dupliques datos: cada dato vive en un solo lugar.
 
 ## Estructura
-- `wp-content/themes/forever-interstudies/` → **diseño** (theme.json, plantillas PHP, CSS/JS).
-- `wp-content/plugins/fis-core/` → **contenido**: CPT `programa` y `destino`, campos `fis_*`, relaciones, bloques, acción Duplicar.
-- `wp-content/plugins/fis-forms/` → **formularios**: 3 shortcodes, solicitudes, correo, Zoho CRM.
+- `wp-content/themes/interstudies/` → **diseño** (theme.json, plantillas PHP, CSS/JS).
+- `wp-content/plugins/ist-core/` → **contenido**: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar.
+- `wp-content/plugins/ist-forms/` → **formularios**: 3 shortcodes, solicitudes, correo, Zoho CRM.
 - `docs/` → contexto del código. `.claude/skills/` → procedimientos.
 - Partimos de un tema **sin home ni formulario heredados**. Se conserva el estilo base (`theme.json`, `main.css`, Rubik): no se rehace salvo que estorbe.
 
 ## Reglas de código
 - **Sin Node ni compilación.** JS del editor sin JSX (`wp.element.createElement`). El frontend sale de PHP.
-- **Sin ACF.** Campos con `register_post_meta()`, prefijo `fis_`, `show_in_rest`.
+- **Sin ACF.** Campos con `register_post_meta()`, prefijo `ist_`, `show_in_rest`.
 - CSS puro + `theme.json`, CSS por bloque y solo donde se usa. JS vanilla con `defer`, sin jQuery. Sin Bootstrap/Tailwind.
-- PHP 8.2+. Escapar salida, sanear entrada, nonces. Prefijos `fis_` / `fis-`. Interfaz en español.
+- PHP 8.2+. Escapar salida, sanear entrada, nonces. Prefijos `ist_` / `ist-`. Interfaz en español.
 - **SEO con Yoast SEO gratis.** El tema y los plugins **no** imprimen título, descripción, canónica ni Open Graph. Ver `docs/seo.md`.
 - Todo texto importante debe poder editarse desde el admin (ver `docs/contenido-admin.md`). Nada de textos fijos en plantillas, salvo microtextos de interfaz.
 - Contacto (correo, WhatsApp) solo en `inc/contact.php` del tema.
@@ -43,11 +43,11 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 | Textos finales y SEO por página | Google Docs del contenido y Project "InterStudies" (`contexto/10-programas-estructura-seo.md`). **No están en el repo** |
 
 ## Skills del proyecto
-- `fis-tarea`: issue → rama → commits → PR, checklist al terminar, regla de autoría.
-- `fis-contenido`: pasar textos del cliente a campos, bloques o secciones sin inventar, y formato de Copiar/Pegar contenido.
+- `ist-tarea`: issue → rama → commits → PR, checklist al terminar, regla de autoría.
+- `ist-contenido`: pasar textos del cliente a campos, bloques o secciones sin inventar, y formato de Copiar/Pegar contenido.
 - Diseño y movimiento: `impeccable` y las de Emil Kowalski. Se traducen a PHP, CSS puro y JS vanilla; **las reglas de este archivo mandan**.
 
-## Flujo (detalle en la skill `fis-tarea`)
+## Flujo (detalle en la skill `ist-tarea`)
 Cada tarea es un issue. Rama `<tipo>/<n>-<tema>`, nunca en `main`. Commits con `Refs #n`, PR con `Closes #n`. Se trabaja y prueba **solo en local**. Se sube con **All-in-One WP Migration** (sitio completo), nunca por SFTP. Cuando el sitio esté publicado y reciba solicitudes, **no se importa encima** (se perderían). Repo **público**: jamás credenciales.
 
 ## Autoría y atribución (obligatorio)

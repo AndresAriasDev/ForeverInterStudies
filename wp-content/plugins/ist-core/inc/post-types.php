@@ -5,14 +5,14 @@
  * - programa: jerárquico. Padre = hub (/programas/idiomas/), hijo = país (/programas/idiomas/australia/).
  * - destino:  una página por país (/destinos/australia/).
  *
- * @package fis-core
+ * @package ist-core
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function fis_register_post_types() {
+function ist_register_post_types() {
 	register_post_type(
 		'programa',
 		array(
@@ -66,4 +66,4 @@ function fis_register_post_types() {
 		)
 	);
 }
-add_action( 'init', 'fis_register_post_types' );
+add_action( 'init', 'ist_register_post_types' );

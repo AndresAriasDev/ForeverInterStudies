@@ -5,7 +5,7 @@
 ## Qué se edita y dónde
 | Contenido | Pantalla | Cómo |
 |---|---|---|
-| Programas y países | Ficha de cada `programa` | Campos `fis_*` + editor para el texto largo |
+| Programas y países | Ficha de cada `programa` | Campos `ist_*` + editor para el texto largo |
 | Destinos | Ficha de cada `destino` | Campos + editor |
 | Inicio, Nosotros, Contacto | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |

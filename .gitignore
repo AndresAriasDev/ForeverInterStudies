@@ -11,10 +11,10 @@
 /wp-content/*
 !/wp-content/themes/
 /wp-content/themes/*
-!/wp-content/themes/forever-interstudies/
+!/wp-content/themes/interstudies/
 !/wp-content/plugins/
 /wp-content/plugins/*
-!/wp-content/plugins/fis-core/
+!/wp-content/plugins/ist-core/
 
 # Credenciales y basura, en cualquier carpeta
 sftp.json

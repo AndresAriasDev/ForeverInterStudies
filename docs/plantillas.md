@@ -13,22 +13,22 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez
 9. Preguntas frecuentes (H2): 3–5 propias de la página, con schema
 10. Relacionados (H2): otros países del programa y otros programas del país (automático)
-11. CTA + `[fis_form_programa]` con programa y país ya elegidos
+11. CTA + `[ist_form_programa]` con programa y país ya elegidos
 
 ## Hub de programa `/programas/<programa>/`
-Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · grilla de países (automática) · tabla comparativa (automática desde campos) · bloque global · FAQ · CTA con `[fis_form_programa]` o `[fis_form_general]`.
+Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · grilla de países (automática) · tabla comparativa (automática desde campos) · bloque global · FAQ · CTA con `[ist_form_programa]` o `[ist_form_general]`.
 
 ## Programa de un solo país
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[fis_form_destino]`.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[ist_form_destino]`.
 
 ## Listados `/programas/` y `/destinos/`
 Grilla automática desde los CPT, con filtro simple.
 
 ## Inicio, Nosotros, Contacto
-Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[fis_form_general]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[ist_form_general]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
 
 ## Blog
 Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.

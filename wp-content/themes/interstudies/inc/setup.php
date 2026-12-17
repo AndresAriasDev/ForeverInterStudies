@@ -32,28 +32,28 @@ add_action(
 	}
 );
 
-function fis_asset_version( string $ruta_relativa ): string {
+function ist_asset_version( string $ruta_relativa ): string {
 	$ruta_absoluta = get_theme_file_path( $ruta_relativa );
 	$fecha         = file_exists( $ruta_absoluta ) ? filemtime( $ruta_absoluta ) : false;
 
-	return $fecha ? (string) $fecha : FIS_THEME_VERSION;
+	return $fecha ? (string) $fecha : IST_THEME_VERSION;
 }
 
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		wp_enqueue_style(
-			'fis-main',
+			'ist-main',
 			get_theme_file_uri( 'assets/css/main.css' ),
 			array(),
-			fis_asset_version( 'assets/css/main.css' )
+			ist_asset_version( 'assets/css/main.css' )
 		);
 
 		wp_enqueue_script(
-			'fis-main',
+			'ist-main',
 			get_theme_file_uri( 'assets/js/main.js' ),
 			array(),
-			fis_asset_version( 'assets/js/main.js' ),
+			ist_asset_version( 'assets/js/main.js' ),
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -81,7 +81,7 @@ add_action(
 	'customize_register',
 	static function ( WP_Customize_Manager $wp_customize ) {
 		$wp_customize->add_setting(
-			'fis_logo_footer',
+			'ist_logo_footer',
 			array(
 				'default'           => '',
 				'sanitize_callback' => 'esc_url_raw',
@@ -92,7 +92,7 @@ add_action(
 		$wp_customize->add_control(
 			new WP_Customize_Image_Control(
 				$wp_customize,
-				'fis_logo_footer',
+				'ist_logo_footer',
 				array(
 					'label'       => 'Logo claro para el footer',
 					'description' => 'Versión del logo para el pie de página (fondo oscuro). Si se deja vacío, se muestra el nombre del sitio en texto.',

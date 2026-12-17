@@ -1,5 +1,5 @@
 ---
-name: fis-contenido
+name: ist-contenido
 description: Pasar textos del cliente o del Google Docs a campos, secciones o bloques del sitio InterStudies sin inventar datos, y procesar el formato Copiar/Pegar contenido. Úsala al cargar, redactar o corregir contenido de programas, destinos, páginas o blog.
 ---
 
@@ -19,7 +19,7 @@ description: Pasar textos del cliente o del Google Docs a campos, secciones o bl
 7. Sin cifras, testimonios, aliados, fotos ni horarios que el cliente no haya entregado. Si falta, la sección no se muestra.
 
 ## Dónde va cada cosa
-- Programas y países: campos `fis_*` (ver `docs/arquitectura.md`) y texto largo en el editor.
+- Programas y países: campos `ist_*` (ver `docs/arquitectura.md`) y texto largo en el editor.
 - Contacto y bloques repetidos: pantalla **Datos generales**, nunca en plantillas.
 - Título SEO, descripción y frase clave: Yoast, no campos propios.
 
