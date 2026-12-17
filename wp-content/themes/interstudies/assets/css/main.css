@@ -1,6 +1,6 @@
 :root {
-	--fis-radius: 12px;
-	--fis-shadow-btn: 0 4px 14px rgba(196, 72, 30, .2);
+	--ist-radius: 12px;
+	--ist-shadow-btn: 0 4px 14px rgba(196, 72, 30, .2);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -34,10 +34,10 @@ img { max-width: 100%; height: auto; }
 
 .btn {
 	display: inline-flex; align-items: center; gap: .5rem;
-	padding: .85rem 1.5rem; border: none; border-radius: var(--fis-radius);
+	padding: .85rem 1.5rem; border: none; border-radius: var(--ist-radius);
 	background: var(--wp--preset--gradient--boton); color: #fff;
 	font: inherit; font-weight: 500; cursor: pointer;
-	box-shadow: var(--fis-shadow-btn);
+	box-shadow: var(--ist-shadow-btn);
 	transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .btn:hover {
@@ -112,7 +112,7 @@ img { max-width: 100%; height: auto; }
 	display: flex; align-items: center; justify-content: center;
 	width: 56px; height: 56px; border-radius: 50%;
 	background: var(--wp--preset--gradient--boton);
-	box-shadow: var(--fis-shadow-btn);
+	box-shadow: var(--ist-shadow-btn);
 	transition: transform .2s ease, box-shadow .2s ease;
 }
 .wa-float img { width: 30px; height: 30px; display: block; }

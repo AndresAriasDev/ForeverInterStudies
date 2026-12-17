@@ -2,7 +2,7 @@
 /**
  * Plantilla de respaldo.
  *
- * @package forever-interstudies
+ * @package interstudies
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

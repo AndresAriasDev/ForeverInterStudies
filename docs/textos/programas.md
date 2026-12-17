@@ -30,7 +30,7 @@ Cómo te acompañamos
 Cierre  
 Título: ¿Este programa va contigo?  
 Texto: Cuéntanos tu caso y te decimos qué requisitos ya cumples, cuáles te faltan y qué sigue.  
-Formulario: [fis_form_programa], visible en la misma página (pestaña Formularios)
+Formulario: [ist_form_programa], visible en la misma página (pestaña Formularios)
 
 Los montos, edades y reglas de visa se publican con la nota "según los requisitos vigentes" y se revisan una vez al año.
 

@@ -2,9 +2,9 @@
 
 Tres formularios, cada uno con su propio shortcode. Comparten el diseño, los campos base y el lugar donde llegan las solicitudes.
 
-[fis_form_programa]: aparece en las páginas de programas. Ya sabe qué programa y qué país está viendo la persona.  
-[fis_form_destino]: aparece en las páginas de países. La persona elige entre los programas disponibles en ese país.  
-[fis_form_general]: aparece en Inicio, Nosotros, Blog y Contacto. La persona elige programa o marca "Todavía no sé".
+[ist_form_programa]: aparece en las páginas de programas. Ya sabe qué programa y qué país está viendo la persona.  
+[ist_form_destino]: aparece en las páginas de países. La persona elige entre los programas disponibles en ese país.  
+[ist_form_general]: aparece en Inicio, Nosotros, Blog y Contacto. La persona elige programa o marca "Todavía no sé".
 
 Meta: que se llene en menos de un minuto. Cuatro campos y un selector como máximo.
 
@@ -84,20 +84,20 @@ Cuando haya CRM, se conecta en un solo lugar y los tres formularios siguen igual
 
 ## 7. Notas para desarrollo
 
-• Tres shortcodes en el plugin fis-forms (sección 8): [fis_form_programa], [fis_form_destino] y [fis_form_general]. Por dentro comparten el mismo código para validar, guardar y enviar.  
+• Tres shortcodes en el plugin ist-forms (sección 8): [ist_form_programa], [ist_form_destino] y [ist_form_general]. Por dentro comparten el mismo código para validar, guardar y enviar.  
 • El programa y el país salen de la página donde está el formulario. Las opciones se arman en el servidor.  
 • Sin plugins de formularios ni librerías. JavaScript mínimo para validar y enviar. También funciona sin JavaScript.  
 • Contra el spam: campo trampa invisible y límite de envíos. Sin captcha externo.  
 • Los datos se validan otra vez en el servidor. Solo los ven los usuarios autorizados de WordPress.  
 • Se mide cada envío por programa, país y formulario.
 
-## 8. El plugin de formularios: fis-forms
+## 8. El plugin de formularios: ist-forms
 
-Los formularios van en un plugin propio, separado de fis-core. Así se pueden cambiar, actualizar o apagar sin tocar los programas ni los destinos.
+Los formularios van en un plugin propio, separado de ist-core. Así se pueden cambiar, actualizar o apagar sin tocar los programas ni los destinos.
 
 QUÉ HACE CADA PIEZA  
-fis-core: programas, destinos y la relación entre ellos.  
-fis-forms: los tres shortcodes, la validación, el antispam, las solicitudes guardadas, los correos y el CRM.  
+ist-core: programas, destinos y la relación entre ellos.  
+ist-forms: los tres shortcodes, la validación, el antispam, las solicitudes guardadas, los correos y el CRM.  
 Tema: colores y tipografía. Los formularios los toman para verse igual que el sitio.
 
 MENÚ EN WORDPRESS: FORMULARIOS  
@@ -106,9 +106,9 @@ Estado de cada solicitud: Nueva · Contactada · Cerrada.
 Ajustes: correos que reciben las solicitudes, número de WhatsApp, página de gracias y textos de los mensajes.  
 CRM: Zoho CRM. Las solicitudes del sitio oficial se envían a Zoho CRM.\\n\\nCÓMO SE TRABAJA ZOHO\\n• Primero se construyen los tres formularios en local, con el diseño final, sus validaciones y sus mensajes. Así se ven y se prueban sin depender de Zoho.\\n• Con el diseño aprobado, se reemplaza el envío por el código de Zoho. Los campos y el aspecto no cambian.\\n• Los datos de conexión se guardan en los Ajustes del plugin, nunca dentro del código.\\n\\nQUÉ SE ENVÍA A ZOHO\\nNombre y apellido, WhatsApp, correo, cuándo viajar, programa, país, formulario de origen y página desde donde escribió.\\n\\nQUÉ SE MANTIENE\\n• La solicitud se guarda primero en WordPress y después se envía a Zoho. Si Zoho falla, el contacto no se pierde.\\n• El correo a info@interstudiescultural.com sigue llegando.\\n\\nQUÉ DEBE ENTREGAR EL CLIENTE\\nEl formulario web de Zoho: el código y los nombres de sus campos.
 
-CÓMO SE CONECTA CON FIS-CORE  
-• Lee de fis-core qué programas hay en cada país. No guarda una copia de esa lista.  
-• Si fis-core está apagado, el formulario sigue funcionando sin selector, para no perder contactos.  
+CÓMO SE CONECTA CON IST-CORE  
+• Lee de ist-core qué programas hay en cada país. No guarda una copia de esa lista.  
+• Si ist-core está apagado, el formulario sigue funcionando sin selector, para no perder contactos.  
 • No depende de funciones del tema. El correo y el WhatsApp salen de sus propios ajustes.  
 • Primero guarda la solicitud y después envía el correo. Si el correo falla, el contacto no se pierde.
 

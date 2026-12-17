@@ -9,7 +9,7 @@ WhatsApp: +593 98 954 0146. Botón: Escribir por WhatsApp
 Correo: info@interstudiescultural.com  
 Oficina: Guayaquil, Ecuador
 
-Formulario: [fis_form_general] (pestaña Formularios).  
+Formulario: [ist_form_general] (pestaña Formularios).  
 Antes de escribirnos: enlace a las preguntas frecuentes.
 
 PÁGINA DE GRACIAS (después de enviar el formulario)  

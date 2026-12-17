@@ -2,7 +2,7 @@
 /**
  * Cabecera: barra superior (correo + WhatsApp) y header blanco.
  *
- * @package forever-interstudies
+ * @package interstudies
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,8 +50,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="topbar">
 	<div class="wrap topbar__inner">
-		<a href="mailto:<?php echo esc_attr( FIS_EMAIL ); ?>"><?php echo esc_html( FIS_EMAIL ); ?></a>
-		<a href="<?php echo esc_url( fis_whatsapp_url() ); ?>" rel="noopener">WhatsApp</a>
+		<a href="mailto:<?php echo esc_attr( IST_EMAIL ); ?>"><?php echo esc_html( IST_EMAIL ); ?></a>
+		<a href="<?php echo esc_url( ist_whatsapp_url() ); ?>" rel="noopener">WhatsApp</a>
 	</div>
 </div>
 
