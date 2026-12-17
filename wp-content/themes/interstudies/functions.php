@@ -14,4 +14,5 @@ define( 'IST_THEME_VERSION', '0.1.1' );
 require_once get_theme_file_path( 'inc/setup.php' );
 require_once get_theme_file_path( 'inc/contact.php' );
 require_once get_theme_file_path( 'inc/colores.php' );
+require_once get_theme_file_path( 'inc/menu.php' );
 require_once get_theme_file_path( 'inc/sitio-pruebas.php' );
