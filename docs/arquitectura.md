@@ -28,7 +28,7 @@ Definidos en `ist-core/inc/meta.php`.
 32 páginas de programas = 6 hubs + 24 países + 2 de un solo país, más `/programas/`.
 
 ## Menú y URLs
-Inicio · Programas ▾ (8, desde el CPT) · Destinos ▾ (9, desde el CPT) · Nosotros · Blog · Contacto · botón **Asesoría gratuita**. Botón flotante de WhatsApp en todas las páginas.
+Programas ▾ (8) · Destinos ▾ (9) · Nosotros · Blog · botón **Asesoría gratuita**, que hace de enlace de contacto. Definido en `inc/menu.php`; los desplegables pasan a salir del CPT en el issue 105. Botón flotante de WhatsApp en todas las páginas.
 `/`, `/programas/`, `/programas/<programa>/`, `/programas/<programa>/<pais>/`, `/destinos/`, `/destinos/<pais>/`, `/blog/`, `/nosotros/`, `/asesoria-gratuita/`, `/politica-de-privacidad/`, `/terminos/`.
 Sin Plataforma, Eventos ni Convenios por ahora.
 

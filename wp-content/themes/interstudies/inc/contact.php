@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const IST_EMAIL    = 'info@interstudiescultural.com';
 const IST_WHATSAPP = '593989540146';
+const IST_WHATSAPP_VISIBLE = '+593 98 954 0146';
 const IST_DIRECCION = 'Av. Francisco de Orellana, Edificio Torre Millenium, piso 9, oficina 906';
 const IST_MAPA_URL = 'https://maps.app.goo.gl/bFNfBxNai7Z4YkJL9';
 
