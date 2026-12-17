@@ -38,6 +38,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 | Título SEO, descripción, schema, duplicar | `docs/seo.md` |
 | Colores, botones, tipografía | `docs/marca.md` |
 | Por qué se decidió algo | `docs/decisiones.md` |
+| Texto de una página | `docs/textos/<página>.md` |
 | Diseñar, criticar, pulir | `PRODUCT.md`, `DESIGN.md` y skills de diseño |
 | Textos finales y SEO por página | Google Docs del contenido y Project "InterStudies" (`contexto/10-programas-estructura-seo.md`). **No están en el repo** |
 
