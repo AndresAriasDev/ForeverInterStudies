@@ -1,6 +1,6 @@
 # Administración del contenido
 
-**Meta:** una persona no técnica cambia el contenido importante desde el admin de WordPress, sin depender de un desarrollador. Diseño, orden de secciones y colores son fijos: no se pueden romper.
+**Meta:** una persona no técnica cambia el contenido importante desde el admin de WordPress, sin depender de un desarrollador. Diseño y orden de secciones son fijos: no se pueden romper. Los colores de la marca solo los cambia el administrador.
 
 ## Qué se edita y dónde
 | Contenido | Pantalla | Cómo |
@@ -17,7 +17,7 @@
 Las cajas y campos se hacen con meta boxes en PHP, sin compilación (D24).
 
 ## Qué no se puede cambiar
-Orden de secciones, estructura de plantillas, colores, tipografías, tamaños. Bloques core permitidos: párrafo, encabezado h2–h4, lista, imagen, cita, botones, separador, tabla, YouTube diferido. El resto se oculta.
+Orden de secciones, estructura de plantillas, tipografías, tamaños. Los colores, solo el administrador desde Apariencia → Personalizar → Colores de la marca. Bloques core permitidos: párrafo, encabezado h2–h4, lista, imagen, cita, botones, separador, tabla, YouTube diferido. El resto se oculta.
 
 ## Roles
 Administrador: Jeyk. Editor: cliente, sin acceso a temas, plugins ni ajustes técnicos. Asesor: solo Formularios.
