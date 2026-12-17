@@ -16,9 +16,12 @@ Paleta sacada del logo, con el azul (`indigo`) ajustado a pedido del cliente a #
 
 - Degradado de marca (`marca`): `135deg, #F3A83C → #F2703C`. Solo en detalles.
 - Degradado de botón (`boton`): `135deg, #B85A0C → #C4481E`. Hover: `#A34F0A → #A93A16`. Sombra: `0 6px 18px rgba(196,72,30,.28)`.
-- Botones: texto blanco peso 500, con ícono. Flechas de carrusel: círculos sólidos de 52 px.
+- Botones: peso 500, con flecha dentro, todos del mismo ancho (19rem). Tres versiones: `.btn` (degradado), `.btn--secundario` (índigo sólido) y `.btn--terciario` (contorno). Flechas de carrusel: círculos sólidos de 52 px.
 - Enlaces: sin subrayado en ningún estado. Foco: `outline: 3px solid #F3A83C`.
-- Tipografía: **Rubik** variable autoalojada (`assets/fonts/rubik-variable.woff2`), peso variable 300–900, `font-display: swap`. Declarada en `theme.json` (`fontFace`) y precargada desde `inc/setup.php`.
-- Escala (móvil → escritorio): sm 14 · md 16→17 · lg 18→20 · xl 22→28 · 2xl 30→40 · 3xl 36→56 px.
-- Layout: contenido 760 px, ancho 1240 px.
+- Tipografía: **Rubik** variable autoalojada (`assets/fonts/rubik-variable.woff2`), peso variable, se usa hasta 600, `font-display: swap`. Declarada en `theme.json` (`fontFace`) y precargada desde `inc/setup.php`.
+- Escala (móvil → escritorio): h1 32→48 · h2 28→36 · h3 22→26 · h4 18→20 px. Párrafo 16 px siempre. Peso máximo 600. Los slugs de tamaño en `theme.json` no llevan números (WordPress convierte `3xl` en `3-xl`).
+- Layout: contenido 760 px, ancho 1180 px.
 - Contraste mínimo WCAG AA. Cualquier color nuevo se valida antes.
+- Preguntas frecuentes: `.acordeon` con dos `.acordeon__columna`. Solo una abierta a la vez: todos los `<details>` de un mismo acordeón llevan el mismo atributo `name` (nativo, sin JS).
+- Títulos de sección: `.cabecera` con `.etiqueta` (texto entre una ruta de vuelo punteada, de un punto a un avión) arriba. Una sola parte del título puede llevar `<span class="resalte">` (naranja con trazo), de pocas palabras porque no se parte en dos líneas.
+- Espaciados (escritorio / móvil), siempre con las variables de `main.css`, sin valores sueltos: entre secciones `--ist-espacio-seccion` 80/56 · de la cabecera al contenido `--ist-espacio-bloque` 48/32 · del texto a los botones `--ist-espacio-accion` 32/24 · entre tarjetas `--ist-espacio-grilla` 24/16 · entre etiqueta, título y párrafo `--ist-espacio-texto` 16/16. Dos secciones blancas seguidas no suman su padding.
