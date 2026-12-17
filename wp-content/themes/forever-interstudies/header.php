@@ -48,7 +48,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<?php if ( ! is_front_page() && ! is_page( 'gracias' ) ) : ?>
 <div class="topbar">
 	<div class="wrap topbar__inner">
 		<a href="mailto:<?php echo esc_attr( FIS_EMAIL ); ?>"><?php echo esc_html( FIS_EMAIL ); ?></a>
@@ -81,6 +80,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		</nav>
 	</div>
 </header>
-<?php endif; ?>
 
 <main id="contenido">

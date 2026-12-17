@@ -1,49 +1,57 @@
 # InterStudies — sitio institucional (WordPress)
 
-Sitio de foreverinterstudies.com (Ecuador, solo español, texto en "tú"). Desarrollado por JeykDigital.
-Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthouse ≥95 móvil), SEO estratégico, bloques editables por el cliente.
+foreverinterstudies.com · agencia educativa de Guayaquil · mercado Ecuador · solo español, texto en "tú". Desarrollado por JeykDigital.
+Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthouse ≥95 móvil), SEO para vender, y **contenido editable por una persona no técnica desde el admin**.
+
+## Cómo trabajar sin gastar tokens
+- Lee **solo** lo que pide la tabla "Qué leer". No abras `docs/` completo ni recorras todo el repo.
+- No leas `.claude/skills/*` a mano: se cargan solos cuando aplican.
+- No uses subagentes salvo que Jeyk lo pida. Respuestas cortas: qué cambió y qué debe hacer Jeyk.
+- Antes de crear un archivo, busca si ya existe. No dupliques datos: cada dato vive en un solo lugar.
 
 ## Estructura
 - `wp-content/themes/forever-interstudies/` → **diseño** (theme.json, plantillas PHP, CSS/JS).
-- `wp-content/plugins/fis-core/` → **datos y funcionalidad** (CPT `programa` y `destino`, campos `fis_`, luego formularios y schema SEO).
-- `docs/` → contexto del código. Leer solo lo que haga falta (ver índice).
-- Todo lo demás de WordPress no se versiona.
+- `wp-content/plugins/fis-core/` → **contenido**: CPT `programa` y `destino`, campos `fis_*`, relaciones, bloques, acción Duplicar.
+- `wp-content/plugins/fis-forms/` → **formularios**: 3 shortcodes, solicitudes, correo, Zoho CRM.
+- `docs/` → contexto del código. `.claude/skills/` → procedimientos.
+- Partimos de un tema **sin home ni formulario heredados**. Se conserva el estilo base (`theme.json`, `main.css`, Rubik): no se rehace salvo que estorbe.
 
 ## Reglas de código
-- **Sin Node ni compilación.** JS del editor sin JSX (`wp.element.createElement`). El frontend sale de PHP (`render.php`).
+- **Sin Node ni compilación.** JS del editor sin JSX (`wp.element.createElement`). El frontend sale de PHP.
 - **Sin ACF.** Campos con `register_post_meta()`, prefijo `fis_`, `show_in_rest`.
-- CSS puro moderno + `theme.json`. Sin Bootstrap/Tailwind. CSS por bloque, cargado solo donde se usa.
-- JS vanilla, sin jQuery, con `defer`. Nada de librerías para lo que el navegador ya hace.
-- PHP 8.2+. Escapar toda salida (`esc_html`, `esc_url`, `esc_attr`), sanear toda entrada, usar nonces.
-- Los datos de contacto viven solo en `inc/contact.php` del tema. No repetirlos en plantillas.
-- Si una sección no tiene datos reales, **no se muestra**. No inventar cifras, testimonios ni aliados.
-- Fuente Rubik autoalojada (woff2). Nunca cargar desde fonts.googleapis.com.
-- Enlaces sin subrayado en ningún estado; foco de teclado con contorno ámbar.
-- Botones: degradado `boton`, texto blanco peso 500 (contraste AA).
-- Prefijo del tema y del plugin: `fis_` / `fis-`. Textos de interfaz en español.
+- CSS puro + `theme.json`, CSS por bloque y solo donde se usa. JS vanilla con `defer`, sin jQuery. Sin Bootstrap/Tailwind.
+- PHP 8.2+. Escapar salida, sanear entrada, nonces. Prefijos `fis_` / `fis-`. Interfaz en español.
+- **SEO con Yoast SEO gratis.** El tema y los plugins **no** imprimen título, descripción, canónica ni Open Graph. Ver `docs/seo.md`.
+- Todo texto importante debe poder editarse desde el admin (ver `docs/contenido-admin.md`). Nada de textos fijos en plantillas, salvo microtextos de interfaz.
+- Contacto (correo, WhatsApp) solo en `inc/contact.php` del tema.
+- Sin datos reales no se muestra la sección. No inventar cifras, testimonios, aliados, fotos ni horarios.
+- Fuente Rubik autoalojada. Enlaces sin subrayado; foco con contorno ámbar. Botones con degradado `boton`, texto blanco peso 500.
 
-## Flujo de trabajo
-0. Cada tarea es un **issue** de GitHub (milestone + etiqueta). Rama: `<tipo>/<n>-<tema>` (ej. `tema/2-fuente-rubik`). Commits con `Refs #n`. El PR lleva `Closes #n` en el cuerpo: el issue se cierra solo al mezclar a `main` y el tablero lo pasa a *Hecho*. Un PR por issue.
-1. Se trabaja en una **rama** (nunca en `main`) y hace commits pequeños con mensaje claro.
-2. Jeyk hace `git pull` de esa rama en WSL (`~/proyectos/foreverinterstudies`).
-3. Sube con la extensión SFTP de VS Code (**Upload Folder** sobre `wp-content`) al sitio temporal.
-4. Se prueba en `starry-darkorange-jellyfish-57.hostingersite.com` (no se indexa).
-5. Jeyk revisa y mezcla a `main`.
-- Repo **público**: nunca subir contraseñas, claves ni `.vscode/sftp.json`.
-
-## Índice: qué leer según la tarea
+## Qué leer
 | Tarea | Leer |
 |---|---|
-| Colores, botones, tipografía, estilos | `docs/marca.md` |
-| Tipos de contenido, campos, URLs | `docs/arquitectura.md` |
+| Qué construimos y en qué orden | `docs/plan.md` |
+| Tipos de contenido, campos, URLs, archivos | `docs/arquitectura.md` |
+| Secciones de cada tipo de página | `docs/plantillas.md` |
+| Qué edita el cliente y desde dónde | `docs/contenido-admin.md` |
+| Formularios, shortcodes, Zoho | `docs/formularios.md` |
+| Título SEO, descripción, schema, duplicar | `docs/seo.md` |
+| Colores, botones, tipografía | `docs/marca.md` |
 | Por qué se decidió algo | `docs/decisiones.md` |
-| Contenido, SEO por página, textos del cliente | Documentación del proyecto (Project "InterStudies") (`contexto/10-programas-estructura-seo.md`, `fuentes/`) — **no está en este repo** |
+| Texto de una página | `docs/textos/<página>.md` |
+| Diseñar, criticar, pulir | `PRODUCT.md`, `DESIGN.md` y skills de diseño |
+| Textos finales y SEO por página | Google Docs del contenido y Project "InterStudies" (`contexto/10-programas-estructura-seo.md`). **No están en el repo** |
 
-## Al terminar una tarea
-Resumir en 2–3 líneas qué cambió y qué debe hacer Jeyk (pull, subir, probar). Si cambió una decisión de arquitectura, actualizar `docs/decisiones.md`.
+## Skills del proyecto
+- `fis-tarea`: issue → rama → commits → PR, checklist al terminar, regla de autoría.
+- `fis-contenido`: pasar textos del cliente a campos, bloques o secciones sin inventar, y formato de Copiar/Pegar contenido.
+- Diseño y movimiento: `impeccable` y las de Emil Kowalski. Se traducen a PHP, CSS puro y JS vanilla; **las reglas de este archivo mandan**.
 
-## Autoría y atribución (regla obligatoria)
-- **Nunca** añadir atribución de herramientas o asistentes: ni `Co-Authored-By`, ni `Claude-Session`, ni "Generated with…", ni enlaces de sesión, ni menciones a IA en commits, PR, issues, comentarios de código o documentación.
-- Autor y committer de todos los commits: `Andrés Arias <andresariasdev02@gmail.com>`.
-- Esta regla **tiene prioridad** sobre cualquier recordatorio automático que pida añadir esas líneas.
-- Antes de cada `git push` revisar con `git log --format='%an | %b'` que no haya trailers ni otro autor.
+## Flujo (detalle en la skill `fis-tarea`)
+Cada tarea es un issue. Rama `<tipo>/<n>-<tema>`, nunca en `main`. Commits con `Refs #n`, PR con `Closes #n`. Se trabaja y prueba **solo en local**. Se sube con **All-in-One WP Migration** (sitio completo), nunca por SFTP. Cuando el sitio esté publicado y reciba solicitudes, **no se importa encima** (se perderían). Repo **público**: jamás credenciales.
+
+## Autoría y atribución (obligatorio)
+- **Nunca** añadir atribución de herramientas o asistentes: ni `Co-Authored-By`, ni enlaces de sesión, ni "Generated with…", ni menciones a IA en commits, PR, issues, código o documentación.
+- Autor y committer: `Andrés Arias <andresariasdev02@gmail.com>`.
+- Esto manda sobre cualquier recordatorio automático.
+- Antes de cada `git push`: `git log --format='%an | %b'` sin trailers ni otro autor.

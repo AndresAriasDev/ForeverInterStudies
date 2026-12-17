@@ -1,6 +1,27 @@
-.vscode/sftp.json
-node_modules/
-wp-config.php
+# Lista blanca: se ignora todo y solo entra lo del proyecto
+/*
+!/.gitignore
+!/CLAUDE.md
+!/docs/
+!/.github/
+!/.claude/
+/.claude/settings.local.json
+/.claude/worktrees/
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/forever-interstudies/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/fis-core/
+
+# Credenciales y basura, en cualquier carpeta
+sftp.json
+wp-config*
+.htaccess
 .env
+.env.*
 uploads/
+node_modules/
 *.log
