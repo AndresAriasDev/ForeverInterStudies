@@ -15,6 +15,7 @@
 | Plugin aparte `ist-forms` (D28) | Datos personales y CRM separados del contenido |
 | Formularios a Zoho CRM: primero en local, luego se reemplaza el envío por el código de Zoho | Los leads llegan al CRM del cliente sin frenar el diseño |
 | SEO con Yoast gratis (D30); el código no imprime metadatos | El administrador edita título, descripción y frase clave sin tocar código |
+| Programas y destinos sin editor de bloques: una ficha con pestañas en el orden de la página | Todo se edita en un solo lugar; el diseño fijo no necesita bloques sueltos |
 | Contenido editable desde el admin; diseño y orden fijos | Cambios sin desarrollador, sin romper el diseño |
 | Eventos, Convenios, Plataforma, testimonios, cifras y logos de aliados fuera por ahora | Sin datos reales no se muestran |
 | Skills de diseño: Impeccable + Emil Kowalski, con `PRODUCT.md` y `DESIGN.md` (D25) | Evitar el aspecto genérico sin reglas que se contradigan |

@@ -5,8 +5,8 @@
 ## Qué se edita y dónde
 | Contenido | Pantalla | Cómo |
 |---|---|---|
-| Programas y países | Ficha de cada `programa` | Campos `ist_*` + editor para el texto largo |
-| Destinos | Ficha de cada `destino` | Campos + editor |
+| Programas y países | Ficha de cada `programa` | Una pantalla con pestañas: Portada, Listas, Duración, Preguntas, Fotos |
+| Destinos | Ficha de cada `destino` | Pestañas: Portada, Datos del país, Preguntas, Fotos |
 | Inicio, Nosotros, Contacto | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |
 | Blog | Entradas | Editor de bloques limitado |
@@ -14,7 +14,7 @@
 | Solicitudes | Menú Formularios | Ver `formularios.md` |
 
 **Lo repetido se escribe una vez** (datos de contacto, "Cómo te acompañamos") y se muestra donde corresponda.
-Las cajas y campos se hacen con meta boxes en PHP, sin compilación (D24).
+Las pestañas y campos se hacen en PHP, sin compilación (D24). Programas y destinos no usan el editor de bloques: el texto de entrada es un campo más y se guarda en el contenido de la entrada.
 
 ## Qué no se puede cambiar
 Orden de secciones, estructura de plantillas, tipografías, tamaños. Los colores, solo el administrador desde Apariencia → Personalizar → Colores de la marca. Bloques core permitidos: párrafo, encabezado h2–h4, lista, imagen, cita, botones, separador, tabla, YouTube diferido. El resto se oculta.
