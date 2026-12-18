@@ -1,0 +1,39 @@
+(() => {
+	const poner = (caja, id, url) => {
+		caja.querySelector('input[type="hidden"]').value = id;
+		caja.classList.toggle('tiene-foto', Boolean(id));
+		const vista = caja.querySelector('.ist-foto__vista');
+		if (!url) return vista.replaceChildren();
+		const img = document.createElement('img');
+		img.src = url;
+		img.alt = '';
+		vista.replaceChildren(img);
+	};
+
+	document.addEventListener('click', (e) => {
+		const b = e.target.closest('[data-ist-agregar], [data-ist-quitar], [data-ist-elegir], [data-ist-quitar-foto]');
+		if (!b) return;
+
+		if (b.matches('[data-ist-quitar]')) {
+			b.closest('.ist-faq__fila').remove();
+		} else if (b.matches('[data-ist-agregar]')) {
+			const faq = b.closest('.ist-faq');
+			const html = faq.querySelector('template').innerHTML.replaceAll('__i__', String(Date.now()));
+			faq.querySelector('.ist-faq__filas').insertAdjacentHTML('beforeend', html);
+		} else if (b.matches('[data-ist-quitar-foto]')) {
+			poner(b.closest('.ist-foto'), '', '');
+		} else {
+			const caja = b.closest('.ist-foto');
+			const frame = wp.media({ title: 'Elegir foto', button: { text: 'Usar esta foto' }, multiple: false, library: { type: 'image' } });
+			frame.on('open', () => {
+				const id = caja.querySelector('input[type="hidden"]').value;
+				if (id) frame.state().get('selection').add(wp.media.attachment(id));
+			});
+			frame.on('select', () => {
+				const foto = frame.state().get('selection').first().toJSON();
+				poner(caja, foto.id, foto.sizes?.thumbnail?.url || foto.url);
+			});
+			frame.open();
+		}
+	});
+})();

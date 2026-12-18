@@ -1,32 +1,26 @@
 <?php
-/**
- * Tipos de contenido.
- *
- * - programa: jerárquico. Padre = hub (/programas/idiomas/), hijo = país (/programas/idiomas/australia/).
- * - destino:  una página por país (/destinos/australia/).
- *
- * @package ist-core
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 function ist_register_post_types() {
+	$supports = array( 'title', 'editor', 'page-attributes', 'revisions', 'custom-fields' );
+
 	register_post_type(
 		'programa',
 		array(
 			'labels'        => array(
-				'name'               => 'Programas',
-				'singular_name'      => 'Programa',
-				'add_new_item'       => 'Añadir programa',
-				'edit_item'          => 'Editar programa',
-				'new_item'           => 'Nuevo programa',
-				'view_item'          => 'Ver programa',
-				'search_items'       => 'Buscar programas',
-				'not_found'          => 'No hay programas',
-				'parent_item_colon'  => 'Programa padre (hub):',
-				'all_items'          => 'Todos los programas',
+				'name'              => 'Programas',
+				'singular_name'     => 'Programa',
+				'add_new_item'      => 'Añadir programa',
+				'edit_item'         => 'Editar programa',
+				'new_item'          => 'Nuevo programa',
+				'view_item'         => 'Ver programa',
+				'search_items'      => 'Buscar programas',
+				'not_found'         => 'No hay programas',
+				'parent_item_colon' => 'Programa padre:',
+				'all_items'         => 'Todos los programas',
 			),
 			'public'        => true,
 			'hierarchical'  => true,
@@ -38,7 +32,7 @@ function ist_register_post_types() {
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-airplane',
 			'menu_position' => 20,
-			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions' ),
+			'supports'      => $supports,
 		)
 	);
 
@@ -62,7 +56,7 @@ function ist_register_post_types() {
 			'show_in_rest'  => true,
 			'menu_icon'     => 'dashicons-location-alt',
 			'menu_position' => 21,
-			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions' ),
+			'supports'      => $supports,
 		)
 	);
 }

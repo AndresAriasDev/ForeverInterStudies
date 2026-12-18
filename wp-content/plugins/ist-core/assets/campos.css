@@ -1,0 +1,18 @@
+.ist-campos { display: grid; gap: 20px; padding-top: 8px; }
+.ist-campo__label { display: block; margin-bottom: 6px; font-weight: 600; }
+.ist-campo input[type="text"], .ist-campo textarea, .ist-campo select { width: 100%; max-width: none; }
+.ist-campo .description { margin: 4px 0 0; }
+.ist-campo__check { display: block; margin-bottom: 6px; }
+.ist-fotos { display: grid; gap: 20px; padding-top: 8px; }
+.ist-fotos legend { margin-bottom: 10px; font-weight: 600; }
+.ist-fotos__grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.ist-foto { display: grid; gap: 8px; align-content: start; padding: 10px; border: 1px solid #dcdcde; border-radius: 8px; background: #f6f7f7; }
+.ist-foto__nombre { font-size: 12px; font-weight: 500; }
+.ist-foto__vista { aspect-ratio: 4 / 3; border: 1px dashed #c3c4c7; border-radius: 6px; background: #fff; overflow: hidden; }
+.ist-foto.tiene-foto .ist-foto__vista { border-style: solid; }
+.ist-foto__vista img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ist-foto__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ist-foto:not(.tiene-foto) [data-ist-quitar-foto] { display: none; }
+.ist-faq__filas { display: grid; gap: 12px; margin-bottom: 12px; }
+.ist-faq__fila { display: grid; gap: 8px; justify-items: start; padding: 12px; border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; }
+.ist-faq__fila label { display: grid; gap: 4px; width: 100%; }
