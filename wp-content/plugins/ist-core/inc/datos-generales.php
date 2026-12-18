@@ -1,0 +1,103 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function ist_datos_campos(): array {
+	return array(
+		'Cómo te acompañamos (sale en todos los programas)' => array(
+			'acompanamos_titulo' => array( 'Título', 'texto', 'Cómo te acompañamos' ),
+			'acompanamos_pasos'  => array( 'Pasos, uno por línea', 'parrafo', "Revisamos tu perfil y te decimos si cumples los requisitos.\nTe ayudamos a elegir ciudad, escuela, universidad o empleador, según el programa.\nTe guiamos con la inscripción y los documentos.\nTe preparamos para la visa. La decisión final es del consulado.\nTe orientamos antes de viajar y seguimos en contacto durante tu estadía." ),
+		),
+		'Cierre de las páginas de programa' => array(
+			'cierre_titulo' => array( 'Título', 'texto', '¿Este programa va contigo?' ),
+			'cierre_texto'  => array( 'Texto', 'parrafo', 'Cuéntanos tu caso y te decimos qué requisitos ya cumples, cuáles te faltan y qué sigue.' ),
+		),
+		'Página Programas' => array(
+			'programas_titulo' => array( 'Título', 'texto', 'Programas para estudiar y trabajar en el extranjero' ),
+			'programas_texto'  => array( 'Texto', 'parrafo', 'Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Compara duración, edad e idioma, y elige con calma.' ),
+		),
+		'Página Destinos' => array(
+			'destinos_titulo'        => array( 'Título', 'texto', 'Países para estudiar y trabajar en el extranjero' ),
+			'destinos_texto'         => array( 'Texto', 'parrafo', 'A veces primero eliges el país y después el programa. Mira qué puedes hacer en cada uno y cuál va con tu idioma, tu presupuesto y tu plan.' ),
+			'destinos_cierre_titulo' => array( 'Cierre: título', 'texto', '¿Dudas entre dos países?' ),
+			'destinos_cierre_texto'  => array( 'Cierre: texto', 'parrafo', 'Te ayudamos a compararlos sin costo.' ),
+			'destinos_cierre_boton'  => array( 'Cierre: botón', 'texto', 'Comparar con un asesor' ),
+		),
+	);
+}
+
+function ist_dato( string $clave ): string {
+	$guardados = get_option( 'ist_datos', array() );
+	if ( is_array( $guardados ) && array_key_exists( $clave, $guardados ) ) {
+		return (string) $guardados[ $clave ];
+	}
+	foreach ( ist_datos_campos() as $campos ) {
+		if ( isset( $campos[ $clave ] ) ) {
+			return $campos[ $clave ][2];
+		}
+	}
+	return '';
+}
+
+add_filter( 'option_page_capability_ist_datos', static fn() => 'edit_pages' );
+
+add_action(
+	'admin_init',
+	static function () {
+		register_setting(
+			'ist_datos',
+			'ist_datos',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => static function ( $valor ) {
+					$out = array();
+					foreach ( ist_datos_campos() as $campos ) {
+						foreach ( $campos as $clave => $campo ) {
+							$v           = (string) ( $valor[ $clave ] ?? '' );
+							$out[ $clave ] = 'parrafo' === $campo[1] ? sanitize_textarea_field( $v ) : sanitize_text_field( $v );
+						}
+					}
+					return $out;
+				},
+			)
+		);
+	}
+);
+
+add_action(
+	'admin_menu',
+	static function () {
+		add_menu_page(
+			'Datos generales',
+			'InterStudies',
+			'edit_pages',
+			'ist-datos',
+			static function () {
+				echo '<div class="wrap"><h1>Datos generales</h1>';
+				settings_errors();
+				echo '<form method="post" action="options.php">';
+				settings_fields( 'ist_datos' );
+				foreach ( ist_datos_campos() as $grupo => $campos ) {
+					echo '<h2>' . esc_html( $grupo ) . '</h2><table class="form-table" role="presentation">';
+					foreach ( $campos as $clave => $campo ) {
+						$id = 'ist-dato-' . $clave;
+						echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $campo[0] ) . '</label></th><td>';
+						if ( 'parrafo' === $campo[1] ) {
+							echo '<textarea class="large-text" rows="4" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']">' . esc_textarea( ist_dato( $clave ) ) . '</textarea>';
+						} else {
+							echo '<input class="large-text" type="text" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']" value="' . esc_attr( ist_dato( $clave ) ) . '">';
+						}
+						echo '</td></tr>';
+					}
+					echo '</table>';
+				}
+				submit_button( 'Guardar cambios' );
+				echo '</form></div>';
+			},
+			'dashicons-admin-site-alt3',
+			19
+		);
+	}
+);

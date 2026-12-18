@@ -4,23 +4,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function ist_menu_items(): array {
-	return array(
+function ist_menu_hijos( string $tipo ): array {
+	$posts = get_posts(
 		array(
-			'id'     => 'programas',
-			'label'  => 'Programas',
-			'ruta'   => '/programas/',
-			'todos'  => 'Ver todos los programas',
-			'hijos'  => array(
-				'work-and-travel'   => 'Work and Travel',
-				'pasantias-pagadas' => 'Pasantías pagadas',
-				'idiomas'           => 'Idiomas',
-				'diplomados'        => 'Diplomados',
-				'maestrias'         => 'Maestrías',
-				'au-pair'           => 'Au Pair',
-				'camp-counselor'    => 'Camp Counselor',
-				'pregrados'         => 'Pregrados en España',
-			),
+			'post_type'   => $tipo,
+			'post_parent' => 0,
+			'numberposts' => -1,
+			'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
+		)
+	);
+
+	return wp_list_pluck( $posts, 'post_title', 'post_name' );
+}
+
+function ist_menu_items(): array {
+	static $items = null;
+	if ( null !== $items ) {
+		return $items;
+	}
+
+	$items = array(
+		array(
+			'id'    => 'programas',
+			'label' => 'Programas',
+			'ruta'  => '/programas/',
+			'todos' => 'Ver todos los programas',
+			'hijos' => ist_menu_hijos( 'programa' ),
 		),
 		array(
 			'id'       => 'destinos',
@@ -28,17 +37,7 @@ function ist_menu_items(): array {
 			'ruta'     => '/destinos/',
 			'todos'    => 'Ver todos los destinos',
 			'banderas' => true,
-			'hijos'    => array(
-				'estados-unidos'         => 'Estados Unidos',
-				'canada'                 => 'Canadá',
-				'australia'              => 'Australia',
-				'nueva-zelanda'          => 'Nueva Zelanda',
-				'malta'                  => 'Malta',
-				'espana'                 => 'España',
-				'alemania'               => 'Alemania',
-				'holanda'                => 'Holanda',
-				'emiratos-arabes-unidos' => 'Emiratos Árabes Unidos',
-			),
+			'hijos'    => ist_menu_hijos( 'destino' ),
 		),
 		array(
 			'id'    => 'nosotros',
@@ -51,6 +50,8 @@ function ist_menu_items(): array {
 			'ruta'  => '/blog/',
 		),
 	);
+
+	return $items;
 }
 
 function ist_ruta_activa( string $ruta ): bool {
