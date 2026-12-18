@@ -36,4 +36,38 @@
 			frame.open();
 		}
 	});
+
+	const ficha = document.querySelector('[data-ist-ficha]');
+	if (!ficha) return;
+
+	const tabs = [...ficha.querySelectorAll('[role="tab"]')];
+	const recuerdo = `ist-pestana-${ficha.dataset.istFicha}`;
+	const abrir = (tab) => {
+		tabs.forEach((t) => {
+			const activa = t === tab;
+			t.setAttribute('aria-selected', String(activa));
+			t.tabIndex = activa ? 0 : -1;
+			document.getElementById(t.getAttribute('aria-controls')).hidden = !activa;
+		});
+		sessionStorage.setItem(recuerdo, tab.id);
+	};
+	tabs.forEach((tab, i) => {
+		tab.addEventListener('click', () => abrir(tab));
+		tab.addEventListener('keydown', (e) => {
+			const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+			if (!paso) return;
+			e.preventDefault();
+			const otra = tabs[(i + paso + tabs.length) % tabs.length];
+			abrir(otra);
+			otra.focus();
+		});
+	});
+	const guardada = tabs.find((t) => t.id === sessionStorage.getItem(recuerdo));
+	if (guardada) abrir(guardada);
+
+	const padre = document.getElementById('parent_id');
+	const soloPrincipal = ficha.querySelectorAll('[data-ist-solo-principal]');
+	padre?.addEventListener('change', () => {
+		soloPrincipal.forEach((c) => { c.hidden = Boolean(padre.value); });
+	});
 })();
