@@ -65,30 +65,29 @@
 .portada__grid--pase .botones { justify-content: flex-start; }
 
 .portada { overflow-x: clip; }
-.pase, .opcion { --ist-muesca: 16px; }
 .pase {
+	--ist-muesca: 16px;
 	width: 100%; max-width: 25rem; justify-self: end; color: #fff;
 	filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--wp--preset--color--indigo) 28%, transparent));
 	transform: rotate(2deg); transition: transform .35s ease;
 }
 .pase:hover { transform: rotate(0deg); }
 .pase__cuerpo, .pase__talon { position: relative; background: var(--wp--preset--color--indigo-noche); padding: 1.5rem; }
-.pase__cuerpo { border-radius: 22px 22px 0 0; }
-.pase__cuerpo, .opcion__foto {
+.pase__cuerpo {
+	border-radius: 22px 22px 0 0;
 	-webkit-mask: radial-gradient(circle var(--ist-muesca) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
 	mask: radial-gradient(circle var(--ist-muesca) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
 }
-.pase__talon { border-radius: 0 0 22px 22px; }
-.pase__talon, .opcion__talon {
+.pase__talon {
+	border-radius: 0 0 22px 22px;
 	-webkit-mask: radial-gradient(circle var(--ist-muesca) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
 	mask: radial-gradient(circle var(--ist-muesca) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
 }
-.pase__talon::before, .opcion__talon::before {
+.pase__talon::before {
 	content: ""; position: absolute; top: -1px;
 	left: calc(var(--ist-muesca) + 8px); right: calc(var(--ist-muesca) + 8px);
 	border-top: 2px dashed rgba(255, 255, 255, .25);
 }
-.opcion__talon::before { border-color: color-mix(in srgb, var(--wp--preset--color--indigo) 22%, transparent); }
 .pase__foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 1.25rem; }
 .pase__marca, .pase__rotulo {
 	font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
@@ -208,25 +207,21 @@
 .opciones > li { display: flex; width: calc((100% - (var(--ist-columnas) - 1) * var(--ist-espacio-grilla)) / var(--ist-columnas)); font-size: 1rem; }
 .opciones > li[hidden] { display: none; }
 .opcion {
-	display: flex; flex-direction: column; width: 100%; border-radius: 22px;
-	color: var(--wp--preset--color--indigo);
-	filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--wp--preset--color--indigo) 22%, transparent));
+	display: flex; flex-direction: column; width: 100%; padding: .625rem; border-radius: 22px;
+	background: #fff; color: var(--wp--preset--color--indigo);
+	box-shadow: 0 14px 32px -4px color-mix(in srgb, var(--wp--preset--color--indigo) 22%, transparent);
 }
-.opcion__foto { position: relative; padding: .625rem .625rem 1.25rem; border-radius: 22px 22px 0 0; background: #fff; }
-.opcion__marco {
+.opcion__foto {
 	position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px;
 	background: linear-gradient(160deg, color-mix(in srgb, var(--wp--preset--color--indigo), #fff 22%), var(--wp--preset--color--indigo));
 }
 .opcion__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
-.opcion__marco .bandera { position: absolute; left: .75rem; top: .75rem; width: 45px; height: 30px; box-shadow: 0 0 0 2px #fff; }
-.opcion__talon {
-	position: relative; flex: 1; display: flex; flex-direction: column; gap: .5rem;
-	padding: 1.25rem 1.25rem 1rem; border-radius: 0 0 22px 22px; background: #fff;
-}
+.opcion__foto .bandera { position: absolute; left: .75rem; top: .75rem; width: 45px; height: 30px; box-shadow: 0 0 0 2px #fff; }
+.opcion__texto { flex: 1; display: flex; flex-direction: column; gap: .5rem; padding: 1.125rem .625rem .375rem; }
 .opcion h3 { margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
 .section--opciones .opcion h3 { color: var(--wp--preset--color--indigo); }
 .opciones--4 .opcion h3 { font-size: 1.25rem; }
-.opcion__talon p { margin: 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.opcion__texto p { margin: 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 .opcion__accion {
 	display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto;
 	font-weight: 500; color: var(--wp--preset--color--naranja-texto);
