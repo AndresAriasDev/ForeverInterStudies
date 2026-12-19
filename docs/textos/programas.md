@@ -38,6 +38,7 @@ Los montos, edades y reglas de visa se publican con la nota "según los requisit
 
 Título: Work and Travel desde Ecuador  
 Texto: Trabaja legalmente en Estados Unidos durante tus vacaciones de la universidad, con visa J-1. Ganas en dólares, usas el inglés todos los días y conoces el país.  
+Descripción de "Qué incluye": Tu Work and Travel en Estados Unidos empieza antes del vuelo: te acompañamos con la oferta de empleo, los formularios de la visa J-1 y la preparación del viaje desde Ecuador.  
 Dónde se trabaja: hotelería, parques temáticos, atención al cliente y servicios.  
 Elige tu temporada: Spring, de febrero a mayo · Summer, de junio a septiembre
 
@@ -54,6 +55,7 @@ Botón: Ver si cumplo los requisitos
 Título: Work and Travel Spring en Estados Unidos  
 Debajo del título: Febrero a mayo · unos 3 meses  
 Texto: Si tus vacaciones caen a inicios de año, esta es tu temporada. Llegas con empleo definido y vives la primavera trabajando en Estados Unidos.  
+Descripción de "Qué incluye": Para la temporada de febrero a mayo conviene empezar el trámite con meses de anticipación. Con Work and Travel Spring llegas a Estados Unidos con empleo definido, seguro médico y los formularios de tu visa J-1.  
 Lo que ganas: ingresos en dólares · inglés en uso diario · experiencia laboral internacional para tu hoja de vida · compañeros de muchos países.  
 Pregunta: ¿Cuándo empiezo el trámite? Con varios meses de anticipación, porque la temporada abre en febrero.  
 Botón: Quiero viajar en Spring
@@ -63,6 +65,7 @@ Botón: Quiero viajar en Spring
 Título: Work and Travel Summer en Estados Unidos  
 Debajo del título: Junio a septiembre · unos 3 meses  
 Texto: El verano es temporada alta para hoteles, parques y centros turísticos. Trabajas en un ambiente internacional y usas tus días libres para conocer el país.  
+Descripción de "Qué incluye": Pasa de junio a septiembre trabajando en Estados Unidos sin tener que buscar el empleo por tu cuenta. Work and Travel Summer reúne la oferta laboral, el seguro médico y la asesoría para aplicar.  
 Lo que ganas: empleo formal y remunerado · más fluidez en inglés · independencia · experiencia que suma cuando busques trabajo.  
 Pregunta: ¿El empleo lo busco yo? No. El programa incluye la gestión de una oferta laboral con pago asegurado.  
 Botón: Quiero viajar en Summer
@@ -88,6 +91,7 @@ Botón: Comparar con un asesor
 Título: Pasantías pagadas en Estados Unidos  
 Debajo del título: Desarrolla tu carrera 12 meses con visa J-1 y salario garantizado  
 Texto: Aplica lo que estudiaste en una empresa estadounidense, aprende cómo se trabaja ahí y cobra mientras te formas.  
+Descripción de "Qué incluye": Tu pasantía pagada en Estados Unidos dura 12 meses y tiene salario garantizado. También te preparamos para la entrevista de la visa J-1 y te ayudamos con los documentos.  
 Áreas: hotelería, turismo, gastronomía y agricultura. Trainee: todas las carreras.  
 Incluye: posición laboral por 12 meses con salario · documentos DS-160 y DS-2019 · preparación para la entrevista de visa · charlas antes del viaje · seguro médico.  
 Requisitos: 18 a 34 años · estudiante, egresado o graduado universitario o técnico · inglés intermedio conversacional.  
@@ -99,6 +103,7 @@ Botón: Quiero mi pasantía en Estados Unidos
 Título: Pasantías pagadas en Dubái y Abu Dabi  
 Debajo del título: 12 meses en hoteles y restaurantes, con alojamiento incluido  
 Texto: Trabaja en hoteles, resorts y restaurantes con huéspedes de todo el mundo. El empleador te da alojamiento, así que tus gastos fijos bajan desde el primer mes.  
+Descripción de "Qué incluye": En tu pasantía en Dubái o Abu Dabi recibes un sueldo mensual y el empleador cubre el alojamiento, la comida durante los turnos y el uniforme. Así tienes menos gastos fijos mientras ganas experiencia en hotelería.  
 Incluye: sueldo mensual · alojamiento · comida durante los turnos · uniforme y lavandería · patrocinio de la visa · seguro médico · orientación antes del viaje.  
 Según la empresa: bonificación al terminar y boleto aéreo.  
 Requisitos: 18 a 35 años · estudiante, egresado o graduado · inglés intermedio a avanzado · 6 meses de experiencia en el área · respaldo para los gastos iniciales.  
@@ -109,6 +114,7 @@ Botón: Quiero mi pasantía en Dubái o Abu Dabi
 Título: Pasantías en España en turismo y gastronomía  
 Debajo del título: 12 meses de prácticas en Europa, en tu idioma  
 Texto: Entra a hoteles, resorts y restaurantes de uno de los países con más turismo del mundo. Como trabajas en español, aprendes el oficio desde el primer día.  
+Descripción de "Qué incluye": Para tus prácticas de turismo o gastronomía en España te ayudamos con la colocación en una empresa del sector, la documentación del programa y los talleres previos al viaje.  
 Incluye: prácticas en empresas del sector · asesoría para la colocación · documentación del programa · talleres previos.  
 Requisitos: 18 a 34 años · carreras de turismo o gastronomía · estudiante o graduado hace máximo 24 meses · respaldo económico de 1.800 EUR.  
 Requisitos migratorios: pasaporte vigente · solvencia de 300 EUR por cada mes · alojamiento justificado · seguro médico internacional.  
@@ -118,6 +124,7 @@ Botón: Quiero mi pasantía en España
 
 Título: Cursos de idiomas en el extranjero  
 Texto: En clase aprendes la regla. En la calle, en el supermercado y con tus compañeros aprendes a usarla. Estudia inglés en seis países o alemán en Alemania.  
+Descripción de "Qué incluye": Estudies inglés o alemán, tu curso de idiomas en el extranjero combina clases según tu nivel con actividades para practicar fuera del aula. También te asesoramos durante el proceso.  
 Todos los cursos incluyen: clases según tu nivel · material académico · certificado al terminar · actividades culturales · asesoría en el proceso.
 
 ¿Qué destino va contigo?  
@@ -137,6 +144,7 @@ Botón: Ayúdenme a elegir destino
 Título: Estudiar inglés en Estados Unidos  
 Debajo del título: Desde 3 meses · Nueva York, Boston, San Diego y San Francisco  
 Texto: Elige la ciudad que va con tu ritmo y estudia en un curso intensivo, rodeado de inglés dentro y fuera del aula.  
+Descripción de "Qué incluye": Tu curso intensivo de inglés en Estados Unidos es en una escuela acreditada e incluye el material y un certificado oficial. Te asesoramos con la inscripción y el viaje a Nueva York, Boston, San Diego o San Francisco.  
 Duración: desde 3 meses. Lo más común es 6, 9 o hasta 12. La extensión depende de la aprobación académica.  
 Requisitos: 18 años o más · pasaporte vigente · solvencia económica para el curso.  
 Visa: de estudiante (F-1).  
@@ -207,6 +215,7 @@ Botón: Quiero estudiar alemán en Alemania
 
 Título: Diplomados en el extranjero  
 Texto: Especialízate en 12 meses y sal con una certificación internacional, sin pasar por una carrera completa. Para aplicar basta con el bachillerato y un inglés intermedio.  
+Descripción de "Qué incluye": Al estudiar un diplomado en el extranjero tienes cubierta la matrícula, complementas las clases con seminarios y talleres, y terminas con una certificación. Te asesoramos con la admisión y la visa.  
 Áreas: marketing · gestión hotelera · comercio internacional · administración de empresas · enfermería práctica · tecnologías de la información · emprendimiento e innovación · idiomas para la empresa. Las áreas cambian según el país y la institución.  
 Todos incluyen: matrícula · certificación al terminar · seminarios y talleres · asesoría con la admisión y la visa.
 
@@ -345,6 +354,7 @@ Botón: Ver si puedo ser Au Pair
 Título: Au Pair en Estados Unidos  
 Debajo del título: 12 meses · 18 a 26 años · Vuelos incluidos  
 Texto: Tu familia anfitriona te recibe en casa y te paga cada semana. Además, el programa te ayuda a pagar estudios y te deja 30 días para viajar al terminar.  
+Descripción de "Qué incluye": Como Au Pair en Estados Unidos recibes un estipendio semanal, apoyo económico para estudiar y 2 semanas de vacaciones pagadas. Los coordinadores locales te acompañan durante el programa.  
 Incluye: vuelo de ida y regreso al completar el programa · estipendio semanal · apoyo económico para estudiar · 2 semanas de vacaciones pagadas · coordinadores locales de la agencia patrocinadora · opción de extender 6, 9 o 12 meses.  
 Requisitos: inglés intermedio conversacional · bachillerato · licencia de conducir vigente · experiencia con niños (500 horas recomendadas) · examen médico · antecedentes penales limpios.  
 Botón: Quiero ser Au Pair en Estados Unidos
@@ -354,6 +364,7 @@ Botón: Quiero ser Au Pair en Estados Unidos
 Título: Au Pair en Alemania  
 Debajo del título: 12 meses · 18 a 26 años · 4 semanas de vacaciones  
 Texto: Vive con una familia alemana, practica el idioma a diario y aprovecha tus días libres para conocer Europa.  
+Descripción de "Qué incluye": Ser Au Pair en Alemania incluye apoyo económico mensual, contrato y seguro, y la familia cubre los costos de la visa. Al completar los 12 meses, también tienes los vuelos de ida y regreso.  
 Incluye: vuelos de ida y regreso al completar los 12 meses · apoyo económico mensual · costos de visa cubiertos por la familia · 2 días libres por semana y un fin de semana libre al mes · contrato y seguro · reuniones con otras Au Pairs.  
 Requisitos: inglés B2 · alemán A1 con certificado · bachillerato · experiencia comprobable con niños · soltero o soltera y sin hijos · no fumar · antecedentes limpios. Licencia de conducir recomendada.  
 Botón: Quiero ser Au Pair en Alemania
@@ -363,6 +374,7 @@ Botón: Quiero ser Au Pair en Alemania
 Título: Au Pair en Holanda  
 Debajo del título: 12 meses · 18 a 25 años · Máximo 30 horas por semana  
 Texto: Cuida niños un máximo de 30 horas por semana y usa el resto para estudiar, viajar o hacer amigos. Las familias suelen vivir cerca de Ámsterdam, Utrecht y Róterdam.  
+Descripción de "Qué incluye": Como Au Pair en Holanda tienes habitación privada, alimentación completa y un pago mensual en euros. También recibes un aporte para clases de idiomas y ayuda con los documentos de la visa.  
 Incluye: habitación privada · alimentación completa · pago mensual en euros · aporte para clases de idiomas · seguro médico (no cubre enfermedades preexistentes) · actividades con otros Au Pairs · gestión de documentos para la visa.  
 Requisitos: inglés intermedio o avanzado · bachillerato · 200 horas de experiencia con niños · licencia de conducir · nacionalidad ecuatoriana · soltero o soltera y sin hijos · no haber sido Au Pair antes · antecedentes limpios · certificado médico.  
 Botón: Quiero ser Au Pair en Holanda
@@ -372,6 +384,7 @@ Botón: Quiero ser Au Pair en Holanda
 Título: Camp Counselor en Estados Unidos  
 Debajo del título: Mayo a agosto · 8 a 10 semanas · 18 a 27 años  
 Texto: Sé consejero en un campamento de verano: guías a niños y adolescentes, cuidas su seguridad y organizas actividades. Recibes capacitación antes de empezar y vives una tradición muy estadounidense.  
+Descripción de "Qué incluye": En Camp Counselor vives en un campamento de verano de Estados Unidos con alojamiento, comida y dinero de bolsillo. Antes de viajar te ayudamos con la colocación, la visa J-1 y la orientación.  
 Incluye: colocación en un campamento · alojamiento y comida · dinero de bolsillo · asesoría para la visa J-1 · seguro médico · orientación antes del viaje.  
 Lo que ganas: liderazgo y trabajo en equipo · inglés todo el día · amigos de muchos países.  
 Requisitos: bachiller o universitario · inglés intermedio alto, con examen · primeros auxilios · experiencia en deportes, arte, música, actividades acuáticas, enseñanza o cuidado de niños.
