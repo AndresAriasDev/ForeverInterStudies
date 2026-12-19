@@ -449,11 +449,12 @@ BLOQUES QUE SE REPITEN EN TODAS LAS PÁGINAS DE PROGRAMA
 Se escriben una sola vez y aparecen al final de cada página.
 
 Cómo te acompañamos  
-1\. Revisamos tu perfil y te decimos si cumples los requisitos.  
-2\. Te ayudamos a elegir ciudad, escuela, universidad o empleador, según el programa.  
-3\. Te guiamos con la inscripción y los documentos.  
-4\. Te preparamos para la visa. La decisión final es del consulado.  
-5\. Te orientamos antes de viajar y seguimos en contacto durante tu estadía.
+Texto: Cinco pasos claros, de la primera conversación al día del viaje.  
+1\. Asesoría personalizada: Conversamos sobre lo que quieres lograr.  
+2\. Evaluación de perfil: Revisamos tu perfil académico, tu nivel de idioma y tus objetivos.  
+3\. Elección del programa ideal: Te proponemos el programa y destino que mejor encajen contigo.  
+4\. Proceso de aplicación y visa: Te acompañamos con la postulación, los documentos y la visa. La decisión final es del consulado.  
+5\. Preparación antes del viaje: Te orientamos para que llegues listo a tu destino y seguimos en contacto durante tu estadía.
 
 Cierre  
 Título: ¿Este programa va contigo?  
