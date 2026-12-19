@@ -68,9 +68,8 @@ function ist_pintar_ficha( WP_Post $post ): void {
 		printf( '<div class="ist-ficha__panel" role="tabpanel" id="ist-panel-%1$s" aria-labelledby="ist-tab-%1$s"%2$s>', esc_attr( $slug ), $slug === $activa ? '' : ' hidden' );
 		if ( 'fotos' === $slug ) {
 			ist_pintar_fotos( $post );
-		} else {
-			ist_pintar_campos( $post, $slug );
 		}
+		ist_pintar_campos( $post, $slug );
 		echo '</div>';
 	}
 	echo '<p class="ist-ficha__pie">Lo que dejes vacío no se muestra en la página.</p></div>';

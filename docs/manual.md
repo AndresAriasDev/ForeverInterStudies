@@ -67,7 +67,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
 | Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
-| Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel |
+| Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
 Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
@@ -179,6 +179,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
+| `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |

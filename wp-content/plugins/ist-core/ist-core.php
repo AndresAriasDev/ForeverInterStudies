@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IST Core
  * Description: Contenido y funcionalidad de InterStudies: tipos de contenido (programas, destinos) y sus campos.
- * Version: 0.6.3
+ * Version: 0.6.4
  * Requires PHP: 8.2
  * Text Domain: ist-core
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IST_CORE_VERSION', '0.6.3' );
+define( 'IST_CORE_VERSION', '0.6.4' );
 define( 'IST_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IST_CORE_URL', plugin_dir_url( __FILE__ ) );
 

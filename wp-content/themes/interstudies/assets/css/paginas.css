@@ -241,15 +241,41 @@
 .mosaico--4 > :last-child { grid-column: span 2; }
 
 .visor {
-	position: fixed; inset: 0; margin: auto; padding: 0; border: 0; overflow: visible;
-	width: fit-content; height: fit-content; background: transparent;
+	width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+	overflow: hidden; background: transparent; color: #fff;
 }
-.visor::backdrop { background: color-mix(in srgb, var(--wp--preset--color--indigo-noche) 85%, transparent); }
-.visor img { display: block; width: auto; height: auto; max-width: 92vw; max-height: 84svh; border-radius: var(--ist-radius); }
-.visor__cerrar {
-	position: absolute; top: 10px; right: 10px; width: 44px; height: 44px;
-	border: 0; border-radius: 50%; cursor: pointer;
-	background: #fff; color: var(--wp--preset--color--indigo); font-size: 1.75rem; line-height: 1;
+.visor[open] { transition: opacity .2s cubic-bezier(.23, 1, .32, 1); }
+@starting-style { .visor[open] { opacity: 0; } }
+.visor::backdrop { background: var(--wp--preset--color--indigo-noche); }
+html:has(.visor[open]) { overflow: hidden; }
+.visor__pista {
+	display: flex; height: 100%; overflow: auto hidden; overscroll-behavior: contain;
+	scroll-snap-type: x mandatory; scrollbar-width: none; outline: 0;
+}
+.visor__pista::-webkit-scrollbar { display: none; }
+.visor__lamina { flex: none; display: grid; place-items: center; width: 100%; height: 100%; padding: 4.5rem 6rem; scroll-snap-align: center; scroll-snap-stop: always; }
+.visor__lamina img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 9rem); border-radius: var(--ist-radius); }
+.visor__boton {
+	position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+	border: 0; border-radius: 50%; cursor: pointer; background: #fff; color: var(--wp--preset--color--indigo);
+	transition: background-color .2s ease;
+}
+.visor__boton::before { content: ""; width: 11px; height: 11px; border: solid currentColor; border-width: 2.5px 2.5px 0 0; }
+.visor__anterior { left: 1.5rem; top: 50%; translate: 0 -50%; }
+.visor__anterior::before { rotate: -135deg; translate: 2px 0; }
+.visor__siguiente { right: 1.5rem; top: 50%; translate: 0 -50%; }
+.visor__siguiente::before { rotate: 45deg; translate: -2px 0; }
+.visor__cerrar { top: .75rem; right: 1.5rem; width: 48px; height: 48px; }
+.visor__cerrar::before { content: "\00d7"; width: auto; height: auto; border: 0; font-size: 1.875rem; line-height: 1; }
+.visor__cuenta { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.visor--una :is(.visor__anterior, .visor__siguiente, .visor__cuenta) { display: none; }
+@media (hover: hover) and (pointer: fine) { .visor__boton:hover { background: var(--wp--preset--color--ambar); } }
+@media (max-width: 760px) {
+	.visor__lamina { padding: 4.5rem 1rem 6rem; }
+	.visor__lamina img { max-height: calc(100dvh - 10.5rem); }
+	.visor__anterior, .visor__siguiente { top: auto; bottom: 1.25rem; translate: none; }
+	.visor__cuenta { bottom: 2.125rem; }
+	.visor__cerrar { right: 1rem; }
 }
 
 .section--opciones {

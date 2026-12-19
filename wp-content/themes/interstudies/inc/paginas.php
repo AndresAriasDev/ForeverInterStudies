@@ -100,23 +100,22 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 	if ( ! $fotos ) {
 		return;
 	}
+	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Así será tu vida en *{$lugar}*" : 'Imagínate *viviendo esto*' );
+	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: 'Lugares, personas y momentos que te esperan. Abre una foto y recorre la galería.';
 	?>
 	<section class="section">
 		<div class="wrap">
-			<div class="cabecera"><h2>Así se vive<?php if ( '' !== $lugar ) : ?> en <span class="resalte"><?php echo esc_html( $lugar ); ?></span><?php endif; ?></h2></div>
-			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel>
+			<div class="cabecera">
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
+				<p class="lead"><?php echo esc_html( $texto ); ?></p>
+			</div>
+			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel data-galeria>
 				<?php foreach ( $fotos as $i => $img ) : ?>
-					<button type="button" class="mosaico__foto" popovertarget="ist-foto-<?php echo (int) $i; ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
+					<a class="mosaico__foto" href="<?php echo esc_url( wp_get_attachment_image_url( $img, 'full' ) ); ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
 						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => 0 === $i ? '(max-width: 760px) 82vw, 590px' : '(max-width: 760px) 82vw, 290px' ) ); ?>
-					</button>
+					</a>
 				<?php endforeach; ?>
 			</div>
-			<?php foreach ( $fotos as $i => $img ) : ?>
-				<div class="visor" popover id="ist-foto-<?php echo (int) $i; ?>">
-					<?php echo wp_get_attachment_image( $img, 'full', false, array( 'loading' => 'lazy', 'sizes' => '92vw' ) ); ?>
-					<button type="button" class="visor__cerrar" popovertarget="ist-foto-<?php echo (int) $i; ?>" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
-				</div>
-			<?php endforeach; ?>
 		</div>
 	</section>
 	<?php
@@ -396,6 +395,7 @@ add_action(
 		}
 		if ( is_singular( array( 'programa', 'destino' ) ) ) {
 			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_enqueue_script( 'ist-visor', get_theme_file_uri( 'assets/js/visor.js' ), array(), ist_asset_version( 'assets/js/visor.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );

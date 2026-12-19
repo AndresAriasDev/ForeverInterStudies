@@ -37,7 +37,9 @@ function ist_campos( string $tipo ): array {
 			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
 			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
 			'ist_visa'       => array( 'pestana' => 'datos', 'label' => 'Visa', 'tipo' => 'texto' ),
-			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, comparar países, modalidades. Salen después de los datos del país, en este orden.' ),
+			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de los datos del país, en este orden.' ),
+			'ist_vive_titulo' => array( 'pestana' => 'fotos', 'label' => 'Título de la galería', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las fotos de "Así se vive". Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
+			'ist_vive_texto'  => array( 'pestana' => 'fotos', 'label' => 'Descripción de la galería', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
 			'ist_faq'        => $faq,
 		);
 	}
@@ -54,12 +56,14 @@ function ist_campos( string $tipo ): array {
 		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista' ),
 		'ist_requisitos'             => array( 'pestana' => 'listas', 'label' => 'Requisitos', 'tipo' => 'lista' ),
 		'ist_requisitos_migratorios' => array( 'pestana' => 'listas', 'label' => 'Requisitos migratorios', 'tipo' => 'lista' ),
-		'ist_bloques'                => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, comparar países, modalidades. Salen después de las listas, en este orden.' ),
+		'ist_bloques'                => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de las listas, en este orden.' ),
 		'ist_duracion'               => array( 'pestana' => 'duracion', 'label' => 'Duración', 'tipo' => 'texto', 'ayuda' => 'Si el programa dura siempre lo mismo. Ejemplo: 8 a 10 semanas' ),
 		'ist_fechas'                 => array( 'pestana' => 'duracion', 'label' => 'Fechas', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: Mayo a agosto' ),
 		'ist_duracion_min'           => array( 'pestana' => 'duracion', 'label' => 'Duración mínima', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: 4 meses' ),
 		'ist_duracion_opciones'      => array( 'pestana' => 'duracion', 'label' => 'Duración más elegida', 'tipo' => 'texto' ),
 		'ist_duracion_extension'     => array( 'pestana' => 'duracion', 'label' => 'Extensión', 'tipo' => 'texto' ),
+		'ist_vive_titulo'            => array( 'pestana' => 'fotos', 'label' => 'Título de la galería', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las fotos de "Así se vive". Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
+		'ist_vive_texto'             => array( 'pestana' => 'fotos', 'label' => 'Descripción de la galería', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
 		'ist_faq'                    => $faq,
 	);
 }
