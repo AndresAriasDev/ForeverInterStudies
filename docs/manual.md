@@ -32,7 +32,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 | Pestaña | Qué tiene |
 |---|---|
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
-| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. En Qué incluye, `Matrícula: explicación` hace que ese punto se abra al tocarlo |
+| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. Qué incluye lleva además una **descripción** corta debajo del título (distinta en cada página, ayuda en Google), y `Matrícula: explicación` hace que ese punto se abra al tocarlo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
 | Duración | Duración fija y fechas, o mínima, más elegida y extensión. Llena solo las que apliquen |
 | Preguntas | Preguntas frecuentes |
@@ -65,8 +65,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 |---|---|
 | Foto principal | Dentro del pase de abordar |
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
-| Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
-| Fondo de "Qué incluye" | Detrás de toda esa sección, con un velo azul para que el texto se lea. Mejor una foto horizontal |
+| Junto a "Lo que ganas" / "Qué incluye" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil). La de Qué incluye va siempre a la izquierda y las otras dos pasan a la derecha para alternar |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
@@ -196,7 +195,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
 | `.pildoras`, `.pildora` | Opciones para elegir que arman el mensaje de WhatsApp (`ist_pildoras()`, `assets/js/pildoras.js`, que solo se carga donde hay píldoras) |
-| `.incluye` | Sección "Qué incluye": título fijo a un lado y puntos grandes, que se abren si tienen explicación |
+| `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación |
 | `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |

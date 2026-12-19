@@ -56,6 +56,7 @@ while ( have_posts() ) :
 	$arena   = ! $hijos;
 	$listas  = array();
 	$incluye = array_filter( (array) ist_meta( 'ist_incluye' ) );
+	$img_inc = $incluye ? ist_foto( $id, 'ist_foto_incluye' ) : 0;
 	$hay     = (bool) $incluye;
 	foreach (
 		array(
@@ -68,11 +69,11 @@ while ( have_posts() ) :
 		if ( 'ist_incluye' === $clave ) {
 			if ( $incluye ) {
 				if ( $listas ) {
-					ist_seccion_listas( $listas, $arena );
+					ist_seccion_listas( $listas, $arena, $img_inc > 0 );
 					$arena  = ! $arena;
 					$listas = array();
 				}
-				ist_seccion_incluye( $incluye, ist_foto( $id, 'ist_foto_incluye' ), $arena );
+				ist_seccion_incluye( $incluye, (string) ist_meta( 'ist_incluye_texto' ), $img_inc, $arena );
 				$arena = ! $arena;
 			}
 			continue;
@@ -84,7 +85,7 @@ while ( have_posts() ) :
 		}
 	}
 	if ( $listas ) {
-		ist_seccion_listas( $listas, $arena );
+		ist_seccion_listas( $listas, $arena, $img_inc > 0 );
 		$arena = ! $arena;
 	}
 	ist_seccion_bloques( $id, ! $hay || $arena );

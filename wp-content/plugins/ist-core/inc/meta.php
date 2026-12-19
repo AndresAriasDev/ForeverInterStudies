@@ -53,7 +53,8 @@ function ist_campos( string $tipo ): array {
 		'ist_opciones_titulo'        => array( 'pestana' => 'portada', 'label' => 'Título de la sección de opciones', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los países u opciones de este programa. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.', 'solo_principal' => true ),
 		'ist_opciones_texto'         => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de opciones', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.', 'solo_principal' => true ),
 		'ist_vivir'                  => array( 'pestana' => 'listas', 'label' => 'Lo que ganas', 'tipo' => 'lista' ),
-		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista', 'ayuda' => 'Si quieres explicar un punto, escribe dos puntos y la explicación: "Matrícula: qué cubre". Ese punto se abre al tocarlo. El fondo se elige en la pestaña Fotos.' ),
+		'ist_incluye_texto'          => array( 'pestana' => 'listas', 'label' => 'Descripción de "Qué incluye"', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo del título "Qué incluye". Nombra el programa y el país, y escribe un texto distinto en cada página: ayuda en Google. Si la dejas vacía, no sale.' ),
+		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista', 'ayuda' => 'Si quieres explicar un punto, escribe dos puntos y la explicación: "Matrícula: qué cubre". Ese punto se abre al tocarlo. La foto se elige en la pestaña Fotos.' ),
 		'ist_requisitos'             => array( 'pestana' => 'listas', 'label' => 'Requisitos', 'tipo' => 'lista' ),
 		'ist_requisitos_migratorios' => array( 'pestana' => 'listas', 'label' => 'Requisitos migratorios', 'tipo' => 'lista' ),
 		'ist_bloques'                => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de las listas, en este orden.' ),
@@ -73,7 +74,7 @@ function ist_fotos( string $tipo ): array {
 		? array( 'ist_foto_para_quien' => 'Junto a "Para quién es"' )
 		: array(
 			'ist_foto_vivir'      => 'Junto a "Lo que ganas"',
-			'ist_foto_incluye'    => 'Fondo de "Qué incluye"',
+			'ist_foto_incluye'    => 'Junto a "Qué incluye"',
 			'ist_foto_requisitos' => 'Junto a "Requisitos"',
 		);
 

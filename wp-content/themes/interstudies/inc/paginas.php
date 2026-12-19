@@ -207,13 +207,13 @@ function ist_clase_seccion( bool $arena, int $fondo ): string {
 	return $fondo ? ' section--oscura section--foto' : ( $arena ? ' section--arena' : '' );
 }
 
-function ist_seccion_listas( array $listas, bool $arena ): void {
+function ist_seccion_listas( array $listas, bool $arena, bool $foto_derecha = false ): void {
 	$con_fotos = (bool) array_filter( array_column( $listas, 2 ) );
 	$clase     = $con_fotos ? 'filas' : ( array( 1 => 'una', 3 => 'tres' )[ count( $listas ) ] ?? 'dos' );
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 		<div class="wrap">
-			<div class="listas listas--<?php echo esc_attr( $clase ); ?>">
+			<div class="listas listas--<?php echo esc_attr( $clase . ( $foto_derecha ? ' listas--derecha' : '' ) ); ?>">
 				<?php foreach ( $listas as list( $nombre, $items, $img ) ) : ?>
 					<div class="listas__bloque<?php echo $img ? ' listas__bloque--foto' : ''; ?>">
 						<?php if ( $img ) : ?>
@@ -235,27 +235,32 @@ function ist_seccion_listas( array $listas, bool $arena ): void {
 	<?php
 }
 
-function ist_seccion_incluye( array $items, int $fondo, bool $arena ): void {
+function ist_seccion_incluye( array $items, string $texto, int $img, bool $arena ): void {
 	?>
-	<section class="section<?php echo esc_attr( ist_clase_seccion( $arena, $fondo ) ); ?>">
-		<?php ist_fondo( $fondo ); ?>
-		<div class="wrap incluye">
-			<h2>Qué <span class="resalte">incluye</span></h2>
-			<ul class="incluye__lista">
-				<?php foreach ( $items as $item ) : ?>
-					<?php list( $nombre, $detalle ) = array_pad( array_map( 'trim', explode( ': ', $item, 2 ) ), 2, '' ); ?>
-					<li>
-						<?php if ( '' !== $detalle ) : ?>
-							<details name="incluye">
-								<summary><span class="incluye__nombre"><?php echo esc_html( $nombre ); ?></span></summary>
-								<p><?php echo esc_html( $detalle ); ?></p>
-							</details>
-						<?php else : ?>
-							<span class="incluye__nombre"><?php echo esc_html( $item ); ?></span>
-						<?php endif; ?>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+		<div class="wrap incluye<?php echo $img ? ' incluye--foto' : ''; ?>">
+			<?php if ( $img ) : ?>
+				<div class="incluye__foto"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?></div>
+			<?php endif; ?>
+			<div>
+				<h2>Qué <span class="resalte">incluye</span></h2>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo nl2br( esc_html( $texto ) ); ?></p><?php endif; ?>
+				<ul class="incluye__lista">
+					<?php foreach ( $items as $item ) : ?>
+						<?php list( $nombre, $detalle ) = array_pad( array_map( 'trim', explode( ': ', $item, 2 ) ), 2, '' ); ?>
+						<li>
+							<?php if ( '' !== $detalle ) : ?>
+								<details name="incluye">
+									<summary><span class="incluye__nombre"><?php echo esc_html( $nombre ); ?></span></summary>
+									<p><?php echo esc_html( $detalle ); ?></p>
+								</details>
+							<?php else : ?>
+								<span class="incluye__nombre"><?php echo esc_html( $item ); ?></span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 		</div>
 	</section>
 	<?php
