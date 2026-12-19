@@ -287,18 +287,6 @@ function ist_seccion_faq( int $id ): void {
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>';
 }
 
-function ist_seccion_acompanamos(): void {
-	$pasos = array_filter( array_map( 'trim', preg_split( '/\R/', ist_general( 'acompanamos_pasos' ) ) ) );
-	if ( ! $pasos ) {
-		return;
-	}
-	echo '<section class="section section--arena"><div class="wrap"><div class="cabecera"><h2>' . esc_html( ist_general( 'acompanamos_titulo' ) ) . '</h2></div><ol class="pasos">';
-	foreach ( $pasos as $paso ) {
-		echo '<li>' . esc_html( $paso ) . '</li>';
-	}
-	echo '</ol></div></section>';
-}
-
 function ist_seccion_cierre( string $titulo, string $texto, string $boton ): void {
 	if ( '' === $titulo ) {
 		return;

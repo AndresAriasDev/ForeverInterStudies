@@ -8,7 +8,8 @@ function ist_datos_campos(): array {
 	return array(
 		'Cómo te acompañamos (sale en todos los programas)' => array(
 			'acompanamos_titulo' => array( 'Título', 'texto', 'Cómo te acompañamos' ),
-			'acompanamos_pasos'  => array( 'Pasos, uno por línea', 'parrafo', "Revisamos tu perfil y te decimos si cumples los requisitos.\nTe ayudamos a elegir ciudad, escuela, universidad o empleador, según el programa.\nTe guiamos con la inscripción y los documentos.\nTe preparamos para la visa. La decisión final es del consulado.\nTe orientamos antes de viajar y seguimos en contacto durante tu estadía." ),
+			'acompanamos_texto'  => array( 'Descripción', 'parrafo', 'Cinco pasos claros, de la primera conversación al día del viaje.' ),
+			'acompanamos_pasos'  => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Asesoría personalizada: Conversamos sobre lo que quieres lograr.\nEvaluación de perfil: Revisamos tu perfil académico, tu nivel de idioma y tus objetivos.\nElección del programa ideal: Te proponemos el programa y destino que mejor encajen contigo.\nProceso de aplicación y visa: Te acompañamos con la postulación, los documentos y la visa. La decisión final es del consulado.\nPreparación antes del viaje: Te orientamos para que llegues listo a tu destino y seguimos en contacto durante tu estadía." ),
 		),
 		'Cierre de las páginas de programa' => array(
 			'cierre_titulo' => array( 'Título', 'texto', '¿Este programa va contigo?' ),
@@ -85,7 +86,7 @@ add_action(
 						$id = 'ist-dato-' . $clave;
 						echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $campo[0] ) . '</label></th><td>';
 						if ( 'parrafo' === $campo[1] ) {
-							echo '<textarea class="large-text" rows="4" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']">' . esc_textarea( ist_dato( $clave ) ) . '</textarea>';
+							echo '<textarea class="large-text" rows="' . ( 'acompanamos_pasos' === $clave ? 10 : 4 ) . '" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']">' . esc_textarea( ist_dato( $clave ) ) . '</textarea>';
 						} else {
 							echo '<input class="large-text" type="text" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']" value="' . esc_attr( ist_dato( $clave ) ) . '">';
 						}

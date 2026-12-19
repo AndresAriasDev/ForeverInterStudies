@@ -100,18 +100,6 @@
 .duo tbody th { padding-inline: .75rem; color: var(--wp--preset--color--naranja-texto); font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .duo tbody td { padding: 1.125rem 2rem; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; text-wrap: balance; }
 
-.pasos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ist-espacio-grilla); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
-.pasos li {
-	counter-increment: paso;
-	display: flex; flex-direction: column; gap: var(--ist-espacio-texto);
-	padding: var(--ist-espacio-grilla); border-radius: var(--ist-radius);
-	background: #fff; border: 1px solid #ece9e2; line-height: 1.5;
-}
-.pasos li::before {
-	content: counter(paso, decimal-leading-zero);
-	font-size: 1.75rem; font-weight: 600; line-height: 1; color: var(--wp--preset--color--naranja);
-}
-
 .acordeon.acordeon--una { grid-template-columns: minmax(0, 720px); justify-content: center; }
 
 .filtro { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: var(--ist-espacio-bloque); }
@@ -351,7 +339,6 @@ html:has(.visor[open]) { overflow: hidden; }
 @media (max-width: 1000px) {
 	.opciones { --ist-columnas: 2; }
 	.listas--tres { grid-template-columns: minmax(0, 720px); justify-content: center; }
-	.pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
 	.info--lista { display: grid; gap: .875rem; width: fit-content; }
@@ -393,7 +380,6 @@ html:has(.visor[open]) { overflow: hidden; }
 	.mosaico__foto { aspect-ratio: 4 / 5; }
 	.section--opciones:has(.carrusel__nav.es-visible) { --ist-blanco: 21rem; }
 	.section--opciones:has(.carrusel__nav.es-visible):has(+ .section:not([class*="section--"])) { --ist-blanco: 17.5rem; }
-	.pasos { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.filtro button, .pase, .polaroid, .mosaico__foto img, .opcion__img, .opcion__accion::after { transition: none; }
