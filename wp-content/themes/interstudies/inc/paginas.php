@@ -264,15 +264,17 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 			<li data-filtros="<?php echo esc_attr( implode( ' ', $opcion['filtros'] ) ); ?>">
 				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
 					<div class="opcion__foto">
-						<?php
-						if ( $img ) {
-							echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'opcion__img', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 125vw, 620px' ) );
-						}
-						ist_bandera( $opcion['destino'] );
-						?>
-						<h3><?php echo esc_html( $opcion['nombre'] ); ?></h3>
+						<span class="opcion__marco">
+							<?php
+							if ( $img ) {
+								echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'opcion__img', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 80vw, (max-width: 1000px) 46vw, 370px' ) );
+							}
+							ist_bandera( $opcion['destino'] );
+							?>
+						</span>
 					</div>
 					<div class="opcion__talon">
+						<h3><?php echo esc_html( $opcion['nombre'] ); ?></h3>
 						<?php if ( '' !== $opcion['texto'] ) : ?><p><?php echo esc_html( $opcion['texto'] ); ?></p><?php endif; ?>
 						<span class="opcion__accion"><?php echo esc_html( $opcion['accion'] ); ?></span>
 					</div>

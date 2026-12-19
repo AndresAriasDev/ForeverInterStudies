@@ -58,7 +58,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel |
-| Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Mejor una foto vertical o con la persona al centro: se recorta a 4:5 y el nombre va encima, abajo |
+| Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
 Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
 
