@@ -18,6 +18,8 @@ while ( have_posts() ) :
 			'meta_value'  => $id,
 		)
 	);
+	// Si el programa principal ya sale en este destino, sus opciones no se repiten.
+	$programas = array_filter( $programas, static fn( $p ) => ! $p->post_parent || $id !== (int) ist_meta( 'ist_destino', $p->post_parent ) );
 	?>
 	<section class="section portada">
 		<div class="wrap">
