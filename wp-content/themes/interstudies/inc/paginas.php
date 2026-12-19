@@ -100,8 +100,8 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 	if ( ! $fotos ) {
 		return;
 	}
-	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Así será tu vida en *{$lugar}*" : 'Imagínate *viviendo esto*' );
-	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: 'Lugares, personas y momentos que te esperan. Abre una foto y recorre la galería.';
+	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Un día cualquiera en *{$lugar}*" : 'Lo que vas a *contar al volver*' );
+	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: ( '' !== $lugar ? 'Las clases o el trabajo, los amigos nuevos y las calles que van a ser tu barrio: mira cómo se vive allá antes de hacer la maleta.' : 'Amigos de otros países, una rutina nueva y lugares que hoy solo ves en pantalla. Abre una foto y empieza a imaginarlo.' );
 	?>
 	<section class="section">
 		<div class="wrap">
