@@ -90,8 +90,9 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 ## Solicitudes del formulario
 Cada envío queda en **Formularios → Solicitudes** y avisa por correo. Entra en una solicitud para ver los datos, abrir el WhatsApp de la persona y cambiar el estado (Nueva, Contactada, Cerrada). **Exportar todas (CSV)** las descarga para Excel.
 
+- **Formularios → Formulario:** campos, opciones, título y botón, con vista previa. Ahí se añaden o esconden campos.
 - **Formularios → Ajustes:** correos que reciben el aviso, mensajes, página de gracias y correo de confirmación.
-- **InterStudies → Datos generales:** título, descripción, pasos y botón de la sección.
+- **InterStudies → Datos generales:** título, descripción y pasos que van al lado del formulario.
 - A quien solo atiende solicitudes, créale un usuario con el perfil **Asesor**.
 - Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
 - En el hosting, haz un envío de prueba y confirma que el correo llega. Si no llega, hay que configurar el envío por SMTP.

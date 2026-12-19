@@ -1,13 +1,4 @@
 (() => {
-	const mensajes = {
-		nombre: 'Escribe tu nombre.',
-		apellidos: 'Escribe tus apellidos.',
-		whatsapp: 'Escribe un número válido.',
-		correo: 'Escribe un correo válido.',
-		programa: 'Elige un programa.',
-		acepta: 'Marca la casilla para que podamos contactarte.',
-	};
-
 	document.querySelectorAll('.ist-form form').forEach((form) => {
 		const aviso = form.querySelector('.ist-form__aviso');
 		const boton = form.querySelector('[type="submit"]');
@@ -26,7 +17,7 @@
 			const bien = c.checkValidity()
 				&& !(c.required && !c.value.trim())
 				&& !(c.type === 'tel' && (digitos < 7 || digitos > 15));
-			marcar(campo, bien ? '' : mensajes[campo.dataset.campo] || 'Revisa este campo.');
+			marcar(campo, bien ? '' : campo.dataset.error);
 			return bien;
 		};
 		const enfocarError = () => campos.map(control).find((c) => c.getAttribute('aria-invalid') === 'true')?.focus();

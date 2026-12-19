@@ -4,29 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function ist_forms_temporadas(): array {
-	return array( 'Primavera', 'Verano', 'Invierno', 'No aplica' );
-}
-
-function ist_forms_opciones( string $tipo ): array {
-	if ( ! post_type_exists( $tipo ) ) {
-		return array();
-	}
-
-	return array_column(
-		get_posts(
-			array(
-				'post_type'   => $tipo,
-				'post_parent' => 0,
-				'numberposts' => -1,
-				'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
-			)
-		),
-		'post_title',
-		'ID'
-	);
-}
-
 function ist_forms_contexto(): array {
 	$id       = is_singular() ? (int) get_queried_object_id() : 0;
 	$programa = 0;
@@ -39,39 +16,39 @@ function ist_forms_contexto(): array {
 		$destino = $id;
 	}
 
-	return array( $id, $programa, $destino );
+	return array( 'pagina' => $id, 'programa' => $programa, 'destino' => $destino );
 }
 
-function ist_forms_campo( string $prefijo, string $nombre, string $etiqueta, string $control, bool $obligatorio ): void {
-	$id = $prefijo . $nombre;
+function ist_forms_campo( string $prefijo, array $campo, string $elegida ): void {
+	$id    = $prefijo . $campo['clave'];
+	$attrs = 'id="' . esc_attr( $id ) . '" name="ist_' . esc_attr( $campo['clave'] ) . '" aria-describedby="' . esc_attr( $id ) . '-error"' . ( $campo['obligatorio'] ? ' required' : '' );
+	$auto  = array( 'nombre' => 'given-name', 'apellidos' => 'family-name', 'whatsapp' => 'tel', 'correo' => 'email', 'institucion' => 'organization' );
+	$tipos = array( 'telefono' => 'tel', 'correo' => 'email' );
 	?>
-	<div class="ist-form__campo" data-campo="<?php echo esc_attr( $nombre ); ?>">
-		<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $etiqueta ); ?><?php echo $obligatorio ? ' <span aria-hidden="true">*</span>' : ''; ?></label>
-		<?php echo str_replace( '%attrs%', 'id="' . esc_attr( $id ) . '" name="ist_' . esc_attr( $nombre ) . '" aria-describedby="' . esc_attr( $id ) . '-error"' . ( $obligatorio ? ' required' : '' ), $control ); ?>
+	<div class="ist-form__campo<?php echo $campo['completo'] ? ' ist-form__campo--completo' : ''; ?>" data-error="<?php echo esc_attr( ist_forms_mensaje( $campo ) ); ?>" data-campo="<?php echo esc_attr( $campo['clave'] ); ?>">
+		<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $campo['etiqueta'] ); ?><?php echo $campo['obligatorio'] ? ' <span aria-hidden="true">*</span>' : ''; ?></label>
+		<?php if ( ist_forms_es_lista( $campo ) ) : ?>
+			<select <?php echo $attrs; ?>>
+				<option value=""><?php echo esc_html( $campo['ejemplo'] ?: 'Selecciona' ); ?></option>
+				<?php foreach ( $campo['valores'] as $valor => $texto ) : ?>
+					<option value="<?php echo esc_attr( $valor ); ?>"<?php selected( (string) $valor, $elegida ); ?>><?php echo esc_html( $texto ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		<?php else : ?>
+			<input type="<?php echo esc_attr( $tipos[ $campo['tipo'] ] ?? 'text' ); ?>" <?php echo $attrs; ?> maxlength="120" autocomplete="<?php echo esc_attr( $auto[ $campo['clave'] ] ?? 'on' ); ?>" placeholder="<?php echo esc_attr( $campo['ejemplo'] ); ?>">
+		<?php endif; ?>
 		<span class="ist-form__error" id="<?php echo esc_attr( $id ); ?>-error"></span>
 	</div>
 	<?php
 }
 
-function ist_forms_select( array $opciones, string $vacio, string $elegida ): string {
-	$html = '<select %attrs%><option value="">' . esc_html( $vacio ) . '</option>';
-	foreach ( $opciones as $valor => $texto ) {
-		$html .= '<option value="' . esc_attr( $valor ) . '"' . selected( (string) $valor, $elegida, false ) . '>' . esc_html( $texto ) . '</option>';
-	}
-
-	return $html . '</select>';
-}
-
 function ist_forms_formulario( array $atts = array() ): string {
 	static $n = 0;
 	++$n;
-	$atts    = shortcode_atts( array( 'titulo' => 'Solicita tu asesoría gratuita', 'boton' => 'Solicita tu asesoría gratuita' ), $atts, 'ist_formulario' );
-	$prefijo = "ist-form-{$n}-";
-
-	list( $pagina, $programa, $destino ) = ist_forms_contexto();
-
-	$programas = ist_forms_opciones( 'programa' );
-	$destinos  = ist_forms_opciones( 'destino' );
+	$config    = ist_forms_config();
+	$atts      = shortcode_atts( array( 'titulo' => $config['titulo'], 'boton' => $config['boton'] ), $atts, 'ist_formulario' );
+	$prefijo   = "ist-form-{$n}-";
+	$contexto  = ist_forms_contexto();
 	$resultado = is_string( $_GET['solicitud'] ?? null ) ? sanitize_key( wp_unslash( $_GET['solicitud'] ) ) : '';
 	$politica  = get_privacy_policy_url();
 
@@ -90,26 +67,17 @@ function ist_forms_formulario( array $atts = array() ): string {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php if ( '' !== $atts['titulo'] ) : ?><h3><?php echo esc_html( $atts['titulo'] ); ?></h3><?php endif; ?>
 				<input type="hidden" name="action" value="ist_solicitud">
-				<input type="hidden" name="ist_pagina" value="<?php echo (int) $pagina; ?>">
+				<input type="hidden" name="ist_pagina" value="<?php echo (int) $contexto['pagina']; ?>">
 				<input type="hidden" name="ist_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ist_solicitud' ) ); ?>">
 				<div class="ist-form__trampa" aria-hidden="true"><label>No llenes este campo<input type="text" name="ist_web" tabindex="-1" autocomplete="off"></label></div>
 				<div class="ist-form__campos">
 					<?php
-					ist_forms_campo( $prefijo, 'nombre', 'Nombre', '<input type="text" %attrs% maxlength="60" autocomplete="given-name" placeholder="Tu nombre">', true );
-					ist_forms_campo( $prefijo, 'apellidos', 'Apellidos', '<input type="text" %attrs% maxlength="80" autocomplete="family-name" placeholder="Tus apellidos">', true );
-					ist_forms_campo( $prefijo, 'whatsapp', 'Celular / WhatsApp', '<input type="tel" %attrs% maxlength="30" autocomplete="tel" placeholder="099 XXX XXXX">', true );
-					ist_forms_campo( $prefijo, 'correo', 'Correo electrónico', '<input type="email" %attrs% maxlength="100" autocomplete="email" placeholder="tucorreo@ejemplo.com">', true );
-					if ( $programas ) {
-						ist_forms_campo( $prefijo, 'programa', 'Programa de interés', ist_forms_select( $programas + array( 'no-se' => 'Todavía no sé' ), 'Elige un programa', (string) $programa ), true );
+					foreach ( ist_forms_activos() as $clave => $campo ) {
+						ist_forms_campo( $prefijo, $campo, (string) ( $contexto[ $clave ] ?? '' ) );
 					}
-					if ( $destinos ) {
-						ist_forms_campo( $prefijo, 'destino', 'Destino', ist_forms_select( $destinos, 'Selecciona', (string) $destino ), false );
-					}
-					ist_forms_campo( $prefijo, 'temporada', 'Temporada', ist_forms_select( array_combine( ist_forms_temporadas(), ist_forms_temporadas() ), 'Selecciona', '' ), false );
-					ist_forms_campo( $prefijo, 'institucion', 'Universidad / Institución', '<input type="text" %attrs% maxlength="120" autocomplete="organization" placeholder="¿Dónde estudias?">', false );
 					?>
-					<div class="ist-form__campo ist-form__campo--casilla" data-campo="acepta">
-						<label><input type="checkbox" name="ist_acepta" value="1" required aria-describedby="<?php echo esc_attr( $prefijo ); ?>acepta-error"><span><?php echo esc_html( ist_forms_ajuste( 'consentimiento' ) ); ?></span></label>
+					<div class="ist-form__campo ist-form__campo--completo ist-form__campo--casilla" data-campo="acepta" data-error="Marca la casilla para que podamos contactarte.">
+						<label><input type="checkbox" name="ist_acepta" value="1" required aria-describedby="<?php echo esc_attr( $prefijo ); ?>acepta-error"><span><?php echo esc_html( $config['consentimiento'] ); ?></span></label>
 						<?php if ( $politica ) : ?><a href="<?php echo esc_url( $politica ); ?>" target="_blank" rel="noopener">Leer la política de privacidad</a><?php endif; ?>
 						<span class="ist-form__error" id="<?php echo esc_attr( $prefijo ); ?>acepta-error"></span>
 					</div>
@@ -124,3 +92,22 @@ function ist_forms_formulario( array $atts = array() ): string {
 }
 
 add_shortcode( 'ist_formulario', static fn( $atts ) => ist_forms_formulario( (array) $atts ) );
+
+add_action(
+	'template_redirect',
+	static function (): void {
+		if ( ! isset( $_GET['ist_vista_formulario'] ) || ! current_user_can( 'edit_pages' ) ) {
+			return;
+		}
+		nocache_headers();
+		show_admin_bar( false );
+		?>
+		<!doctype html>
+		<html <?php language_attributes(); ?>>
+		<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><?php wp_head(); ?></head>
+		<body style="background:#fff;padding:24px"><div inert><?php echo ist_forms_formulario(); ?></div><?php wp_footer(); ?></body>
+		</html>
+		<?php
+		exit;
+	}
+);

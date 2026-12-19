@@ -39,9 +39,8 @@ function ist_seccion_asesoria(): void {
 			</div>
 			<div class="asesoria__tarjeta">
 				<?php if ( function_exists( 'ist_forms_formulario' ) ) : ?>
-					<?php echo ist_forms_formulario( array( 'titulo' => ist_general( 'asesoria_tarjeta' ), 'boton' => ist_general( 'asesoria_boton' ) ?: 'Enviar' ) ); ?>
+					<?php echo ist_forms_formulario(); ?>
 				<?php else : ?>
-					<h3><?php echo esc_html( ist_general( 'asesoria_tarjeta' ) ); ?></h3>
 					<a class="btn" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
 				<?php endif; ?>
 			</div>

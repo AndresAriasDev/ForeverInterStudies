@@ -15,45 +15,25 @@ function ist_forms_enviado( string $campo, int $maximo = 120 ): string {
 	return is_string( $valor ) ? mb_substr( sanitize_text_field( wp_unslash( $valor ) ), 0, $maximo ) : '';
 }
 
-function ist_forms_leer(): array {
-	return array(
-		'nombre'      => ist_forms_enviado( 'nombre', 60 ),
-		'apellidos'   => ist_forms_enviado( 'apellidos', 80 ),
-		'whatsapp'    => ist_forms_enviado( 'whatsapp', 30 ),
-		'correo'      => ist_forms_enviado( 'correo', 100 ),
-		'programa'    => ist_forms_enviado( 'programa' ),
-		'destino'     => ist_forms_enviado( 'destino' ),
-		'temporada'   => ist_forms_enviado( 'temporada' ),
-		'institucion' => ist_forms_enviado( 'institucion' ),
-		'acepta'      => ist_forms_enviado( 'acepta' ),
-	);
-}
-
-function ist_forms_validar( array $datos, array $programas, array $destinos ): array {
+function ist_forms_validar( array $campos, array $datos ): array {
 	$errores = array();
-	if ( '' === $datos['nombre'] ) {
-		$errores['nombre'] = 'Escribe tu nombre.';
+	foreach ( $campos as $clave => $campo ) {
+		$valor = $datos[ $clave ];
+		$bien  = '' !== $valor || ! $campo['obligatorio'];
+		if ( '' !== $valor ) {
+			$digitos = strlen( preg_replace( '/\D/', '', $valor ) );
+			$bien    = match ( true ) {
+				'telefono' === $campo['tipo'] => $digitos >= 7 && $digitos <= 15,
+				'correo' === $campo['tipo']   => (bool) is_email( $valor ),
+				ist_forms_es_lista( $campo )  => isset( $campo['valores'][ $valor ] ),
+				default                       => true,
+			};
+		}
+		if ( ! $bien ) {
+			$errores[ $clave ] = ist_forms_mensaje( $campo );
+		}
 	}
-	if ( '' === $datos['apellidos'] ) {
-		$errores['apellidos'] = 'Escribe tus apellidos.';
-	}
-	$digitos = strlen( preg_replace( '/\D/', '', $datos['whatsapp'] ) );
-	if ( $digitos < 7 || $digitos > 15 ) {
-		$errores['whatsapp'] = 'Escribe un número válido.';
-	}
-	if ( ! is_email( $datos['correo'] ) ) {
-		$errores['correo'] = 'Escribe un correo válido.';
-	}
-	if ( $programas && 'no-se' !== $datos['programa'] && ! isset( $programas[ $datos['programa'] ] ) ) {
-		$errores['programa'] = 'Elige un programa.';
-	}
-	if ( '' !== $datos['destino'] && ! isset( $destinos[ $datos['destino'] ] ) ) {
-		$errores['destino'] = 'Elige un destino de la lista.';
-	}
-	if ( '' !== $datos['temporada'] && ! in_array( $datos['temporada'], ist_forms_temporadas(), true ) ) {
-		$errores['temporada'] = 'Elige una temporada de la lista.';
-	}
-	if ( '' === $datos['acepta'] ) {
+	if ( '' === ist_forms_enviado( 'acepta' ) ) {
 		$errores['acepta'] = 'Marca la casilla para que podamos contactarte.';
 	}
 
@@ -83,10 +63,9 @@ function ist_forms_recibir(): void {
 		ist_forms_responder( true );
 	}
 
-	$programas = ist_forms_opciones( 'programa' );
-	$destinos  = ist_forms_opciones( 'destino' );
-	$datos     = ist_forms_leer();
-	$errores   = ist_forms_validar( $datos, $programas, $destinos );
+	$campos  = ist_forms_activos();
+	$datos   = array_map( static fn( array $campo ): string => ist_forms_enviado( $campo['clave'] ), $campos );
+	$errores = ist_forms_validar( $campos, $datos );
 	if ( $errores ) {
 		ist_forms_responder( false, array( 'errores' => $errores ), 422 );
 	}
@@ -98,24 +77,34 @@ function ist_forms_recibir(): void {
 	}
 
 	$pagina = absint( ist_forms_enviado( 'pagina' ) );
-	unset( $datos['acepta'] );
-	$datos['programa'] = 'no-se' === $datos['programa'] ? 'Todavía no sé' : ( $programas[ $datos['programa'] ] ?? '' );
-	$datos['destino']  = $destinos[ $datos['destino'] ] ?? '';
+	$extras = array();
+	foreach ( $campos as $clave => $campo ) {
+		if ( ist_forms_es_lista( $campo ) && '' !== $datos[ $clave ] ) {
+			$datos[ $clave ] = (string) $campo['valores'][ $datos[ $clave ] ];
+		}
+		if ( str_starts_with( $clave, 'extra_' ) ) {
+			if ( '' !== $datos[ $clave ] ) {
+				$extras[ $campo['etiqueta'] ] = $datos[ $clave ];
+			}
+			unset( $datos[ $clave ] );
+		}
+	}
+	$datos += array_fill_keys( array_keys( ist_forms_campos() ), '' );
 	$datos['pagina']   = $pagina && is_post_publicly_viewable( $pagina ) ? (string) get_permalink( $pagina ) : esc_url_raw( (string) strtok( (string) wp_get_referer(), '?#' ) );
 
-	$id = ist_forms_guardar( $datos );
+	$id = ist_forms_guardar( $datos, $extras );
 	if ( ! $id ) {
 		ist_forms_responder( false, array(), 500 );
 	}
 	set_transient( $clave, $envios + 1, 10 * MINUTE_IN_SECONDS );
-	ist_forms_avisar( $id, $datos );
+	ist_forms_avisar( $id, $datos, $extras );
 
-	do_action( 'ist_forms_solicitud_guardada', $id, $datos );
+	do_action( 'ist_forms_solicitud_guardada', $id, $datos, $extras );
 	ist_forms_responder( true );
 }
 
-function ist_forms_guardar( array $datos ): int {
-	$meta = array( '_ist_estado' => 'nueva' );
+function ist_forms_guardar( array $datos, array $extras ): int {
+	$meta = array( '_ist_estado' => 'nueva', '_ist_extras' => $extras );
 	foreach ( $datos as $campo => $valor ) {
 		$meta[ '_ist_' . $campo ] = $valor;
 	}
@@ -125,20 +114,23 @@ function ist_forms_guardar( array $datos ): int {
 			array(
 				'post_type'    => 'ist_solicitud',
 				'post_status'  => 'publish',
-				'post_title'   => $datos['nombre'] . ' ' . $datos['apellidos'],
-				'post_content' => implode( ' ', array( $datos['correo'], $datos['whatsapp'], $datos['programa'], $datos['destino'], $datos['institucion'] ) ),
+				'post_title'   => trim( $datos['nombre'] . ' ' . $datos['apellidos'] ),
+				'post_content' => implode( ' ', array_filter( array( ...array_values( array_diff_key( $datos, array( 'pagina' => '' ) ) ), ...array_values( $extras ) ) ) ),
 				'meta_input'   => $meta,
 			)
 		)
 	);
 }
 
-function ist_forms_avisar( int $id, array $datos ): void {
+function ist_forms_avisar( int $id, array $datos, array $extras ): void {
 	$lineas = array();
 	foreach ( ist_forms_campos() as $campo => $etiqueta ) {
 		if ( '' !== $datos[ $campo ] ) {
 			$lineas[] = $etiqueta . ': ' . $datos[ $campo ];
 		}
+	}
+	foreach ( $extras as $etiqueta => $valor ) {
+		$lineas[] = $etiqueta . ': ' . $valor;
 	}
 	$cuerpo = implode( "\n", $lineas )
 		. "\n\nResponder por WhatsApp: " . ist_forms_whatsapp_url( $datos['whatsapp'] )

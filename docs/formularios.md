@@ -6,6 +6,7 @@
 La sección "Asesoría gratuita" (`inc/asesoria.php` del tema, ancla `#formulario`) lo muestra en programas, destinos, `/programas/` y `/destinos/`. Sus textos están en **InterStudies → Datos generales**.
 
 ## Campos
+Se editan en **Formularios → Formulario**: nombre, texto de ejemplo, orden, mostrar, obligatorio, ancho y opciones; también se añaden campos de texto o de lista. Nombre, WhatsApp y correo no se pueden ocultar. Los campos base están en `inc/campos.php`; lo guardado vive en la opción `ist_forms_formulario`. De fábrica:
 - Obligatorios: nombre, apellidos, WhatsApp, correo, programa (incluye "Todavía no sé") y casilla de consentimiento.
 - Opcionales: destino, temporada y universidad o institución.
 - Sin cédula, nacimiento, presupuesto, documentos ni mensaje.
@@ -29,5 +30,5 @@ Las solicitudes van a Zoho CRM (formulario web). Orden de trabajo:
 1. Construir el formulario **en local**, con diseño final, validación y mensajes, sin depender de Zoho. Hecho.
 2. Con el diseño aprobado, enviar cada solicitud a Zoho desde la acción `ist_forms_solicitud_guardada`, que corre después de guardarla. Campos y aspecto no cambian.
 3. Datos de conexión en Ajustes del plugin, nunca en el código ni en el repo (es público).
-4. Enviar a Zoho: nombre, apellidos, WhatsApp, correo, programa, destino, temporada, universidad y página de origen.
+4. Enviar a Zoho: nombre, apellidos, WhatsApp, correo, programa, destino, temporada, universidad y página de origen y los campos añadidos.
 El cliente debe entregar el formulario web de Zoho (código y nombres de campos).

@@ -3,7 +3,7 @@
 .ist-form h3 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
 .ist-form__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem 1rem; }
 .ist-form__campo { display: grid; align-content: start; gap: .4rem; min-width: 0; }
-.ist-form__campo:is([data-campo="programa"], [data-campo="institucion"], [data-campo="acepta"]) { grid-column: 1 / -1; }
+.ist-form__campo--completo { grid-column: 1 / -1; }
 .ist-form__campo > label { font-size: var(--wp--preset--font-size--sm); font-weight: 600; }
 .ist-form :is(input:not([type="checkbox"]), select) {
 	width: 100%; min-height: 46px; padding: .625rem .9rem;

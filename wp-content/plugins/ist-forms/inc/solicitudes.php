@@ -13,17 +13,18 @@ function ist_forms_estados(): array {
 }
 
 function ist_forms_campos(): array {
-	return array(
-		'nombre'      => 'Nombre',
-		'apellidos'   => 'Apellidos',
-		'whatsapp'    => 'WhatsApp',
-		'correo'      => 'Correo',
-		'programa'    => 'Programa',
-		'destino'     => 'Destino',
-		'temporada'   => 'Temporada',
-		'institucion' => 'Universidad / Institución',
-		'pagina'      => 'Página de origen',
-	);
+	$etiquetas = array();
+	foreach ( ist_forms_config()['campos'] as $campo ) {
+		if ( ! str_starts_with( $campo['clave'], 'extra_' ) ) {
+			$etiquetas[ $campo['clave'] ] = $campo['etiqueta'];
+		}
+	}
+
+	return $etiquetas + array( 'pagina' => 'Página de origen' );
+}
+
+function ist_forms_extras( int $id ): array {
+	return array_filter( (array) get_post_meta( $id, '_ist_extras', true ) );
 }
 
 function ist_forms_dato( int $id, string $campo ): string {

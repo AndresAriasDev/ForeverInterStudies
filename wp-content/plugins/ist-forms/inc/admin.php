@@ -141,6 +141,9 @@ function ist_forms_caja_datos( WP_Post $post ): void {
 		$html = '' === $url ? esc_html( $valor ) : '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $valor ) . '</a>';
 		echo '<tr><th scope="row">' . esc_html( $etiqueta ) . '</th><td>' . $html . '</td></tr>';
 	}
+	foreach ( ist_forms_extras( $post->ID ) as $etiqueta => $valor ) {
+		echo '<tr><th scope="row">' . esc_html( $etiqueta ) . '</th><td>' . esc_html( $valor ) . '</td></tr>';
+	}
 	echo '<tr><th scope="row">Recibida</th><td>' . esc_html( get_the_date( 'd/m/Y H:i', $post ) ) . '</td></tr></table>';
 }
 
@@ -192,11 +195,21 @@ function ist_forms_celda( string $valor ): string {
 
 function ist_forms_csv( $salida ): void {
 	fwrite( $salida, "\xEF\xBB\xBF" );
-	fputcsv( $salida, array_merge( array( 'Fecha', 'Estado' ), array_values( ist_forms_campos() ) ), ';', '"', '' );
-	foreach ( get_posts( array( 'post_type' => 'ist_solicitud', 'numberposts' => -1 ) ) as $p ) {
+	$solicitudes = get_posts( array( 'post_type' => 'ist_solicitud', 'numberposts' => -1 ) );
+	$extras      = array();
+	foreach ( $solicitudes as $p ) {
+		$extras += ist_forms_extras( $p->ID );
+	}
+	$extras = array_map( 'strval', array_keys( $extras ) );
+	fputcsv( $salida, array_map( 'ist_forms_celda', array_merge( array( 'Fecha', 'Estado' ), array_values( ist_forms_campos() ), $extras ) ), ';', '"', '' );
+	foreach ( $solicitudes as $p ) {
 		$fila = array( get_the_date( 'Y-m-d H:i', $p ), ist_forms_estados()[ ist_forms_dato( $p->ID, 'estado' ) ] ?? '' );
 		foreach ( array_keys( ist_forms_campos() ) as $campo ) {
 			$fila[] = ist_forms_celda( ist_forms_dato( $p->ID, $campo ) );
+		}
+		$propios = ist_forms_extras( $p->ID );
+		foreach ( $extras as $etiqueta ) {
+			$fila[] = ist_forms_celda( (string) ( $propios[ $etiqueta ] ?? '' ) );
 		}
 		fputcsv( $salida, $fila, ';', '"', '' );
 	}

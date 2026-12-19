@@ -7,7 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function ist_forms_ajustes(): array {
 	return array(
 		'correos'             => array( 'Correos que reciben las solicitudes (separados por coma)', 'texto', defined( 'IST_EMAIL' ) ? IST_EMAIL : get_option( 'admin_email' ) ),
-		'consentimiento'      => array( 'Texto de la casilla obligatoria', 'texto', 'Acepto que InterStudies use mis datos para contactarme.' ),
 		'exito_titulo'        => array( 'Mensaje al enviar: título', 'texto', '¡Listo! Recibimos tus datos' ),
 		'exito_texto'         => array( 'Mensaje al enviar: texto', 'parrafo', 'Un asesor te escribirá por WhatsApp o correo.' ),
 		'error'               => array( 'Mensaje si algo falla', 'parrafo', 'No pudimos enviar tus datos. Inténtalo otra vez o escríbenos por WhatsApp.' ),
