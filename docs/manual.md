@@ -26,16 +26,27 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 ## Editar un programa
 1. **Programas** en el menú de la izquierda. Los de un país están dentro de su programa: *Idiomas → Inglés en Australia*.
-2. El texto de entrada se escribe en el editor, como en cualquier página.
-3. Todo lo demás está en la caja **Contenido del programa**, debajo del editor: título grande, datos bajo el título, botón, listas (un punto por línea), duración y preguntas frecuentes.
-4. **Actualizar**. Una sección que dejes vacía no se muestra.
+2. Arriba va el **nombre del programa**, que sale en los menús y las tarjetas. No es el título de la página.
+3. Todo lo demás está en pestañas, en el orden de la página:
+
+| Pestaña | Qué tiene |
+|---|---|
+| Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
+| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea |
+| Duración | Mínima, más elegida y extensión |
+| Preguntas | Preguntas frecuentes |
+| Fotos | Cada espacio de foto, con su nombre |
+
+4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
+
+En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas.
 
 En el **título grande**, lo que pongas entre asteriscos sale resaltado en naranja: `Estudiar inglés y *trabajar en Australia*`. La etiqueta de arriba del título es el nombre del programa padre.
 
-El header es un pase de abordar que se arma solo: el país sale del campo **País**, los datos salen de **Debajo del título** y la foto es la **imagen destacada** (sin foto, el pase sale igual).
+El header es un pase de abordar que se arma solo: el país sale del campo **País**, los datos salen de **Datos del pase de abordar** y la foto es la **Foto principal** de la pestaña Fotos (sin foto, el pase sale igual).
 
 ## Poner fotos
-En la ficha de cada programa o destino está la caja **Fotos de la página**. Cada espacio tiene su nombre: pulsa **Elegir foto**, escoge la imagen y al final **Actualizar**.
+En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio tiene su nombre: pulsa **Elegir foto**, escoge la imagen y al final **Actualizar**.
 
 | Espacio | Dónde sale |
 |---|---|
@@ -50,17 +61,17 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 
 ## Crear un programa nuevo o un país nuevo
 - **Programa nuevo:** Programas → Añadir programa. Al publicarlo aparece solo en el menú, en el footer y en `/programas/`.
-- **País dentro de un programa:** créalo igual y en **Atributos → Programa padre** elige el programa. En el campo **País** elige el destino, para que salga también en la página de ese destino.
-- El orden en el menú se cambia con **Atributos → Orden** (0 va primero).
+- **País dentro de un programa:** créalo igual y en **Atributos de página → Superior** elige el programa. En el campo **País** elige el destino, para que salga también en la página de ese destino.
+- El orden en el menú se cambia con **Atributos de página → Orden** (en destinos, **Atributos de entrada**) (0 va primero).
 
 ## Editar un destino
-**Destinos →** el país. Funciona igual: texto en el editor y lo demás en la caja **Contenido del destino**. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
+**Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
 **InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 ## SEO de una página
-El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del editor de cada página. El tema no los escribe por su cuenta.
+El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del contenido de cada página. El tema no los escribe por su cuenta.
 
 ## Páginas legales
 El footer muestra **Política de privacidad** y **Términos y condiciones** solo cuando existen y están publicadas con estas direcciones:

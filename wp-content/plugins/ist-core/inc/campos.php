@@ -4,16 +4,95 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+const IST_TIPOS_FICHA = array( 'programa', 'destino' );
+
+add_filter(
+	'use_block_editor_for_post_type',
+	static fn( $usar, $tipo ) => in_array( $tipo, IST_TIPOS_FICHA, true ) ? false : $usar,
+	10,
+	2
+);
+
+// El texto de entrada se edita dentro de la pestaña Portada, no en el editor de WordPress.
 add_action(
-	'add_meta_boxes',
-	static function () {
-		foreach ( array( 'programa' => 'Contenido del programa', 'destino' => 'Contenido del destino' ) as $tipo => $titulo ) {
-			remove_meta_box( 'postcustom', $tipo, 'normal' );
-			add_meta_box( 'ist-campos', $titulo, 'ist_pintar_campos', $tipo, 'normal', 'high' );
-			add_meta_box( 'ist-fotos', 'Fotos de la página', 'ist_pintar_fotos', $tipo, 'normal', 'high' );
+	'current_screen',
+	static function ( WP_Screen $pantalla ) {
+		if ( 'post' === $pantalla->base && in_array( $pantalla->post_type, IST_TIPOS_FICHA, true ) ) {
+			remove_post_type_support( $pantalla->post_type, 'editor' );
 		}
 	}
 );
+
+add_action(
+	'add_meta_boxes',
+	static function () {
+		foreach ( IST_TIPOS_FICHA as $tipo ) {
+			remove_meta_box( 'postcustom', $tipo, 'normal' );
+		}
+	}
+);
+
+add_filter(
+	'enter_title_here',
+	static function ( $texto, WP_Post $post ) {
+		$nombres = array( 'programa' => 'Nombre del programa', 'destino' => 'Nombre del país' );
+		return $nombres[ $post->post_type ] ?? $texto;
+	},
+	10,
+	2
+);
+
+add_action( 'edit_form_after_title', 'ist_pintar_ficha' );
+
+function ist_pintar_ficha( WP_Post $post ): void {
+	if ( ! in_array( $post->post_type, IST_TIPOS_FICHA, true ) ) {
+		return;
+	}
+	$pestanas = ist_pestanas( $post->post_type );
+	$activa   = array_key_first( $pestanas );
+
+	wp_nonce_field( 'ist_campos', 'ist_campos_nonce' );
+	echo '<p class="ist-nota">El nombre de arriba sale en los menús y las tarjetas. El título de la página se escribe en Portada.</p>';
+	echo '<div class="ist-ficha" data-ist-ficha="' . (int) $post->ID . '"><div class="ist-ficha__pestanas" role="tablist" aria-label="Partes de la página">';
+	foreach ( $pestanas as $slug => $nombre ) {
+		printf(
+			'<button type="button" role="tab" id="ist-tab-%1$s" aria-controls="ist-panel-%1$s" aria-selected="%2$s"%3$s>%4$s</button>',
+			esc_attr( $slug ),
+			$slug === $activa ? 'true' : 'false',
+			$slug === $activa ? '' : ' tabindex="-1"',
+			esc_html( $nombre )
+		);
+	}
+	echo '</div>';
+	foreach ( array_keys( $pestanas ) as $slug ) {
+		printf( '<div class="ist-ficha__panel" role="tabpanel" id="ist-panel-%1$s" aria-labelledby="ist-tab-%1$s"%2$s>', esc_attr( $slug ), $slug === $activa ? '' : ' hidden' );
+		if ( 'fotos' === $slug ) {
+			ist_pintar_fotos( $post );
+		} else {
+			ist_pintar_campos( $post, $slug );
+		}
+		echo '</div>';
+	}
+	echo '<p class="ist-ficha__pie">Lo que dejes vacío no se muestra en la página.</p></div>';
+}
+
+function ist_pintar_entrada( WP_Post $post ): void {
+	echo '<div class="ist-campo"><label class="ist-campo__label" for="content">Texto de entrada</label>';
+	wp_editor(
+		$post->post_content,
+		'content',
+		array(
+			'media_buttons' => false,
+			'quicktags'     => false,
+			'textarea_rows' => 8,
+			'tinymce'       => array(
+				'toolbar1' => 'bold,italic,link,unlink,bullist,numlist,undo,redo',
+				'toolbar2' => '',
+			),
+		)
+	);
+	echo '<p class="description">Uno o dos párrafos. Salen debajo del título grande.</p></div>';
+}
 
 function ist_pintar_fotos( WP_Post $post ): void {
 	echo '<div class="ist-fotos">';
@@ -28,7 +107,7 @@ function ist_pintar_fotos( WP_Post $post ): void {
 		}
 		echo '</div></fieldset>';
 	}
-	echo '<p class="description">Un espacio sin foto no se muestra en la página. Después de elegir, pulsa Actualizar.</p></div>';
+	echo '<p class="description">Después de elegir una foto, pulsa Actualizar.</p></div>';
 }
 
 function ist_pintar_faq_fila( $i, array $par ): void {
@@ -41,14 +120,22 @@ function ist_pintar_faq_fila( $i, array $par ): void {
 	<?php
 }
 
-function ist_pintar_campos( WP_Post $post ): void {
-	wp_nonce_field( 'ist_campos', 'ist_campos_nonce' );
+function ist_pintar_campos( WP_Post $post, string $pestana ): void {
 	echo '<div class="ist-campos">';
 	foreach ( ist_campos( $post->post_type ) as $clave => $campo ) {
+		if ( $campo['pestana'] !== $pestana ) {
+			continue;
+		}
 		$valor  = get_post_meta( $post->ID, $clave, true );
 		$nombre = 'ist_campos[' . $clave . ']';
 		$id     = 'ist-campo-' . $clave;
-		echo '<div class="ist-campo"><label class="ist-campo__label" for="' . esc_attr( $id ) . '">' . esc_html( $campo['label'] ) . '</label>';
+		$solo   = ! empty( $campo['solo_principal'] );
+		echo '<div class="ist-campo"' . ( $solo ? ' data-ist-solo-principal' : '' ) . ( $solo && $post->post_parent ? ' hidden' : '' ) . '>';
+		if ( in_array( $campo['tipo'], array( 'filtros', 'faq' ), true ) ) {
+			echo '<span class="ist-campo__label">' . esc_html( $campo['label'] ) . '</span>';
+		} else {
+			echo '<label class="ist-campo__label" for="' . esc_attr( $id ) . '">' . esc_html( $campo['label'] ) . '</label>';
+		}
 		switch ( $campo['tipo'] ) {
 			case 'parrafo':
 				echo '<textarea rows="3" id="' . esc_attr( $id ) . '" name="' . esc_attr( $nombre ) . '">' . esc_textarea( (string) $valor ) . '</textarea>';
@@ -84,6 +171,9 @@ function ist_pintar_campos( WP_Post $post ): void {
 			echo '<p class="description">' . esc_html( $campo['ayuda'] ) . '</p>';
 		}
 		echo '</div>';
+		if ( 'ist_titulo' === $clave ) {
+			ist_pintar_entrada( $post );
+		}
 	}
 	echo '</div>';
 }
@@ -91,7 +181,7 @@ function ist_pintar_campos( WP_Post $post ): void {
 add_action(
 	'save_post',
 	static function ( int $id, WP_Post $post ) {
-		if ( ! in_array( $post->post_type, array( 'programa', 'destino' ), true ) ) {
+		if ( ! in_array( $post->post_type, IST_TIPOS_FICHA, true ) ) {
 			return;
 		}
 		if ( ! isset( $_POST['ist_campos_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['ist_campos_nonce'] ), 'ist_campos' ) ) {
@@ -102,6 +192,9 @@ add_action(
 		}
 		$datos = isset( $_POST['ist_campos'] ) ? (array) wp_unslash( $_POST['ist_campos'] ) : array();
 		foreach ( ist_campos( $post->post_type ) as $clave => $campo ) {
+			if ( ! empty( $campo['solo_principal'] ) && $post->post_parent ) {
+				continue;
+			}
 			$valor = ist_sanear_campo( $campo['tipo'], $datos[ $clave ] ?? '' );
 			if ( '' === $valor || 0 === $valor || array() === $valor ) {
 				delete_post_meta( $id, $clave );
@@ -133,7 +226,7 @@ add_action(
 	'admin_enqueue_scripts',
 	static function () {
 		$pantalla = get_current_screen();
-		if ( ! $pantalla || 'post' !== $pantalla->base || ! in_array( $pantalla->post_type, array( 'programa', 'destino' ), true ) ) {
+		if ( ! $pantalla || 'post' !== $pantalla->base || ! in_array( $pantalla->post_type, IST_TIPOS_FICHA, true ) ) {
 			return;
 		}
 		wp_enqueue_media();

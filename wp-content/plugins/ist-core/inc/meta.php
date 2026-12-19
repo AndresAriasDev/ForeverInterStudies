@@ -4,35 +4,52 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function ist_pestanas( string $tipo ): array {
+	if ( 'destino' === $tipo ) {
+		return array(
+			'portada'   => 'Portada',
+			'datos'     => 'Datos del país',
+			'preguntas' => 'Preguntas',
+			'fotos'     => 'Fotos',
+		);
+	}
+
+	return array(
+		'portada'   => 'Portada',
+		'listas'    => 'Listas',
+		'duracion'  => 'Duración',
+		'preguntas' => 'Preguntas',
+		'fotos'     => 'Fotos',
+	);
+}
+
 function ist_campos( string $tipo ): array {
-	$faq = array( 'label' => 'Preguntas frecuentes', 'tipo' => 'faq' );
+	$faq = array( 'pestana' => 'preguntas', 'label' => 'Preguntas frecuentes', 'tipo' => 'faq' );
 
 	if ( 'destino' === $tipo ) {
 		return array(
-			'ist_titulo'     => array( 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
-			'ist_para_quien' => array( 'label' => 'Para quién es', 'tipo' => 'parrafo' ),
-			'ist_idioma'     => array( 'label' => 'Idioma', 'tipo' => 'texto' ),
-			'ist_moneda'     => array( 'label' => 'Moneda', 'tipo' => 'texto' ),
-			'ist_visa'       => array( 'label' => 'Visa', 'tipo' => 'texto' ),
+			'ist_titulo'     => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
+			'ist_para_quien' => array( 'pestana' => 'datos', 'label' => 'Para quién es', 'tipo' => 'parrafo' ),
+			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
+			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
+			'ist_visa'       => array( 'pestana' => 'datos', 'label' => 'Visa', 'tipo' => 'texto' ),
 			'ist_faq'        => $faq,
 		);
 	}
 
 	return array(
-		'ist_titulo'                 => array( 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar inglés y *trabajar en Australia*' ),
-		'ist_subtitulo'              => array( 'label' => 'Debajo del título', 'tipo' => 'texto', 'ayuda' => 'Separa los datos con " · ". Ejemplo: Desde 4 meses · Sin nivel previo de inglés' ),
-		'ist_boton'                  => array( 'label' => 'Texto del botón principal', 'tipo' => 'texto' ),
-		'ist_destino'                => array( 'label' => 'País', 'tipo' => 'destino', 'ayuda' => 'Solo para páginas de un país. Hace que el programa aparezca en ese destino.' ),
-		'ist_filtros'                => array( 'label' => 'Aparece en el filtro', 'tipo' => 'filtros', 'ayuda' => 'Solo para los programas principales.' ),
-		'ist_vivir'                  => array( 'label' => 'Lo que ganas', 'tipo' => 'lista' ),
-		'ist_incluye'                => array( 'label' => 'Qué incluye', 'tipo' => 'lista' ),
-		'ist_requisitos'             => array( 'label' => 'Requisitos', 'tipo' => 'lista' ),
-		'ist_requisitos_migratorios' => array( 'label' => 'Requisitos migratorios', 'tipo' => 'lista' ),
-		'ist_duracion_min'           => array( 'label' => 'Duración mínima', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: 4 meses' ),
-		'ist_duracion_opciones'      => array( 'label' => 'Duración más elegida', 'tipo' => 'texto' ),
-		'ist_duracion_extension'     => array( 'label' => 'Extensión', 'tipo' => 'texto' ),
-		'ist_edad'                   => array( 'label' => 'Edad', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: 18 a 27 años' ),
-		'ist_idioma_nivel'           => array( 'label' => 'Idioma o nivel', 'tipo' => 'texto' ),
+		'ist_titulo'                 => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar inglés y *trabajar en Australia*' ),
+		'ist_subtitulo'              => array( 'pestana' => 'portada', 'label' => 'Datos del pase de abordar', 'tipo' => 'texto', 'ayuda' => 'Separa los datos con " · ". Ejemplo: Desde 4 meses · Sin nivel previo de inglés. Salen también en la tarjeta del programa.' ),
+		'ist_boton'                  => array( 'pestana' => 'portada', 'label' => 'Texto del botón principal', 'tipo' => 'texto', 'ayuda' => 'Si lo dejas vacío dice "Asesoría gratuita".' ),
+		'ist_destino'                => array( 'pestana' => 'portada', 'label' => 'País', 'tipo' => 'destino', 'ayuda' => 'Solo para páginas de un país. Pone la bandera y hace que el programa aparezca en ese destino.' ),
+		'ist_filtros'                => array( 'pestana' => 'portada', 'label' => 'Aparece en el filtro de la página Programas', 'tipo' => 'filtros', 'solo_principal' => true ),
+		'ist_vivir'                  => array( 'pestana' => 'listas', 'label' => 'Lo que ganas', 'tipo' => 'lista' ),
+		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista' ),
+		'ist_requisitos'             => array( 'pestana' => 'listas', 'label' => 'Requisitos', 'tipo' => 'lista' ),
+		'ist_requisitos_migratorios' => array( 'pestana' => 'listas', 'label' => 'Requisitos migratorios', 'tipo' => 'lista' ),
+		'ist_duracion_min'           => array( 'pestana' => 'duracion', 'label' => 'Duración mínima', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: 4 meses' ),
+		'ist_duracion_opciones'      => array( 'pestana' => 'duracion', 'label' => 'Duración más elegida', 'tipo' => 'texto' ),
+		'ist_duracion_extension'     => array( 'pestana' => 'duracion', 'label' => 'Extensión', 'tipo' => 'texto' ),
 		'ist_faq'                    => $faq,
 	);
 }
