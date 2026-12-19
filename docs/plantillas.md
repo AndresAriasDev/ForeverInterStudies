@@ -6,8 +6,8 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 1. Hero: bandera, migas, **H1**, subtítulo en `<p>`, datos clave (duración, edad, idioma, temporada), botones Quiero aplicar y WhatsApp
 2. Resumen (H2): 2–3 párrafos propios del país
 3. Lo que vas a vivir (H2): una lista de máx. 6 ítems + fotos reales
-4. Qué incluye (H2)
-5. Más información: bloques libres con H2 propio (áreas, modalidades). Salen como lista con íconos, columnas o filas, según lo que se llene; nunca como tarjetas con foto. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
+4. Qué incluye (H2): sección propia, con puntos grandes; los que tienen explicación se abren. Imagen de fondo opcional
+5. Más información: bloques libres con H2 propio (áreas, modalidades). Salen como píldoras para elegir (arman el mensaje de WhatsApp), columnas o filas, según lo que se llene; nunca como tarjetas con foto. Imagen de fondo opcional por bloque. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
 6. Requisitos (H2); subgrupos en H3 (migratorios; Internship vs. Trainee como tabla)
 7. Galería (H2 y descripción editables): mosaico de hasta 5 fotos reales, cada una elegida en su espacio; al abrir una se navega entre todas
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez en Datos generales. Pasos numerados unidos por una ruta punteada; línea de tiempo vertical en tablet y móvil

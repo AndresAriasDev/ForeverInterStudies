@@ -53,50 +53,42 @@ while ( have_posts() ) :
 	?>
 
 	<?php
-	$listas    = array();
-	$con_fotos = false;
+	$arena   = ! $hijos;
+	$listas  = array();
+	$incluye = array_filter( (array) ist_meta( 'ist_incluye' ) );
+	$hay     = (bool) $incluye;
 	foreach (
 		array(
 			'ist_vivir'                  => array( 'Lo que ganas', 'ist_foto_vivir' ),
-			'ist_incluye'                => array( 'Qué incluye', '' ),
+			'ist_incluye'                => array(),
 			'ist_requisitos'             => array( 'Requisitos', 'ist_foto_requisitos' ),
 			'ist_requisitos_migratorios' => array( 'Requisitos migratorios', '' ),
 		) as $clave => $def
 	) {
+		if ( 'ist_incluye' === $clave ) {
+			if ( $incluye ) {
+				if ( $listas ) {
+					ist_seccion_listas( $listas, $arena );
+					$arena  = ! $arena;
+					$listas = array();
+				}
+				ist_seccion_incluye( $incluye, ist_foto( $id, 'ist_foto_incluye' ), $arena );
+				$arena = ! $arena;
+			}
+			continue;
+		}
 		$items = array_filter( (array) ist_meta( $clave ) );
 		if ( $items ) {
-			$img       = '' !== $def[1] ? ist_foto( $id, $def[1] ) : 0;
-			$con_fotos = $con_fotos || $img;
-			$listas[]  = array( $def[0], $items, $img );
+			$hay      = true;
+			$listas[] = array( $def[0], $items, '' !== $def[1] ? ist_foto( $id, $def[1] ) : 0 );
 		}
 	}
-	if ( $listas ) :
-		$clase = $con_fotos ? 'filas' : ( array( 1 => 'una', 3 => 'tres' )[ count( $listas ) ] ?? 'dos' );
-		?>
-		<section class="section<?php echo $hijos ? '' : ' section--arena'; ?>">
-			<div class="wrap">
-				<div class="listas listas--<?php echo esc_attr( $clase ); ?>">
-					<?php foreach ( $listas as list( $nombre, $items, $img ) ) : ?>
-						<div class="listas__bloque<?php echo $img ? ' listas__bloque--foto' : ''; ?>">
-							<?php if ( $img ) : ?>
-								<?php echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'listas__foto', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?>
-							<?php endif; ?>
-							<div>
-								<h2><?php echo esc_html( $nombre ); ?></h2>
-								<ul class="lista-check">
-									<?php foreach ( $items as $item ) : ?>
-										<li><?php echo esc_html( $item ); ?></li>
-									<?php endforeach; ?>
-								</ul>
-							</div>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php ist_seccion_bloques( $id, $hijos || ! $listas ); ?>
+	if ( $listas ) {
+		ist_seccion_listas( $listas, $arena );
+		$arena = ! $arena;
+	}
+	ist_seccion_bloques( $id, ! $hay || $arena );
+	?>
 
 	<?php
 	$duracion = array_filter(
