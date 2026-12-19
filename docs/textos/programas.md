@@ -86,16 +86,10 @@ Texto: Son las dos modalidades del programa y ambas duran 12 meses. Estos son lo
 Internship: Es para ti si quieres practicar lo que estudias y empezar tu carrera con experiencia internacional. Tu momento: estudias o terminaste hace menos de un año · Experiencia que te piden: mínimo 6 meses · Carreras: hotelería, turismo y gastronomía  
 Trainee: Es para ti si ya trabajas en tu área y quieres dar el siguiente paso en tu carrera. Tu momento: ya tienes experiencia profesional · Experiencia que te piden: 1 año en tu área si tienes título, o 5 años si no lo tienes · Carreras: todas
 
-Compara destinos  
-Estados Unidos: 18 a 34 años · inglés intermedio · visa J-1  
-Emiratos Árabes Unidos: 18 a 35 años · inglés intermedio a avanzado · alojamiento del empleador  
-España: 18 a 34 años · español · turismo y gastronomía  
-Botón: Comparar con un asesor
-
 ## Pasantías en Estados Unidos
 
 Título: Pasantías pagadas en Estados Unidos  
-Debajo del título: Desarrolla tu carrera en una potencia mundial · 12 meses con visa J-1  
+Debajo del título: 12 meses con visa J-1 · 18 a 34 años · Inglés intermedio  
 Texto: Aplica lo que estudiaste en una empresa estadounidense, aprende cómo se trabaja ahí y cobra mientras te formas.  
 Áreas: hotelería, turismo, gastronomía y agricultura. Trainee: todas las carreras.  
 Incluye: posición laboral por 12 meses con salario garantizado · documentos DS-160 y DS-2019 · preparación para la entrevista de visa · charlas antes del viaje · seguro médico.  
@@ -106,7 +100,7 @@ Botón: Quiero mi pasantía en Estados Unidos
 ## Pasantías en Emiratos Árabes Unidos
 
 Título: Pasantías pagadas en Dubái y Abu Dabi  
-Debajo del título: 12 meses en hoteles y restaurantes, con alojamiento incluido  
+Debajo del título: 12 meses · 18 a 35 años · Inglés intermedio a avanzado · Alojamiento incluido  
 Texto: Trabaja en hoteles, resorts y restaurantes con huéspedes de todo el mundo. El empleador te da alojamiento, así que tus gastos fijos bajan desde el primer mes.  
 Incluye: sueldo mensual · alojamiento · comida durante los turnos · uniforme y lavandería · patrocinio de la visa · seguro médico · orientación antes del viaje.  
 Según la empresa: bonificación al terminar y boleto aéreo.  
@@ -116,7 +110,7 @@ Botón: Quiero mi pasantía en Dubái o Abu Dabi
 ## Pasantías en España
 
 Título: Pasantías en España en turismo y gastronomía  
-Debajo del título: 12 meses de prácticas en Europa, en tu idioma  
+Debajo del título: 12 meses · 18 a 34 años · En español · Turismo o gastronomía  
 Texto: Entra a hoteles, resorts y restaurantes de uno de los países con más turismo del mundo. Como trabajas en español, aprendes el oficio desde el primer día.  
 Incluye: prácticas en empresas del sector · asesoría para la colocación · documentación del programa · talleres previos.  
 Requisitos: 18 a 34 años · carreras de turismo o gastronomía · estudiante o graduado hace máximo 24 meses · respaldo económico de 1.800 EUR · español intermedio (el inglés suma).  
@@ -229,19 +223,13 @@ Texto: Especialízate en 12 meses y sal con una certificación internacional, si
 Áreas: marketing · gestión hotelera · comercio internacional · administración de empresas · enfermería práctica · tecnologías de la información · emprendimiento e innovación · idiomas para la empresa. Las áreas cambian según el país y la institución.  
 Todos incluyen: matrícula · certificación al terminar · seminarios y talleres · asesoría con la admisión y la visa.
 
-Compara destinos  
-Estados Unidos: práctica laboral en tu área y opciones de financiamiento  
-Australia: trabajas legalmente mientras estudias  
-Canadá: inglés o francés, con empleo durante los estudios  
-Nueva Zelanda: experiencia laboral en un país tranquilo y planes de financiamiento
-
 Pregunta: ¿Diplomado o maestría? El diplomado pide bachillerato. La maestría pide título universitario.  
 Botón: Ver qué diplomado va conmigo
 
 ## Diplomados en Estados Unidos
 
 Título: Diplomados en Estados Unidos  
-Debajo del título: Desde 12 meses · Inglés intermedio  
+Debajo del título: Desde 12 meses · Inglés intermedio · Práctica laboral en tu área  
 Texto: Estudia un área con demanda y aplica lo aprendido en un entorno de trabajo real. Conoces de cerca cómo se estudia y se contrata en Estados Unidos.  
 Lo que ganas: formación especializada · orientación para aplicar a permisos de trabajo · contactos profesionales · opciones de financiamiento.  
 Requisitos: 18 años o más · bachillerato · inglés intermedio demostrable · respaldo para estudios y manutención · pasaporte vigente.  
@@ -263,7 +251,7 @@ Botón: Quiero un diplomado en Australia
 ## Diplomados en Canadá
 
 Título: Diplomados en Canadá  
-Debajo del título: Desde 12 meses · En inglés o francés  
+Debajo del título: Desde 12 meses · En inglés o francés · Empleo durante los estudios  
 Texto: Fórmate en tecnología, negocios, salud u hospitalidad, con la posibilidad de trabajar durante tus estudios según tu permiso.  
 Lo que ganas: programas flexibles · empleo durante los estudios · certificación internacional · acompañamiento también después de llegar.  
 Requisitos: 18 años o más · bachillerato, estudios superiores o experiencia afín · IELTS, TOEFL o Duolingo según el caso · pasaporte con 6 meses de vigencia · carta de aceptación · respaldo financiero · visa de estudiante.  
@@ -274,7 +262,7 @@ Botón: Quiero un diplomado en Canadá
 ## Diplomados en Nueva Zelanda
 
 Título: Diplomados en Nueva Zelanda  
-Debajo del título: Desde 12 meses · Inglés intermedio  
+Debajo del título: Desde 12 meses · Inglés intermedio · Planes de financiamiento  
 Texto: Una formación práctica en un país seguro y con buena calidad de vida, para quien quiere crecer profesionalmente sin el ritmo de una gran capital.  
 Lo que ganas: experiencia laboral internacional · certificación · inglés en uso diario · planes de financiamiento · apoyo para adaptarte al llegar.  
 Requisitos: 18 años o más · bachillerato · inglés intermedio · pasaporte vigente · respaldo económico.  
@@ -287,13 +275,6 @@ Botón: Quiero un diplomado en Nueva Zelanda
 Título: Maestrías en el extranjero  
 Texto: Un posgrado internacional te abre otra conversación cuando buscas trabajo. Te ayudamos a elegir universidad, armar tus documentos y preparar la admisión.
 
-Compara destinos  
-España: en español o inglés, con prácticas en empresas  
-Alemania: matrícula casi gratuita en universidades públicas  
-Estados Unidos: universidades reconocidas y prácticas en tu área  
-Canadá: trabajo durante los estudios, según tu permiso  
-Australia: estudio y empleo a la vez
-
 Para todas: título universitario y récord académico, pasaporte vigente y respaldo económico.
 
 Preguntas  
@@ -304,7 +285,7 @@ Botón: Quiero comparar maestrías
 ## Maestrías en Estados Unidos
 
 Título: Maestrías en Estados Unidos  
-Debajo del título: Desde 12 meses · Inglés intermedio alto  
+Debajo del título: Desde 12 meses · Inglés intermedio alto · Prácticas en tu área  
 Texto: Especialízate en una universidad estadounidense, con profesores y compañeros que serán tu red de contactos. La duración cambia según la universidad y el área.  
 Lo que ganas: título con reconocimiento internacional · posibilidad de prácticas en tu área · inglés académico y profesional.  
 Requisitos: título de tercer nivel · récord académico oficial · IELTS o TOEFL según la universidad · respaldo financiero · pasaporte vigente.  
@@ -322,7 +303,7 @@ Botón: Quiero mi maestría en Australia
 ## Maestrías en Canadá
 
 Título: Maestrías en Canadá  
-Debajo del título: Desde 12 meses · En inglés o francés  
+Debajo del título: Desde 12 meses · En inglés o francés · Trabajo según tu permiso  
 Texto: Programas de corta y larga duración en un país con demanda en tecnología, negocios, salud y hospitalidad.  
 Lo que ganas: trabajo durante los estudios según tu permiso · prácticas profesionales · vida en ciudades multiculturales.  
 Requisitos: título universitario o experiencia relevante, según el programa · IELTS, TOEFL o Duolingo · pasaporte con 6 meses de vigencia · carta de aceptación · prueba de fondos · visa de estudiante.  
@@ -331,7 +312,7 @@ Botón: Quiero mi maestría en Canadá
 ## Maestrías en España
 
 Título: Maestrías en España  
-Debajo del título: Desde 12 meses · En español o inglés  
+Debajo del título: Desde 12 meses · En español o inglés · Prácticas en empresas  
 Texto: Estudia en Europa sin que el idioma sea una barrera. Muchos programas suman prácticas en empresas, y vivir ahí cuesta menos que en otros países europeos.  
 Lo que ganas: título europeo · prácticas profesionales · permiso de trabajo de hasta 30 horas semanales · opción de extender tu estadía para buscar empleo.  
 Requisitos: título universitario y notas apostillados · hoja de vida · carta de intención · carta de aceptación · prueba de fondos · seguro médico · visa de estudiante · español o inglés, según el programa · pasaporte con 6 meses de vigencia.  
@@ -353,11 +334,6 @@ Botón: Quiero mi maestría en Alemania
 Título: Programa Au Pair desde Ecuador  
 Texto: Vive 12 meses con una familia anfitriona, cuida a sus niños y aprende el idioma desde adentro. Recibes un pago, tienes tu espacio y conoces el país como lo vive su gente.
 
-Compara destinos  
-Estados Unidos: 18 a 26 años · 500 horas de experiencia recomendadas · licencia de conducir  
-Alemania: 18 a 26 años · alemán A1 e inglés B2 · 4 semanas de vacaciones  
-Holanda: 18 a 25 años · 200 horas de experiencia · máximo 30 horas de cuidado por semana
-
 Preguntas  
 ¿Cuánta experiencia con niños me piden? En Estados Unidos se recomiendan 500 horas. En Holanda son mínimo 200. En Alemania tiene que ser comprobable.  
 ¿Necesito licencia de conducir? En Estados Unidos y Holanda, sí. En Alemania es recomendable.  
@@ -366,7 +342,7 @@ Botón: Ver si puedo ser Au Pair
 ## Au Pair en Estados Unidos
 
 Título: Au Pair en Estados Unidos  
-Debajo del título: 12 meses · 18 a 26 años · Vuelos incluidos  
+Debajo del título: 12 meses · 18 a 26 años · Inglés intermedio · Vuelos incluidos  
 Texto: Tu familia anfitriona te recibe en casa y te paga cada semana. Además, el programa te ayuda a pagar estudios y te deja 30 días para viajar al terminar.  
 Incluye: vuelo de ida y regreso al completar el programa · estipendio semanal · apoyo económico para estudiar · 2 semanas de vacaciones pagadas · coordinadores locales de la agencia patrocinadora · opción de extender 6, 9 o 12 meses.  
 Requisitos: 18 a 26 años al iniciar el programa · inglés intermedio conversacional · bachillerato · licencia de conducir vigente · experiencia con niños (500 horas recomendadas) · examen médico · antecedentes penales limpios.  
@@ -375,7 +351,7 @@ Botón: Quiero ser Au Pair en Estados Unidos
 ## Au Pair en Alemania
 
 Título: Au Pair en Alemania  
-Debajo del título: 12 meses · 18 a 26 años · 4 semanas de vacaciones  
+Debajo del título: 12 meses · 18 a 26 años · Alemán A1 e inglés B2 · 4 semanas de vacaciones  
 Texto: Vive con una familia alemana, practica el idioma a diario y aprovecha tus días libres para conocer Europa.  
 Incluye: vuelos de ida y regreso al completar los 12 meses · apoyo económico mensual · costos de visa cubiertos por la familia · 2 días libres por semana y un fin de semana libre al mes · contrato y seguro · reuniones con otras Au Pairs.  
 Requisitos: 18 a 26 años · inglés B2 · alemán A1 con certificado · bachillerato · experiencia comprobable con niños · soltero o soltera y sin hijos · no fumar · antecedentes limpios. Licencia de conducir recomendada.  
@@ -384,7 +360,7 @@ Botón: Quiero ser Au Pair en Alemania
 ## Au Pair en Holanda
 
 Título: Au Pair en Holanda  
-Debajo del título: 12 meses · 18 a 25 años · Máximo 30 horas por semana  
+Debajo del título: 12 meses · 18 a 25 años · 200 horas de experiencia · Máximo 30 horas por semana  
 Texto: Cuida niños un máximo de 30 horas por semana y usa el resto para estudiar, viajar o hacer amigos. Las familias suelen vivir cerca de Ámsterdam, Utrecht y Róterdam.  
 Incluye: habitación privada · alimentación completa · pago mensual en euros · aporte para clases de idiomas · seguro médico (no cubre enfermedades preexistentes) · actividades con otros Au Pairs · gestión de documentos para la visa.  
 Requisitos: 18 a 25 años · inglés intermedio o avanzado · bachillerato · 200 horas de experiencia con niños · licencia de conducir · nacionalidad ecuatoriana · soltero o soltera y sin hijos · no haber sido Au Pair antes · antecedentes limpios · certificado médico · pasaporte vigente.  
