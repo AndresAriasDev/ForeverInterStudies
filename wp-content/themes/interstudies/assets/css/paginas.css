@@ -24,8 +24,13 @@
 
 .listas { display: grid; gap: var(--ist-espacio-bloque) var(--ist-espacio-grilla); }
 .listas--dos { grid-template-columns: 1fr 1fr; align-items: start; }
+.listas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .listas--una { max-width: 720px; margin-inline: auto; }
 .listas__bloque h2 { margin: 0 0 var(--ist-espacio-grilla); text-align: center; letter-spacing: -.025em; }
+
+.bloques { display: grid; gap: var(--ist-espacio-seccion); }
+.bloques__bloque > .cabecera:last-child { margin-bottom: 0; }
+.bloques__bloque > .lista-check { max-width: 720px; margin-inline: auto; }
 
 .pasos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ist-espacio-grilla); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
 .pasos li {
@@ -191,6 +196,7 @@
 }
 
 @media (max-width: 1000px) {
+	.listas--tres { grid-template-columns: minmax(0, 720px); justify-content: center; }
 	.pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {

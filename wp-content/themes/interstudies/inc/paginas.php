@@ -17,7 +17,11 @@ function ist_titulo_pagina( int $id ): string {
 }
 
 function ist_titulo_html( int $id ): string {
-	return preg_replace( '/\*([^*]+)\*/', '<span class="resalte">$1</span>', esc_html( ist_titulo_pagina( $id ) ) );
+	return ist_resaltar( ist_titulo_pagina( $id ) );
+}
+
+function ist_resaltar( string $texto ): string {
+	return preg_replace( '/\*([^*]+)\*/', '<span class="resalte">$1</span>', esc_html( $texto ) );
 }
 
 function ist_bandera_url( int $destino_id ): string {
@@ -127,6 +131,39 @@ function ist_hijos( int $id ): array {
 			'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 		)
 	);
+}
+
+function ist_seccion_bloques( int $id ): void {
+	$bloques = array_filter( (array) ist_meta( 'ist_bloques', $id ) );
+	if ( ! $bloques ) {
+		return;
+	}
+	echo '<section class="section"><div class="wrap bloques">';
+	foreach ( $bloques as $bloque ) {
+		$puntos   = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $bloque['puntos'] ?? '' ) ), 'strlen' ) );
+		$pares    = array_map( static fn( $punto ) => array_map( 'trim', explode( ': ', $punto, 2 ) ), $puntos );
+		$tarjetas = $pares && ! array_filter( $pares, static fn( $par ) => 2 !== count( $par ) );
+		echo '<div class="bloques__bloque"><div class="cabecera"><h2>' . ist_resaltar( $bloque['titulo'] ) . '</h2>';
+		if ( '' !== ( $bloque['texto'] ?? '' ) ) {
+			echo '<p class="lead">' . nl2br( esc_html( $bloque['texto'] ) ) . '</p>';
+		}
+		echo '</div>';
+		if ( $tarjetas ) {
+			echo '<div class="grilla">';
+			foreach ( $pares as list( $nombre, $dato ) ) {
+				echo '<div class="tarjeta"><h3>' . esc_html( $nombre ) . '</h3><p>' . esc_html( $dato ) . '</p></div>';
+			}
+			echo '</div>';
+		} elseif ( $puntos ) {
+			echo '<ul class="lista-check">';
+			foreach ( $puntos as $punto ) {
+				echo '<li>' . esc_html( $punto ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		echo '</div>';
+	}
+	echo '</div></section>';
 }
 
 function ist_seccion_faq( int $id ): void {

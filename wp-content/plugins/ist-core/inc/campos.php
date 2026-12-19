@@ -120,6 +120,19 @@ function ist_pintar_faq_fila( $i, array $par ): void {
 	<?php
 }
 
+function ist_pintar_bloque_fila( $i, array $bloque ): void {
+	$nombre = 'ist_campos[ist_bloques][' . $i . ']';
+	?>
+	<div class="ist-faq__fila">
+		<label>Título<input type="text" name="<?php echo esc_attr( $nombre ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ?? '' ); ?>"></label>
+		<label>Texto<textarea rows="3" name="<?php echo esc_attr( $nombre ); ?>[texto]"><?php echo esc_textarea( $bloque['texto'] ?? '' ); ?></textarea></label>
+		<label>Puntos, uno por línea<textarea rows="4" name="<?php echo esc_attr( $nombre ); ?>[puntos]"><?php echo esc_textarea( $bloque['puntos'] ?? '' ); ?></textarea></label>
+		<p class="description">Si todos los puntos llevan "Nombre: dato", salen como tarjetas. Ejemplo: España: 18 a 34 años · español</p>
+		<button type="button" class="button-link-delete" data-ist-quitar>Quitar bloque</button>
+	</div>
+	<?php
+}
+
 function ist_pintar_campos( WP_Post $post, string $pestana ): void {
 	echo '<div class="ist-campos">';
 	foreach ( ist_campos( $post->post_type ) as $clave => $campo ) {
@@ -131,7 +144,7 @@ function ist_pintar_campos( WP_Post $post, string $pestana ): void {
 		$id     = 'ist-campo-' . $clave;
 		$solo   = ! empty( $campo['solo_principal'] );
 		echo '<div class="ist-campo"' . ( $solo ? ' data-ist-solo-principal' : '' ) . ( $solo && $post->post_parent ? ' hidden' : '' ) . '>';
-		if ( in_array( $campo['tipo'], array( 'filtros', 'faq' ), true ) ) {
+		if ( in_array( $campo['tipo'], array( 'filtros', 'faq', 'bloques' ), true ) ) {
 			echo '<span class="ist-campo__label">' . esc_html( $campo['label'] ) . '</span>';
 		} else {
 			echo '<label class="ist-campo__label" for="' . esc_attr( $id ) . '">' . esc_html( $campo['label'] ) . '</label>';
@@ -163,6 +176,15 @@ function ist_pintar_campos( WP_Post $post, string $pestana ): void {
 				echo '</div><template>';
 				ist_pintar_faq_fila( '__i__', array() );
 				echo '</template><button type="button" class="button" data-ist-agregar>Añadir pregunta</button></div>';
+				break;
+			case 'bloques':
+				echo '<div class="ist-faq"><div class="ist-faq__filas">';
+				foreach ( array_values( (array) ( $valor ?: array() ) ) as $i => $bloque ) {
+					ist_pintar_bloque_fila( $i, (array) $bloque );
+				}
+				echo '</div><template>';
+				ist_pintar_bloque_fila( '__i__', array() );
+				echo '</template><button type="button" class="button" data-ist-agregar>Añadir bloque</button></div>';
 				break;
 			default:
 				echo '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $nombre ) . '" value="' . esc_attr( (string) $valor ) . '">';
