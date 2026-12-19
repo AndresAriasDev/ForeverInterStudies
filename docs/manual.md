@@ -48,7 +48,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 | Nombre y detalle, 4 o más | Filas, como una tabla |
 | Solo nombres | Lista con íconos |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
-| Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Panel de dos mitades para elegir entre dos opciones. La línea sin rótulo sale como frase de entrada |
+| Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
 
 El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 

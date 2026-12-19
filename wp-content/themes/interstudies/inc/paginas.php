@@ -163,23 +163,37 @@ function ist_leer_detalle( string $detalle ): array {
 }
 
 function ist_info_duo( array $elementos, array $lecturas ): void {
+	$filas = array();
+	foreach ( $lecturas as $i => $lectura ) {
+		foreach ( $lectura['datos'] as list( $rotulo, $valor ) ) {
+			$filas[ $rotulo ][ $i ] = $valor;
+		}
+	}
 	?>
-	<ul class="duo" style="--ist-filas: <?php echo (int) max( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ); ?>">
-		<?php foreach ( $elementos as $i => $e ) : ?>
-			<li>
-				<div class="duo__cabeza">
-					<?php ist_marca_elemento( $e ); ?>
-					<h3><?php echo esc_html( $e['nombre'] ); ?></h3>
-					<?php if ( '' !== $lecturas[ $i ]['frase'] ) : ?><p><?php echo esc_html( $lecturas[ $i ]['frase'] ); ?></p><?php endif; ?>
-				</div>
-				<dl>
-					<?php foreach ( $lecturas[ $i ]['datos'] as list( $rotulo, $valor ) ) : ?>
-						<div><dt><?php echo esc_html( $rotulo ); ?></dt><dd><?php echo esc_html( $valor ); ?></dd></div>
+	<table class="duo" role="table">
+		<thead role="rowgroup">
+			<tr role="row">
+				<td role="cell"><span class="pase__vuelo" aria-hidden="true"></span></td>
+				<?php foreach ( $elementos as $i => $e ) : ?>
+					<th role="columnheader" scope="col">
+						<?php ist_marca_elemento( $e ); ?>
+						<span class="duo__nombre"><?php echo esc_html( $e['nombre'] ); ?></span>
+						<?php if ( '' !== $lecturas[ $i ]['frase'] ) : ?><span class="duo__frase"><?php echo esc_html( $lecturas[ $i ]['frase'] ); ?></span><?php endif; ?>
+					</th>
+				<?php endforeach; ?>
+			</tr>
+		</thead>
+		<tbody role="rowgroup">
+			<?php foreach ( $filas as $rotulo => $valores ) : ?>
+				<tr role="row">
+					<th role="rowheader" scope="row"><span><?php echo esc_html( $rotulo ); ?></span></th>
+					<?php foreach ( array_keys( $elementos ) as $i ) : ?>
+						<td role="cell"><?php echo esc_html( $valores[ $i ] ?? '–' ); ?></td>
 					<?php endforeach; ?>
-				</dl>
-			</li>
-		<?php endforeach; ?>
-	</ul>
+				</tr>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
 	<?php
 }
 

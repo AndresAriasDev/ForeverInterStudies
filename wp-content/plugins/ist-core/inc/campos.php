@@ -178,7 +178,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 			<template><?php ist_pintar_elemento_fila( $base, '__j__', array() ); ?></template>
 			<button type="button" class="button" data-ist-agregar="__j__">Añadir elemento</button>
 		</div>
-		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista; con países, fichas con sus banderas. Para elegir entre dos opciones, pon solo dos elementos y en cada detalle una frase y varias líneas como "Experiencia: Mínimo 6 meses": sale un panel de dos mitades. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
+		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista; con países, fichas con sus banderas. Para elegir entre dos opciones, pon solo dos elementos y en cada detalle una frase y varias líneas como "Experiencia: Mínimo 6 meses": sale una comparación de dos columnas. Usa los mismos rótulos en las dos. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
 		<?php ist_pintar_orden( 'bloque' ); ?>
 	</div>
 	<?php
