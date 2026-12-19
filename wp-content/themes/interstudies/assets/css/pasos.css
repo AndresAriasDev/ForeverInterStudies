@@ -1,0 +1,29 @@
+.pasos { position: relative; isolation: isolate; }
+.pasos__ruta {
+	position: absolute; z-index: -1; top: 0; left: calc(50% / var(--ist-pasos)); width: calc(100% - 100% / var(--ist-pasos)); height: 64px;
+	overflow: visible; color: var(--wp--preset--color--naranja);
+}
+.pasos ol { display: grid; grid-template-columns: repeat(var(--ist-pasos), minmax(0, 1fr)); gap: 1.75rem; margin: 0; padding: 0; list-style: none; text-align: center; }
+.pasos li { display: grid; justify-items: center; align-content: start; }
+.pasos__numero {
+	display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 1rem; border-radius: 14px;
+	background: var(--wp--preset--color--indigo); color: #fff; font-size: 1.5rem; font-weight: 600; line-height: 1;
+}
+.pasos li:last-child .pasos__numero { background: var(--wp--preset--color--naranja); color: var(--wp--preset--color--indigo); }
+.pasos h3 { margin: 0 0 .625rem; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+.pasos p { margin: 0; line-height: 1.55; text-wrap: pretty; }
+
+@media (max-width: 1000px) {
+	.pasos { max-width: 34rem; margin-inline: auto; }
+	.pasos__ruta { display: none; }
+	.pasos ol { grid-template-columns: minmax(0, 1fr); gap: 0; text-align: left; }
+	.pasos li { position: relative; grid-template-columns: 56px minmax(0, 1fr); column-gap: 1.25rem; justify-items: start; padding-bottom: 2.25rem; }
+	.pasos li:last-child { padding-bottom: 0; }
+	.pasos li:not(:last-child)::before {
+		content: ""; position: absolute; left: 27px; top: 62px; bottom: 6px;
+		border-left: 2px dotted var(--wp--preset--color--naranja);
+	}
+	.pasos li > * { grid-column: 2; }
+	.pasos li > .pasos__numero { grid-area: 1 / 1 / span 2; width: 56px; height: 56px; margin: 0; }
+	.pasos h3 { margin-bottom: .375rem; }
+}

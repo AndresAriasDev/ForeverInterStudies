@@ -40,7 +40,17 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
 
-En **Más información**, cada bloque lleva título y, si quieres, texto y puntos. Si todos los puntos tienen la forma `España: 18 a 34 años`, salen como tarjetas; si no, como lista.
+En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene ícono, nombre, detalle y, si hace falta, los países donde aplica separados por comas, con botones para añadir, quitar y ordenar. El diseño se elige solo:
+
+| Qué llenas | Cómo sale |
+|---|---|
+| Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
+| Nombre y detalle, 4 o más | Filas, como una tabla |
+| Solo nombres | Lista con íconos |
+| Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
+| Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
+
+El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
@@ -57,7 +67,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
 | Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
-| Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel |
+| Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
 Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
@@ -68,10 +78,14 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 - El orden en el menú se cambia con **Atributos de página → Orden** (en destinos, **Atributos de entrada**) (0 va primero).
 
 ## Editar un destino
-**Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
+**Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+
+En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
+
+Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja a la sección con `id="formulario"`, al final de la página.
 
 ## SEO de una página
 El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del contenido de cada página. El tema no los escribe por su cuenta.
@@ -169,8 +183,12 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
+| `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
+| `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
+| `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
+| `.boleto` | Invitación con forma de boleto, debajo de las preguntas |
 
 Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
 
