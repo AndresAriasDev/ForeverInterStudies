@@ -243,7 +243,15 @@ Descripción de "Qué incluye": Al estudiar un diplomado en el extranjero tienes
 Áreas: marketing · gestión hotelera · comercio internacional · administración de empresas · enfermería práctica · tecnologías de la información · emprendimiento e innovación · idiomas para la empresa. Las áreas cambian según el país y la institución.  
 Todos incluyen: matrícula · certificación al terminar · seminarios y talleres · asesoría con la admisión y la visa.
 
-Pregunta: ¿Diplomado o maestría? El diplomado pide bachillerato. La maestría pide título universitario.  
+Preguntas  
+¿Diplomado o maestría? Depende de lo que ya estudiaste. Para un diplomado basta con el bachillerato, y para una maestría necesitas título universitario. Los dos duran desde 12 meses.  
+¿Qué necesito para aplicar? Tener 18 años o más, bachillerato terminado, pasaporte vigente y respaldo económico, además del nivel de idioma. En Canadá también pueden considerar tus estudios superiores o tu experiencia en el área.  
+¿Qué nivel de inglés me piden? Inglés intermedio. Para Canadá lo compruebas con un examen como IELTS, TOEFL o Duolingo, según el caso, y también hay opciones en francés. Si todavía no llegas al nivel, puedes empezar con un curso de inglés en Australia y seguir con el diplomado.  
+¿Cuánto dura un diplomado? Mínimo 12 meses. Puedes extender o complementar tus estudios según el país y el área que elijas.  
+¿Puedo trabajar mientras estudio? Depende del país y de tu visa. En Australia y Canadá puedes trabajar durante tus estudios, según las condiciones de tu permiso. En Estados Unidos complementas tu formación con práctica laboral y te orientamos para aplicar a permisos de trabajo. En Nueva Zelanda también puedes sumar experiencia laboral, según tu programa.  
+¿Todas las áreas están en todos los países? No siempre. La oferta cambia según el país y la institución. Cuéntanos qué área te interesa y te decimos dónde puedes estudiarla.  
+¿Necesito tener la visa para aplicar? No para empezar. Primero va la admisión en la institución y luego te guiamos con los documentos y la solicitud de la visa. La decisión final es del consulado.  
+¿Cuánto dinero necesito tener? Necesitas demostrar respaldo económico para tus estudios y tu manutención, según los requisitos vigentes. El monto y el costo del programa dependen del país, la institución y el área. En la asesoría gratuita los revisamos contigo, junto con las opciones de financiamiento disponibles.  
 Botón: Ver qué diplomado va conmigo
 
 ## Diplomados en Estados Unidos

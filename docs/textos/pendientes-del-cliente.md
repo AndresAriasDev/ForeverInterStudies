@@ -35,7 +35,11 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 16. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?  
 17. Internship y Trainee: el documento solo separa los requisitos para Estados Unidos. ¿En España y Emiratos también hay dos modalidades distintas?  
 18. Pasantías en España: ¿son pagadas y cuánto? El documento no menciona el sueldo en ese país.  
-19. Pasantías: ¿cuánto cuesta el programa en cada país y con cuánto tiempo de anticipación hay que empezar?
+19. Pasantías: ¿cuánto cuesta el programa en cada país y con cuánto tiempo de anticipación hay que empezar?  
+20. Diplomados: ¿cuánto cuesta el programa y qué monto de respaldo económico piden en cada país?  
+21. Diplomados en Estados Unidos y Nueva Zelanda: ¿se puede trabajar durante los estudios, con qué permiso y cuántas horas? El documento habla de práctica y experiencia laboral, sin detallarlo.  
+22. Diplomados: ¿qué examen de inglés y qué puntaje aceptan en Estados Unidos, Australia y Nueva Zelanda? El documento solo nombra exámenes para Canadá.  
+23. Diplomados: ¿hay edad máxima? El documento dice desde los 18 años, sin límite.
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
