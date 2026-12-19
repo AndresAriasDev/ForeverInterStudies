@@ -81,11 +81,11 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
-Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja al formulario.
+Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
 
 ## Formularios de Zoho
 Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
@@ -197,7 +197,6 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
-| `.boleto` | Invitación con forma de boleto, debajo de las preguntas |
 
 Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
 

@@ -11,7 +11,7 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 6. Requisitos (H2); subgrupos en H3 (migratorios; Internship vs. Trainee como tabla)
 7. Galería (H2 y descripción editables): mosaico de hasta 5 fotos reales, cada una elegida en su espacio; al abrir una se navega entre todas
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez en Datos generales. Pasos numerados unidos por una ruta punteada; línea de tiempo vertical en tablet y móvil
-9. Preguntas frecuentes (H2): propias de la página, con schema, sobre fondo oscuro; debajo, invitación cuyo botón baja a `#formulario`
+9. Preguntas frecuentes (H2): propias de la página, con schema, sobre fondo oscuro
 10. Asesoría gratuita (H2), ancla `#formulario`: **bloque global** con pasos y el formulario de Zoho
 11. Relacionados (H2): otros países del programa y otros programas del país (automático)
 

@@ -12,10 +12,7 @@ function ist_datos_campos(): array {
 			'acompanamos_pasos'  => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Asesoría personalizada: Conversamos sobre lo que quieres lograr.\nEvaluación de perfil: Revisamos tu perfil académico, tu nivel de idioma y tus objetivos.\nElección del programa ideal: Te proponemos el programa y destino que mejor encajen contigo.\nProceso de aplicación y visa: Te acompañamos con la postulación, los documentos y la visa. La decisión final es del consulado.\nPreparación antes del viaje: Te orientamos para que llegues listo a tu destino y seguimos en contacto durante tu estadía." ),
 		),
 		'Preguntas frecuentes (las preguntas se escriben en cada página)' => array(
-			'faq_titulo'     => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Lo que necesitas saber *antes de irte*' ),
-			'faq_duda'       => array( 'Invitación: frase corta', 'texto', '¿Tu duda no está aquí?' ),
-			'faq_invitacion' => array( 'Invitación: título', 'texto', 'Cuéntanos tu caso y te orientamos gratis.' ),
-			'faq_boton'      => array( 'Invitación: botón (baja al formulario)', 'texto', 'Escríbenos tu duda' ),
+			'faq_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Lo que necesitas saber *antes de irte*' ),
 		),
 		'Sección del formulario (el código de Zoho se pega en Formularios)' => array(
 			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),

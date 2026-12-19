@@ -259,7 +259,6 @@ function ist_seccion_faq( int $id ): void {
 		return;
 	}
 	$columnas = count( $faq ) > 3 ? array_chunk( $faq, (int) ceil( count( $faq ) / 2 ) ) : array( $faq );
-	$invitacion = ist_general( 'faq_invitacion' );
 	?>
 	<section class="section section--oscura section--faq">
 		<div class="wrap">
@@ -276,16 +275,6 @@ function ist_seccion_faq( int $id ): void {
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<?php if ( '' !== $invitacion ) : ?>
-				<div class="boleto">
-					<div class="boleto__texto">
-						<p><?php echo esc_html( ist_general( 'faq_duda' ) ); ?></p>
-						<h3><?php echo esc_html( $invitacion ); ?></h3>
-						<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'faq_boton' ) ?: 'Escríbenos tu duda' ); ?></a>
-					</div>
-					<div class="boleto__talon" aria-hidden="true"></div>
-				</div>
-			<?php endif; ?>
 		</div>
 	</section>
 	<?php
