@@ -104,7 +104,7 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 	<section class="section">
 		<div class="wrap">
 			<div class="cabecera"><h2>Así se vive<?php if ( '' !== $lugar ) : ?> en <span class="resalte"><?php echo esc_html( $lugar ); ?></span><?php endif; ?></h2></div>
-			<div class="mosaico mosaico--<?php echo count( $fotos ); ?>">
+			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel>
 				<?php foreach ( $fotos as $i => $img ) : ?>
 					<button type="button" class="mosaico__foto" popovertarget="ist-foto-<?php echo (int) $i; ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
 						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => 0 === $i ? '(max-width: 760px) 82vw, 590px' : '(max-width: 760px) 82vw, 290px' ) ); ?>
@@ -232,27 +232,71 @@ function ist_seccion_cierre( string $titulo, string $texto, string $boton ): voi
 	<?php
 }
 
-function ist_tarjeta_foto( int $id, int $destino ): void {
-	$img = ist_foto( $id, 'ist_foto_tarjeta' );
-	if ( ! $img ) {
-		ist_bandera( $destino );
-		return;
-	}
-	echo '<span class="tarjeta__foto">' . wp_get_attachment_image( $img, 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 600px) 92vw, 276px' ) );
-	ist_bandera( $destino );
-	echo '</span>';
+function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {
+	return array(
+		'id'      => $p->ID,
+		'nombre'  => $nombre ?: $p->post_title,
+		'texto'   => (string) ist_meta( 'ist_subtitulo', $p->ID ),
+		'destino' => (int) ist_meta( 'ist_destino', $p->ID ),
+		'accion'  => 'Ver programa',
+		'filtros' => (array) ( ist_meta( 'ist_filtros', $p->ID ) ?: array() ),
+	);
 }
 
-function ist_tarjeta_programa( WP_Post $p, string $nombre = '' ): void {
-	$sub     = (string) ist_meta( 'ist_subtitulo', $p->ID );
-	$filtros = implode( ' ', (array) ( ist_meta( 'ist_filtros', $p->ID ) ?: array() ) );
+function ist_opcion_destino( WP_Post $d ): array {
+	return array(
+		'id'      => $d->ID,
+		'nombre'  => $d->post_title,
+		'texto'   => '',
+		'destino' => $d->ID,
+		'accion'  => 'Ver programas',
+		'filtros' => array(),
+	);
+}
+
+function ist_opciones( array $opciones, bool $carrusel = true ): void {
+	$total    = count( $opciones );
+	$columnas = in_array( $total, array( 4, 7, 8 ), true ) || $total > 9 ? 4 : 3;
 	?>
-	<a class="tarjeta tarjeta--enlace" href="<?php echo esc_url( get_permalink( $p ) ); ?>" data-filtros="<?php echo esc_attr( $filtros ); ?>">
-		<?php ist_tarjeta_foto( $p->ID, (int) ist_meta( 'ist_destino', $p->ID ) ); ?>
-		<h3><?php echo esc_html( $nombre ?: $p->post_title ); ?></h3>
-		<?php if ( '' !== $sub ) : ?><p><?php echo esc_html( $sub ); ?></p><?php endif; ?>
-		<span class="tarjeta__enlace" aria-hidden="true">Ver programa</span>
-	</a>
+	<ul class="opciones opciones--<?php echo (int) $columnas; ?><?php echo $carrusel ? ' carrusel' : ''; ?>"<?php echo $carrusel ? ' data-carrusel' : ''; ?>>
+		<?php foreach ( $opciones as $opcion ) : ?>
+			<?php $img = ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
+			<li data-filtros="<?php echo esc_attr( implode( ' ', $opcion['filtros'] ) ); ?>">
+				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
+					<div class="opcion__foto">
+						<?php
+						if ( $img ) {
+							echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'opcion__img', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 80vw, (max-width: 1000px) 46vw, 370px' ) );
+						}
+						ist_bandera( $opcion['destino'] );
+						?>
+					</div>
+					<div class="opcion__texto">
+						<h3><?php echo esc_html( $opcion['nombre'] ); ?></h3>
+						<?php if ( '' !== $opcion['texto'] ) : ?><p><?php echo esc_html( $opcion['texto'] ); ?></p><?php endif; ?>
+						<span class="opcion__accion"><?php echo esc_html( $opcion['accion'] ); ?></span>
+					</div>
+				</a>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+	<?php
+}
+
+function ist_seccion_opciones( string $titulo, string $texto, array $opciones, bool $destacada = true ): void {
+	if ( ! $opciones ) {
+		return;
+	}
+	?>
+	<section class="section<?php echo $destacada ? ' section--oscura section--opciones' : ''; ?>">
+		<div class="wrap">
+			<div class="cabecera">
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
+			</div>
+			<?php ist_opciones( $opciones ); ?>
+		</div>
+	</section>
 	<?php
 }
 
@@ -275,6 +319,9 @@ add_action(
 	static function () {
 		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) ) {
 			wp_enqueue_style( 'ist-paginas', get_theme_file_uri( 'assets/css/paginas.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/paginas.css' ) );
+		}
+		if ( is_singular( array( 'programa', 'destino' ) ) ) {
+			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );

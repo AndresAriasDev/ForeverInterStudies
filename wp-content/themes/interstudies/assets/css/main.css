@@ -445,7 +445,6 @@ b, strong { font-weight: 600; }
 .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--wp--preset--color--indigo) 35%, transparent); }
 .tarjeta > * { margin: 0; }
 .tarjeta h3 { font-size: 1.25rem; }
-.tarjeta__enlace { margin-top: auto; font-weight: 500; color: var(--wp--preset--color--naranja-texto); }
 
 .lista-check { display: grid; gap: .625rem; margin: 0; padding: 0; list-style: none; }
 .lista-check li {
