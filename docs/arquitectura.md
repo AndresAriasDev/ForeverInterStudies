@@ -18,8 +18,9 @@ Cambiar el diseño no debe perder programas, destinos ni solicitudes.
 - Slugs sin tildes ni ñ: `espana`, `canada`, `dubai`.
 
 ## Campos (`register_post_meta`, prefijo `ist_`, `show_in_rest`)
-**programa:** `ist_destino` (ID), `ist_subtitulo`, `ist_duracion_min`, `ist_duracion_unidad` (semanas|meses|anios), `ist_duracion_opciones`, `ist_duracion_extension`, `ist_temporada_inicio/fin` (mes 1–12), `ist_edad_min/max`, `ist_idioma_nivel`, `ist_permite_trabajar` (si|no|parcial), `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_galeria` (IDs), `ist_faq` (pregunta/respuesta).
-**destino:** `ist_bandera` (ID), `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_faq`.
+**programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_duracion_min`, `ist_duracion_opciones`, `ist_duracion_extension`, `ist_edad`, `ist_idioma_nivel`, `ist_faq` (pregunta/respuesta).
+**destino:** `ist_titulo`, `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_faq`. La bandera sale del tema por slug.
+**Fotos** (ambos): un campo por espacio, `ist_foto_*` con el ID del adjunto, definidos en `ist_fotos()`. La foto principal es la imagen destacada (`_thumbnail_id`). Nada se toma automáticamente de una galería.
 Definidos en `ist-core/inc/meta.php`.
 
 ## Catálogo
@@ -28,7 +29,7 @@ Definidos en `ist-core/inc/meta.php`.
 32 páginas de programas = 6 hubs + 24 países + 2 de un solo país, más `/programas/`.
 
 ## Menú y URLs
-Programas ▾ (8) · Destinos ▾ (9) · Nosotros · Blog · botón **Asesoría gratuita**, que hace de enlace de contacto. Definido en `inc/menu.php`; los desplegables pasan a salir del CPT en el issue 105. Botón flotante de WhatsApp en todas las páginas.
+Programas ▾ (8) · Destinos ▾ (9) · Nosotros · Blog · botón **Asesoría gratuita**, que hace de enlace de contacto. Definido en `inc/menu.php`; los desplegables salen de los CPT publicados, por `menu_order`. Botón flotante de WhatsApp en todas las páginas.
 `/`, `/programas/`, `/programas/<programa>/`, `/programas/<programa>/<pais>/`, `/destinos/`, `/destinos/<pais>/`, `/blog/`, `/nosotros/`, `/asesoria-gratuita/`, `/politica-de-privacidad/`, `/terminos/`.
 Sin Plataforma, Eventos ni Convenios por ahora.
 

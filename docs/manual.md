@@ -24,6 +24,41 @@ Se entra por `https://<dominio>/wp-admin`. Los accesos no se guardan en este rep
 
 Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre su fondo.
 
+## Editar un programa
+1. **Programas** en el menú de la izquierda. Los de un país están dentro de su programa: *Idiomas → Inglés en Australia*.
+2. El texto de entrada se escribe en el editor, como en cualquier página.
+3. Todo lo demás está en la caja **Contenido del programa**, debajo del editor: título grande, datos bajo el título, botón, listas (un punto por línea), duración y preguntas frecuentes.
+4. **Actualizar**. Una sección que dejes vacía no se muestra.
+
+En el **título grande**, lo que pongas entre asteriscos sale resaltado en naranja: `Estudiar inglés y *trabajar en Australia*`. La etiqueta de arriba del título es el nombre del programa padre.
+
+El header es un pase de abordar que se arma solo: el país sale del campo **País**, los datos salen de **Debajo del título** y la foto es la **imagen destacada** (sin foto, el pase sale igual).
+
+## Poner fotos
+En la ficha de cada programa o destino está la caja **Fotos de la página**. Cada espacio tiene su nombre: pulsa **Elegir foto**, escoge la imagen y al final **Actualizar**.
+
+| Espacio | Dónde sale |
+|---|---|
+| Foto principal | Dentro del pase de abordar |
+| Polaroid izquierda y derecha | Asomadas detrás del pase |
+| Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
+| Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
+| Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel |
+| Foto de la tarjeta | En los listados de programas y destinos |
+
+Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
+
+## Crear un programa nuevo o un país nuevo
+- **Programa nuevo:** Programas → Añadir programa. Al publicarlo aparece solo en el menú, en el footer y en `/programas/`.
+- **País dentro de un programa:** créalo igual y en **Atributos → Programa padre** elige el programa. En el campo **País** elige el destino, para que salga también en la página de ese destino.
+- El orden en el menú se cambia con **Atributos → Orden** (0 va primero).
+
+## Editar un destino
+**Destinos →** el país. Funciona igual: texto en el editor y lo demás en la caja **Contenido del destino**. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
+
+## Textos que se repiten
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+
 ## SEO de una página
 El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del editor de cada página. El tema no los escribe por su cuenta.
 
@@ -38,7 +73,7 @@ Esto aún no tiene pantalla en WordPress. Hay que pedírselo a un desarrollador 
 | Qué | Archivo, dentro de `wp-content/themes/interstudies/` |
 |---|---|
 | Correo, WhatsApp, dirección, enlace del mapa | `inc/contact.php` |
-| Opciones del menú y sus desplegables | `inc/menu.php` |
+| Opciones fijas del menú (Nosotros, Blog). Programas y Destinos salen solos | `inc/menu.php` |
 | Texto y columnas del footer, mensaje del WhatsApp flotante | `footer.php` |
 | Textos de la página de error 404 | `404.php` |
 | Pixel de Meta y Google Tag Manager | `header.php` |
@@ -70,13 +105,16 @@ Dentro del tema:
 | `404.php` | Página de error |
 | `index.php` | Plantilla de respaldo |
 | `theme.json` | Paleta, tipografía y ancho de contenido |
-| `assets/css/main.css` | Todos los estilos |
+| `assets/css/main.css` | Estilos de todo el sitio |
+| `assets/css/paginas.css` | Estilos que solo cargan en programas y destinos |
 | `assets/js/main.js` | Menú: desplegables, menú móvil y ocultar al hacer scroll |
 | `assets/img/banderas/` | Banderas del menú. El nombre del SVG es el slug del destino |
 | `inc/setup.php` | Carga de CSS/JS, soportes del tema, logo del footer |
 | `inc/colores.php` | Colores editables desde Personalizar |
 | `inc/contact.php` | Datos de contacto, en un solo lugar |
-| `inc/menu.php` | Elementos del menú. El footer lee de aquí Programas y Destinos |
+| `inc/menu.php` | Elementos del menú, con Programas y Destinos leídos de WordPress. El footer usa lo mismo |
+| `inc/paginas.php` | Piezas compartidas por las páginas de programa y destino |
+| `single-*.php`, `archive-*.php` | Plantillas de programa, destino y sus listados |
 | `inc/sitio-pruebas.php` | Apaga la caché solo en dominios `hostingersite.com` |
 
 ## Trabajar en local
@@ -113,7 +151,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.section`, `.section--arena`, `.section--oscura` | Secciones: blanca, fondo suave y oscura |
 | `.wrap` | Contenedor de 1180 px |
 | `.cabecera`, `.etiqueta`, `.lead` | Encabezado de sección, etiqueta con ruta de avión, párrafo de entrada |
-| `.resalte` | Palabras destacadas con trazo a mano |
+| `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
@@ -133,7 +171,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Estilos base y componentes | Hecho |
 | Colores editables | Hecho |
 | Header, menú, footer y 404 | Hecho |
-| Programas y Destinos (issue 105) | Pendiente |
+| Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
 | Formularios (issue 108) | Pendiente |
