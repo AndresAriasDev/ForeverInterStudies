@@ -48,6 +48,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 | Nombre y detalle, 4 o más | Filas, como una tabla |
 | Solo nombres | Lista con íconos |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
+| Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Panel de dos mitades para elegir entre dos opciones. La línea sin rótulo sale como frase de entrada |
 
 El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
@@ -178,7 +179,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
-| `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
+| `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 

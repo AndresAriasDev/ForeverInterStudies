@@ -29,6 +29,7 @@
 .ist-faq .ist-faq { width: 100%; }
 .ist-bloque { gap: 14px; padding: 16px; }
 .ist-elemento { background: #fff; }
+.ist-elemento textarea { field-sizing: content; min-height: 54px; }
 .ist-elemento__linea { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; width: 100%; }
 .ist-orden { display: flex; align-items: center; gap: 6px; }
 .ist-faq__fila:first-child > .ist-orden [data-ist-mover="-1"], .ist-faq__fila:last-child > .ist-orden [data-ist-mover="1"] { display: none; }

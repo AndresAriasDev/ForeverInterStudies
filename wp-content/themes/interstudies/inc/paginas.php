@@ -150,6 +150,40 @@ function ist_marca_elemento( array $elemento ): void {
 	echo '<span class="info__icono"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . esc_attr( $trazo ) . '"/></svg></span>';
 }
 
+function ist_leer_detalle( string $detalle ): array {
+	$leido = array( 'frase' => '', 'datos' => array() );
+	foreach ( array_filter( array_map( 'trim', preg_split( '/\R/', $detalle ) ), 'strlen' ) as $linea ) {
+		if ( preg_match( '/^([^:]{2,40}):\s+(.+)$/u', $linea, $par ) ) {
+			$leido['datos'][] = array( $par[1], $par[2] );
+		} else {
+			$leido['frase'] = trim( $leido['frase'] . ' ' . $linea );
+		}
+	}
+
+	return $leido;
+}
+
+function ist_info_duo( array $elementos, array $lecturas ): void {
+	?>
+	<ul class="duo" style="--ist-filas: <?php echo (int) max( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ); ?>">
+		<?php foreach ( $elementos as $i => $e ) : ?>
+			<li>
+				<div class="duo__cabeza">
+					<?php ist_marca_elemento( $e ); ?>
+					<h3><?php echo esc_html( $e['nombre'] ); ?></h3>
+					<?php if ( '' !== $lecturas[ $i ]['frase'] ) : ?><p><?php echo esc_html( $lecturas[ $i ]['frase'] ); ?></p><?php endif; ?>
+				</div>
+				<dl>
+					<?php foreach ( $lecturas[ $i ]['datos'] as list( $rotulo, $valor ) ) : ?>
+						<div><dt><?php echo esc_html( $rotulo ); ?></dt><dd><?php echo esc_html( $valor ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+	<?php
+}
+
 function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	if ( ! function_exists( 'ist_bloque' ) ) {
 		return;
@@ -158,6 +192,8 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$bloque    = ist_bloque( (array) $bloque );
 		$elementos = $bloque['elementos'];
 		$total     = count( $elementos );
+		$lecturas  = array_map( static fn( $e ) => ist_leer_detalle( $e['detalle'] ), $elementos );
+		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		?>
 		<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
@@ -168,7 +204,9 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 						<?php if ( '' !== $bloque['texto'] ) : ?><p class="lead"><?php echo nl2br( esc_html( $bloque['texto'] ) ); ?></p><?php endif; ?>
 					</div>
 				<?php endif; ?>
-				<?php if ( $elementos ) : ?>
+				<?php if ( $duo ) : ?>
+					<?php ist_info_duo( $elementos, $lecturas ); ?>
+				<?php elseif ( $elementos ) : ?>
 					<ul class="info info--<?php echo esc_attr( $forma ); ?>" style="--ist-total: <?php echo (int) $total; ?>">
 						<?php foreach ( $elementos as $e ) : ?>
 							<?php $datos = array_values( array_filter( array_map( 'trim', explode( ' · ', $e['detalle'] ) ), 'strlen' ) ); ?>
