@@ -154,6 +154,7 @@ function ist_pintar_elemento_fila( string $base, $i, array $elemento ): void {
 			<label>Nombre<input type="text" name="<?php echo esc_attr( $nombre ); ?>[nombre]" value="<?php echo esc_attr( $elemento['nombre'] ?? '' ); ?>"></label>
 		</div>
 		<label>Detalle (opcional)<textarea rows="2" name="<?php echo esc_attr( $nombre ); ?>[detalle]"><?php echo esc_textarea( $elemento['detalle'] ?? '' ); ?></textarea></label>
+		<label>Países donde aplica (opcional, separados por comas)<input type="text" name="<?php echo esc_attr( $nombre ); ?>[paises]" value="<?php echo esc_attr( $elemento['paises'] ?? '' ); ?>"></label>
 		<?php ist_pintar_orden( 'elemento' ); ?>
 	</div>
 	<?php
@@ -178,7 +179,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 			<template><?php ist_pintar_elemento_fila( $base, '__j__', array() ); ?></template>
 			<button type="button" class="button" data-ist-agregar="__j__">Añadir elemento</button>
 		</div>
-		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
+		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista; con países, fichas con sus banderas. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
 		<?php ist_pintar_orden( 'bloque' ); ?>
 	</div>
 	<?php

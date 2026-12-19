@@ -40,13 +40,14 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
 
-En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene ícono, nombre y detalle, con botones para añadir, quitar y ordenar. El diseño se elige solo:
+En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene ícono, nombre, detalle y, si hace falta, los países donde aplica separados por comas, con botones para añadir, quitar y ordenar. El diseño se elige solo:
 
 | Qué llenas | Cómo sale |
 |---|---|
 | Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
 | Nombre y detalle, 4 o más | Filas, como una tabla |
 | Solo nombres | Lista con íconos |
+| Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 
 El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
@@ -177,7 +178,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
-| `.info`, `.info--lista`, `.info--columnas`, `.info--filas` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
+| `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 

@@ -137,6 +137,7 @@ function ist_bloque( array $bloque ): array {
 			'icono'   => isset( ist_iconos()[ $icono ] ) ? $icono : '',
 			'nombre'  => sanitize_text_field( $elemento['nombre'] ?? '' ),
 			'detalle' => sanitize_textarea_field( $elemento['detalle'] ?? '' ),
+			'paises'  => sanitize_text_field( $elemento['paises'] ?? '' ),
 		);
 		if ( '' !== $limpio['nombre'] . $limpio['detalle'] ) {
 			$limpios[] = $limpio;
@@ -215,6 +216,7 @@ add_action(
 								'type'       => 'object',
 								'properties' => array(
 									'icono'   => array( 'type' => 'string' ),
+									'paises'  => array( 'type' => 'string' ),
 									'nombre'  => array( 'type' => 'string' ),
 									'detalle' => array( 'type' => 'string' ),
 								),

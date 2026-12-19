@@ -133,10 +133,15 @@ function ist_hijos( int $id ): array {
 	);
 }
 
-function ist_marca_elemento( array $elemento ): void {
+function ist_destino_por_nombre( string $nombre ): int {
 	static $destinos = null;
 	$destinos ??= array_column( get_posts( array( 'post_type' => 'destino', 'numberposts' => -1 ) ), 'ID', 'post_title' );
-	$destino    = (int) ( $destinos[ $elemento['nombre'] ] ?? 0 );
+
+	return (int) ( $destinos[ $nombre ] ?? 0 );
+}
+
+function ist_marca_elemento( array $elemento ): void {
+	$destino = ist_destino_por_nombre( $elemento['nombre'] );
 	if ( '' === $elemento['icono'] && $destino && '' !== ist_bandera_url( $destino ) ) {
 		ist_bandera( $destino );
 		return;
@@ -153,7 +158,7 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$bloque    = ist_bloque( (array) $bloque );
 		$elementos = $bloque['elementos'];
 		$total     = count( $elementos );
-		$forma     = ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' );
+		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		?>
 		<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 			<div class="wrap">
@@ -177,6 +182,13 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 										<ul class="info__datos"><?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
 									<?php elseif ( $datos ) : ?>
 										<p><?php echo nl2br( esc_html( $e['detalle'] ) ); ?></p>
+									<?php endif; ?>
+									<?php if ( '' !== $e['paises'] ) : ?>
+										<ul class="info__paises" aria-label="Países donde aplica">
+											<?php foreach ( array_filter( array_map( 'trim', explode( ',', $e['paises'] ) ), 'strlen' ) as $pais ) : ?>
+												<li><?php ist_bandera( ist_destino_por_nombre( $pais ) ); ?><?php echo esc_html( $pais ); ?></li>
+											<?php endforeach; ?>
+										</ul>
 									<?php endif; ?>
 								<?php endif; ?>
 							</li>
