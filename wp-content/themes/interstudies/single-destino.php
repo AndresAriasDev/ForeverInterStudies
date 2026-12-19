@@ -82,6 +82,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php
+	ist_seccion_bloques( $id );
 	ist_seccion_vive( $id, get_the_title() );
 	ist_seccion_faq( $id );
 	ist_seccion_cierre( ist_general( 'destinos_cierre_titulo' ), ist_general( 'destinos_cierre_texto' ), ist_general( 'destinos_cierre_boton' ) );

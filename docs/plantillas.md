@@ -7,7 +7,7 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 2. Resumen (H2): 2–3 párrafos propios del país
 3. Lo que vas a vivir (H2): una lista de máx. 6 ítems + fotos reales
 4. Qué incluye (H2)
-5. Más información: bloques libres con H2 propio (áreas, modalidades, comparar países), como lista o tarjetas. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
+5. Más información: bloques libres con H2 propio (áreas, modalidades, comparar países). Salen como tarjetas con foto, tarjetas para comparar o lista, según lo que se llene. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
 6. Requisitos (H2); subgrupos en H3 (migratorios; Internship vs. Trainee como tabla)
 7. Así se vive: mosaico de hasta 5 fotos reales, cada una elegida en su espacio
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez
@@ -22,7 +22,7 @@ Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasant
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[ist_form_destino]`.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · bloques de Más información · FAQ · CTA con `[ist_form_destino]`.
 
 ## Listados `/programas/` y `/destinos/`
 Grilla automática desde los CPT, con filtro simple.

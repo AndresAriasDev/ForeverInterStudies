@@ -133,37 +133,51 @@ function ist_hijos( int $id ): array {
 	);
 }
 
-function ist_seccion_bloques( int $id ): void {
-	$bloques = array_filter( (array) ist_meta( 'ist_bloques', $id ) );
-	if ( ! $bloques ) {
+function ist_destino_por_nombre( string $nombre ): int {
+	static $destinos = null;
+	$destinos ??= array_column( get_posts( array( 'post_type' => 'destino', 'numberposts' => -1 ) ), 'ID', 'post_title' );
+
+	return (int) ( $destinos[ $nombre ] ?? 0 );
+}
+
+function ist_seccion_bloques( int $id, bool $arena = true ): void {
+	if ( ! function_exists( 'ist_bloque' ) ) {
 		return;
 	}
-	echo '<section class="section"><div class="wrap bloques">';
-	foreach ( $bloques as $bloque ) {
-		$puntos   = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $bloque['puntos'] ?? '' ) ), 'strlen' ) );
-		$pares    = array_map( static fn( $punto ) => array_map( 'trim', explode( ': ', $punto, 2 ) ), $puntos );
-		$tarjetas = $pares && ! array_filter( $pares, static fn( $par ) => 2 !== count( $par ) );
-		echo '<div class="bloques__bloque"><div class="cabecera"><h2>' . ist_resaltar( $bloque['titulo'] ) . '</h2>';
-		if ( '' !== ( $bloque['texto'] ?? '' ) ) {
-			echo '<p class="lead">' . nl2br( esc_html( $bloque['texto'] ) ) . '</p>';
-		}
-		echo '</div>';
-		if ( $tarjetas ) {
-			echo '<div class="grilla">';
-			foreach ( $pares as list( $nombre, $dato ) ) {
-				echo '<div class="tarjeta"><h3>' . esc_html( $nombre ) . '</h3><p>' . esc_html( $dato ) . '</p></div>';
-			}
-			echo '</div>';
-		} elseif ( $puntos ) {
-			echo '<ul class="lista-check">';
-			foreach ( $puntos as $punto ) {
-				echo '<li>' . esc_html( $punto ) . '</li>';
-			}
-			echo '</ul>';
-		}
-		echo '</div>';
+	foreach ( array_filter( (array) ist_meta( 'ist_bloques', $id ) ) as $bloque ) {
+		$bloque    = ist_bloque( (array) $bloque );
+		$elementos = array_map(
+			static fn( $e ) => array(
+				'foto'    => $e['foto'] && wp_attachment_is_image( $e['foto'] ) ? $e['foto'] : 0,
+				'nombre'  => $e['nombre'],
+				'texto'   => $e['detalle'],
+				'destino' => ist_destino_por_nombre( $e['nombre'] ),
+			),
+			$bloque['elementos']
+		);
+		$con_foto  = (bool) array_filter( array_column( $elementos, 'foto' ) );
+		$lista     = $elementos && ! $con_foto && ! array_filter( array_column( $elementos, 'texto' ), 'strlen' );
+		?>
+		<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+			<div class="wrap<?php echo $lista ? ' bloque-lista' : ''; ?>">
+				<?php if ( '' !== $bloque['titulo'] . $bloque['texto'] ) : ?>
+					<div class="cabecera">
+						<?php if ( '' !== $bloque['titulo'] ) : ?><h2><?php echo ist_resaltar( $bloque['titulo'] ); ?></h2><?php endif; ?>
+						<?php if ( '' !== $bloque['texto'] ) : ?><p class="lead"><?php echo nl2br( esc_html( $bloque['texto'] ) ); ?></p><?php endif; ?>
+					</div>
+				<?php endif; ?>
+				<?php if ( $lista ) : ?>
+					<ul class="lista-check">
+						<?php foreach ( $elementos as $e ) : ?><li><?php echo esc_html( $e['nombre'] ); ?></li><?php endforeach; ?>
+					</ul>
+				<?php elseif ( $elementos ) : ?>
+					<?php ist_opciones( $elementos, $con_foto, $con_foto ); ?>
+				<?php endif; ?>
+			</div>
+		</section>
+		<?php
+		$arena = ! $arena;
 	}
-	echo '</div></section>';
 }
 
 function ist_seccion_faq( int $id ): void {
@@ -234,7 +248,8 @@ function ist_seccion_cierre( string $titulo, string $texto, string $boton ): voi
 
 function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {
 	return array(
-		'id'      => $p->ID,
+		'url'     => (string) get_permalink( $p ),
+		'foto'    => ist_foto( $p->ID, 'ist_foto_tarjeta' ),
 		'nombre'  => $nombre ?: $p->post_title,
 		'texto'   => (string) ist_meta( 'ist_subtitulo', $p->ID ),
 		'destino' => (int) ist_meta( 'ist_destino', $p->ID ),
@@ -245,7 +260,8 @@ function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {
 
 function ist_opcion_destino( WP_Post $d ): array {
 	return array(
-		'id'      => $d->ID,
+		'url'     => (string) get_permalink( $d ),
+		'foto'    => ist_foto( $d->ID, 'ist_foto_tarjeta' ),
 		'nombre'  => $d->post_title,
 		'texto'   => '',
 		'destino' => $d->ID,
@@ -254,29 +270,46 @@ function ist_opcion_destino( WP_Post $d ): array {
 	);
 }
 
-function ist_opciones( array $opciones, bool $carrusel = true ): void {
+function ist_opciones( array $opciones, bool $carrusel = true, bool $con_foto = true ): void {
 	$total    = count( $opciones );
 	$columnas = in_array( $total, array( 4, 7, 8 ), true ) || $total > 9 ? 4 : 3;
+	if ( ! $con_foto && in_array( $total, array( 2, 4 ), true ) ) {
+		$columnas = 2;
+	}
 	?>
 	<ul class="opciones opciones--<?php echo (int) $columnas; ?><?php echo $carrusel ? ' carrusel' : ''; ?>"<?php echo $carrusel ? ' data-carrusel' : ''; ?>>
 		<?php foreach ( $opciones as $opcion ) : ?>
-			<?php $img = ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
-			<li data-filtros="<?php echo esc_attr( implode( ' ', $opcion['filtros'] ) ); ?>">
-				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
-					<div class="opcion__foto">
-						<?php
-						if ( $img ) {
-							echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'opcion__img', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 80vw, (max-width: 1000px) 46vw, 370px' ) );
-						}
-						ist_bandera( $opcion['destino'] );
-						?>
-					</div>
+			<?php
+			$url   = $opcion['url'] ?? '';
+			$tag   = '' !== $url ? 'a' : 'div';
+			$datos = array_values( array_filter( array_map( 'trim', explode( ' · ', $opcion['texto'] ) ), 'strlen' ) );
+			?>
+			<li<?php echo isset( $opcion['filtros'] ) ? ' data-filtros="' . esc_attr( implode( ' ', $opcion['filtros'] ) ) . '"' : ''; ?>>
+				<<?php echo $tag; ?> class="opcion<?php echo $con_foto ? '' : ' opcion--dato'; ?>"<?php echo '' !== $url ? ' href="' . esc_url( $url ) . '"' : ''; ?>>
+					<?php if ( $con_foto ) : ?>
+						<div class="opcion__foto">
+							<?php
+							if ( $opcion['foto'] ) {
+								echo wp_get_attachment_image( $opcion['foto'], 'large', false, array( 'class' => 'opcion__img', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 80vw, (max-width: 1000px) 46vw, 370px' ) );
+							}
+							ist_bandera( $opcion['destino'] );
+							?>
+						</div>
+					<?php endif; ?>
 					<div class="opcion__texto">
-						<h3><?php echo esc_html( $opcion['nombre'] ); ?></h3>
-						<?php if ( '' !== $opcion['texto'] ) : ?><p><?php echo esc_html( $opcion['texto'] ); ?></p><?php endif; ?>
-						<span class="opcion__accion"><?php echo esc_html( $opcion['accion'] ); ?></span>
+						<?php if ( '' !== $opcion['nombre'] ) : ?>
+							<h3><?php if ( ! $con_foto ) { ist_bandera( $opcion['destino'] ); } ?><?php echo esc_html( $opcion['nombre'] ); ?></h3>
+						<?php endif; ?>
+						<?php if ( '' === $url && count( $datos ) > 1 ) : ?>
+							<ul class="opcion__datos">
+								<?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?>
+							</ul>
+						<?php elseif ( $datos ) : ?>
+							<p><?php echo nl2br( esc_html( $opcion['texto'] ) ); ?></p>
+						<?php endif; ?>
+						<?php if ( '' !== $url ) : ?><span class="opcion__accion"><?php echo esc_html( $opcion['accion'] ); ?></span><?php endif; ?>
 					</div>
-				</a>
+				</<?php echo $tag; ?>>
 			</li>
 		<?php endforeach; ?>
 	</ul>

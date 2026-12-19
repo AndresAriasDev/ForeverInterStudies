@@ -96,7 +96,7 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php ist_seccion_bloques( $id ); ?>
+	<?php ist_seccion_bloques( $id, $hijos || ! $listas ); ?>
 
 	<?php
 	$duracion = array_filter(

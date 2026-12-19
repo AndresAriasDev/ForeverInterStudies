@@ -9,6 +9,7 @@ function ist_pestanas( string $tipo ): array {
 		return array(
 			'portada'   => 'Portada',
 			'datos'     => 'Datos del país',
+			'mas'       => 'Más información',
 			'preguntas' => 'Preguntas',
 			'fotos'     => 'Fotos',
 		);
@@ -36,6 +37,7 @@ function ist_campos( string $tipo ): array {
 			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
 			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
 			'ist_visa'       => array( 'pestana' => 'datos', 'label' => 'Visa', 'tipo' => 'texto' ),
+			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, comparar países, modalidades. Salen después de los datos del país, en este orden.' ),
 			'ist_faq'        => $faq,
 		);
 	}
@@ -99,6 +101,33 @@ function ist_filtros(): array {
 	);
 }
 
+function ist_bloque( array $bloque ): array {
+	$elementos = $bloque['elementos'] ?? null;
+	if ( null === $elementos ) {
+		$puntos    = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) ( $bloque['puntos'] ?? '' ) ) ), 'strlen' ) );
+		$pares     = array_map( static fn( $punto ) => array_map( 'trim', explode( ': ', $punto, 2 ) ), $puntos );
+		$con_dato  = $pares && ! array_filter( $pares, static fn( $par ) => 2 !== count( $par ) );
+		$elementos = array_map( static fn( $punto, $par ) => $con_dato ? array( 'nombre' => $par[0], 'detalle' => $par[1] ) : array( 'nombre' => $punto ), $puntos, $pares );
+	}
+	$limpios = array();
+	foreach ( (array) $elementos as $elemento ) {
+		$limpio = array(
+			'foto'    => absint( $elemento['foto'] ?? 0 ),
+			'nombre'  => sanitize_text_field( $elemento['nombre'] ?? '' ),
+			'detalle' => sanitize_textarea_field( $elemento['detalle'] ?? '' ),
+		);
+		if ( $limpio['foto'] || '' !== $limpio['nombre'] . $limpio['detalle'] ) {
+			$limpios[] = $limpio;
+		}
+	}
+
+	return array(
+		'titulo'    => sanitize_text_field( $bloque['titulo'] ?? '' ),
+		'texto'     => sanitize_textarea_field( $bloque['texto'] ?? '' ),
+		'elementos' => $limpios,
+	);
+}
+
 function ist_sanear_campo( string $tipo, $valor ) {
 	switch ( $tipo ) {
 		case 'destino':
@@ -124,12 +153,8 @@ function ist_sanear_campo( string $tipo, $valor ) {
 		case 'bloques':
 			$out = array();
 			foreach ( (array) $valor as $bloque ) {
-				$limpio = array(
-					'titulo' => sanitize_text_field( $bloque['titulo'] ?? '' ),
-					'texto'  => sanitize_textarea_field( $bloque['texto'] ?? '' ),
-					'puntos' => sanitize_textarea_field( $bloque['puntos'] ?? '' ),
-				);
-				if ( '' !== $limpio['titulo'] && '' !== $limpio['texto'] . $limpio['puntos'] ) {
+				$limpio = ist_bloque( (array) $bloque );
+				if ( '' !== $limpio['titulo'] . $limpio['texto'] || $limpio['elementos'] ) {
 					$out[] = $limpio;
 				}
 			}
@@ -160,9 +185,19 @@ add_action(
 				array(
 					'type'       => 'object',
 					'properties' => array(
-						'titulo' => array( 'type' => 'string' ),
-						'texto'  => array( 'type' => 'string' ),
-						'puntos' => array( 'type' => 'string' ),
+						'titulo'    => array( 'type' => 'string' ),
+						'texto'     => array( 'type' => 'string' ),
+						'elementos' => array(
+							'type'  => 'array',
+							'items' => array(
+								'type'       => 'object',
+								'properties' => array(
+									'foto'    => array( 'type' => 'integer' ),
+									'nombre'  => array( 'type' => 'string' ),
+									'detalle' => array( 'type' => 'string' ),
+								),
+							),
+						),
 					),
 				),
 			),

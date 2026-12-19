@@ -10,16 +10,25 @@
 		vista.replaceChildren(img);
 	};
 
+	let nuevos = 0;
+
 	document.addEventListener('click', (e) => {
-		const b = e.target.closest('[data-ist-agregar], [data-ist-quitar], [data-ist-elegir], [data-ist-quitar-foto]');
+		const b = e.target.closest('[data-ist-agregar], [data-ist-mover], [data-ist-quitar], [data-ist-elegir], [data-ist-quitar-foto]');
 		if (!b) return;
 
 		if (b.matches('[data-ist-quitar]')) {
 			b.closest('.ist-faq__fila').remove();
 		} else if (b.matches('[data-ist-agregar]')) {
 			const faq = b.closest('.ist-faq');
-			const html = faq.querySelector('template').innerHTML.replaceAll('__i__', String(Date.now()));
-			faq.querySelector('.ist-faq__filas').insertAdjacentHTML('beforeend', html);
+			const filas = faq.querySelector(':scope > .ist-faq__filas');
+			const html = faq.querySelector(':scope > template').innerHTML.replaceAll(b.dataset.istAgregar || '__i__', `n${Date.now()}${nuevos++}`);
+			filas.insertAdjacentHTML('beforeend', html);
+			filas.lastElementChild.querySelector('input[type="text"]').focus();
+		} else if (b.matches('[data-ist-mover]')) {
+			const fila = b.closest('.ist-faq__fila');
+			if (b.dataset.istMover === '1') fila.nextElementSibling?.after(fila);
+			else fila.previousElementSibling?.before(fila);
+			b.focus();
 		} else if (b.matches('[data-ist-quitar-foto]')) {
 			poner(b.closest('.ist-foto'), '', '');
 		} else {

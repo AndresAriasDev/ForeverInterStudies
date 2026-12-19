@@ -40,7 +40,15 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
 
-En **Más información**, cada bloque lleva título y, si quieres, texto y puntos. Si todos los puntos tienen la forma `España: 18 a 34 años`, salen como tarjetas; si no, como lista.
+En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene foto, nombre y detalle, con botones para añadir, quitar y ordenar. El diseño se elige solo:
+
+| Qué llenas | Cómo sale |
+|---|---|
+| Al menos una foto | Tarjetas con foto; en móvil, carrusel |
+| Nombre y detalle, sin fotos | Tarjetas para comparar. Con ` · ` entre los datos, sale una lista con checks |
+| Solo nombres | Lista con checks junto al título |
+
+Si el nombre de un elemento es igual al de un destino (por ejemplo, España), la bandera sale sola. El fondo de los bloques se alterna entre claro y blanco.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
@@ -68,7 +76,7 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 - El orden en el menú se cambia con **Atributos de página → Orden** (en destinos, **Atributos de entrada**) (0 va primero).
 
 ## Editar un destino
-**Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
+**Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
 **InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
@@ -167,7 +175,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.cabecera`, `.etiqueta`, `.lead` | Encabezado de sección, etiqueta con ruta de avión, párrafo de entrada |
 | `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
-| `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
+| `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Los bloques de Más información usan las mismas, sin enlace; `.opcion--dato` es la versión sin foto. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
