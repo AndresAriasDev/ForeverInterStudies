@@ -253,10 +253,10 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	}
 }
 
-function ist_seccion_faq( int $id ): bool {
+function ist_seccion_faq( int $id ): void {
 	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
 	if ( ! $faq ) {
-		return false;
+		return;
 	}
 	$columnas = count( $faq ) > 3 ? array_chunk( $faq, (int) ceil( count( $faq ) / 2 ) ) : array( $faq );
 	$invitacion = ist_general( 'faq_invitacion' );
@@ -303,28 +303,6 @@ function ist_seccion_faq( int $id ): bool {
 		),
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>';
-
-	return true;
-}
-
-function ist_seccion_cierre( string $titulo, string $texto, string $boton, bool $clara = false ): void {
-	if ( '' === $titulo ) {
-		return;
-	}
-	?>
-	<section class="section <?php echo $clara ? 'section--arena' : 'section--oscura'; ?>" id="formulario">
-		<div class="wrap">
-			<div class="cabecera">
-				<h2><?php echo esc_html( $titulo ); ?></h2>
-				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-				<div class="botones">
-					<a class="btn" href="<?php echo esc_url( home_url( '/asesoria-gratuita/' ) ); ?>"><?php echo esc_html( $boton ); ?></a>
-					<a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-				</div>
-			</div>
-		</div>
-	</section>
-	<?php
 }
 
 function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {

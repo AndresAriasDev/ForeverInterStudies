@@ -30,4 +30,5 @@ $ist_filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtr
 	</div>
 </section>
 <?php
+ist_seccion_asesoria();
 get_footer();

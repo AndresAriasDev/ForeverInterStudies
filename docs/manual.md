@@ -81,11 +81,20 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
-Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja a la sección con `id="formulario"`, al final de la página.
+Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja al formulario.
+
+## Formularios de Zoho
+Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
+
+1. En Zoho CRM, copia el código del formulario web.
+2. En el admin, entra en **Formularios**, pégalo completo en su espacio y guarda.
+3. Abre una página de ese tipo y revisa cómo se ve. Haz un envío de prueba y confirma que llega a Zoho.
+
+Las solicitudes se ven y se atienden en Zoho, no en WordPress. Para cambiar los campos, cámbialos en Zoho y pega el código nuevo. Los textos de la sección se editan en **InterStudies → Datos generales**. Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
 
 ## SEO de una página
 El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del contenido de cada página. El tema no los escribe por su cuenta.
@@ -194,7 +203,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 
 ## Publicar en el hosting
 - Se sube el sitio completo con **All-in-One WP Migration**. No se usa SFTP.
-- **Cuando el sitio esté publicado y reciba solicitudes, no se importa encima**: se perderían.
+- **Cuando el sitio esté publicado, no se importa encima** sin revisar: se perdería lo que el cliente haya editado allí.
 
 ---
 
@@ -208,7 +217,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
-| Formularios (issue 108) | Pendiente |
+| Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
 | SEO, velocidad y lanzamiento (issue 111) | Pendiente |
