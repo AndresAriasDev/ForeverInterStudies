@@ -376,7 +376,8 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 13\. Maestrías y pregrados: el 20 de abril sugirieron quitarlos porque la página daba error. Ya tienen página. ¿Se quedan?  
 14\. Diplomados en Australia: el documento habla de ingresos de 22 a 25 AUD por hora. No se publica hasta confirmar el dato vigente.  
 15\. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?  
-16\. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?
+16\. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?  
+17\. Internship y Trainee: el documento solo separa los requisitos para Estados Unidos. ¿En España y Emiratos también hay dos modalidades distintas?
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
@@ -508,9 +509,10 @@ Turismo: Aplicas lo que sabes de gestión turística donde llegan viajeros. En E
 Gastronomía: Practicas en restaurantes reconocidos y aprendes estándares internacionales de servicio. (Estados Unidos, España, Emiratos Árabes Unidos)  
 Agricultura y otras carreras: Si ya tienes experiencia profesional, la modalidad Trainee acepta todas las carreras. (Estados Unidos)
 
-¿Internship o Trainee?  
-Internship: para estudiantes o graduados con menos de un año de haber terminado.  
-Trainee: para profesionales que ya tienen experiencia.
+Título: ¿Internship o Trainee? Elige según tu momento  
+Texto: Son las dos modalidades del programa y ambas duran 12 meses. Estos son los requisitos en Estados Unidos, con visa J-1.  
+Internship: Es para ti si quieres practicar lo que estudias y empezar tu carrera con experiencia internacional. Tu momento: estudias o terminaste hace menos de un año · Experiencia que te piden: mínimo 6 meses · Carreras: hotelería, turismo y gastronomía  
+Trainee: Es para ti si ya trabajas en tu área y quieres dar el siguiente paso en tu carrera. Tu momento: ya tienes experiencia profesional · Experiencia que te piden: 1 año en tu área si tienes título, o 5 años si no lo tienes · Carreras: todas
 
 Compara destinos  
 Estados Unidos: 18 a 34 años · inglés intermedio · visa J-1  

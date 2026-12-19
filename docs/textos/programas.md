@@ -81,9 +81,10 @@ Turismo: Aplicas lo que sabes de gestión turística donde llegan viajeros. En E
 Gastronomía: Practicas en restaurantes reconocidos y aprendes estándares internacionales de servicio. (Estados Unidos, España, Emiratos Árabes Unidos)  
 Agricultura y otras carreras: Si ya tienes experiencia profesional, la modalidad Trainee acepta todas las carreras. (Estados Unidos)
 
-¿Internship o Trainee?  
-Internship: para estudiantes o graduados con menos de un año de haber terminado.  
-Trainee: para profesionales que ya tienen experiencia.
+Título: ¿Internship o Trainee? Elige según tu momento  
+Texto: Son las dos modalidades del programa y ambas duran 12 meses. Estos son los requisitos en Estados Unidos, con visa J-1.  
+Internship: Es para ti si quieres practicar lo que estudias y empezar tu carrera con experiencia internacional. Tu momento: estudias o terminaste hace menos de un año · Experiencia que te piden: mínimo 6 meses · Carreras: hotelería, turismo y gastronomía  
+Trainee: Es para ti si ya trabajas en tu área y quieres dar el siguiente paso en tu carrera. Tu momento: ya tienes experiencia profesional · Experiencia que te piden: 1 año en tu área si tienes título, o 5 años si no lo tienes · Carreras: todas
 
 Compara destinos  
 Estados Unidos: 18 a 34 años · inglés intermedio · visa J-1  
