@@ -43,16 +43,14 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<?php if ( $hijos ) : ?>
-		<section class="section section--arena">
-			<div class="wrap">
-				<div class="cabecera"><h2>Elige tu <span class="resalte">opción</span></h2></div>
-				<div class="grilla">
-					<?php foreach ( $hijos as $hijo ) { ist_tarjeta_programa( $hijo ); } ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
+	<?php
+	$por_pais = $hijos && ! array_filter( $hijos, static fn( $h ) => ! (int) ist_meta( 'ist_destino', $h->ID ) );
+	ist_seccion_opciones(
+		(string) ist_meta( 'ist_opciones_titulo' ) ?: ( $por_pais ? '¿En qué país *te imaginas*?' : 'Encuentra la opción *para ti*' ),
+		(string) ist_meta( 'ist_opciones_texto' ) ?: ( $por_pais ? 'Cada destino es una experiencia distinta. Entra en el que más te llame y mira los detalles.' : 'Hay más de una forma de vivir este programa. Entra en la que más te llame y mira los detalles.' ),
+		array_map( 'ist_opcion_programa', $hijos )
+	);
+	?>
 
 	<?php
 	$listas    = array();
@@ -132,19 +130,9 @@ while ( have_posts() ) :
 	ist_seccion_acompanamos();
 
 	$relacionados = $padre ? array_filter( ist_hijos( $padre ), static fn( $p ) => $p->ID !== $id ) : array();
-	if ( $relacionados ) :
-		?>
-		<section class="section">
-			<div class="wrap">
-				<div class="cabecera"><h2>Otras opciones de <span class="resalte"><?php echo esc_html( get_the_title( $padre ) ); ?></span></h2></div>
-				<div class="grilla">
-					<?php foreach ( $relacionados as $rel ) { ist_tarjeta_programa( $rel ); } ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php
+	if ( $relacionados ) {
+		ist_seccion_opciones( 'Otras opciones de *' . get_post_field( 'post_title', $padre ) . '*', '', array_map( 'ist_opcion_programa', array_values( $relacionados ) ), false );
+	}
 	ist_seccion_cierre( ist_general( 'cierre_titulo' ), ist_general( 'cierre_texto' ), 'Asesoría gratuita' );
 endwhile;
 

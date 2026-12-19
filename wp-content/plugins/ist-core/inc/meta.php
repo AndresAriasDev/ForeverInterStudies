@@ -30,6 +30,8 @@ function ist_campos( string $tipo ): array {
 	if ( 'destino' === $tipo ) {
 		return array(
 			'ist_titulo'     => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
+			'ist_opciones_titulo' => array( 'pestana' => 'portada', 'label' => 'Título de la sección de programas', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los programas de este país. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
+			'ist_opciones_texto'  => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de programas', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
 			'ist_para_quien' => array( 'pestana' => 'datos', 'label' => 'Para quién es', 'tipo' => 'parrafo' ),
 			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
 			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
@@ -44,6 +46,8 @@ function ist_campos( string $tipo ): array {
 		'ist_boton'                  => array( 'pestana' => 'portada', 'label' => 'Texto del botón principal', 'tipo' => 'texto', 'ayuda' => 'Si lo dejas vacío dice "Asesoría gratuita".' ),
 		'ist_destino'                => array( 'pestana' => 'portada', 'label' => 'País', 'tipo' => 'destino', 'ayuda' => 'Solo para páginas de un país. Pone la bandera y hace que el programa aparezca en ese destino.' ),
 		'ist_filtros'                => array( 'pestana' => 'portada', 'label' => 'Aparece en el filtro de la página Programas', 'tipo' => 'filtros', 'solo_principal' => true ),
+		'ist_opciones_titulo'        => array( 'pestana' => 'portada', 'label' => 'Título de la sección de opciones', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los países u opciones de este programa. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.', 'solo_principal' => true ),
+		'ist_opciones_texto'         => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de opciones', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.', 'solo_principal' => true ),
 		'ist_vivir'                  => array( 'pestana' => 'listas', 'label' => 'Lo que ganas', 'tipo' => 'lista' ),
 		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista' ),
 		'ist_requisitos'             => array( 'pestana' => 'listas', 'label' => 'Requisitos', 'tipo' => 'lista' ),

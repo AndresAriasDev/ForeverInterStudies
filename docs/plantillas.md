@@ -16,13 +16,13 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 11. CTA + `[ist_form_programa]` con programa y país ya elegidos
 
 ## Hub de programa `/programas/<programa>/`
-Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · grilla de países (automática) · tabla comparativa (automática desde campos) · bloque global · FAQ · CTA con `[ist_form_programa]` o `[ist_form_general]`.
+Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · sección de opciones con las tarjetas de países (automática; título y descripción editables; carrusel en móvil) · tabla comparativa (automática desde campos) · bloque global · FAQ · CTA con `[ist_form_programa]` o `[ist_form_general]`.
 
 ## Programa de un solo país
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[ist_form_destino]`.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · FAQ · CTA con `[ist_form_destino]`.
 
 ## Listados `/programas/` y `/destinos/`
 Grilla automática desde los CPT, con filtro simple.

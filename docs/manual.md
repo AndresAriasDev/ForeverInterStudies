@@ -42,7 +42,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 En **Más información**, cada bloque lleva título y, si quieres, texto y puntos. Si todos los puntos tienen la forma `España: 18 a 34 años`, salen como tarjetas; si no, como lista.
 
-En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas.
+En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
 En el **título grande**, lo que pongas entre asteriscos sale resaltado en naranja: `Estudiar inglés y *trabajar en Australia*`. La etiqueta de arriba del título es el nombre del programa padre.
 
@@ -58,7 +58,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel |
-| Foto de la tarjeta | En los listados de programas y destinos |
+| Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Mejor una foto vertical o con la persona al centro: se recorta a 4:5 y el nombre va encima, abajo |
 
 Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
 
@@ -167,6 +167,8 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.cabecera`, `.etiqueta`, `.lead` | Encabezado de sección, etiqueta con ruta de avión, párrafo de entrada |
 | `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
+| `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
+| `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 

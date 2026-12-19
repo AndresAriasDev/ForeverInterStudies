@@ -12,15 +12,7 @@ get_header();
 			<h1><?php echo esc_html( ist_general( 'destinos_titulo' ) ); ?></h1>
 			<p class="lead"><?php echo esc_html( ist_general( 'destinos_texto' ) ); ?></p>
 		</div>
-		<div class="grilla">
-			<?php foreach ( $wp_query->posts as $ist_d ) : ?>
-				<a class="tarjeta tarjeta--enlace" href="<?php echo esc_url( get_permalink( $ist_d ) ); ?>">
-					<?php ist_tarjeta_foto( $ist_d->ID, $ist_d->ID ); ?>
-					<h3><?php echo esc_html( $ist_d->post_title ); ?></h3>
-					<span class="tarjeta__enlace">Ver programas en <?php echo esc_html( $ist_d->post_title ); ?></span>
-				</a>
-			<?php endforeach; ?>
-		</div>
+		<?php ist_opciones( array_map( 'ist_opcion_destino', $wp_query->posts ), false ); ?>
 	</div>
 </section>
 <?php

@@ -26,13 +26,7 @@ $ist_filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtr
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
-		<div class="grilla">
-			<?php
-			foreach ( $wp_query->posts as $ist_p ) {
-				ist_tarjeta_programa( $ist_p );
-			}
-			?>
-		</div>
+		<?php ist_opciones( array_map( 'ist_opcion_programa', $wp_query->posts ), false ); ?>
 	</div>
 </section>
 <?php

@@ -1,7 +1,7 @@
 (() => {
 	const grupo = document.querySelector('.filtro');
 	if (!grupo) return;
-	const tarjetas = [...document.querySelectorAll('.tarjeta--enlace')];
+	const tarjetas = [...document.querySelectorAll('[data-filtros]')];
 	grupo.addEventListener('click', (e) => {
 		const boton = e.target.closest('button');
 		if (!boton) return;

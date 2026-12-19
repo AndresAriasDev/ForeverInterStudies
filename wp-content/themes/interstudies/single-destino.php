@@ -36,20 +36,13 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<?php if ( $programas ) : ?>
-		<section class="section section--arena">
-			<div class="wrap">
-				<div class="cabecera"><h2>Programas <span class="resalte">disponibles</span></h2></div>
-				<div class="grilla">
-					<?php
-					foreach ( $programas as $p ) {
-						ist_tarjeta_programa( $p, $p->post_parent ? get_the_title( $p->post_parent ) : '' );
-					}
-					?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
+	<?php
+	ist_seccion_opciones(
+		(string) ist_meta( 'ist_opciones_titulo' ) ?: '¿Qué quieres hacer en *' . get_post_field( 'post_title', $id ) . '*?',
+		(string) ist_meta( 'ist_opciones_texto' ) ?: ( 1 === count( $programas ) ? 'Este es el programa disponible en este destino. Entra y mira los detalles.' : 'Estos son los programas disponibles en este destino. Entra en el que más te llame y mira los detalles.' ),
+		array_map( static fn( $p ) => ist_opcion_programa( $p, $p->post_parent ? get_post_field( 'post_title', $p->post_parent ) : '' ), array_values( $programas ) )
+	);
+	?>
 
 	<?php
 	$para  = (string) ist_meta( 'ist_para_quien' );
