@@ -46,11 +46,11 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 |---|---|
 | Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
 | Nombre y detalle, 4 o más | Filas, como una tabla |
-| Solo nombres | Píldoras que el visitante toca; el botón abre WhatsApp con lo que eligió ya escrito. La indicación y el botón se editan en Datos generales |
+| Solo nombres | Título, descripción y lista a la izquierda, foto a la derecha (arriba en móvil). Con más de cinco nombres, la lista va en dos columnas. El botón baja al formulario de la página y su texto se edita en Datos generales |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 | Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
 
-El ícono es opcional: en Automático sale un check (en las píldoras, un más que cambia a check), o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **imagen de fondo**: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
+El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **Foto**. Si solo lleva nombres, como Áreas, sale a la derecha de la lista; sin foto, la lista queda centrada. En los demás diseños va de fondo: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
@@ -81,7 +81,7 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, los textos de las píldoras, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, el botón de los bloques de solo nombres, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
@@ -194,8 +194,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
-| `.pildoras`, `.pildora` | Opciones para elegir que arman el mensaje de WhatsApp (`ist_pildoras()`, `assets/js/pildoras.js`, que solo se carga donde hay píldoras) |
-| `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación |
+| `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación. Con `.incluye--derecha`, la foto va a la derecha (`ist_seccion_nombres()`, bloques como Áreas) |
 | `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |

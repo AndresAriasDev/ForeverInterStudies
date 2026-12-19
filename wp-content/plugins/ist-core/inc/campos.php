@@ -166,7 +166,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 	<div class="ist-faq__fila ist-bloque">
 		<label>Título<input type="text" name="<?php echo esc_attr( $base ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ); ?>"></label>
 		<label>Descripción<textarea rows="2" name="<?php echo esc_attr( $base ); ?>[texto]"><?php echo esc_textarea( $bloque['texto'] ); ?></textarea></label>
-		<?php ist_pintar_selector_foto( $base . '[fondo]', $bloque['fondo'], 'Imagen de fondo (opcional)' ); ?>
+		<?php ist_pintar_selector_foto( $base . '[fondo]', $bloque['fondo'], 'Foto (opcional)' ); ?>
 		<div class="ist-faq">
 			<input type="hidden" name="<?php echo esc_attr( $base ); ?>[elementos][x]" value="">
 			<div class="ist-faq__filas">
@@ -179,7 +179,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 			<template><?php ist_pintar_elemento_fila( $base, '__j__', array() ); ?></template>
 			<button type="button" class="button" data-ist-agregar="__j__">Añadir elemento</button>
 		</div>
-		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, píldoras que el visitante toca para preguntar por WhatsApp; con países, fichas con sus banderas. Para elegir entre dos opciones, pon solo dos elementos y en cada detalle una frase y varias líneas como "Experiencia: Mínimo 6 meses": sale una comparación de dos columnas. Usa los mismos rótulos en las dos. En Ícono, Automático pone un signo más que cambia a check en las píldoras, un check en los demás diseños, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
+		<p class="description">La foto sale a la derecha si los elementos solo llevan nombre, y de fondo en los demás diseños. El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista con la foto a la derecha; con países, fichas con sus banderas. Para elegir entre dos opciones, pon solo dos elementos y en cada detalle una frase y varias líneas como "Experiencia: Mínimo 6 meses": sale una comparación de dos columnas. Usa los mismos rótulos en las dos. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
 		<?php ist_pintar_orden( 'bloque' ); ?>
 	</div>
 	<?php
