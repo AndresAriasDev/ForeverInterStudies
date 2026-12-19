@@ -375,7 +375,8 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 12\. Opciones de financiamiento en diplomados: ¿quién las da y en qué consisten?  
 13\. Maestrías y pregrados: el 20 de abril sugirieron quitarlos porque la página daba error. Ya tienen página. ¿Se quedan?  
 14\. Diplomados en Australia: el documento habla de ingresos de 22 a 25 AUD por hora. No se publica hasta confirmar el dato vigente.  
-15\. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?
+15\. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?  
+16\. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
@@ -499,7 +500,13 @@ Botón: Quiero viajar en Summer
 
 Título: Pasantías pagadas en el extranjero  
 Texto: Haz prácticas en tu área durante 12 meses en Estados Unidos, España o Emiratos Árabes Unidos. Vuelves con experiencia internacional comprobable, no solo con un título.  
-Áreas: hotelería, turismo y gastronomía. En Estados Unidos, la modalidad Trainee acepta otras carreras.
+Áreas  
+Título: ¿En qué áreas puedes trabajar?  
+Texto: Haces tus prácticas en lo que estudiaste, dentro de una empresa real. Mira cuál va con tu carrera y en qué países aplica.  
+Hotelería: Te integras al equipo de un hotel o resort. En Emiratos trabajas en hoteles de lujo de Dubái o Abu Dabi. (Estados Unidos, Emiratos Árabes Unidos)  
+Turismo: Aplicas lo que sabes de gestión turística donde llegan viajeros. En España, en hoteles de alta categoría y resorts. (Estados Unidos, España)  
+Gastronomía: Practicas en restaurantes reconocidos y aprendes estándares internacionales de servicio. (Estados Unidos, España, Emiratos Árabes Unidos)  
+Agricultura y otras carreras: Si ya tienes experiencia profesional, la modalidad Trainee acepta todas las carreras. (Estados Unidos)
 
 ¿Internship o Trainee?  
 Internship: para estudiantes o graduados con menos de un año de haber terminado.  

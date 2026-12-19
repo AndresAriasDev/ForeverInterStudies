@@ -73,7 +73,13 @@ Botón: Quiero viajar en Summer
 
 Título: Pasantías pagadas en el extranjero  
 Texto: Haz prácticas en tu área durante 12 meses en Estados Unidos, España o Emiratos Árabes Unidos. Vuelves con experiencia internacional comprobable, no solo con un título.  
-Áreas: hotelería, turismo y gastronomía. En Estados Unidos, la modalidad Trainee acepta otras carreras.
+Áreas  
+Título: ¿En qué áreas puedes trabajar?  
+Texto: Haces tus prácticas en lo que estudiaste, dentro de una empresa real. Mira cuál va con tu carrera y en qué países aplica.  
+Hotelería: Te integras al equipo de un hotel o resort. En Emiratos trabajas en hoteles de lujo de Dubái o Abu Dabi. (Estados Unidos, Emiratos Árabes Unidos)  
+Turismo: Aplicas lo que sabes de gestión turística donde llegan viajeros. En España, en hoteles de alta categoría y resorts. (Estados Unidos, España)  
+Gastronomía: Practicas en restaurantes reconocidos y aprendes estándares internacionales de servicio. (Estados Unidos, España, Emiratos Árabes Unidos)  
+Agricultura y otras carreras: Si ya tienes experiencia profesional, la modalidad Trainee acepta todas las carreras. (Estados Unidos)
 
 ¿Internship o Trainee?  
 Internship: para estudiantes o graduados con menos de un año de haber terminado.  
