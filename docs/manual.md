@@ -33,11 +33,14 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 |---|---|
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
 | Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea |
-| Duración | Mínima, más elegida y extensión |
+| Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
+| Duración | Duración fija y fechas, o mínima, más elegida y extensión. Llena solo las que apliquen |
 | Preguntas | Preguntas frecuentes |
 | Fotos | Cada espacio de foto, con su nombre |
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
+
+En **Más información**, cada bloque lleva título y, si quieres, texto y puntos. Si todos los puntos tienen la forma `España: 18 a 34 años`, salen como tarjetas; si no, como lista.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas.
 

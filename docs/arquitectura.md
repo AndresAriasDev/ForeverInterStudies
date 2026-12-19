@@ -15,10 +15,10 @@ Cambiar el diseño no debe perder programas, destinos ni solicitudes.
 - **`destino`**: una página por país, `/destinos/<pais>/`.
 - Blog: entradas normales (`/blog/`).
 - No existen `testimonio`, `evento` ni `convenio`: no hay datos reales y quedaron fuera por ahora.
-- Slugs sin tildes ni ñ: `espana`, `canada`, `dubai`.
+- Slugs sin tildes ni ñ: `espana`, `canada`, `emiratos-arabes-unidos`.
 
 ## Campos (`register_post_meta`, prefijo `ist_`, `show_in_rest`)
-**programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_duracion_min`, `ist_duracion_opciones`, `ist_duracion_extension`, `ist_faq` (pregunta/respuesta).
+**programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_bloques` (título/texto/puntos), `ist_duracion`, `ist_fechas`, `ist_duracion_min`, `ist_duracion_opciones`, `ist_duracion_extension`, `ist_faq` (pregunta/respuesta).
 **destino:** `ist_titulo`, `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_faq`. La bandera sale del tema por slug.
 **Fotos** (ambos): un campo por espacio, `ist_foto_*` con el ID del adjunto, definidos en `ist_fotos()`. La foto principal es la imagen destacada (`_thumbnail_id`). Nada se toma automáticamente de una galería.
 `ist_filtros` solo se usa en programas principales (sin padre).

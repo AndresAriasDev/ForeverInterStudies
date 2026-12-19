@@ -17,6 +17,7 @@ function ist_pestanas( string $tipo ): array {
 	return array(
 		'portada'   => 'Portada',
 		'listas'    => 'Listas',
+		'mas'       => 'Más información',
 		'duracion'  => 'Duración',
 		'preguntas' => 'Preguntas',
 		'fotos'     => 'Fotos',
@@ -47,6 +48,9 @@ function ist_campos( string $tipo ): array {
 		'ist_incluye'                => array( 'pestana' => 'listas', 'label' => 'Qué incluye', 'tipo' => 'lista' ),
 		'ist_requisitos'             => array( 'pestana' => 'listas', 'label' => 'Requisitos', 'tipo' => 'lista' ),
 		'ist_requisitos_migratorios' => array( 'pestana' => 'listas', 'label' => 'Requisitos migratorios', 'tipo' => 'lista' ),
+		'ist_bloques'                => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, comparar países, modalidades. Salen después de las listas, en este orden.' ),
+		'ist_duracion'               => array( 'pestana' => 'duracion', 'label' => 'Duración', 'tipo' => 'texto', 'ayuda' => 'Si el programa dura siempre lo mismo. Ejemplo: 8 a 10 semanas' ),
+		'ist_fechas'                 => array( 'pestana' => 'duracion', 'label' => 'Fechas', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: Mayo a agosto' ),
 		'ist_duracion_min'           => array( 'pestana' => 'duracion', 'label' => 'Duración mínima', 'tipo' => 'texto', 'ayuda' => 'Ejemplo: 4 meses' ),
 		'ist_duracion_opciones'      => array( 'pestana' => 'duracion', 'label' => 'Duración más elegida', 'tipo' => 'texto' ),
 		'ist_duracion_extension'     => array( 'pestana' => 'duracion', 'label' => 'Extensión', 'tipo' => 'texto' ),
@@ -113,6 +117,19 @@ function ist_sanear_campo( string $tipo, $valor ) {
 				}
 			}
 			return $out;
+		case 'bloques':
+			$out = array();
+			foreach ( (array) $valor as $bloque ) {
+				$limpio = array(
+					'titulo' => sanitize_text_field( $bloque['titulo'] ?? '' ),
+					'texto'  => sanitize_textarea_field( $bloque['texto'] ?? '' ),
+					'puntos' => sanitize_textarea_field( $bloque['puntos'] ?? '' ),
+				);
+				if ( '' !== $limpio['titulo'] && '' !== $limpio['texto'] . $limpio['puntos'] ) {
+					$out[] = $limpio;
+				}
+			}
+			return $out;
 	}
 	return sanitize_text_field( (string) $valor );
 }
@@ -131,6 +148,17 @@ add_action(
 					'properties' => array(
 						'pregunta'  => array( 'type' => 'string' ),
 						'respuesta' => array( 'type' => 'string' ),
+					),
+				),
+			),
+			'bloques' => array(
+				'array',
+				array(
+					'type'       => 'object',
+					'properties' => array(
+						'titulo' => array( 'type' => 'string' ),
+						'texto'  => array( 'type' => 'string' ),
+						'puntos' => array( 'type' => 'string' ),
 					),
 				),
 			),

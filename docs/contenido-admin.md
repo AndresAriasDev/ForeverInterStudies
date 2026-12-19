@@ -5,7 +5,7 @@
 ## Qué se edita y dónde
 | Contenido | Pantalla | Cómo |
 |---|---|---|
-| Programas y países | Ficha de cada `programa` | Una pantalla con pestañas: Portada, Listas, Duración, Preguntas, Fotos |
+| Programas y países | Ficha de cada `programa` | Una pantalla con pestañas: Portada, Listas, Más información, Duración, Preguntas, Fotos |
 | Destinos | Ficha de cada `destino` | Pestañas: Portada, Datos del país, Preguntas, Fotos |
 | Inicio, Nosotros, Contacto | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |

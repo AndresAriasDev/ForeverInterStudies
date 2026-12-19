@@ -73,7 +73,7 @@ while ( have_posts() ) :
 		}
 	}
 	if ( $listas ) :
-		$clase = $con_fotos ? 'filas' : ( count( $listas ) > 1 ? 'dos' : 'una' );
+		$clase = $con_fotos ? 'filas' : ( array( 1 => 'una', 3 => 'tres' )[ count( $listas ) ] ?? 'dos' );
 		?>
 		<section class="section<?php echo $hijos ? '' : ' section--arena'; ?>">
 			<div class="wrap">
@@ -98,9 +98,13 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
+	<?php ist_seccion_bloques( $id ); ?>
+
 	<?php
 	$duracion = array_filter(
 		array(
+			'Duración'    => (string) ist_meta( 'ist_duracion' ),
+			'Fechas'      => (string) ist_meta( 'ist_fechas' ),
 			'Mínimo'      => (string) ist_meta( 'ist_duracion_min' ),
 			'Más elegida' => (string) ist_meta( 'ist_duracion_opciones' ),
 			'Extensión'   => (string) ist_meta( 'ist_duracion_extension' ),
