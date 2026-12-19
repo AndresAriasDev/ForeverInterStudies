@@ -32,7 +32,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 | Pestaña | Qué tiene |
 |---|---|
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
-| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea |
+| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. Qué incluye lleva además una **descripción** corta debajo del título (distinta en cada página, ayuda en Google), y `Matrícula: explicación` hace que ese punto se abra al tocarlo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
 | Duración | Duración fija y fechas, o mínima, más elegida y extensión. Llena solo las que apliquen |
 | Preguntas | Preguntas frecuentes |
@@ -46,11 +46,11 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 |---|---|
 | Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
 | Nombre y detalle, 4 o más | Filas, como una tabla |
-| Solo nombres | Lista con íconos |
+| Solo nombres | Píldoras que el visitante toca; el botón abre WhatsApp con lo que eligió ya escrito. La indicación y el botón se editan en Datos generales |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 | Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
 
-El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
+El ícono es opcional: en Automático sale un check (en las píldoras, un más que cambia a check), o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **imagen de fondo**: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
@@ -65,7 +65,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 |---|---|
 | Foto principal | Dentro del pase de abordar |
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
-| Junto a "Lo que ganas" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil) |
+| Junto a "Lo que ganas" / "Qué incluye" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil). La de Qué incluye va siempre a la izquierda y las otras dos pasan a la derecha para alternar |
 | Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
@@ -81,7 +81,7 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, los textos de las píldoras, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
@@ -194,7 +194,10 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
-| `.info`, `.info--lista`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
+| `.pildoras`, `.pildora` | Opciones para elegir que arman el mensaje de WhatsApp (`ist_pildoras()`, `assets/js/pildoras.js`, que solo se carga donde hay píldoras) |
+| `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación |
+| `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
+| `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 

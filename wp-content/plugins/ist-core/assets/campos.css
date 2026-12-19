@@ -28,6 +28,7 @@
 .ist-faq__fila label { display: grid; gap: 4px; width: 100%; }
 .ist-faq .ist-faq { width: 100%; }
 .ist-bloque { gap: 14px; padding: 16px; }
+.ist-bloque > .ist-foto { width: 190px; background: #fff; }
 .ist-elemento { background: #fff; }
 .ist-elemento textarea { field-sizing: content; min-height: 54px; }
 .ist-elemento__linea { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; width: 100%; }

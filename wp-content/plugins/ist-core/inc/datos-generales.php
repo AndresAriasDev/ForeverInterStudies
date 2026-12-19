@@ -14,6 +14,10 @@ function ist_datos_campos(): array {
 		'Preguntas frecuentes (las preguntas se escriben en cada página)' => array(
 			'faq_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Lo que necesitas saber *antes de irte*' ),
 		),
+		'Píldoras para elegir (bloques de Más información que solo llevan nombres, como Áreas)' => array(
+			'pildoras_ayuda' => array( 'Indicación', 'texto', 'Toca lo que te interesa y pregúntanos.' ),
+			'pildoras_boton' => array( 'Texto del botón', 'texto', 'Preguntar por WhatsApp' ),
+		),
 		'Sección del formulario (el código de Zoho se pega en Formularios)' => array(
 			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
 			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),

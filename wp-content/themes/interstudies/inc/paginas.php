@@ -197,6 +197,105 @@ function ist_info_duo( array $elementos, array $lecturas ): void {
 	<?php
 }
 
+function ist_fondo( int $img ): void {
+	if ( $img ) {
+		echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'fondo', 'alt' => '', 'loading' => 'lazy', 'sizes' => '100vw' ) );
+	}
+}
+
+function ist_clase_seccion( bool $arena, int $fondo ): string {
+	return $fondo ? ' section--oscura section--foto' : ( $arena ? ' section--arena' : '' );
+}
+
+function ist_seccion_listas( array $listas, bool $arena, bool $foto_derecha = false ): void {
+	$con_fotos = (bool) array_filter( array_column( $listas, 2 ) );
+	$clase     = $con_fotos ? 'filas' : ( array( 1 => 'una', 3 => 'tres' )[ count( $listas ) ] ?? 'dos' );
+	?>
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+		<div class="wrap">
+			<div class="listas listas--<?php echo esc_attr( $clase . ( $foto_derecha ? ' listas--derecha' : '' ) ); ?>">
+				<?php foreach ( $listas as list( $nombre, $items, $img ) ) : ?>
+					<div class="listas__bloque<?php echo $img ? ' listas__bloque--foto' : ''; ?>">
+						<?php if ( $img ) : ?>
+							<?php echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'listas__foto', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?>
+						<?php endif; ?>
+						<div>
+							<h2><?php echo esc_html( $nombre ); ?></h2>
+							<ul class="lista-check">
+								<?php foreach ( $items as $item ) : ?>
+									<li><?php echo esc_html( $item ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+function ist_seccion_incluye( array $items, string $texto, int $img, bool $arena ): void {
+	?>
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+		<div class="wrap incluye<?php echo $img ? ' incluye--foto' : ''; ?>">
+			<?php if ( $img ) : ?>
+				<div class="incluye__foto"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?></div>
+			<?php endif; ?>
+			<div>
+				<h2>Qué <span class="resalte">incluye</span></h2>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo nl2br( esc_html( $texto ) ); ?></p><?php endif; ?>
+				<ul class="incluye__lista">
+					<?php foreach ( $items as $item ) : ?>
+						<?php list( $nombre, $detalle ) = array_pad( array_map( 'trim', explode( ': ', $item, 2 ) ), 2, '' ); ?>
+						<li>
+							<?php if ( '' !== $detalle ) : ?>
+								<details name="incluye">
+									<summary><span class="incluye__nombre"><?php echo esc_html( $nombre ); ?></span></summary>
+									<p><?php echo esc_html( $detalle ); ?></p>
+								</details>
+							<?php else : ?>
+								<span class="incluye__nombre"><?php echo esc_html( $item ); ?></span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+function ist_pildoras( array $elementos, string $pagina ): void {
+	wp_enqueue_script( 'ist-pildoras', get_theme_file_uri( 'assets/js/pildoras.js' ), array(), ist_asset_version( 'assets/js/pildoras.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$ayuda = ist_general( 'pildoras_ayuda' );
+	?>
+	<div class="pildoras" data-pildoras="<?php echo esc_attr( "Hola, vi {$pagina} en la web y me interesa: " ); ?>">
+		<ul class="pildoras__lista">
+			<?php foreach ( $elementos as $e ) : ?>
+				<li>
+					<label class="pildora">
+						<input type="checkbox" value="<?php echo esc_attr( $e['nombre'] ); ?>" autocomplete="off">
+						<?php
+						if ( '' !== $e['icono'] || ist_destino_por_nombre( $e['nombre'] ) ) {
+							ist_marca_elemento( $e );
+						} else {
+							echo '<span class="pildora__marca" aria-hidden="true"></span>';
+						}
+						?>
+						<span><?php echo esc_html( $e['nombre'] ); ?></span>
+					</label>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<div class="pildoras__pie">
+			<p aria-live="polite" data-pildoras-texto><?php echo esc_html( $ayuda ); ?></p>
+			<a class="btn" href="<?php echo esc_url( ist_whatsapp_url( "Hola, vi {$pagina} en la web y quiero más información." ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( ist_general( 'pildoras_boton' ) ?: 'WhatsApp' ); ?></a>
+		</div>
+	</div>
+	<?php
+}
+
 function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	if ( ! function_exists( 'ist_bloque' ) ) {
 		return;
@@ -208,8 +307,10 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$lecturas  = array_map( static fn( $e ) => ist_leer_detalle( $e['detalle'] ), $elementos );
 		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
+		$fondo     = $bloque['fondo'] && wp_attachment_is_image( $bloque['fondo'] ) ? $bloque['fondo'] : 0;
 		?>
-		<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+		<section class="section<?php echo esc_attr( ist_clase_seccion( $arena, $fondo ) ); ?>">
+			<?php ist_fondo( $fondo ); ?>
 			<div class="wrap">
 				<?php if ( '' !== $bloque['titulo'] . $bloque['texto'] ) : ?>
 					<div class="cabecera">
@@ -219,28 +320,26 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 				<?php endif; ?>
 				<?php if ( $duo ) : ?>
 					<?php ist_info_duo( $elementos, $lecturas ); ?>
+				<?php elseif ( $elementos && 'lista' === $forma ) : ?>
+					<?php ist_pildoras( $elementos, get_post_field( 'post_title', $id, 'raw' ) ); ?>
 				<?php elseif ( $elementos ) : ?>
 					<ul class="info info--<?php echo esc_attr( $forma ); ?>" style="--ist-total: <?php echo (int) $total; ?>">
 						<?php foreach ( $elementos as $e ) : ?>
 							<?php $datos = array_values( array_filter( array_map( 'trim', explode( ' · ', $e['detalle'] ) ), 'strlen' ) ); ?>
 							<li>
 								<?php ist_marca_elemento( $e ); ?>
-								<?php if ( 'lista' === $forma ) : ?>
-									<span><?php echo esc_html( $e['nombre'] ); ?></span>
-								<?php else : ?>
-									<h3><?php echo esc_html( $e['nombre'] ); ?></h3>
-									<?php if ( count( $datos ) > 1 ) : ?>
-										<ul class="info__datos"><?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
-									<?php elseif ( $datos ) : ?>
-										<p><?php echo nl2br( esc_html( $e['detalle'] ) ); ?></p>
-									<?php endif; ?>
-									<?php if ( '' !== $e['paises'] ) : ?>
-										<ul class="info__paises" aria-label="Países donde aplica">
-											<?php foreach ( array_filter( array_map( 'trim', explode( ',', $e['paises'] ) ), 'strlen' ) as $pais ) : ?>
-												<li><?php ist_bandera( ist_destino_por_nombre( $pais ) ); ?><?php echo esc_html( $pais ); ?></li>
-											<?php endforeach; ?>
-										</ul>
-									<?php endif; ?>
+								<h3><?php echo esc_html( $e['nombre'] ); ?></h3>
+								<?php if ( count( $datos ) > 1 ) : ?>
+									<ul class="info__datos"><?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
+								<?php elseif ( $datos ) : ?>
+									<p><?php echo nl2br( esc_html( $e['detalle'] ) ); ?></p>
+								<?php endif; ?>
+								<?php if ( '' !== $e['paises'] ) : ?>
+									<ul class="info__paises" aria-label="Países donde aplica">
+										<?php foreach ( array_filter( array_map( 'trim', explode( ',', $e['paises'] ) ), 'strlen' ) as $pais ) : ?>
+											<li><?php ist_bandera( ist_destino_por_nombre( $pais ) ); ?><?php echo esc_html( $pais ); ?></li>
+										<?php endforeach; ?>
+									</ul>
 								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>
