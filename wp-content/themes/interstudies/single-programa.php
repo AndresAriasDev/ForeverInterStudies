@@ -30,7 +30,7 @@ while ( have_posts() ) :
 						<div class="portada__texto"><?php the_content(); ?></div>
 					<?php endif; ?>
 					<div class="botones">
-						<a class="btn" href="<?php echo esc_url( home_url( '/asesoria-gratuita/' ) ); ?>"><?php echo esc_html( $boton ); ?></a>
+						<a class="btn" href="<?php echo esc_url( ist_url_asesoria() ); ?>"><?php echo esc_html( $boton ); ?></a>
 						<a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 					</div>
 				</div>
@@ -96,7 +96,7 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php ist_seccion_bloques( $id ); ?>
+	<?php ist_seccion_bloques( $id, $hijos || ! $listas ); ?>
 
 	<?php
 	$duracion = array_filter(
@@ -126,14 +126,14 @@ while ( have_posts() ) :
 	<?php ist_seccion_vive( $id, $lugar ); ?>
 
 	<?php
-	ist_seccion_faq( $id );
 	ist_seccion_acompanamos();
+	ist_seccion_faq( $id );
+	ist_seccion_asesoria();
 
 	$relacionados = $padre ? array_filter( ist_hijos( $padre ), static fn( $p ) => $p->ID !== $id ) : array();
 	if ( $relacionados ) {
 		ist_seccion_opciones( 'Otras opciones de *' . get_post_field( 'post_title', $padre ) . '*', '', array_map( 'ist_opcion_programa', array_values( $relacionados ) ), false );
 	}
-	ist_seccion_cierre( ist_general( 'cierre_titulo' ), ist_general( 'cierre_texto' ), 'Asesoría gratuita' );
 endwhile;
 
 get_footer();

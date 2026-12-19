@@ -8,11 +8,21 @@ function ist_datos_campos(): array {
 	return array(
 		'Cómo te acompañamos (sale en todos los programas)' => array(
 			'acompanamos_titulo' => array( 'Título', 'texto', 'Cómo te acompañamos' ),
-			'acompanamos_pasos'  => array( 'Pasos, uno por línea', 'parrafo', "Revisamos tu perfil y te decimos si cumples los requisitos.\nTe ayudamos a elegir ciudad, escuela, universidad o empleador, según el programa.\nTe guiamos con la inscripción y los documentos.\nTe preparamos para la visa. La decisión final es del consulado.\nTe orientamos antes de viajar y seguimos en contacto durante tu estadía." ),
+			'acompanamos_texto'  => array( 'Descripción', 'parrafo', 'Cinco pasos claros, de la primera conversación al día del viaje.' ),
+			'acompanamos_pasos'  => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Asesoría personalizada: Conversamos sobre lo que quieres lograr.\nEvaluación de perfil: Revisamos tu perfil académico, tu nivel de idioma y tus objetivos.\nElección del programa ideal: Te proponemos el programa y destino que mejor encajen contigo.\nProceso de aplicación y visa: Te acompañamos con la postulación, los documentos y la visa. La decisión final es del consulado.\nPreparación antes del viaje: Te orientamos para que llegues listo a tu destino y seguimos en contacto durante tu estadía." ),
 		),
-		'Cierre de las páginas de programa' => array(
-			'cierre_titulo' => array( 'Título', 'texto', '¿Este programa va contigo?' ),
-			'cierre_texto'  => array( 'Texto', 'parrafo', 'Cuéntanos tu caso y te decimos qué requisitos ya cumples, cuáles te faltan y qué sigue.' ),
+		'Preguntas frecuentes (las preguntas se escriben en cada página)' => array(
+			'faq_titulo'     => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Lo que necesitas saber *antes de irte*' ),
+			'faq_duda'       => array( 'Invitación: frase corta', 'texto', '¿Tu duda no está aquí?' ),
+			'faq_invitacion' => array( 'Invitación: título', 'texto', 'Cuéntanos tu caso y te orientamos gratis.' ),
+			'faq_boton'      => array( 'Invitación: botón (baja al formulario)', 'texto', 'Escríbenos tu duda' ),
+		),
+		'Sección del formulario (el código de Zoho se pega en Formularios)' => array(
+			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
+			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),
+			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
+			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
+			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
 		'Página Programas' => array(
 			'programas_titulo' => array( 'Título', 'texto', 'Programas para estudiar y trabajar en el extranjero' ),
@@ -21,9 +31,6 @@ function ist_datos_campos(): array {
 		'Página Destinos' => array(
 			'destinos_titulo'        => array( 'Título', 'texto', 'Países para estudiar y trabajar en el extranjero' ),
 			'destinos_texto'         => array( 'Texto', 'parrafo', 'A veces primero eliges el país y después el programa. Mira qué puedes hacer en cada uno y cuál va con tu idioma, tu presupuesto y tu plan.' ),
-			'destinos_cierre_titulo' => array( 'Cierre: título', 'texto', '¿Dudas entre dos países?' ),
-			'destinos_cierre_texto'  => array( 'Cierre: texto', 'parrafo', 'Te ayudamos a compararlos sin costo.' ),
-			'destinos_cierre_boton'  => array( 'Cierre: botón', 'texto', 'Comparar con un asesor' ),
 		),
 	);
 }
@@ -85,7 +92,7 @@ add_action(
 						$id = 'ist-dato-' . $clave;
 						echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $campo[0] ) . '</label></th><td>';
 						if ( 'parrafo' === $campo[1] ) {
-							echo '<textarea class="large-text" rows="4" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']">' . esc_textarea( ist_dato( $clave ) ) . '</textarea>';
+							echo '<textarea class="large-text" rows="' . ( 'acompanamos_pasos' === $clave ? 10 : 4 ) . '" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']">' . esc_textarea( ist_dato( $clave ) ) . '</textarea>';
 						} else {
 							echo '<input class="large-text" type="text" id="' . esc_attr( $id ) . '" name="ist_datos[' . esc_attr( $clave ) . ']" value="' . esc_attr( ist_dato( $clave ) ) . '">';
 						}

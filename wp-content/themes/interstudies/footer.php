@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<p class="site-footer__titulo">InterStudies</p>
 				<a class="site-footer__link" href="<?php echo esc_url( home_url( '/nosotros/' ) ); ?>">Nosotros</a>
 				<a class="site-footer__link" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Blog</a>
-				<a class="site-footer__link" href="<?php echo esc_url( home_url( '/asesoria-gratuita/' ) ); ?>">Contacto</a>
+				<a class="site-footer__link" href="<?php echo esc_url( ist_url_asesoria() ); ?>">Contacto</a>
 			</nav>
 
 			<div class="site-footer__col site-footer__col--contacto">

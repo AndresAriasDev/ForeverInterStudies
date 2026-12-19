@@ -68,9 +68,8 @@ function ist_pintar_ficha( WP_Post $post ): void {
 		printf( '<div class="ist-ficha__panel" role="tabpanel" id="ist-panel-%1$s" aria-labelledby="ist-tab-%1$s"%2$s>', esc_attr( $slug ), $slug === $activa ? '' : ' hidden' );
 		if ( 'fotos' === $slug ) {
 			ist_pintar_fotos( $post );
-		} else {
-			ist_pintar_campos( $post, $slug );
 		}
+		ist_pintar_campos( $post, $slug );
 		echo '</div>';
 	}
 	echo '<p class="ist-ficha__pie">Lo que dejes vacío no se muestra en la página.</p></div>';
@@ -100,10 +99,7 @@ function ist_pintar_fotos( WP_Post $post ): void {
 		echo '<fieldset><legend>' . esc_html( $grupo ) . '</legend><div class="ist-fotos__grilla">';
 		foreach ( $espacios as $clave => $nombre ) {
 			$img = 'ist_foto_principal' === $clave ? (int) get_post_thumbnail_id( $post ) : (int) get_post_meta( $post->ID, $clave, true );
-			echo '<div class="ist-foto' . ( $img ? ' tiene-foto' : '' ) . '"><span class="ist-foto__nombre">' . esc_html( $nombre ) . '</span>';
-			echo '<div class="ist-foto__vista">' . ( $img ? wp_get_attachment_image( $img, 'thumbnail' ) : '' ) . '</div>';
-			echo '<input type="hidden" name="ist_fotos[' . esc_attr( $clave ) . ']" value="' . ( $img ?: '' ) . '">';
-			echo '<div class="ist-foto__acciones"><button type="button" class="button" data-ist-elegir>Elegir foto</button><button type="button" class="button-link-delete" data-ist-quitar-foto>Quitar</button></div></div>';
+			ist_pintar_selector_foto( 'ist_fotos[' . $clave . ']', $img, $nombre );
 		}
 		echo '</div></fieldset>';
 	}
@@ -120,15 +116,70 @@ function ist_pintar_faq_fila( $i, array $par ): void {
 	<?php
 }
 
-function ist_pintar_bloque_fila( $i, array $bloque ): void {
-	$nombre = 'ist_campos[ist_bloques][' . $i . ']';
+function ist_pintar_orden( string $que ): void {
 	?>
-	<div class="ist-faq__fila">
-		<label>Título<input type="text" name="<?php echo esc_attr( $nombre ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ?? '' ); ?>"></label>
-		<label>Texto<textarea rows="3" name="<?php echo esc_attr( $nombre ); ?>[texto]"><?php echo esc_textarea( $bloque['texto'] ?? '' ); ?></textarea></label>
-		<label>Puntos, uno por línea<textarea rows="4" name="<?php echo esc_attr( $nombre ); ?>[puntos]"><?php echo esc_textarea( $bloque['puntos'] ?? '' ); ?></textarea></label>
-		<p class="description">Si todos los puntos llevan "Nombre: dato", salen como tarjetas. Ejemplo: España: 18 a 34 años · español</p>
-		<button type="button" class="button-link-delete" data-ist-quitar>Quitar bloque</button>
+	<span class="ist-orden">
+		<button type="button" class="button" data-ist-mover="-1" aria-label="Subir <?php echo esc_attr( $que ); ?>">&uarr;</button>
+		<button type="button" class="button" data-ist-mover="1" aria-label="Bajar <?php echo esc_attr( $que ); ?>">&darr;</button>
+		<button type="button" class="button-link-delete" data-ist-quitar>Quitar <?php echo esc_html( $que ); ?></button>
+	</span>
+	<?php
+}
+
+function ist_pintar_selector_foto( string $nombre, int $img, string $rotulo ): void {
+	?>
+	<div class="ist-foto<?php echo $img ? ' tiene-foto' : ''; ?>">
+		<span class="ist-foto__nombre"><?php echo esc_html( $rotulo ); ?></span>
+		<div class="ist-foto__vista"><?php echo $img ? wp_get_attachment_image( $img, 'thumbnail' ) : ''; ?></div>
+		<input type="hidden" name="<?php echo esc_attr( $nombre ); ?>" value="<?php echo $img ? (int) $img : ''; ?>">
+		<div class="ist-foto__acciones"><button type="button" class="button" data-ist-elegir>Elegir foto</button><button type="button" class="button-link-delete" data-ist-quitar-foto>Quitar</button></div>
+	</div>
+	<?php
+}
+
+function ist_pintar_elemento_fila( string $base, $i, array $elemento ): void {
+	$nombre = $base . '[elementos][' . $i . ']';
+	?>
+	<div class="ist-faq__fila ist-elemento">
+		<div class="ist-elemento__linea">
+			<label>Ícono
+				<select name="<?php echo esc_attr( $nombre ); ?>[icono]">
+					<option value="">Automático</option>
+					<?php foreach ( ist_iconos() as $slug => list( $rotulo ) ) : ?>
+						<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $elemento['icono'] ?? '', $slug ); ?>><?php echo esc_html( $rotulo ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label>Nombre<input type="text" name="<?php echo esc_attr( $nombre ); ?>[nombre]" value="<?php echo esc_attr( $elemento['nombre'] ?? '' ); ?>"></label>
+		</div>
+		<label>Detalle (opcional)<textarea rows="2" name="<?php echo esc_attr( $nombre ); ?>[detalle]"><?php echo esc_textarea( $elemento['detalle'] ?? '' ); ?></textarea></label>
+		<label>Países donde aplica (opcional, separados por comas)<input type="text" name="<?php echo esc_attr( $nombre ); ?>[paises]" value="<?php echo esc_attr( $elemento['paises'] ?? '' ); ?>"></label>
+		<?php ist_pintar_orden( 'elemento' ); ?>
+	</div>
+	<?php
+}
+
+function ist_pintar_bloque_fila( $i, array $bloque ): void {
+	$base   = 'ist_campos[ist_bloques][' . $i . ']';
+	$bloque = ist_bloque( $bloque );
+	?>
+	<div class="ist-faq__fila ist-bloque">
+		<label>Título<input type="text" name="<?php echo esc_attr( $base ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ); ?>"></label>
+		<label>Descripción<textarea rows="2" name="<?php echo esc_attr( $base ); ?>[texto]"><?php echo esc_textarea( $bloque['texto'] ); ?></textarea></label>
+		<div class="ist-faq">
+			<input type="hidden" name="<?php echo esc_attr( $base ); ?>[elementos][x]" value="">
+			<div class="ist-faq__filas">
+				<?php
+				foreach ( $bloque['elementos'] as $j => $elemento ) {
+					ist_pintar_elemento_fila( $base, $j, $elemento );
+				}
+				?>
+			</div>
+			<template><?php ist_pintar_elemento_fila( $base, '__j__', array() ); ?></template>
+			<button type="button" class="button" data-ist-agregar="__j__">Añadir elemento</button>
+		</div>
+		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista; con países, fichas con sus banderas. Para elegir entre dos opciones, pon solo dos elementos y en cada detalle una frase y varias líneas como "Experiencia: Mínimo 6 meses": sale una comparación de dos columnas. Usa los mismos rótulos en las dos. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
+		<?php ist_pintar_orden( 'bloque' ); ?>
 	</div>
 	<?php
 }
@@ -184,7 +235,7 @@ function ist_pintar_campos( WP_Post $post, string $pestana ): void {
 				}
 				echo '</div><template>';
 				ist_pintar_bloque_fila( '__i__', array() );
-				echo '</template><button type="button" class="button" data-ist-agregar>Añadir bloque</button></div>';
+				echo '</template><button type="button" class="button button-primary" data-ist-agregar>Añadir bloque</button></div>';
 				break;
 			default:
 				echo '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $nombre ) . '" value="' . esc_attr( (string) $valor ) . '">';

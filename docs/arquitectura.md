@@ -5,10 +5,10 @@
 |---|---|
 | Tema `interstudies` | Diseño: `theme.json` (v3), plantillas PHP, CSS/JS, menús, header y footer |
 | Plugin `ist-core` | Contenido: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar, pantalla de datos generales |
-| Plugin `ist-forms` | Formularios: ver `formularios.md`. No depende de funciones del tema |
+| Plugin `ist-forms` | Muestra el formulario de Zoho: ver `formularios.md`. No depende de funciones del tema |
 | Yoast SEO (gratis) | Título SEO, descripción, canónica, Open Graph, sitemap, datos de la organización |
 
-Cambiar el diseño no debe perder programas, destinos ni solicitudes.
+Cambiar el diseño no debe perder programas, destinos ni el formulario.
 
 ## Tipos de contenido (`ist-core`)
 - **`programa`**, jerárquico. Padre = hub (`/programas/idiomas/`), hijo = país (`/programas/idiomas/australia/`). Work and Travel: hijos `spring` y `summer`. Programas de un solo país (Camp Counselor, Pregrados) viven en `/programas/<programa>/`, sin hub.
@@ -18,8 +18,8 @@ Cambiar el diseño no debe perder programas, destinos ni solicitudes.
 - Slugs sin tildes ni ñ: `espana`, `canada`, `emiratos-arabes-unidos`.
 
 ## Campos (`register_post_meta`, prefijo `ist_`, `show_in_rest`)
-**programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_bloques` (título/texto/puntos), `ist_duracion`, `ist_fechas`, `ist_duracion_min`, `ist_duracion_opciones`, `ist_duracion_extension`, `ist_faq` (pregunta/respuesta).
-**destino:** `ist_titulo`, `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_faq`. La bandera sale del tema por slug.
+**programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos`, `ist_requisitos_migratorios` (listas), `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques` (título/texto/elementos con ícono, nombre, detalle y países; `ist_bloque()` lee también el formato anterior con puntos), `ist_duracion`, `ist_fechas`, `ist_duracion_min`, `ist_duracion_opciones`, `ist_duracion_extension`, `ist_vive_titulo`, `ist_vive_texto`, `ist_faq` (pregunta/respuesta).
+**destino:** `ist_titulo`, `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques`, `ist_vive_titulo`, `ist_vive_texto`, `ist_faq`. La bandera sale del tema por slug.
 **Fotos** (ambos): un campo por espacio, `ist_foto_*` con el ID del adjunto, definidos en `ist_fotos()`. La foto principal es la imagen destacada (`_thumbnail_id`). Nada se toma automáticamente de una galería.
 `ist_filtros` solo se usa en programas principales (sin padre).
 Definidos en `ist-core/inc/meta.php`, con la pestaña de cada uno. La pantalla de edición está en `inc/campos.php`.

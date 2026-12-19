@@ -26,3 +26,11 @@
 .ist-faq__filas { display: grid; gap: 12px; margin-bottom: 12px; }
 .ist-faq__fila { display: grid; gap: 8px; justify-items: start; padding: 12px; border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; }
 .ist-faq__fila label { display: grid; gap: 4px; width: 100%; }
+.ist-faq .ist-faq { width: 100%; }
+.ist-bloque { gap: 14px; padding: 16px; }
+.ist-elemento { background: #fff; }
+.ist-elemento textarea { field-sizing: content; min-height: 54px; }
+.ist-elemento__linea { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; width: 100%; }
+.ist-orden { display: flex; align-items: center; gap: 6px; }
+.ist-faq__fila:first-child > .ist-orden [data-ist-mover="-1"], .ist-faq__fila:last-child > .ist-orden [data-ist-mover="1"] { display: none; }
+@media (max-width: 600px) { .ist-elemento__linea { grid-template-columns: 1fr; } }
