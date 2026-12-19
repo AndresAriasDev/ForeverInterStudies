@@ -17,18 +17,21 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 
 ## Para las páginas de programas
 
-1. Trainee en Estados Unidos: ¿pide más de 1 año de experiencia o mínimo 5? El documento dice las dos cosas.  
-2. Idiomas en Australia: ¿el mínimo es 3 o 4 meses?  
-3. Camp Counselor: ¿dura de 8 a 10 semanas o hasta 4 meses?  
+1. Trainee en Estados Unidos: el documento dice más de 1 año y mínimo 5. Publicamos 1 año con título o 5 sin título, que es la regla de la visa J-1. ¿El patrocinador pide lo mismo?  
+2. Idiomas en Australia: el documento general dice mínimo 4 meses y las modificaciones del 20 de abril dicen 3. Publicamos 3. ¿Es correcto?  
+3. Camp Counselor: ¿dura de 8 a 10 semanas o hasta 4 meses? El documento dice las dos cosas. Publicamos 8 a 10 semanas.  
 4. Au Pair en Holanda: ¿es solo para mujeres? ¿Solo para ecuatorianos?  
-5. Sedes: el texto nombra Londres, Brighton, Cambridge e Irlanda, pero no hay programas ahí. ¿Se quitan?  
+5. Sedes: el texto nombra Londres, Brighton, Cambridge e Irlanda, pero no hay programas ahí. No se publican hasta que confirmen.  
 6. Áreas de diplomados: ¿están disponibles en los cuatro países?  
 7. Au Pair: ¿qué cuenta como experiencia con niños, y cómo se elige la familia?  
 8. Au Pair en Holanda: ¿sigue vigente el requisito de estado civil (soltera y sin hijos)?  
-9. Montos que hay que verificar antes de publicar: cuenta bloqueada de Alemania, respaldo para pasantías en España (1.800 EUR y 300 EUR por mes) y solvencia para pregrados (USD 12.000 por año).  
+9. Montos que hay que verificar antes de publicar: cuenta bloqueada de Alemania (el documento dice 934 EUR por mes; publicamos 992, el monto vigente en 2026), respaldo para pasantías en España (1.800 EUR y 300 EUR por mes) y solvencia para pregrados (USD 12.000 por año).  
 10. Maestrías en Canadá: permiso de trabajo para la pareja y educación de los hijos, según las reglas actuales.  
 11. Maestrías en España: límite de horas de trabajo (el documento dice 30 por semana).  
-12. Opciones de financiamiento en diplomados: ¿quién las da y en qué consisten?
+12. Opciones de financiamiento en diplomados: ¿quién las da y en qué consisten?  
+13. Maestrías y pregrados: el 20 de abril sugirieron quitarlos porque la página daba error. Ya tienen página. ¿Se quedan?  
+14. Diplomados en Australia: el documento habla de ingresos de 22 a 25 AUD por hora. No se publica hasta confirmar el dato vigente.  
+15. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
