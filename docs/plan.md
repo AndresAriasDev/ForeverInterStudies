@@ -9,7 +9,7 @@ Estado: el contenido se está cerrando en el Google Docs. **Los issues de GitHub
 | 2 | `ist-core`: CPT, campos, relaciones, cajas de edición, Duplicar, Datos generales | Piloto con Idiomas en Australia |
 | 3 | Plantillas: programa-país, hub, destino, listados | Ver `plantillas.md` |
 | 4 | Inicio, Nosotros, Contacto, Blog | Textos en el Google Docs |
-| 5 | `ist-forms`: 3 shortcodes en local, luego Zoho | Ver `formularios.md` |
+| 5 | `ist-forms`: formulario en local, luego Zoho | Ver `formularios.md` |
 | 6 | Carga de contenido (orden: reescrituras obligatorias, Work and Travel y Pasantías, resto de Idiomas, Diplomados, Maestrías, destinos) | Fotos reales y textos legales los entrega el cliente |
 | 7 | Copiar/Pegar contenido, rendimiento, redirecciones 301, hosting definitivo | |
 

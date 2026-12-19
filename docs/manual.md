@@ -81,11 +81,20 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, el cierre de los programas, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título y la invitación de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
-Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja a la sección con `id="formulario"`, al final de la página.
+Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja al formulario.
+
+## Solicitudes del formulario
+Cada envío queda en **Formularios → Solicitudes** y avisa por correo. Entra en una solicitud para ver los datos, abrir el WhatsApp de la persona y cambiar el estado (Nueva, Contactada, Cerrada). **Exportar todas (CSV)** las descarga para Excel.
+
+- **Formularios → Ajustes:** correos que reciben el aviso, mensajes, página de gracias y correo de confirmación.
+- **InterStudies → Datos generales:** título, descripción, pasos y botón de la sección.
+- A quien solo atiende solicitudes, créale un usuario con el perfil **Asesor**.
+- Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
+- En el hosting, haz un envío de prueba y confirma que el correo llega. Si no llega, hay que configurar el envío por SMTP.
 
 ## SEO de una página
 El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del contenido de cada página. El tema no los escribe por su cuenta.
@@ -208,7 +217,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
-| Formularios (issue 108) | Pendiente |
+| Formularios (issue 108) | Hecho en local: formulario, solicitudes y correo |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
 | SEO, velocidad y lanzamiento (issue 111) | Pendiente |

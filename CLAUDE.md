@@ -12,7 +12,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 ## Estructura
 - `wp-content/themes/interstudies/` → **diseño** (theme.json, plantillas PHP, CSS/JS).
 - `wp-content/plugins/ist-core/` → **contenido**: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar.
-- `wp-content/plugins/ist-forms/` → **formularios**: 3 shortcodes, solicitudes, correo, Zoho CRM.
+- `wp-content/plugins/ist-forms/` → **formularios**: shortcode `[ist_formulario]`, solicitudes, correo, Zoho CRM.
 - `docs/` → contexto del código. `.claude/skills/` → procedimientos.
 - Partimos de un tema **sin home ni formulario heredados**. Se conserva el estilo base (`theme.json`, `main.css`, Rubik): no se rehace salvo que estorbe.
 

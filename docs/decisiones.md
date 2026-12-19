@@ -11,7 +11,7 @@
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
 | Entorno: WSL + GitHub, todo en local, sin SFTP. Subida con All-in-One WP Migration (D33, reemplaza D23) | Feedback inmediato; migración completa mientras no haya sitio publicado con datos |
 | Solo español, texto en "tú" | Mercado Ecuador |
-| Tres formularios con shortcodes propios (D27) | Liviano; no intimida; un solo código por dentro |
+| Un solo formulario, `[ist_formulario]`, que se adapta a la página (reemplaza a los tres de D27) | Mismo diseño y mismos campos en todo el sitio; un solo código que mantener |
 | Plugin aparte `ist-forms` (D28) | Datos personales y CRM separados del contenido |
 | Formularios a Zoho CRM: primero en local, luego se reemplaza el envío por el código de Zoho | Los leads llegan al CRM del cliente sin frenar el diseño |
 | SEO con Yoast gratis (D30); el código no imprime metadatos | El administrador edita título, descripción y frase clave sin tocar código |

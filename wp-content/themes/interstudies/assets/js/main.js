@@ -32,6 +32,9 @@
 	});
 
 	burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+	nav.addEventListener('click', (e) => {
+		if (e.target.closest('a')) setMenu(false);
+	});
 	desktop.addEventListener('change', () => setMenu(false));
 	document.addEventListener('click', (e) => {
 		if (!header.contains(e.target)) open(null);

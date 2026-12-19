@@ -1,30 +1,33 @@
 # Formularios (`ist-forms`)
 
-## Tres shortcodes
-| Shortcode | Dónde | Selector |
-|---|---|---|
-| `[ist_form_programa]` | Programas y países | Ninguno: ya sabe programa y país |
-| `[ist_form_destino]` | Destinos | Programas disponibles en ese país |
-| `[ist_form_general]` | Inicio, Nosotros, Blog, Contacto | Programa, o "Todavía no sé" |
+## Un solo formulario
+`[ist_formulario]` sirve para todo el sitio y acepta `titulo` y `boton`. En un programa llega con el programa (y el país) elegido; en un destino, con el destino elegido; en el resto, vacío.
 
-Por dentro comparten el mismo código para validar, guardar y enviar.
+La sección "Asesoría gratuita" (`inc/asesoria.php` del tema, ancla `#formulario`) lo muestra en programas, destinos, `/programas/` y `/destinos/`. Sus textos están en **InterStudies → Datos generales**.
 
 ## Campos
-Nombre y apellido · WhatsApp · correo · ¿Cuándo te gustaría viajar? (En los próximos 6 meses · En 6 a 12 meses · En más de un año · Todavía no sé) · casilla de privacidad. **Todos obligatorios. Sin preguntas opcionales** (las hace el asesor). Máximo un selector. Sin cédula, nacimiento, presupuesto, documentos ni mensaje.
+- Obligatorios: nombre, apellidos, WhatsApp, correo, programa (incluye "Todavía no sé") y casilla de consentimiento.
+- Opcionales: destino, temporada y universidad o institución.
+- Sin cédula, nacimiento, presupuesto, documentos ni mensaje.
+
+Programas y destinos se leen de `ist-core`. Si está apagado, el formulario sigue sin esos campos. El enlace a la política de privacidad sale solo cuando esa página está publicada.
 
 ## Cómo funciona
-- Las opciones del selector se arman en el servidor leyendo `ist-core`. Si `ist-core` está apagado, el formulario sigue sin selector.
-- **Guarda primero y envía después.** Si el correo o Zoho fallan, el contacto no se pierde.
-- Antispam: campo trampa + límite de envíos. Sin captcha externo ni librerías.
-- Menú "Formularios" en el admin: Solicitudes (buscar, filtrar, exportar CSV; estado Nueva, Contactada, Cerrada), Ajustes (correos, WhatsApp, página de gracias, textos de mensajes, datos de Zoho).
-- Rol "Asesor": solo ve ese menú.
-- Correo de solicitudes a info@interstudiescultural.com. Correo corto de confirmación a la persona. Datos se guardan 24 meses.
-- Medir cada envío por programa, país y formulario.
+- **Guarda primero y envía después.** Si el correo falla, la solicitud queda guardada y lo avisa en su ficha.
+- Funciona sin JavaScript. Con JavaScript valida campo por campo y no recarga la página.
+- Antispam: nonce (si venció por la caché, se renueva solo), campo trampa y máximo 15 envíos cada 10 minutos por conexión.
+- Menú **Formularios** en el admin: Solicitudes (buscar, filtrar por estado y programa, exportar CSV; estado Nueva, Contactada o Cerrada) y Ajustes (correos que reciben, mensajes, página de gracias, correo de confirmación).
+- Rol **Asesor**: solo ve las solicitudes. Se crea al activar el plugin.
+- El aviso llega por defecto al correo de `inc/contact.php`.
+
+## Pendiente
+- Borrado automático a los 24 meses.
+- Medir los envíos por programa y país.
 
 ## Zoho CRM
 Las solicitudes van a Zoho CRM (formulario web). Orden de trabajo:
-1. Construir los tres formularios **en local**, con diseño final, validación y mensajes, sin depender de Zoho.
-2. Con el diseño aprobado, **reemplazar el envío** por el código de Zoho. Campos y aspecto no cambian.
+1. Construir el formulario **en local**, con diseño final, validación y mensajes, sin depender de Zoho. Hecho.
+2. Con el diseño aprobado, enviar cada solicitud a Zoho desde la acción `ist_forms_solicitud_guardada`, que corre después de guardarla. Campos y aspecto no cambian.
 3. Datos de conexión en Ajustes del plugin, nunca en el código ni en el repo (es público).
-4. Enviar a Zoho: nombre y apellido, WhatsApp, correo, cuándo viajar, programa, país, formulario de origen y página.
+4. Enviar a Zoho: nombre, apellidos, WhatsApp, correo, programa, destino, temporada, universidad y página de origen.
 El cliente debe entregar el formulario web de Zoho (código y nombres de campos).

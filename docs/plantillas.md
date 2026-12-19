@@ -12,23 +12,23 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 7. Galería (H2 y descripción editables): mosaico de hasta 5 fotos reales, cada una elegida en su espacio; al abrir una se navega entre todas
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez en Datos generales. Pasos numerados unidos por una ruta punteada; línea de tiempo vertical en tablet y móvil
 9. Preguntas frecuentes (H2): propias de la página, con schema, sobre fondo oscuro; debajo, invitación cuyo botón baja a `#formulario`
-10. Relacionados (H2): otros países del programa y otros programas del país (automático)
-11. CTA + `[ist_form_programa]` con programa y país ya elegidos
+10. Asesoría gratuita (H2), ancla `#formulario`: **bloque global** con pasos y `[ist_formulario]`, con programa y país ya elegidos
+11. Relacionados (H2): otros países del programa y otros programas del país (automático)
 
 ## Hub de programa `/programas/<programa>/`
-Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · sección de opciones con las tarjetas de países (automática; título y descripción editables; carrusel en móvil) · bloque global · FAQ · CTA con `[ist_form_programa]` o `[ist_form_general]`.
+Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · sección de opciones con las tarjetas de países (automática; título y descripción editables; carrusel en móvil) · bloque global · FAQ · sección de asesoría con el formulario.
 
 ## Programa de un solo país
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · bloques de Más información · FAQ · CTA con `[ist_form_destino]`.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · bloques de Más información · FAQ · sección de asesoría con el formulario.
 
 ## Listados `/programas/` y `/destinos/`
-Grilla automática desde los CPT, con filtro simple.
+Grilla automática desde los CPT, con filtro simple. Debajo, la sección de asesoría con el formulario.
 
 ## Inicio, Nosotros, Contacto
-Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[ist_form_general]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[ist_formulario]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
 
 ## Blog
 Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.

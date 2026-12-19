@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function ist_pasos(): array {
+function ist_pasos( string $clave = 'acompanamos_pasos' ): array {
 	$pasos = array();
-	foreach ( array_filter( array_map( 'trim', preg_split( '/\R/', ist_general( 'acompanamos_pasos' ) ) ), 'strlen' ) as $linea ) {
+	foreach ( array_filter( array_map( 'trim', preg_split( '/\R/', ist_general( $clave ) ) ), 'strlen' ) as $linea ) {
 		$partes  = explode( ': ', $linea, 2 );
 		$pasos[] = isset( $partes[1] ) ? $partes : array( '', $linea );
 	}

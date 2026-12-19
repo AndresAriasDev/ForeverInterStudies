@@ -1,0 +1,39 @@
+.ist-form { --ist-form-error: #b3261e; color: var(--wp--preset--color--indigo); }
+.ist-form [hidden] { display: none; }
+.ist-form h3 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
+.ist-form__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem 1rem; }
+.ist-form__campo { display: grid; align-content: start; gap: .4rem; min-width: 0; }
+.ist-form__campo:is([data-campo="programa"], [data-campo="institucion"], [data-campo="acepta"]) { grid-column: 1 / -1; }
+.ist-form__campo > label { font-size: var(--wp--preset--font-size--sm); font-weight: 600; }
+.ist-form :is(input:not([type="checkbox"]), select) {
+	width: 100%; min-height: 46px; padding: .625rem .9rem;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 45%, #fff); border-radius: 10px;
+	background-color: #fff; color: inherit; font: inherit; font-size: 1rem;
+}
+.ist-form select {
+	appearance: none; padding-right: 2.25rem; text-overflow: ellipsis;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317194F' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .75rem center / 18px no-repeat;
+}
+.ist-form ::placeholder { color: color-mix(in srgb, var(--wp--preset--color--indigo) 68%, #fff); opacity: 1; }
+.ist-form :is(input, select):focus-visible { outline: 3px solid var(--wp--preset--color--ambar); outline-offset: 1px; }
+.ist-form__campo--casilla > label { display: flex; align-items: flex-start; gap: .625rem; font-weight: 400; line-height: 1.45; cursor: pointer; }
+.ist-form__campo--casilla input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--wp--preset--color--naranja-texto); }
+.ist-form__campo--casilla a { font-size: var(--wp--preset--font-size--sm); color: var(--wp--preset--color--naranja-texto); }
+.ist-form__error { color: var(--ist-form-error); font-size: var(--wp--preset--font-size--sm); }
+.ist-form__error:empty { display: none; }
+.ist-form .tiene-error :is(input, select) { border-color: var(--ist-form-error); }
+.ist-form__aviso { margin: 1.125rem 0 0; padding: .75rem 1rem; border-radius: 8px; background: color-mix(in srgb, var(--ist-form-error) 9%, #fff); color: var(--ist-form-error); font-size: var(--wp--preset--font-size--sm); }
+.ist-form__trampa { position: absolute; left: -9999px; }
+.ist-form .btn { width: 100%; justify-content: center; margin-top: 1.375rem; padding-inline: 1rem; }
+.ist-form .btn::after {
+	width: 22px; height: 22px; border-radius: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2 15 22l-4-9-9-4 20-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ist-form .btn[aria-disabled="true"] { opacity: .7; cursor: progress; }
+.ist-form__exito:focus { outline: none; }
+.ist-form__exito h3 { margin-bottom: .75rem; }
+.ist-form__exito p { margin: 0; }
+@media (max-width: 420px) {
+	.ist-form__campos { grid-template-columns: minmax(0, 1fr); }
+	.ist-form .btn { gap: .5rem; padding-inline: .75rem; font-size: 1rem; text-align: center; }
+}

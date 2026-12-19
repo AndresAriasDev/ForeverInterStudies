@@ -17,9 +17,13 @@ function ist_datos_campos(): array {
 			'faq_invitacion' => array( 'Invitación: título', 'texto', 'Cuéntanos tu caso y te orientamos gratis.' ),
 			'faq_boton'      => array( 'Invitación: botón (baja al formulario)', 'texto', 'Escríbenos tu duda' ),
 		),
-		'Cierre de las páginas de programa' => array(
-			'cierre_titulo' => array( 'Título', 'texto', '¿Este programa va contigo?' ),
-			'cierre_texto'  => array( 'Texto', 'parrafo', 'Cuéntanos tu caso y te decimos qué requisitos ya cumples, cuáles te faltan y qué sigue.' ),
+		'Formulario de asesoría (sale en programas y destinos)' => array(
+			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
+			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),
+			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
+			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
+			'asesoria_tarjeta'  => array( 'Formulario: título', 'texto', 'Solicita tu asesoría gratuita' ),
+			'asesoria_boton'    => array( 'Formulario: botón', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
 		'Página Programas' => array(
 			'programas_titulo' => array( 'Título', 'texto', 'Programas para estudiar y trabajar en el extranjero' ),
@@ -28,9 +32,6 @@ function ist_datos_campos(): array {
 		'Página Destinos' => array(
 			'destinos_titulo'        => array( 'Título', 'texto', 'Países para estudiar y trabajar en el extranjero' ),
 			'destinos_texto'         => array( 'Texto', 'parrafo', 'A veces primero eliges el país y después el programa. Mira qué puedes hacer en cada uno y cuál va con tu idioma, tu presupuesto y tu plan.' ),
-			'destinos_cierre_titulo' => array( 'Cierre: título', 'texto', '¿Dudas entre dos países?' ),
-			'destinos_cierre_texto'  => array( 'Cierre: texto', 'parrafo', 'Te ayudamos a compararlos sin costo.' ),
-			'destinos_cierre_boton'  => array( 'Cierre: botón', 'texto', 'Comparar con un asesor' ),
 		),
 	);
 }

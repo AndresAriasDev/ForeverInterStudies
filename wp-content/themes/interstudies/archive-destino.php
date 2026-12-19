@@ -16,5 +16,5 @@ get_header();
 	</div>
 </section>
 <?php
-ist_seccion_cierre( ist_general( 'destinos_cierre_titulo' ), ist_general( 'destinos_cierre_texto' ), ist_general( 'destinos_cierre_boton' ) );
+ist_seccion_asesoria();
 get_footer();
