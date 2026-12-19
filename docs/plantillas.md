@@ -7,7 +7,7 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 2. Resumen (H2): 2–3 párrafos propios del país
 3. Lo que vas a vivir (H2): una lista de máx. 6 ítems + fotos reales
 4. Qué incluye (H2)
-5. Más información: bloques libres con H2 propio (áreas, modalidades, comparar países). Salen como tarjetas con foto, tarjetas para comparar o lista, según lo que se llene. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
+5. Más información: bloques libres con H2 propio (áreas, modalidades, comparar países). Salen como lista con íconos, columnas o filas, según lo que se llene; nunca como tarjetas con foto. Después, Duración y fechas (H2): una tarjeta por dato lleno (duración, fechas, mínimo, más elegida, extensión)
 6. Requisitos (H2); subgrupos en H3 (migratorios; Internship vs. Trainee como tabla)
 7. Así se vive: mosaico de hasta 5 fotos reales, cada una elegida en su espacio
 8. Cómo te acompañamos (H2): **bloque global**, se edita una vez

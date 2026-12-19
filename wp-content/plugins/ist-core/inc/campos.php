@@ -142,12 +142,19 @@ function ist_pintar_elemento_fila( string $base, $i, array $elemento ): void {
 	$nombre = $base . '[elementos][' . $i . ']';
 	?>
 	<div class="ist-faq__fila ist-elemento">
-		<?php ist_pintar_selector_foto( $nombre . '[foto]', (int) ( $elemento['foto'] ?? 0 ), 'Foto (opcional)' ); ?>
-		<div class="ist-elemento__textos">
+		<div class="ist-elemento__linea">
+			<label>Ícono
+				<select name="<?php echo esc_attr( $nombre ); ?>[icono]">
+					<option value="">Automático</option>
+					<?php foreach ( ist_iconos() as $slug => list( $rotulo ) ) : ?>
+						<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $elemento['icono'] ?? '', $slug ); ?>><?php echo esc_html( $rotulo ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
 			<label>Nombre<input type="text" name="<?php echo esc_attr( $nombre ); ?>[nombre]" value="<?php echo esc_attr( $elemento['nombre'] ?? '' ); ?>"></label>
-			<label>Detalle (opcional)<textarea rows="2" name="<?php echo esc_attr( $nombre ); ?>[detalle]"><?php echo esc_textarea( $elemento['detalle'] ?? '' ); ?></textarea></label>
-			<?php ist_pintar_orden( 'elemento' ); ?>
 		</div>
+		<label>Detalle (opcional)<textarea rows="2" name="<?php echo esc_attr( $nombre ); ?>[detalle]"><?php echo esc_textarea( $elemento['detalle'] ?? '' ); ?></textarea></label>
+		<?php ist_pintar_orden( 'elemento' ); ?>
 	</div>
 	<?php
 }
@@ -171,7 +178,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 			<template><?php ist_pintar_elemento_fila( $base, '__j__', array() ); ?></template>
 			<button type="button" class="button" data-ist-agregar="__j__">Añadir elemento</button>
 		</div>
-		<p class="description">El diseño se elige solo: si pones fotos, salen tarjetas con foto; si solo escribes detalles, tarjetas para comparar; si solo hay nombres, una lista. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
+		<p class="description">El diseño se elige solo: con detalles sale una comparación; solo con nombres, una lista. En Ícono, Automático pone un check, o la bandera si el nombre es un destino. Para separar varios datos en un detalle usa " · ". Ejemplo: 18 a 34 años · inglés intermedio</p>
 		<?php ist_pintar_orden( 'bloque' ); ?>
 	</div>
 	<?php

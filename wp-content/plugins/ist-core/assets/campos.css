@@ -28,10 +28,8 @@
 .ist-faq__fila label { display: grid; gap: 4px; width: 100%; }
 .ist-faq .ist-faq { width: 100%; }
 .ist-bloque { gap: 14px; padding: 16px; }
-.ist-elemento { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; justify-items: stretch; background: #fff; }
-.ist-elemento .ist-foto { padding: 0; border: 0; background: none; }
-.ist-elemento__textos { display: grid; gap: 8px; align-content: start; }
+.ist-elemento { background: #fff; }
+.ist-elemento__linea { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; width: 100%; }
 .ist-orden { display: flex; align-items: center; gap: 6px; }
-.ist-faq__fila:first-child > .ist-orden [data-ist-mover="-1"], .ist-faq__fila:last-child > .ist-orden [data-ist-mover="1"],
-.ist-elemento:first-child .ist-orden [data-ist-mover="-1"], .ist-elemento:last-child .ist-orden [data-ist-mover="1"] { display: none; }
-@media (max-width: 600px) { .ist-elemento { grid-template-columns: 1fr; } }
+.ist-faq__fila:first-child > .ist-orden [data-ist-mover="-1"], .ist-faq__fila:last-child > .ist-orden [data-ist-mover="1"] { display: none; }
+@media (max-width: 600px) { .ist-elemento__linea { grid-template-columns: 1fr; } }

@@ -40,15 +40,15 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
 
-En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene foto, nombre y detalle, con botones para añadir, quitar y ordenar. El diseño se elige solo:
+En **Más información**, cada bloque lleva título, descripción y los elementos que quieras. Un elemento tiene ícono, nombre y detalle, con botones para añadir, quitar y ordenar. El diseño se elige solo:
 
 | Qué llenas | Cómo sale |
 |---|---|
-| Al menos una foto | Tarjetas con foto; en móvil, carrusel |
-| Nombre y detalle, sin fotos | Tarjetas para comparar. Con ` · ` entre los datos, sale una lista con checks |
-| Solo nombres | Lista con checks junto al título |
+| Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
+| Nombre y detalle, 4 o más | Filas, como una tabla |
+| Solo nombres | Lista con íconos |
 
-Si el nombre de un elemento es igual al de un destino (por ejemplo, España), la bandera sale sola. El fondo de los bloques se alterna entre claro y blanco.
+El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Estos bloques son informativos y no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
 En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
@@ -175,8 +175,9 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.cabecera`, `.etiqueta`, `.lead` | Encabezado de sección, etiqueta con ruta de avión, párrafo de entrada |
 | `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
-| `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Los bloques de Más información usan las mismas, sin enlace; `.opcion--dato` es la versión sin foto. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
+| `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
+| `.info`, `.info--lista`, `.info--columnas`, `.info--filas` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 
