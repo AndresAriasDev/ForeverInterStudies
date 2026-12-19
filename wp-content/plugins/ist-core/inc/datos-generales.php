@@ -17,11 +17,12 @@ function ist_datos_campos(): array {
 			'faq_invitacion' => array( 'Invitación: título', 'texto', 'Cuéntanos tu caso y te orientamos gratis.' ),
 			'faq_boton'      => array( 'Invitación: botón (baja al formulario)', 'texto', 'Escríbenos tu duda' ),
 		),
-		'Textos junto al formulario (los campos se editan en Formularios → Formulario)' => array(
+		'Sección del formulario (el código de Zoho se pega en Formulario)' => array(
 			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
 			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),
 			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
 			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
+			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
 		'Página Programas' => array(
 			'programas_titulo' => array( 'Título', 'texto', 'Programas para estudiar y trabajar en el extranjero' ),

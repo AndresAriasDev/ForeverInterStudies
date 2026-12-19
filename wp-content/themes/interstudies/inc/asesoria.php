@@ -13,9 +13,10 @@ function ist_url_asesoria(): string {
 }
 
 function ist_seccion_asesoria(): void {
-	$etiqueta = ist_general( 'asesoria_etiqueta' );
-	$texto    = ist_general( 'asesoria_texto' );
-	$pasos    = ist_pasos( 'asesoria_pasos' );
+	$etiqueta   = ist_general( 'asesoria_etiqueta' );
+	$texto      = ist_general( 'asesoria_texto' );
+	$pasos      = ist_pasos( 'asesoria_pasos' );
+	$formulario = function_exists( 'ist_forms_formulario' ) ? ist_forms_formulario() : '';
 	?>
 	<section class="section asesoria" id="formulario">
 		<div class="wrap asesoria__grid">
@@ -38,10 +39,14 @@ function ist_seccion_asesoria(): void {
 				<?php endif; ?>
 			</div>
 			<div class="asesoria__tarjeta">
-				<?php if ( function_exists( 'ist_forms_formulario' ) ) : ?>
-					<?php echo ist_forms_formulario(); ?>
+				<h3><?php echo esc_html( ist_general( 'asesoria_tarjeta' ) ); ?></h3>
+				<?php if ( '' !== $formulario ) : ?>
+					<?php echo $formulario; ?>
 				<?php else : ?>
 					<a class="btn" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+					<?php if ( current_user_can( 'unfiltered_html' ) ) : ?>
+						<p class="asesoria__aviso">Solo tú ves este aviso: falta <a href="<?php echo esc_url( admin_url( 'admin.php?page=ist-formulario' ) ); ?>">pegar el código de Zoho</a>.</p>
+					<?php endif; ?>
 				<?php endif; ?>
 			</div>
 		</div>

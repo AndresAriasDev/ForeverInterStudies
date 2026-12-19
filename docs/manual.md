@@ -87,15 +87,12 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja al formulario.
 
-## Solicitudes del formulario
-Cada envío queda en **Formularios → Solicitudes** y avisa por correo. Entra en una solicitud para ver los datos, abrir el WhatsApp de la persona y cambiar el estado (Nueva, Contactada, Cerrada). **Exportar todas (CSV)** las descarga para Excel.
+## Formulario de Zoho
+1. En Zoho CRM, copia el código del formulario web.
+2. En el admin, entra en **Formulario**, pégalo completo y guarda.
+3. Abre un programa y revisa cómo se ve. Haz un envío de prueba y confirma que llega a Zoho.
 
-- **Formularios → Formulario:** campos, opciones, título y botón, con vista previa. Ahí se añaden o esconden campos.
-- **Formularios → Ajustes:** correos que reciben el aviso, mensajes, página de gracias y correo de confirmación.
-- **InterStudies → Datos generales:** título, descripción y pasos que van al lado del formulario.
-- A quien solo atiende solicitudes, créale un usuario con el perfil **Asesor**.
-- Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
-- En el hosting, haz un envío de prueba y confirma que el correo llega. Si no llega, hay que configurar el envío por SMTP.
+Las solicitudes se ven y se atienden en Zoho, no en WordPress. Para cambiar los campos, cámbialos en Zoho y pega el código nuevo. Los textos de la sección se editan en **InterStudies → Datos generales**. Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
 
 ## SEO de una página
 El título y la descripción que salen en Google se editan con **Yoast SEO**, en la caja de Yoast debajo del contenido de cada página. El tema no los escribe por su cuenta.
@@ -204,7 +201,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 
 ## Publicar en el hosting
 - Se sube el sitio completo con **All-in-One WP Migration**. No se usa SFTP.
-- **Cuando el sitio esté publicado y reciba solicitudes, no se importa encima**: se perderían.
+- **Cuando el sitio esté publicado, no se importa encima** sin revisar: se perdería lo que el cliente haya editado allí.
 
 ---
 
@@ -218,7 +215,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
-| Formularios (issue 108) | Hecho en local: formulario, solicitudes y correo |
+| Formularios (issue 108) | Pantalla lista; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
 | SEO, velocidad y lanzamiento (issue 111) | Pendiente |

@@ -5,10 +5,10 @@
 |---|---|
 | Tema `interstudies` | Diseño: `theme.json` (v3), plantillas PHP, CSS/JS, menús, header y footer |
 | Plugin `ist-core` | Contenido: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar, pantalla de datos generales |
-| Plugin `ist-forms` | Formularios: ver `formularios.md`. No depende de funciones del tema |
+| Plugin `ist-forms` | Muestra el formulario de Zoho: ver `formularios.md`. No depende de funciones del tema |
 | Yoast SEO (gratis) | Título SEO, descripción, canónica, Open Graph, sitemap, datos de la organización |
 
-Cambiar el diseño no debe perder programas, destinos ni solicitudes.
+Cambiar el diseño no debe perder programas, destinos ni el formulario.
 
 ## Tipos de contenido (`ist-core`)
 - **`programa`**, jerárquico. Padre = hub (`/programas/idiomas/`), hijo = país (`/programas/idiomas/australia/`). Work and Travel: hijos `spring` y `summer`. Programas de un solo país (Camp Counselor, Pregrados) viven en `/programas/<programa>/`, sin hub.
