@@ -139,12 +139,20 @@
 	position: absolute; z-index: 0; width: 11.5rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
 	padding: 8px 8px 28px; background: #fff; border-radius: 8px;
 	box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--wp--preset--color--indigo) 45%, transparent);
-	transition: transform .35s ease;
+	/* El cambio de capa ocurre con la foto ya en movimiento, para que no se note el salto. */
+	transition: transform .3s cubic-bezier(.23, 1, .32, 1), z-index 0s .06s;
 }
 .polaroid--1 { left: -6rem; top: 3.5rem; transform: rotate(-11deg); }
 .polaroid--2 { right: -5rem; bottom: 2.5rem; transform: rotate(12deg); }
-.pase-caja:hover .polaroid--1 { transform: translateX(-10px) rotate(-15deg); }
-.pase-caja:hover .polaroid--2 { transform: translateX(10px) rotate(16deg); }
+@media (hover: hover) and (pointer: fine) {
+	.polaroid:hover { z-index: 2; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.pase-caja:hover .polaroid--1 { transform: translateX(-10px) rotate(-15deg); }
+	.pase-caja:hover .polaroid--2 { transform: translateX(10px) rotate(16deg); }
+	.pase-caja .polaroid--1:hover { transform: translateY(-4px) rotate(-7deg) scale(1.14); }
+	.pase-caja .polaroid--2:hover { transform: translateY(-4px) rotate(8deg) scale(1.14); }
+}
 
 .listas--filas { gap: var(--ist-espacio-bloque); }
 .listas__bloque--foto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ist-espacio-bloque); align-items: center; }
