@@ -44,9 +44,6 @@ function ist_seccion_asesoria(): void {
 					<?php echo $formulario; ?>
 				<?php else : ?>
 					<a class="btn" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-					<?php if ( current_user_can( 'unfiltered_html' ) ) : ?>
-						<p class="asesoria__aviso">Solo tú ves este aviso: falta <a href="<?php echo esc_url( admin_url( 'admin.php?page=ist-formulario' ) ); ?>">pegar el código de Zoho</a>.</p>
-					<?php endif; ?>
 				<?php endif; ?>
 			</div>
 		</div>

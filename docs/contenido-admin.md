@@ -11,7 +11,7 @@
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |
 | Blog | Entradas | Editor de bloques limitado |
 | SEO | Caja de Yoast en cada página | Título, descripción, frase clave |
-| Formulario | Menú Formulario: pegar el código de Zoho | Ver `formularios.md` |
+| Formularios | Menú Formularios: pegar el código de Zoho | Ver `formularios.md` |
 
 **Lo repetido se escribe una vez** (datos de contacto, "Cómo te acompañamos") y se muestra donde corresponda.
 Las pestañas y campos se hacen en PHP, sin compilación (D24). Programas y destinos no usan el editor de bloques: el texto de entrada es un campo más y se guarda en el contenido de la entrada.

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: IST Forms
- * Description: Muestra en el sitio el formulario de Zoho. El código se pega en el menú Formulario.
- * Version: 0.3.0
+ * Description: Muestra en el sitio los formularios de Zoho. El código se pega en el menú Formularios.
+ * Version: 0.4.0
  * Requires PHP: 8.2
  * Text Domain: ist-forms
  */
@@ -11,11 +11,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IST_FORMS_VERSION', '0.3.0' );
+define( 'IST_FORMS_VERSION', '0.4.0' );
 define( 'IST_FORMS_URL', plugin_dir_url( __FILE__ ) );
 
+require_once plugin_dir_path( __FILE__ ) . 'ejemplo.php';
+
+function ist_forms_tipos(): array {
+	return array(
+		'programa' => array( 'Programas', 'Sale en todas las páginas de programas.', '/programas/' ),
+		'destino'  => array( 'Destinos', 'Sale en todas las páginas de destinos.', '/destinos/' ),
+		'general'  => array( 'Contacto general', 'Para Inicio, Nosotros y Contacto, cuando esas páginas existan.', '' ),
+	);
+}
+
 function ist_forms_config(): array {
-	return (array) get_option( 'ist_forms_zoho', array() ) + array( 'codigo' => '', 'diseno' => '1' );
+	return (array) get_option( 'ist_forms_zoho', array() ) + array_fill_keys( array_keys( ist_forms_tipos() ), '' ) + array( 'diseno' => '1' );
+}
+
+function ist_forms_tipo(): string {
+	foreach ( array( 'programa', 'destino' ) as $tipo ) {
+		if ( is_singular( $tipo ) || is_post_type_archive( $tipo ) ) {
+			return $tipo;
+		}
+	}
+
+	return 'general';
 }
 
 function ist_forms_contexto(): array {
@@ -37,31 +57,31 @@ function ist_forms_contexto(): array {
 	);
 }
 
-function ist_forms_formulario(): string {
-	$config = ist_forms_config();
-	if ( '' === $config['codigo'] ) {
-		return '';
-	}
-
+function ist_forms_formulario( string $tipo = '' ): string {
+	$tipo     = isset( ist_forms_tipos()[ $tipo ] ) ? $tipo : ist_forms_tipo();
+	$config   = ist_forms_config();
+	$codigo   = $config[ $tipo ];
+	$diseno   = '' === $codigo || $config['diseno'];
 	$contexto = ist_forms_contexto();
+
 	wp_enqueue_script( 'ist-form', IST_FORMS_URL . 'assets/formulario.js', array(), IST_FORMS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
 	ob_start();
-	if ( $config['diseno'] ) {
+	if ( $diseno ) {
 		wp_register_style( 'ist-form', IST_FORMS_URL . 'assets/formulario.css', array(), IST_FORMS_VERSION );
 		wp_print_styles( 'ist-form' );
 	}
-	$codigo = str_replace(
+	$html = '' === $codigo ? ist_forms_ejemplo( $tipo ) : str_replace(
 		array( '{{programa}}', '{{destino}}', '{{pagina}}' ),
 		array( esc_attr( $contexto['programa'] ), esc_attr( $contexto['destino'] ), esc_url( $contexto['pagina'] ) ),
-		$config['codigo']
+		$codigo
 	);
-	echo '<div class="' . ( $config['diseno'] ? 'ist-form ist-form--sitio' : 'ist-form' ) . '" data-programa="' . esc_attr( $contexto['programa'] ) . '" data-destino="' . esc_attr( $contexto['destino'] ) . '">' . $codigo . '</div>';
+	echo '<div class="' . ( $diseno ? 'ist-form ist-form--sitio' : 'ist-form' ) . '" data-programa="' . esc_attr( $contexto['programa'] ) . '" data-destino="' . esc_attr( $contexto['destino'] ) . '">' . $html . '</div>';
 
 	return (string) ob_get_clean();
 }
 
-add_shortcode( 'ist_formulario', 'ist_forms_formulario' );
+add_shortcode( 'ist_formulario', static fn( $atts ) => ist_forms_formulario( (string) ( ( (array) $atts )['tipo'] ?? '' ) ) );
 
 add_filter( 'option_page_capability_ist_forms', static fn() => 'unfiltered_html' );
 
@@ -73,10 +93,13 @@ add_action(
 			'ist_forms_zoho',
 			array(
 				'type'              => 'array',
-				'sanitize_callback' => static fn( $valor ): array => array(
-					'codigo' => trim( (string) ( $valor['codigo'] ?? '' ) ),
-					'diseno' => empty( $valor['diseno'] ) ? '' : '1',
-				),
+				'sanitize_callback' => static function ( $valor ): array {
+					$out = array( 'diseno' => empty( $valor['diseno'] ) ? '' : '1' );
+					foreach ( array_keys( ist_forms_tipos() ) as $tipo ) {
+						$out[ $tipo ] = trim( (string) ( $valor[ $tipo ] ?? '' ) );
+					}
+					return $out;
+				},
 			)
 		);
 	}
@@ -85,7 +108,7 @@ add_action(
 add_action(
 	'admin_menu',
 	static function (): void {
-		add_menu_page( 'Formulario de Zoho', 'Formulario', 'unfiltered_html', 'ist-formulario', 'ist_forms_pantalla', 'dashicons-email-alt', 22 );
+		add_menu_page( 'Formularios de Zoho', 'Formularios', 'unfiltered_html', 'ist-formulario', 'ist_forms_pantalla', 'dashicons-email-alt', 22 );
 	}
 );
 
@@ -93,19 +116,24 @@ function ist_forms_pantalla(): void {
 	$config = ist_forms_config();
 	?>
 	<div class="wrap">
-		<h1>Formulario de Zoho</h1>
+		<h1>Formularios de Zoho</h1>
 		<?php settings_errors(); ?>
-		<?php if ( '' === $config['codigo'] ) : ?>
-			<div class="notice notice-warning inline"><p>Todavía no hay código. Mientras tanto, la sección muestra un botón de WhatsApp.</p></div>
-		<?php endif; ?>
-		<p>Pega aquí el código que entrega Zoho, completo y sin cambiarlo. Aparece en la sección de asesoría de todos los programas y destinos, y lo que envíe cada persona llega directo a Zoho.</p>
+		<p>Hay tres formularios. Pega en cada uno el código que entrega Zoho, completo y sin cambiarlo. Lo que envíe cada persona llega directo a Zoho. Mientras un espacio esté vacío, el sitio muestra un <strong>ejemplo visual que no envía datos</strong>.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'ist_forms' ); ?>
 			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row"><label for="ist-codigo">Código de Zoho</label></th>
-					<td><textarea class="large-text code" id="ist-codigo" name="ist_forms_zoho[codigo]" rows="20" spellcheck="false"><?php echo esc_textarea( $config['codigo'] ); ?></textarea></td>
-				</tr>
+				<?php foreach ( ist_forms_tipos() as $tipo => list( $nombre, $donde, $ruta ) ) : ?>
+					<tr>
+						<th scope="row"><label for="ist-codigo-<?php echo esc_attr( $tipo ); ?>"><?php echo esc_html( $nombre ); ?></label></th>
+						<td>
+							<textarea class="large-text code" id="ist-codigo-<?php echo esc_attr( $tipo ); ?>" name="ist_forms_zoho[<?php echo esc_attr( $tipo ); ?>]" rows="10" spellcheck="false" placeholder="Pega aquí el código de Zoho"><?php echo esc_textarea( $config[ $tipo ] ); ?></textarea>
+							<p class="description">
+								<?php echo esc_html( $donde . ( '' === $config[ $tipo ] ? ' Ahora muestra el ejemplo.' : ' Usa el código de Zoho.' ) ); ?>
+								<?php if ( '' !== $ruta ) : ?><a href="<?php echo esc_url( home_url( $ruta . '#formulario' ) ); ?>" target="_blank">Ver en el sitio</a><?php endif; ?>
+							</p>
+						</td>
+					</tr>
+				<?php endforeach; ?>
 				<tr>
 					<th scope="row">Diseño</th>
 					<td>
@@ -124,8 +152,7 @@ function ist_forms_pantalla(): void {
 			<?php submit_button( 'Guardar' ); ?>
 		</form>
 		<p>
-			<a href="<?php echo esc_url( home_url( '/programas/#formulario' ) ); ?>" target="_blank">Ver el formulario en el sitio</a>
-			<?php if ( function_exists( 'ist_datos_campos' ) ) : ?> · <a href="<?php echo esc_url( admin_url( 'admin.php?page=ist-datos' ) ); ?>">Editar el título y los textos de la sección</a><?php endif; ?>
+			<?php if ( function_exists( 'ist_datos_campos' ) ) : ?><a href="<?php echo esc_url( admin_url( 'admin.php?page=ist-datos' ) ); ?>">Editar el título y los textos de la sección</a><?php endif; ?>
 		</p>
 	</div>
 	<?php

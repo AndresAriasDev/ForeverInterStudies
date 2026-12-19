@@ -87,10 +87,12 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino. El botón de la invitación baja al formulario.
 
-## Formulario de Zoho
+## Formularios de Zoho
+Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
+
 1. En Zoho CRM, copia el código del formulario web.
-2. En el admin, entra en **Formulario**, pégalo completo y guarda.
-3. Abre un programa y revisa cómo se ve. Haz un envío de prueba y confirma que llega a Zoho.
+2. En el admin, entra en **Formularios**, pégalo completo en su espacio y guarda.
+3. Abre una página de ese tipo y revisa cómo se ve. Haz un envío de prueba y confirma que llega a Zoho.
 
 Las solicitudes se ven y se atienden en Zoho, no en WordPress. Para cambiar los campos, cámbialos en Zoho y pega el código nuevo. Los textos de la sección se editan en **InterStudies → Datos generales**. Para poner el formulario en otra página, escribe `[ist_formulario]` en un bloque Shortcode.
 
@@ -215,7 +217,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
-| Formularios (issue 108) | Pantalla lista; falta el código de Zoho |
+| Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
 | SEO, velocidad y lanzamiento (issue 111) | Pendiente |

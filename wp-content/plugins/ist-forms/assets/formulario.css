@@ -3,7 +3,7 @@
 .ist-form--sitio form { display: flex; flex-wrap: wrap; gap: 1.125rem 1rem; }
 .ist-form--sitio .zcwf_title { display: none; }
 .ist-form--sitio .zcwf_row { flex: 1 1 calc(50% - .5rem); min-width: 0; margin: 0 !important; }
-.ist-form--sitio .zcwf_row:has(textarea, [type="checkbox"], [type="submit"], img, iframe) { flex-basis: 100%; }
+.ist-form--sitio .ist-completo, .ist-form--sitio .zcwf_row:has(textarea, [type="checkbox"], [type="submit"], img, iframe) { flex-basis: 100%; }
 .ist-form--sitio :is(.zcwf_col_lab, .zcwf_col_fld) { float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; font-family: inherit !important; }
 .ist-form--sitio .zcwf_col_lab { margin-bottom: .4rem !important; font-size: var(--wp--preset--font-size--sm) !important; font-weight: 600; }
 .ist-form--sitio .zcwf_col_lab:empty { display: none; }
@@ -13,7 +13,7 @@
 	border: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 45%, #fff) !important; border-radius: 10px !important;
 	background-color: #fff; color: inherit; font: inherit; font-size: 1rem !important;
 }
-.ist-form--sitio select {
+.ist-form--sitio select:not([type]) {
 	appearance: none; padding-right: 2.25rem !important; text-overflow: ellipsis;
 	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317194F' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .75rem center / 18px no-repeat;
 }
@@ -25,9 +25,19 @@
 	border: 0 !important; border-radius: var(--ist-radius) !important; background: var(--wp--preset--gradient--boton) !important; box-shadow: var(--ist-shadow-btn);
 	color: #fff !important; font: inherit; font-size: 1.125rem !important; font-weight: 500; cursor: pointer; white-space: normal;
 }
+.ist-form--sitio button[type="submit"] { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.ist-form--sitio button[type="submit"]::after {
+	content: ""; flex: none; width: 22px; height: 22px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2 15 22l-4-9-9-4 20-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ist-form--sitio .ist-casilla { display: flex; align-items: flex-start; gap: .625rem; font-size: var(--wp--preset--font-size--sm); line-height: 1.45; cursor: pointer; }
+.ist-form--sitio .ist-casilla input { flex: none; margin: 0; }
+.ist-form__aviso, .ist-form__nota { margin: 1rem 0 0; font-size: var(--wp--preset--font-size--sm); }
+.ist-form__nota a { color: var(--wp--preset--color--naranja-texto); }
 .ist-form--sitio [type="submit"]:hover { filter: brightness(.9); }
 .ist-form--sitio [type="reset"] { display: none !important; }
 .ist-form iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 @media (max-width: 420px) {
 	.ist-form--sitio .zcwf_row { flex-basis: 100%; }
+	.ist-form--sitio :is(button, input)[type="submit"] { gap: .5rem; padding-inline: .5rem !important; font-size: 1rem !important; }
 }

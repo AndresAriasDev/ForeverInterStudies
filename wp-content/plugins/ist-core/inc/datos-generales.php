@@ -17,7 +17,7 @@ function ist_datos_campos(): array {
 			'faq_invitacion' => array( 'Invitación: título', 'texto', 'Cuéntanos tu caso y te orientamos gratis.' ),
 			'faq_boton'      => array( 'Invitación: botón (baja al formulario)', 'texto', 'Escríbenos tu duda' ),
 		),
-		'Sección del formulario (el código de Zoho se pega en Formulario)' => array(
+		'Sección del formulario (el código de Zoho se pega en Formularios)' => array(
 			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
 			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),
 			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
