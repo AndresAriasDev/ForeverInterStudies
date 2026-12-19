@@ -87,6 +87,16 @@ Texto: Son las dos modalidades del programa y ambas duran 12 meses. Estos son lo
 Internship: Es para ti si quieres practicar lo que estudias y empezar tu carrera con experiencia internacional. Tu momento: estudias o terminaste hace menos de un año · Experiencia que te piden: mínimo 6 meses · Carreras: hotelería, turismo y gastronomía  
 Trainee: Es para ti si ya trabajas en tu área y quieres dar el siguiente paso en tu carrera. Tu momento: ya tienes experiencia profesional · Experiencia que te piden: 1 año en tu área si tienes título, o 5 años si no lo tienes · Carreras: todas
 
+Preguntas  
+¿Necesito hablar inglés? Depende del país. Para Estados Unidos necesitas un inglés intermedio conversacional, y para Emiratos Árabes Unidos, de intermedio a avanzado. En España trabajas en español, y el inglés suma.  
+¿Me pagan durante la pasantía? Sí, son prácticas remuneradas. En Estados Unidos tienes un salario garantizado durante los 12 meses. En Emiratos Árabes Unidos recibes un sueldo mensual, y el empleador te da alojamiento y la comida de tus turnos.  
+¿Hasta qué edad puedo aplicar? Puedes aplicar desde los 18 años. El límite es de 34 años para Estados Unidos y España, y de 35 para Emiratos Árabes Unidos.  
+¿Tengo que haber terminado mi carrera? No. Puedes aplicar si estudias, si ya egresaste o si te graduaste, en una universidad o en un instituto técnico. Si ya terminaste, para España no pueden haber pasado más de 24 meses, y para la modalidad Internship en Estados Unidos, menos de un año.  
+¿Necesito experiencia laboral? Para Emiratos Árabes Unidos y para la modalidad Internship en Estados Unidos te piden mínimo 6 meses. Para Trainee, 1 año en tu área si tienes título, o 5 años si no lo tienes.  
+¿Y si mi carrera no es de turismo, hotelería o gastronomía? También tienes opción. En Estados Unidos, la modalidad Trainee acepta todas las carreras si ya tienes experiencia profesional.  
+¿Me ayudan con la visa? Sí. Para Estados Unidos gestionamos los documentos DS-160 y DS-2019 y te preparamos para la entrevista. En Emiratos Árabes Unidos, el programa incluye el patrocinio de la visa, y para España recibes la documentación oficial del programa. La decisión final es del consulado.  
+¿Cuánto dinero necesito tener? Para España te piden un respaldo de 1.800 EUR y demostrar 300 EUR por cada mes, según los requisitos vigentes. Para Emiratos Árabes Unidos necesitas cubrir los gastos iniciales. El costo del programa depende del país y te lo explicamos en la asesoría gratuita.
+
 ## Pasantías en Estados Unidos
 
 Título: Pasantías pagadas en Estados Unidos  

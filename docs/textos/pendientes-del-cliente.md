@@ -33,7 +33,9 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 14. Diplomados en Australia: el documento habla de ingresos de 22 a 25 AUD por hora. No se publica hasta confirmar el dato vigente.  
 15. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?  
 16. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?  
-17. Internship y Trainee: el documento solo separa los requisitos para Estados Unidos. ¿En España y Emiratos también hay dos modalidades distintas?
+17. Internship y Trainee: el documento solo separa los requisitos para Estados Unidos. ¿En España y Emiratos también hay dos modalidades distintas?  
+18. Pasantías en España: ¿son pagadas y cuánto? El documento no menciona el sueldo en ese país.  
+19. Pasantías: ¿cuánto cuesta el programa en cada país y con cuánto tiempo de anticipación hay que empezar?
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
