@@ -126,14 +126,14 @@ while ( have_posts() ) :
 	<?php ist_seccion_vive( $id, $lugar ); ?>
 
 	<?php
-	ist_seccion_faq( $id );
 	ist_seccion_acompanamos();
+	$hay_faq = ist_seccion_faq( $id );
 
 	$relacionados = $padre ? array_filter( ist_hijos( $padre ), static fn( $p ) => $p->ID !== $id ) : array();
 	if ( $relacionados ) {
 		ist_seccion_opciones( 'Otras opciones de *' . get_post_field( 'post_title', $padre ) . '*', '', array_map( 'ist_opcion_programa', array_values( $relacionados ) ), false );
 	}
-	ist_seccion_cierre( ist_general( 'cierre_titulo' ), ist_general( 'cierre_texto' ), 'Asesoría gratuita' );
+	ist_seccion_cierre( ist_general( 'cierre_titulo' ), ist_general( 'cierre_texto' ), 'Asesoría gratuita', $hay_faq && ! $relacionados );
 endwhile;
 
 get_footer();

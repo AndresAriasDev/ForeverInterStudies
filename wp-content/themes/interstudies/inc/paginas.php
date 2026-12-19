@@ -253,24 +253,42 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	}
 }
 
-function ist_seccion_faq( int $id ): void {
+function ist_seccion_faq( int $id ): bool {
 	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
 	if ( ! $faq ) {
-		return;
+		return false;
 	}
 	$columnas = count( $faq ) > 3 ? array_chunk( $faq, (int) ceil( count( $faq ) / 2 ) ) : array( $faq );
-	echo '<section class="section"><div class="wrap"><div class="cabecera"><h2>Preguntas <span class="resalte">frecuentes</span></h2></div>';
-	echo '<div class="acordeon' . ( 1 === count( $columnas ) ? ' acordeon--una' : '' ) . '">';
-	$primera = true;
-	foreach ( $columnas as $columna ) {
-		echo '<div class="acordeon__columna">';
-		foreach ( $columna as $par ) {
-			printf( '<details name="preguntas"%s><summary>%s</summary><p>%s</p></details>', $primera ? ' open' : '', esc_html( $par['pregunta'] ), nl2br( esc_html( $par['respuesta'] ) ) );
-			$primera = false;
-		}
-		echo '</div>';
-	}
-	echo '</div></div></section>';
+	$invitacion = ist_general( 'faq_invitacion' );
+	?>
+	<section class="section section--oscura section--faq">
+		<div class="wrap">
+			<div class="cabecera">
+				<span class="etiqueta">Preguntas frecuentes</span>
+				<h2><?php echo ist_resaltar( ist_general( 'faq_titulo' ) ?: 'Preguntas *frecuentes*' ); ?></h2>
+			</div>
+			<div class="acordeon<?php echo 1 === count( $columnas ) ? ' acordeon--una' : ''; ?>">
+				<?php foreach ( $columnas as $columna ) : ?>
+					<div class="acordeon__columna">
+						<?php foreach ( $columna as $par ) : ?>
+							<details name="preguntas"><summary><?php echo esc_html( $par['pregunta'] ); ?></summary><p><?php echo nl2br( esc_html( $par['respuesta'] ) ); ?></p></details>
+						<?php endforeach; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( '' !== $invitacion ) : ?>
+				<div class="boleto">
+					<div class="boleto__texto">
+						<p><?php echo esc_html( ist_general( 'faq_duda' ) ); ?></p>
+						<h3><?php echo esc_html( $invitacion ); ?></h3>
+						<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'faq_boton' ) ?: 'Escríbenos tu duda' ); ?></a>
+					</div>
+					<div class="boleto__talon" aria-hidden="true"></div>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
 
 	$schema = array(
 		'@context'   => 'https://schema.org',
@@ -285,14 +303,16 @@ function ist_seccion_faq( int $id ): void {
 		),
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>';
+
+	return true;
 }
 
-function ist_seccion_cierre( string $titulo, string $texto, string $boton ): void {
+function ist_seccion_cierre( string $titulo, string $texto, string $boton, bool $clara = false ): void {
 	if ( '' === $titulo ) {
 		return;
 	}
 	?>
-	<section class="section section--oscura">
+	<section class="section <?php echo $clara ? 'section--arena' : 'section--oscura'; ?>" id="formulario">
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo esc_html( $titulo ); ?></h2>
