@@ -164,7 +164,7 @@ function ist_pintar_bloque_fila( $i, array $bloque ): void {
 	$bloque = ist_bloque( $bloque );
 	?>
 	<div class="ist-faq__fila ist-bloque">
-		<label>Título<input type="text" name="<?php echo esc_attr( $base ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ); ?>"></label>
+		<label>Título (entre asteriscos va resaltado)<input type="text" name="<?php echo esc_attr( $base ); ?>[titulo]" value="<?php echo esc_attr( $bloque['titulo'] ); ?>"></label>
 		<label>Descripción<textarea rows="2" name="<?php echo esc_attr( $base ); ?>[texto]"><?php echo esc_textarea( $bloque['texto'] ); ?></textarea></label>
 		<?php ist_pintar_selector_foto( $base . '[fondo]', $bloque['fondo'], 'Foto (opcional)' ); ?>
 		<div class="ist-faq">

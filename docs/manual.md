@@ -46,7 +46,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 |---|---|
 | Nombre y detalle, hasta 3 elementos | Columnas para comparar. Con ` · ` entre los datos, cada dato sale en su línea |
 | Nombre y detalle, 4 o más | Filas, como una tabla |
-| Solo nombres | Título, descripción y lista a la izquierda, foto a la derecha (arriba en móvil). Con más de cinco nombres, la lista va en dos columnas. El botón baja al formulario de la página y su texto se edita en Datos generales |
+| Solo nombres | Título, descripción y lista a la izquierda, foto a la derecha (arriba en móvil). Con más de cinco nombres, la lista va en dos columnas. El título (con *asteriscos* para resaltar) y la descripción se escriben en el bloque |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 | Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
 
@@ -81,7 +81,7 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, el botón de los bloques de solo nombres, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 

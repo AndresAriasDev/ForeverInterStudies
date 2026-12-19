@@ -267,7 +267,6 @@ function ist_seccion_incluye( array $items, string $texto, int $img, bool $arena
 }
 
 function ist_seccion_nombres( array $bloque, int $img, bool $arena ): void {
-	$boton = ist_general( 'nombres_boton' );
 	$total = count( $bloque['elementos'] );
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
@@ -291,7 +290,6 @@ function ist_seccion_nombres( array $bloque, int $img, bool $arena ): void {
 						</li>
 					<?php endforeach; ?>
 				</ul>
-				<?php if ( '' !== $boton ) : ?><a class="btn incluye__boton" href="<?php echo esc_url( ist_url_asesoria() ); ?>"><?php echo esc_html( $boton ); ?></a><?php endif; ?>
 			</div>
 		</div>
 	</section>
