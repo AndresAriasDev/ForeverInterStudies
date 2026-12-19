@@ -100,23 +100,22 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 	if ( ! $fotos ) {
 		return;
 	}
+	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Un día cualquiera en *{$lugar}*" : 'Lo que vas a *contar al volver*' );
+	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: ( '' !== $lugar ? 'Las clases o el trabajo, los amigos nuevos y las calles que van a ser tu barrio: mira cómo se vive allá antes de hacer la maleta.' : 'Amigos de otros países, una rutina nueva y lugares que hoy solo ves en pantalla. Abre una foto y empieza a imaginarlo.' );
 	?>
 	<section class="section">
 		<div class="wrap">
-			<div class="cabecera"><h2>Así se vive<?php if ( '' !== $lugar ) : ?> en <span class="resalte"><?php echo esc_html( $lugar ); ?></span><?php endif; ?></h2></div>
-			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel>
+			<div class="cabecera">
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
+				<p class="lead"><?php echo esc_html( $texto ); ?></p>
+			</div>
+			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel data-galeria>
 				<?php foreach ( $fotos as $i => $img ) : ?>
-					<button type="button" class="mosaico__foto" popovertarget="ist-foto-<?php echo (int) $i; ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
+					<a class="mosaico__foto" href="<?php echo esc_url( wp_get_attachment_image_url( $img, 'full' ) ); ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
 						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => 0 === $i ? '(max-width: 760px) 82vw, 590px' : '(max-width: 760px) 82vw, 290px' ) ); ?>
-					</button>
+					</a>
 				<?php endforeach; ?>
 			</div>
-			<?php foreach ( $fotos as $i => $img ) : ?>
-				<div class="visor" popover id="ist-foto-<?php echo (int) $i; ?>">
-					<?php echo wp_get_attachment_image( $img, 'full', false, array( 'loading' => 'lazy', 'sizes' => '92vw' ) ); ?>
-					<button type="button" class="visor__cerrar" popovertarget="ist-foto-<?php echo (int) $i; ?>" popovertargetaction="hide" aria-label="Cerrar">&times;</button>
-				</div>
-			<?php endforeach; ?>
 		</div>
 	</section>
 	<?php
@@ -133,57 +132,163 @@ function ist_hijos( int $id ): array {
 	);
 }
 
-function ist_seccion_bloques( int $id ): void {
-	$bloques = array_filter( (array) ist_meta( 'ist_bloques', $id ) );
-	if ( ! $bloques ) {
-		return;
-	}
-	echo '<section class="section"><div class="wrap bloques">';
-	foreach ( $bloques as $bloque ) {
-		$puntos   = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $bloque['puntos'] ?? '' ) ), 'strlen' ) );
-		$pares    = array_map( static fn( $punto ) => array_map( 'trim', explode( ': ', $punto, 2 ) ), $puntos );
-		$tarjetas = $pares && ! array_filter( $pares, static fn( $par ) => 2 !== count( $par ) );
-		echo '<div class="bloques__bloque"><div class="cabecera"><h2>' . ist_resaltar( $bloque['titulo'] ) . '</h2>';
-		if ( '' !== ( $bloque['texto'] ?? '' ) ) {
-			echo '<p class="lead">' . nl2br( esc_html( $bloque['texto'] ) ) . '</p>';
-		}
-		echo '</div>';
-		if ( $tarjetas ) {
-			echo '<div class="grilla">';
-			foreach ( $pares as list( $nombre, $dato ) ) {
-				echo '<div class="tarjeta"><h3>' . esc_html( $nombre ) . '</h3><p>' . esc_html( $dato ) . '</p></div>';
-			}
-			echo '</div>';
-		} elseif ( $puntos ) {
-			echo '<ul class="lista-check">';
-			foreach ( $puntos as $punto ) {
-				echo '<li>' . esc_html( $punto ) . '</li>';
-			}
-			echo '</ul>';
-		}
-		echo '</div>';
-	}
-	echo '</div></section>';
+function ist_destino_por_nombre( string $nombre ): int {
+	static $destinos = null;
+	$destinos ??= array_column( get_posts( array( 'post_type' => 'destino', 'numberposts' => -1 ) ), 'ID', 'post_title' );
+
+	return (int) ( $destinos[ $nombre ] ?? 0 );
 }
 
-function ist_seccion_faq( int $id ): void {
-	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
-	if ( ! $faq ) {
+function ist_marca_elemento( array $elemento ): void {
+	$destino = ist_destino_por_nombre( $elemento['nombre'] );
+	if ( '' === $elemento['icono'] && $destino && '' !== ist_bandera_url( $destino ) ) {
+		ist_bandera( $destino );
 		return;
 	}
-	$columnas = count( $faq ) > 3 ? array_chunk( $faq, (int) ceil( count( $faq ) / 2 ) ) : array( $faq );
-	echo '<section class="section"><div class="wrap"><div class="cabecera"><h2>Preguntas <span class="resalte">frecuentes</span></h2></div>';
-	echo '<div class="acordeon' . ( 1 === count( $columnas ) ? ' acordeon--una' : '' ) . '">';
-	$primera = true;
-	foreach ( $columnas as $columna ) {
-		echo '<div class="acordeon__columna">';
-		foreach ( $columna as $par ) {
-			printf( '<details name="preguntas"%s><summary>%s</summary><p>%s</p></details>', $primera ? ' open' : '', esc_html( $par['pregunta'] ), nl2br( esc_html( $par['respuesta'] ) ) );
-			$primera = false;
+	$trazo = ist_iconos()[ $elemento['icono'] ][1] ?? 'M5 12.5l4.5 4.5L19 7.5';
+	echo '<span class="info__icono"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . esc_attr( $trazo ) . '"/></svg></span>';
+}
+
+function ist_leer_detalle( string $detalle ): array {
+	$leido = array( 'frase' => '', 'datos' => array() );
+	foreach ( array_filter( array_map( 'trim', preg_split( '/\R/', $detalle ) ), 'strlen' ) as $linea ) {
+		if ( preg_match( '/^([^:]{2,40}):\s+(.+)$/u', $linea, $par ) ) {
+			$leido['datos'][] = array( $par[1], $par[2] );
+		} else {
+			$leido['frase'] = trim( $leido['frase'] . ' ' . $linea );
 		}
-		echo '</div>';
 	}
-	echo '</div></div></section>';
+
+	return $leido;
+}
+
+function ist_info_duo( array $elementos, array $lecturas ): void {
+	$filas = array();
+	foreach ( $lecturas as $i => $lectura ) {
+		foreach ( $lectura['datos'] as list( $rotulo, $valor ) ) {
+			$filas[ $rotulo ][ $i ] = $valor;
+		}
+	}
+	?>
+	<table class="duo" role="table">
+		<thead role="rowgroup">
+			<tr role="row">
+				<td role="cell"><span class="pase__vuelo" aria-hidden="true"></span></td>
+				<?php foreach ( $elementos as $i => $e ) : ?>
+					<th role="columnheader" scope="col">
+						<?php ist_marca_elemento( $e ); ?>
+						<span class="duo__nombre"><?php echo esc_html( $e['nombre'] ); ?></span>
+						<?php if ( '' !== $lecturas[ $i ]['frase'] ) : ?><span class="duo__frase"><?php echo esc_html( $lecturas[ $i ]['frase'] ); ?></span><?php endif; ?>
+					</th>
+				<?php endforeach; ?>
+			</tr>
+		</thead>
+		<tbody role="rowgroup">
+			<?php foreach ( $filas as $rotulo => $valores ) : ?>
+				<tr role="row">
+					<th role="rowheader" scope="row"><span><?php echo esc_html( $rotulo ); ?></span></th>
+					<?php foreach ( array_keys( $elementos ) as $i ) : ?>
+						<td role="cell"><?php echo esc_html( $valores[ $i ] ?? '–' ); ?></td>
+					<?php endforeach; ?>
+				</tr>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
+	<?php
+}
+
+function ist_seccion_bloques( int $id, bool $arena = true ): void {
+	if ( ! function_exists( 'ist_bloque' ) ) {
+		return;
+	}
+	foreach ( array_filter( (array) ist_meta( 'ist_bloques', $id ) ) as $bloque ) {
+		$bloque    = ist_bloque( (array) $bloque );
+		$elementos = $bloque['elementos'];
+		$total     = count( $elementos );
+		$lecturas  = array_map( static fn( $e ) => ist_leer_detalle( $e['detalle'] ), $elementos );
+		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
+		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
+		?>
+		<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+			<div class="wrap">
+				<?php if ( '' !== $bloque['titulo'] . $bloque['texto'] ) : ?>
+					<div class="cabecera">
+						<?php if ( '' !== $bloque['titulo'] ) : ?><h2><?php echo ist_resaltar( $bloque['titulo'] ); ?></h2><?php endif; ?>
+						<?php if ( '' !== $bloque['texto'] ) : ?><p class="lead"><?php echo nl2br( esc_html( $bloque['texto'] ) ); ?></p><?php endif; ?>
+					</div>
+				<?php endif; ?>
+				<?php if ( $duo ) : ?>
+					<?php ist_info_duo( $elementos, $lecturas ); ?>
+				<?php elseif ( $elementos ) : ?>
+					<ul class="info info--<?php echo esc_attr( $forma ); ?>" style="--ist-total: <?php echo (int) $total; ?>">
+						<?php foreach ( $elementos as $e ) : ?>
+							<?php $datos = array_values( array_filter( array_map( 'trim', explode( ' · ', $e['detalle'] ) ), 'strlen' ) ); ?>
+							<li>
+								<?php ist_marca_elemento( $e ); ?>
+								<?php if ( 'lista' === $forma ) : ?>
+									<span><?php echo esc_html( $e['nombre'] ); ?></span>
+								<?php else : ?>
+									<h3><?php echo esc_html( $e['nombre'] ); ?></h3>
+									<?php if ( count( $datos ) > 1 ) : ?>
+										<ul class="info__datos"><?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
+									<?php elseif ( $datos ) : ?>
+										<p><?php echo nl2br( esc_html( $e['detalle'] ) ); ?></p>
+									<?php endif; ?>
+									<?php if ( '' !== $e['paises'] ) : ?>
+										<ul class="info__paises" aria-label="Países donde aplica">
+											<?php foreach ( array_filter( array_map( 'trim', explode( ',', $e['paises'] ) ), 'strlen' ) as $pais ) : ?>
+												<li><?php ist_bandera( ist_destino_por_nombre( $pais ) ); ?><?php echo esc_html( $pais ); ?></li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			</div>
+		</section>
+		<?php
+		$arena = ! $arena;
+	}
+}
+
+function ist_seccion_faq( int $id ): bool {
+	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
+	if ( ! $faq ) {
+		return false;
+	}
+	$columnas = count( $faq ) > 3 ? array_chunk( $faq, (int) ceil( count( $faq ) / 2 ) ) : array( $faq );
+	$invitacion = ist_general( 'faq_invitacion' );
+	?>
+	<section class="section section--oscura section--faq">
+		<div class="wrap">
+			<div class="cabecera">
+				<span class="etiqueta">Preguntas frecuentes</span>
+				<h2><?php echo ist_resaltar( ist_general( 'faq_titulo' ) ?: 'Preguntas *frecuentes*' ); ?></h2>
+			</div>
+			<div class="acordeon<?php echo 1 === count( $columnas ) ? ' acordeon--una' : ''; ?>">
+				<?php foreach ( $columnas as $columna ) : ?>
+					<div class="acordeon__columna">
+						<?php foreach ( $columna as $par ) : ?>
+							<details name="preguntas"><summary><?php echo esc_html( $par['pregunta'] ); ?></summary><p><?php echo nl2br( esc_html( $par['respuesta'] ) ); ?></p></details>
+						<?php endforeach; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( '' !== $invitacion ) : ?>
+				<div class="boleto">
+					<div class="boleto__texto">
+						<p><?php echo esc_html( ist_general( 'faq_duda' ) ); ?></p>
+						<h3><?php echo esc_html( $invitacion ); ?></h3>
+						<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'faq_boton' ) ?: 'Escríbenos tu duda' ); ?></a>
+					</div>
+					<div class="boleto__talon" aria-hidden="true"></div>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
 
 	$schema = array(
 		'@context'   => 'https://schema.org',
@@ -198,26 +303,16 @@ function ist_seccion_faq( int $id ): void {
 		),
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>';
+
+	return true;
 }
 
-function ist_seccion_acompanamos(): void {
-	$pasos = array_filter( array_map( 'trim', preg_split( '/\R/', ist_general( 'acompanamos_pasos' ) ) ) );
-	if ( ! $pasos ) {
-		return;
-	}
-	echo '<section class="section section--arena"><div class="wrap"><div class="cabecera"><h2>' . esc_html( ist_general( 'acompanamos_titulo' ) ) . '</h2></div><ol class="pasos">';
-	foreach ( $pasos as $paso ) {
-		echo '<li>' . esc_html( $paso ) . '</li>';
-	}
-	echo '</ol></div></section>';
-}
-
-function ist_seccion_cierre( string $titulo, string $texto, string $boton ): void {
+function ist_seccion_cierre( string $titulo, string $texto, string $boton, bool $clara = false ): void {
 	if ( '' === $titulo ) {
 		return;
 	}
 	?>
-	<section class="section section--oscura">
+	<section class="section <?php echo $clara ? 'section--arena' : 'section--oscura'; ?>" id="formulario">
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo esc_html( $titulo ); ?></h2>
@@ -322,6 +417,7 @@ add_action(
 		}
 		if ( is_singular( array( 'programa', 'destino' ) ) ) {
 			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_enqueue_script( 'ist-visor', get_theme_file_uri( 'assets/js/visor.js' ), array(), ist_asset_version( 'assets/js/visor.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
