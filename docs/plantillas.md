@@ -15,7 +15,7 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 10. Asesoría gratuita (H2), ancla `#formulario`: **bloque global** con pasos y el formulario de Zoho
 11. Relacionados (H2): otros países del programa y otros programas del país (automático)
 
-**Duración y fechas** (reemplaza a la tarjeta por dato del punto 5): título y descripción editables a la izquierda; a la derecha, sin tarjetas, el primer dato en grande y los demás en filas. Con fechas de mes a mes, una línea del año marca los meses. Sale también en los hubs que tengan el dato.
+La duración **no lleva sección propia** (ya no sale la del punto 5): va en el pase de abordar y en la primera pregunta frecuente de cada programa.
 
 ## Hub de programa `/programas/<programa>/`
 Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · sección de opciones con las tarjetas de países (automática; título y descripción editables; carrusel en móvil) · bloque global · FAQ · sección de asesoría con el formulario.

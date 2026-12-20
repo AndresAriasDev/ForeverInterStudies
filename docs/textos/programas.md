@@ -420,35 +420,35 @@ Preguntas
 ¿Qué carreras hay? La oferta es amplia. Cuéntanos qué quieres estudiar y revisamos universidades.  
 Botón: Quiero estudiar mi carrera en España
 
-# Duración y fechas: descripciones
+# Preguntas de duración
 
-Salen junto a los datos de la pestaña Duración de cada programa.
+Cada una es la primera pregunta frecuente de su página.
 
-- **Work and Travel:** Trabajas en Estados Unidos unos tres meses, en las fechas que calzan con tus vacaciones de la universidad. Elige Spring, de febrero a mayo, o Summer, de junio a septiembre.
-- **Work and Travel Spring:** La temporada Spring va de febrero a mayo. Trabajas en Estados Unidos unos tres meses y vuelves a tus clases con experiencia internacional.
-- **Work and Travel Summer:** La temporada Summer va de junio a septiembre, en pleno verano de Estados Unidos. Tu Work and Travel dura unos tres meses.
-- **Pasantías en Estados Unidos:** Tu pasantía en Estados Unidos dura 12 meses, con salario garantizado en las dos modalidades: Internship y Trainee.
-- **Pasantías en Emiratos Árabes Unidos:** Son 12 meses de pasantía en hoteles, resorts y restaurantes de ciudades como Dubái y Abu Dabi. Tiempo para aprender el oficio y practicar tu inglés a diario.
-- **Pasantías en España:** Haces 12 meses de prácticas de turismo o gastronomía en España. Un año completo de experiencia en tu área, y en tu idioma.
-- **Inglés en Estados Unidos:** Empiezas con un curso de inglés de 3 meses y decides hasta dónde llegar. Si quieres seguir en Estados Unidos, la extensión depende de la aprobación académica.
-- **Inglés en Australia:** Tú decides cuánto tiempo estudiar inglés en Australia. Empieza con 3 meses y, si quieres más, hay programas de un año con posibilidad de renovar.
-- **Inglés en Canadá:** El curso de inglés en Canadá empieza en 3 meses. Desde ahí, lo alargas según el nivel al que quieras llegar.
-- **Inglés en Dubái:** Estudias inglés en Dubái desde 4 meses. Si tu meta pide más tiempo, puedes extender el curso.
-- **Inglés en Nueva Zelanda:** Tu curso de inglés en Nueva Zelanda dura como mínimo 4 meses y se puede alargar si quieres seguir avanzando.
-- **Inglés en Malta:** Con 4 meses ya puedes estudiar inglés en Malta. ¿Quieres quedarte más? El curso se puede extender.
-- **Alemán en Alemania:** Aprendes alemán en Alemania desde 4 meses. Cuánto más te quedas depende del nivel que necesites, de A1 a C1.
-- **Diplomados en Estados Unidos:** Un diplomado en Estados Unidos toma como mínimo 12 meses. Según tu área, puedes extender o complementar tu formación.
-- **Diplomados en Australia:** El diplomado en Australia dura desde 12 meses, y en ese tiempo también puedes trabajar. Algunas áreas permiten seguir estudiando.
-- **Diplomados en Canadá:** Desde 12 meses para especializarte en Canadá, en inglés o francés. Hay opciones de extensión según el área que elijas.
-- **Diplomados en Nueva Zelanda:** En Nueva Zelanda, el diplomado dura desde 12 meses. Según el programa que elijas, puedes extender tus estudios.
-- **Maestrías en Estados Unidos:** Una maestría en Estados Unidos toma como mínimo 12 meses. La duración exacta cambia según la universidad y el área de estudio.
-- **Maestrías en Australia:** Estudias tu maestría en Australia desde 12 meses. El tiempo total depende de la universidad y de la especialización que elijas.
-- **Maestrías en Canadá:** En Canadá hay maestrías de corta y larga duración, desde 12 meses. Elegimos contigo la que va con tus objetivos profesionales.
-- **Maestrías en España:** Tu maestría en España dura desde 12 meses. Al terminar, existe la posibilidad de extender tu estancia para buscar empleo.
-- **Maestrías en Alemania:** La maestría en Alemania dura desde 12 meses. Después hay una opción de residencia de posgrado para buscar oportunidades laborales.
-- **Au Pair:** Vives un año completo con tu familia anfitriona en Estados Unidos, Alemania u Holanda. Es el tiempo para sentirte en casa y usar el idioma todos los días.
-- **Au Pair en Estados Unidos:** Pasas 12 meses con tu familia anfitriona y puedes extender el programa. Al finalizar, tienes 30 días más para viajar por Estados Unidos.
-- **Au Pair en Alemania:** Tu año como Au Pair en Alemania dura 12 meses, con 4 semanas de vacaciones pagadas para conocer el país.
-- **Au Pair en Holanda:** Son 12 meses con una familia en Holanda, con un máximo de 30 horas de cuidado de niños por semana.
-- **Camp Counselor:** Vas a un campamento de Estados Unidos durante el verano, entre mayo y agosto. La experiencia dura de 8 a 10 semanas.
-- **Pregrados en España:** Tu carrera en España toma de 4 a 5 años. Hay una sola convocatoria al año, así que conviene preparar los documentos antes de febrero.
+¿Cuánto dura Work and Travel? Unos 3 meses, en la temporada que calce con tus vacaciones: Spring, de febrero a mayo, o Summer, de junio a septiembre.  
+¿Cuánto dura Work and Travel Spring? Unos 3 meses, dentro de la temporada que va de febrero a mayo.  
+¿Cuánto dura Work and Travel Summer? Unos 3 meses, dentro de la temporada que va de junio a septiembre.  
+¿Cuánto dura la pasantía en Estados Unidos? Dura 12 meses, tanto en la modalidad Internship como en Trainee.  
+¿Cuánto dura la pasantía en Emiratos Árabes Unidos? Dura 12 meses. Los pasas trabajando en hoteles, resorts o restaurantes de ciudades como Dubái y Abu Dabi.  
+¿Cuánto dura la pasantía en España? Dura 12 meses, con prácticas en turismo o gastronomía.  
+¿Cuánto dura el curso de inglés en Estados Unidos? Desde 3 meses. Lo más común es estudiar 6, 9 o hasta 12 meses. Puedes extender el curso dentro de Estados Unidos, sujeto a aprobación académica.  
+¿Cuánto dura el curso de inglés en Australia? Desde 3 meses. Lo más elegido es 3, 6 o hasta 12 meses, y también hay programas de 1 año o más, con posibilidad de renovación.  
+¿Cuánto dura el curso de inglés en Canadá? Mínimo 3 meses. Puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Dubái? Mínimo 4 meses. Puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Nueva Zelanda? Mínimo 4 meses. Si quieres seguir avanzando, puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Malta? Mínimo 4 meses, con opción de extenderlo según tus objetivos.  
+¿Cuánto dura el curso de alemán en Alemania? Mínimo 4 meses. Puedes extenderlo según el nivel al que quieras llegar.  
+¿Cuánto dura un diplomado en Estados Unidos? Mínimo 12 meses. Puedes extender o complementar tu formación según el área de estudio.  
+¿Cuánto dura un diplomado en Australia? Mínimo 12 meses. Según el área que elijas, puedes extender o complementar tus estudios.  
+¿Cuánto dura un diplomado en Canadá? Mínimo 12 meses. Hay opciones de extensión según el área de estudio.  
+¿Cuánto dura un diplomado en Nueva Zelanda? Mínimo 12 meses. Puedes extender tus estudios según el programa elegido.  
+¿Cuánto dura una maestría en Estados Unidos? Mínimo 12 meses. La duración puede variar según la universidad y el área de estudio.  
+¿Cuánto dura una maestría en Australia? Mínimo 12 meses. La duración puede variar según la universidad y la especialización.  
+¿Cuánto dura una maestría en Canadá? Mínimo 12 meses. Hay programas de corta y larga duración, según tus objetivos profesionales.  
+¿Cuánto dura una maestría en España? Mínimo 12 meses. Al terminar, existe la posibilidad de extender tu estancia para buscar empleo.  
+¿Cuánto dura una maestría en Alemania? Mínimo 12 meses. Después hay una opción de residencia de posgrado para ampliar tus oportunidades laborales.  
+¿Cuánto dura el programa Au Pair? Dura 12 meses en los tres destinos. En Estados Unidos, además, puedes extenderlo 6, 9 o 12 meses más.  
+¿Cuánto dura el Au Pair en Estados Unidos? Dura 12 meses, con opción de extenderlo 6, 9 o 12 meses más. Al finalizar, tienes 30 días adicionales para viajar por Estados Unidos.  
+¿Cuánto dura el Au Pair en Alemania? Dura 12 meses, con 4 semanas de vacaciones pagadas.  
+¿Cuánto dura el Au Pair en Holanda? Dura 12 meses, con un máximo de 30 horas de cuidado de niños por semana.  
+¿Cuánto dura Camp Counselor? Entre 8 y 10 semanas, durante el verano de Estados Unidos, de mayo a agosto.  
+¿Cuánto dura un pregrado en España? De 4 a 5 años. La inscripción va de febrero a abril y las clases empiezan en septiembre, con una sola convocatoria al año.  

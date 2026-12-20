@@ -91,8 +91,6 @@ while ( have_posts() ) :
 	ist_seccion_bloques( $id, ! $hay || $arena );
 	?>
 
-	<?php ist_seccion_duracion( $id ); ?>
-
 	<?php ist_seccion_vive( $id, $lugar ); ?>
 
 	<?php
