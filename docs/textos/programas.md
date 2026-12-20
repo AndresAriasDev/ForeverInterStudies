@@ -452,3 +452,67 @@ Cada una es la primera pregunta frecuente de su página.
 ¿Cuánto dura el Au Pair en Holanda? Dura 12 meses, con un máximo de 30 horas de cuidado de niños por semana.  
 ¿Cuánto dura Camp Counselor? Entre 8 y 10 semanas, durante el verano de Estados Unidos, de mayo a agosto.  
 ¿Cuánto dura un pregrado en España? De 4 a 5 años. La inscripción va de febrero a abril y las clases empiezan en septiembre, con una sola convocatoria al año.  
+
+# Más preguntas por página
+
+Van después de la de duración.
+
+## Preguntas de Pasantías en Estados Unidos
+
+¿Qué diferencia hay entre Internship y Trainee? Internship es para estudiantes o personas con menos de un año de haber terminado sus estudios, en hotelería, turismo o gastronomía. Trainee es para quienes ya tienen experiencia profesional y acepta todas las carreras.  
+¿Qué nivel de inglés necesito para la pasantía? Un inglés intermedio conversacional. Lo vas a usar todos los días en el trabajo y también en la entrevista de la visa.  
+¿Qué visa necesito y me ayudan con el trámite? La visa J-1. Gestionamos los documentos DS-160 y DS-2019 y te preparamos para la entrevista. La decisión final es del consulado.  
+
+## Preguntas de Pasantías en Emiratos Árabes Unidos
+
+¿Tengo que pagar alojamiento y comida? El empleador te da el alojamiento, la comida durante tus turnos, los uniformes y la lavandería.  
+¿Cuánta experiencia me piden para Dubái o Abu Dabi? Mínimo 6 meses de experiencia laboral en el área. Puedes ser estudiante, egresado o graduado, universitario o técnico, y tener de 18 a 35 años.  
+¿El boleto aéreo está incluido? Depende de la empresa: algunas lo cubren. También hay posibilidad de recibir una bonificación al terminar el programa.  
+
+## Preguntas de Pasantías en España
+
+¿Qué carreras pueden aplicar a las pasantías en España? Turismo y gastronomía. Puedes aplicar si estudias o si ya terminaste, siempre que no hayan pasado más de 24 meses desde que acabaste tus estudios.  
+¿Necesito hablar inglés para ir a España? No es obligatorio. Trabajas en español, con un nivel intermedio como mínimo, y el inglés suma puntos a tu perfil.  
+¿Qué documentos necesito para viajar? Pasaporte vigente, biométrico o de lectura mecánica, seguro médico internacional, justificación de tu alojamiento, prueba de solvencia económica y la documentación oficial del programa, que recibes con nosotros.  
+
+## Preguntas de Inglés en Estados Unidos
+
+¿En qué ciudades puedo estudiar inglés? En Nueva York, Boston, San Diego y San Francisco. Te ayudamos a elegir la ciudad y la escuela que van contigo.  
+¿Cuántas horas de clase tengo por semana? En los campus cercanos a Nueva York, los programas intensivos van de 18 a 20 horas semanales. En las demás ciudades depende de la escuela que elijas.  
+¿Qué visa necesito para estudiar inglés? La visa de estudiante F-1. Te apoyamos con los trámites y la documentación. La decisión final es del consulado.  
+
+## Preguntas de Maestrías en Estados Unidos
+
+¿Necesito IELTS o TOEFL para la maestría? Sí, uno de los dos, según la universidad. El nivel que piden es de inglés intermedio alto.  
+¿Puedo hacer prácticas durante la maestría? Hay posibilidad de realizar prácticas en tu área, según el programa y las condiciones de tu visa. Cuéntanos qué quieres estudiar y buscamos opciones que las incluyan.  
+¿Me ayudan con la admisión en la universidad? Sí. Te orientamos para elegir la universidad y el programa, preparar tus documentos académicos y hacer el trámite de la visa. La admisión la decide cada universidad.  
+
+## Preguntas de Maestrías en Australia
+
+¿Puedo trabajar mientras estudio la maestría en Australia? Sí, puedes trabajar durante tus estudios, según las condiciones de tu visa. En la asesoría te damos el límite de horas vigente.  
+¿Qué es el seguro OSHC? Es el seguro médico para estudiantes internacionales en Australia. Es obligatorio, así que lo necesitas para tu maestría.  
+¿Qué necesito para aplicar? Título universitario de tercer nivel, el nivel de idioma que pida la universidad, pasaporte vigente durante toda tu estadía y respaldo económico demostrable.  
+
+## Preguntas de Maestrías en Canadá
+
+¿Puedo estudiar la maestría en francés? Sí. En Canadá hay programas en inglés y en francés. El idioma se comprueba con un examen, como IELTS, TOEFL o Duolingo para el inglés.  
+¿Puedo trabajar mientras estudio en Canadá? Sí, según las condiciones de tu permiso. Los sectores con más demanda son tecnología, negocios, salud y hospitalidad.  
+¿Qué necesito para pedir la visa de estudiante? La carta de aceptación de la institución canadiense, la prueba de fondos económicos y tu pasaporte, con al menos 6 meses de vigencia. Te acompañamos con los documentos.  
+
+## Preguntas de Au Pair en Estados Unidos
+
+¿Me pagan como Au Pair en Estados Unidos? Sí. La familia anfitriona te paga un estipendio cada semana. Además, recibes apoyo económico para estudiar y 2 semanas de vacaciones pagadas.  
+¿Los vuelos están incluidos? Sí. El programa incluye el vuelo a Estados Unidos y el de regreso a tu país cuando completas el programa.  
+¿Qué pasa si no tengo licencia de conducir? La necesitas antes de aplicar: es un requisito indispensable en Estados Unidos y tiene que estar vigente. Si todavía no la tienes, ese es tu primer paso.  
+
+## Preguntas de Au Pair en Alemania
+
+¿Necesito saber alemán para ser Au Pair? Sí, un nivel básico. Te piden un certificado de alemán A1 y también un inglés intermedio B2.  
+¿Cuánto tiempo libre tengo? Tienes 2 días libres por semana, un fin de semana libre al mes y 4 semanas de vacaciones pagadas.  
+¿Quién paga la visa y los vuelos? La familia anfitriona cubre los costos de la visa en Alemania. El programa incluye el vuelo de ida, y el de regreso cuando completas los 12 meses.  
+
+## Preguntas de Au Pair en Holanda
+
+¿Dónde voy a vivir? En la casa de tu familia anfitriona, con habitación privada y alimentación completa. Las familias están en todo el país, sobre todo cerca de Ámsterdam, Utrecht y Róterdam.  
+¿Necesito hablar neerlandés? No es un requisito. Te piden inglés intermedio o avanzado, y recibes un aporte para tomar clases de idiomas mientras estás allá.  
+¿Puedo aplicar si ya fui Au Pair en otro país? No. Para Holanda es requisito no haber participado antes en un programa Au Pair. Si ya lo hiciste, te mostramos otras opciones.  
