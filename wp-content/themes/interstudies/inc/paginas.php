@@ -219,54 +219,45 @@ function ist_hijos_nombrados( string $detalle, array $hijos ): array {
 	return array_values( $hallados );
 }
 
-function ist_info_rumbo( array $elementos, array $rumbos, string $titulo ): void {
-	$grupo     = wp_unique_id( 'rumbo-' );
-	$nombres   = array_column( $elementos, 'nombre' );
-	$comienzos = array_unique( array_map( static fn( $nombre ) => strtok( $nombre, ' ' ), $nombres ) );
-	$comienzo  = 1 === count( $comienzos ) && trim( $titulo, '*. …' ) === $comienzos[0] ? $comienzos[0] : '';
-	$paneles   = array();
-	foreach ( $rumbos as $i => $hijos ) {
-		foreach ( $hijos as $hijo ) {
-			$paneles[ $hijo->ID ][] = $i + 1;
-		}
-	}
-	$paneles = array_replace( array_intersect_key( array_flip( wp_list_pluck( ist_hijos( get_the_ID() ), 'ID' ) ), $paneles ), $paneles );
+function ist_info_postales( array $elementos, array $rumbos ): void {
+	wp_enqueue_script( 'ist-postales', get_theme_file_uri( 'assets/js/postales.js' ), array(), ist_asset_version( 'assets/js/postales.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$total    = count( $elementos );
+	$palabras = array_unique( array_map( static fn( $e ) => strtok( $e['nombre'], ' ' ), $elementos ) );
+	$comienzo = 1 === count( $palabras ) ? $palabras[0] : '';
 	?>
-	<fieldset class="rumbo" style="--ist-total: <?php echo count( $paneles ); ?>">
-		<legend class="rumbo__titulo"><?php echo esc_html( str_replace( '*', '', $titulo ) ?: 'Elige lo que buscas' ); ?></legend>
-		<div class="rumbo__opciones">
-			<?php foreach ( $nombres as $i => $nombre ) : ?>
-				<label class="rumbo__opcion">
-					<input type="radio" name="<?php echo esc_attr( $grupo ); ?>" aria-label="<?php echo esc_attr( $nombre ); ?>"<?php checked( 0, $i ); ?>>
-					<span><?php echo esc_html( trim( mb_substr( $nombre, mb_strlen( $comienzo ) ) ) ); ?></span>
-				</label>
-			<?php endforeach; ?>
-		</div>
-		<ul class="rumbo__fotos">
-			<?php foreach ( $paneles as $hijo => $opciones ) : ?>
-				<?php
-				$destino = (int) ist_meta( 'ist_destino', $hijo );
-				$nombre  = get_post_field( 'post_title', $hijo, 'raw' );
-				$dato    = trim( explode( '·', (string) ist_meta( 'ist_subtitulo', $hijo ) )[0] );
-				$img     = ist_foto( $hijo, 'ist_foto_vive_1' ) ?: ist_foto( $hijo, 'ist_foto_tarjeta' );
-				?>
-				<li class="rumbo__panel" data-rumbo="<?php echo esc_attr( implode( ' ', $opciones ) ); ?>">
-					<a href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
-						<?php
-						if ( $img ) {
-							echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'rumbo__foto', 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 1000px) 92vw, 690px' ) );
-						}
-						?>
-						<span class="rumbo__corto" aria-hidden="true"><?php ist_bandera( $destino ); ?><span><?php echo esc_html( preg_replace( '/^.*\sen\s/u', '', $nombre ) ); ?></span></span>
-						<span class="rumbo__ficha">
-							<span class="rumbo__nombre"><?php echo esc_html( $nombre ); ?></span>
-							<?php if ( '' !== $dato ) : ?><span class="rumbo__dato"><?php echo esc_html( $dato ); ?></span><?php endif; ?>
-						</span>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</fieldset>
+	<ul class="postales carrusel" data-postales data-carrusel style="--ist-columnas: <?php echo (int) ( $total < 6 ? $total : ceil( $total / 2 ) ); ?>">
+		<?php foreach ( $elementos as $i => $e ) : ?>
+			<?php
+			$resto = trim( mb_substr( $e['nombre'], mb_strlen( $comienzo ) ) );
+			$fotos = array_filter( array_map( static fn( $hijo ) => ist_foto( $hijo->ID, 'ist_foto_vive_1' ) ?: ist_foto( $hijo->ID, 'ist_foto_tarjeta' ), $rumbos[ $i ] ) );
+			?>
+			<li class="postal" style="--ist-i: <?php echo (int) $i; ?>">
+				<div class="postal__giro">
+					<button class="postal__frente" type="button">
+						<span class="postal__foto"><?php echo $fotos ? wp_get_attachment_image( reset( $fotos ), 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 76vw, (max-width: 1000px) 30vw, 240px' ) ) : ''; ?></span>
+						<span class="postal__frase"><?php if ( '' !== $comienzo ) : ?><span class="resalte"><?php echo esc_html( $comienzo ); ?></span> <?php endif; ?><?php echo esc_html( $resto ); ?></span>
+						<span class="postal__pista"><?php echo 1 === count( $rumbos[ $i ] ) ? 'Ver destino' : esc_html( 'Ver ' . count( $rumbos[ $i ] ) . ' destinos' ); ?></span>
+					</button>
+					<div class="postal__dorso">
+						<p class="postal__titulo"><?php echo esc_html( $e['nombre'] ); ?></p>
+						<ul class="postal__destinos">
+							<?php foreach ( $rumbos[ $i ] as $hijo ) : ?>
+								<?php $dato = trim( explode( '·', (string) ist_meta( 'ist_subtitulo', $hijo->ID ) )[0] ); ?>
+								<li>
+									<a href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
+										<?php ist_bandera( (int) ist_meta( 'ist_destino', $hijo->ID ) ); ?>
+										<span><strong><?php echo esc_html( $hijo->post_title ); ?></strong><?php if ( '' !== $dato ) : ?><span><?php echo esc_html( $dato ); ?></span><?php endif; ?></span>
+										<?php if ( 1 === count( $rumbos[ $i ] ) ) : ?><span class="postal__ver">Ver programa</span><?php endif; ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+						<button class="postal__volver" type="button">Volver a la foto</button>
+					</div>
+				</div>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 	<?php
 }
 
@@ -371,7 +362,7 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 					</div>
 				<?php endif; ?>
 				<?php if ( $rumbos && count( $rumbos ) === $total ) : ?>
-					<?php ist_info_rumbo( $elementos, $rumbos, $bloque['titulo'] ); ?>
+					<?php ist_info_postales( $elementos, $rumbos ); ?>
 				<?php elseif ( $duo ) : ?>
 					<?php ist_info_duo( $elementos, $lecturas ); ?>
 				<?php elseif ( $elementos && 'lista' === $forma ) : ?>
