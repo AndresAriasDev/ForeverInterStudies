@@ -352,6 +352,68 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	}
 }
 
+function ist_tramo_meses( string $fechas ): array {
+	$meses = array( 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre' );
+	$lista = implode( '|', $meses );
+	if ( ! preg_match( "/^(?:de )?({$lista}) (?:a|hasta) ({$lista})$/i", trim( $fechas ), $tramo ) ) {
+		return array();
+	}
+	$inicio = array_search( strtolower( $tramo[1] ), $meses, true );
+	$fin    = array_search( strtolower( $tramo[2] ), $meses, true );
+	$salida = array();
+	foreach ( $meses as $i => $mes ) {
+		$salida[ substr( $mes, 0, 3 ) ] = $inicio <= $fin ? $i >= $inicio && $i <= $fin : $i >= $inicio || $i <= $fin;
+	}
+
+	return $salida;
+}
+
+function ist_seccion_duracion( int $id ): void {
+	$fechas = trim( (string) ist_meta( 'ist_fechas', $id ) );
+	$datos  = array_filter(
+		array(
+			'Duración'        => trim( (string) ist_meta( 'ist_duracion', $id ) ),
+			'Duración mínima' => trim( (string) ist_meta( 'ist_duracion_min', $id ) ),
+			'Fechas'          => $fechas,
+			'Lo más elegido'  => trim( (string) ist_meta( 'ist_duracion_opciones', $id ) ),
+			'Extensión'       => trim( (string) ist_meta( 'ist_duracion_extension', $id ) ),
+		),
+		'strlen'
+	);
+	if ( ! $datos ) {
+		return;
+	}
+	$titulo    = (string) ist_meta( 'ist_duracion_titulo', $id ) ?: ( '' !== $fechas ? 'Duración y *fechas*' : '¿Cuánto tiempo *dura*?' );
+	$texto     = (string) ist_meta( 'ist_duracion_texto', $id );
+	$meses     = ist_tramo_meses( $fechas );
+	$principal = array_key_first( $datos );
+	?>
+	<section class="section">
+		<div class="wrap tiempo">
+			<div class="tiempo__texto">
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo nl2br( esc_html( $texto ) ); ?></p><?php endif; ?>
+			</div>
+			<dl class="tiempo__datos">
+				<?php foreach ( $datos as $nombre => $valor ) : ?>
+					<div<?php echo $nombre === $principal ? ' class="tiempo__principal' . ( mb_strlen( $valor ) > 20 ? ' tiempo__principal--largo' : '' ) . '"' : ''; ?>>
+						<dt><?php echo esc_html( $nombre ); ?></dt>
+						<dd>
+							<?php echo esc_html( $valor ); ?>
+							<?php if ( 'Fechas' === $nombre && $meses ) : ?>
+								<span class="tiempo__meses" aria-hidden="true">
+									<?php foreach ( $meses as $mes => $activo ) : ?><span<?php echo $activo ? ' class="es-activo"' : ''; ?>><?php echo esc_html( $mes ); ?></span><?php endforeach; ?>
+								</span>
+							<?php endif; ?>
+						</dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+		</div>
+	</section>
+	<?php
+}
+
 function ist_seccion_faq( int $id ): void {
 	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
 	if ( ! $faq ) {

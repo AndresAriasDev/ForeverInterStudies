@@ -142,6 +142,33 @@
 .info--filas > li:first-child { border-top: 1px solid var(--ist-linea); }
 .info--filas h3 { font-size: 1.25rem; }
 
+.tiempo {
+	--ist-linea: color-mix(in srgb, var(--wp--preset--color--indigo) 16%, transparent);
+	display: grid; grid-template-columns: 1fr 1fr; gap: var(--ist-espacio-bloque);
+}
+.tiempo__texto { align-self: center; }
+.tiempo h2 { margin: 0; letter-spacing: -.025em; }
+.tiempo .lead { max-width: 34rem; margin: var(--ist-espacio-texto) 0 0; }
+.tiempo__datos { display: grid; align-content: center; margin: 0; padding-left: var(--ist-espacio-bloque); border-left: 1px solid var(--ist-linea); }
+.tiempo__datos > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .25rem 1.5rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--ist-linea); }
+.tiempo__datos > div:last-child { padding-bottom: 0; }
+.tiempo__datos dt { font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--wp--preset--color--naranja-texto); }
+.tiempo__datos dd { margin: 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.tiempo__datos > .tiempo__principal { display: block; padding-top: 0; border-top: 0; }
+.tiempo__datos > .tiempo__principal:not(:last-child) { padding-bottom: 1.5rem; }
+.tiempo__principal dd { margin-top: .375rem; font-size: clamp(2.5rem, 5.4vw, 4rem); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.tiempo__principal--largo dd { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.15; }
+.tiempo__meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: .75rem; }
+.tiempo__meses > span { padding-top: .5rem; border-top: 6px solid var(--ist-linea); font-size: .75rem; line-height: 1.2; letter-spacing: 0; text-align: center; }
+.tiempo__meses > .es-activo { border-color: var(--wp--preset--color--naranja-texto); font-weight: 600; }
+@media (max-width: 760px) {
+	.tiempo { grid-template-columns: minmax(0, 1fr); gap: var(--ist-espacio-accion); }
+	.tiempo { text-align: center; }
+	.tiempo__datos { padding: var(--ist-espacio-accion) 0 0; border-left: 0; border-top: 1px solid var(--ist-linea); }
+	.tiempo__datos > div { grid-template-columns: minmax(0, 1fr); }
+	.tiempo .lead { margin-inline: auto; }
+}
+
 .duo {
 	--ist-eje: 13rem;
 	position: relative; isolation: isolate; display: block; max-width: 1080px; margin-inline: auto; text-align: center;

@@ -34,7 +34,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
 | Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. Qué incluye lleva además una **descripción** corta debajo del título (distinta en cada página, ayuda en Google), y `Matrícula: explicación` hace que ese punto se abra al tocarlo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
-| Duración | Duración fija y fechas, o mínima, más elegida y extensión. Llena solo las que apliquen |
+| Duración | Título y descripción de la sección, y los datos: duración fija y fechas, o mínima, más elegida y extensión. Llena solo los que apliquen: el primero sale en grande y los demás en filas. Si escribes las fechas como `Mayo a agosto`, se marcan además en una línea del año |
 | Preguntas | Preguntas frecuentes |
 | Fotos | Cada espacio de foto, con su nombre |
 

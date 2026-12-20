@@ -91,30 +91,7 @@ while ( have_posts() ) :
 	ist_seccion_bloques( $id, ! $hay || $arena );
 	?>
 
-	<?php
-	$duracion = array_filter(
-		array(
-			'Duración'    => (string) ist_meta( 'ist_duracion' ),
-			'Fechas'      => (string) ist_meta( 'ist_fechas' ),
-			'Mínimo'      => (string) ist_meta( 'ist_duracion_min' ),
-			'Más elegida' => (string) ist_meta( 'ist_duracion_opciones' ),
-			'Extensión'   => (string) ist_meta( 'ist_duracion_extension' ),
-		),
-		'strlen'
-	);
-	if ( $duracion ) :
-		?>
-		<section class="section">
-			<div class="wrap">
-				<div class="cabecera"><h2>Duración y <span class="resalte">fechas</span></h2></div>
-				<div class="grilla">
-					<?php foreach ( $duracion as $nombre => $valor ) : ?>
-						<div class="tarjeta"><h3><?php echo esc_html( $nombre ); ?></h3><p><?php echo esc_html( $valor ); ?></p></div>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
+	<?php ist_seccion_duracion( $id ); ?>
 
 	<?php ist_seccion_vive( $id, $lugar ); ?>
 
