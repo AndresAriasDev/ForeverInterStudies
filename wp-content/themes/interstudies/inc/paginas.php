@@ -223,7 +223,7 @@ function ist_info_rumbo( array $elementos, array $rumbos, string $titulo ): void
 	$grupo     = wp_unique_id( 'rumbo-' );
 	$nombres   = array_column( $elementos, 'nombre' );
 	$comienzos = array_unique( array_map( static fn( $nombre ) => strtok( $nombre, ' ' ), $nombres ) );
-	$comienzo  = 1 === count( $comienzos ) && ! in_array( $comienzos[0], $nombres, true ) ? $comienzos[0] : '';
+	$comienzo  = 1 === count( $comienzos ) && trim( $titulo, '*. …' ) === $comienzos[0] ? $comienzos[0] : '';
 	$paneles   = array();
 	foreach ( $rumbos as $i => $hijos ) {
 		foreach ( $hijos as $hijo ) {
@@ -235,11 +235,10 @@ function ist_info_rumbo( array $elementos, array $rumbos, string $titulo ): void
 	<fieldset class="rumbo" style="--ist-total: <?php echo count( $paneles ); ?>">
 		<legend class="rumbo__titulo"><?php echo esc_html( str_replace( '*', '', $titulo ) ?: 'Elige lo que buscas' ); ?></legend>
 		<div class="rumbo__opciones">
-			<?php if ( '' !== $comienzo ) : ?><span class="rumbo__comienzo" aria-hidden="true"><?php echo esc_html( $comienzo ); ?>…</span><?php endif; ?>
 			<?php foreach ( $nombres as $i => $nombre ) : ?>
 				<label class="rumbo__opcion">
 					<input type="radio" name="<?php echo esc_attr( $grupo ); ?>" aria-label="<?php echo esc_attr( $nombre ); ?>"<?php checked( 0, $i ); ?>>
-					<?php echo esc_html( trim( mb_substr( $nombre, mb_strlen( $comienzo ) ) ) ); ?>
+					<span><?php echo esc_html( trim( mb_substr( $nombre, mb_strlen( $comienzo ) ) ) ); ?></span>
 				</label>
 			<?php endforeach; ?>
 		</div>
@@ -260,7 +259,6 @@ function ist_info_rumbo( array $elementos, array $rumbos, string $titulo ): void
 						?>
 						<span class="rumbo__corto" aria-hidden="true"><?php ist_bandera( $destino ); ?><span><?php echo esc_html( preg_replace( '/^.*\sen\s/u', '', $nombre ) ); ?></span></span>
 						<span class="rumbo__ficha">
-							<?php ist_bandera( $destino ); ?>
 							<span class="rumbo__nombre"><?php echo esc_html( $nombre ); ?></span>
 							<?php if ( '' !== $dato ) : ?><span class="rumbo__dato"><?php echo esc_html( $dato ); ?></span><?php endif; ?>
 						</span>
