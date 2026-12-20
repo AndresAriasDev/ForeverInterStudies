@@ -145,84 +145,81 @@
 .info--filas > li:first-child { border-top: 1px solid var(--ist-linea); }
 .info--filas h3 { font-size: 1.25rem; }
 
-.rumbo {
-	display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--ist-total), minmax(4.25rem, auto)); gap: .5rem 2.5rem;
-	position: relative; min-width: 0; margin: 0; padding: 0; border: 0;
-}
-.rumbo__titulo, .rumbo__radio { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.rumbo { --ist-curva: cubic-bezier(.22, 1, .36, 1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.rumbo__titulo { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.rumbo__opciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-bottom: var(--ist-espacio-accion); }
+.rumbo__comienzo { margin-right: .375rem; font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
 .rumbo__opcion {
-	grid-column: 1; align-self: center; min-height: 4.25rem; position: relative; display: flex; align-items: center; gap: 1rem; padding: .5rem 1.5rem .5rem .5rem; border-radius: 999px; cursor: pointer;
-	font-size: 1.1875rem; font-weight: 500; line-height: 1.3; text-wrap: balance;
-	transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+	position: relative; flex: none; display: flex; align-items: center; min-height: 48px; padding: .5rem 1.125rem; border-radius: 999px; cursor: pointer;
+	background: #fff; color: var(--wp--preset--color--indigo); font-weight: 500; line-height: 1.3;
+	transition: background-color .25s ease, color .25s ease;
 }
-.rumbo__opcion .info__icono { transition: background-color .2s ease, color .2s ease; }
-.rumbo__opcion::after {
-	content: ""; position: absolute; left: 100%; width: 2.5rem; border-top: 3px dotted var(--wp--preset--color--naranja);
-	clip-path: inset(0 100% 0 0); transition: clip-path .3s cubic-bezier(.23, 1, .32, 1);
+.rumbo__opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rumbo__opcion:has(:checked) { background: var(--wp--preset--color--indigo); color: #fff; }
+.rumbo__opcion:has(:focus-visible) { outline: 3px solid var(--wp--preset--color--ambar); outline-offset: 2px; }
+.rumbo__fotos { display: flex; gap: .625rem; height: 27rem; margin: 0; padding: 0; list-style: none; }
+.rumbo__panel { --ist-abierto: 0; container-type: inline-size; flex: var(--ist-abierto) 1 4.5rem; min-width: 0; transition: flex-grow .6s var(--ist-curva); }
+.rumbo__panel > a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 22px; color: #fff; }
+.rumbo__panel > a:not(:has(.rumbo__foto)) { background: var(--wp--preset--color--indigo); }
+.rumbo__foto { position: absolute; top: 0; left: 50%; width: max(100%, 20rem); max-width: none; height: 100%; object-fit: cover; translate: -50% 0; }
+.rumbo__panel > a::after {
+	content: ""; position: absolute; inset: 0; background: var(--wp--preset--color--indigo);
+	opacity: calc(.7 * (1 - var(--ist-abierto))); transition: opacity .45s ease;
 }
-.rumbo__radio:checked + .rumbo__opcion { background: #fff; color: var(--wp--preset--color--indigo); box-shadow: 0 10px 28px color-mix(in srgb, var(--wp--preset--color--indigo) 12%, transparent); }
-.rumbo__radio:checked + .rumbo__opcion::after { clip-path: inset(0); }
-.rumbo__radio:checked + .rumbo__opcion .info__icono { background: var(--wp--preset--color--naranja-texto); color: #fff; }
-.rumbo__radio:focus-visible + .rumbo__opcion { outline: 3px solid var(--wp--preset--color--ambar); outline-offset: 2px; }
-.rumbo__panel {
-	grid-area: 1 / 2 / span var(--ist-total) / auto; display: grid; grid-template-columns: auto minmax(2rem, 1fr) minmax(0, 27rem); align-content: center; align-items: center;
-	padding: 1.5rem 1.25rem 1.5rem 2.25rem; border-radius: 28px; background: var(--wp--preset--color--indigo); color: #fff;
-	opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s;
+.rumbo__corto {
+	position: absolute; z-index: 1; inset: auto 0 1.25rem; display: flex; flex-direction: column-reverse; align-items: center; gap: .875rem;
+	font-size: 1.125rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+	opacity: calc(1 - var(--ist-abierto)); transition: opacity .25s ease;
 }
-.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel { z-index: 1; opacity: 1; visibility: visible; transition: opacity .2s ease; }
-.rumbo__origen { display: grid; margin: 0; padding-right: 1rem; line-height: 1.3; }
-.rumbo__origen strong { font-size: 2.25rem; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
-.rumbo__rutas { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
-.rumbo__rutas path { fill: none; stroke: var(--wp--preset--color--naranja); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 9; vector-effect: non-scaling-stroke; }
-.rumbo__destinos { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
-.rumbo__destinos li { display: flex; align-items: center; }
-.rumbo__destinos li::before {
-	content: ""; flex: none; width: 26px; height: 26px; margin-inline: .375rem .25rem; background: var(--wp--preset--color--naranja); rotate: 90deg;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+.rumbo__corto > span { writing-mode: vertical-rl; rotate: 180deg; }
+.rumbo__corto .bandera { width: 36px; height: 24px; border-radius: 5px; }
+.rumbo__ficha {
+	position: absolute; z-index: 1; inset: auto .625rem .625rem; display: grid; grid-template-columns: auto minmax(0, 1fr) 36px; gap: .125rem .75rem; align-items: center;
+	max-width: 25rem; padding: .75rem .75rem .75rem .875rem; border-radius: 16px; background: #fff; color: var(--wp--preset--color--indigo);
+	opacity: var(--ist-abierto); translate: 0 calc(12px * (1 - var(--ist-abierto))); transition: opacity .25s ease, translate .4s var(--ist-curva); transition-delay: calc(.2s * var(--ist-abierto));
 }
-.rumbo__destino {
-	flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 40px; gap: .25rem .875rem; align-items: center; align-content: center;
-	padding: 1rem .625rem; border-radius: 18px; color: #fff; transition: background-color .2s ease;
-}
-.rumbo__destino::after {
-	content: ""; grid-area: 1 / 3 / span 2; width: 40px; height: 40px; border-radius: 50%;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 18px no-repeat, var(--wp--preset--color--naranja-texto);
+.rumbo__ficha::after {
+	content: ""; grid-area: 1 / 3 / span 2; width: 36px; height: 36px; border-radius: 50%;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 17px no-repeat, var(--wp--preset--color--naranja-texto);
 	transition: transform .2s ease;
 }
-.rumbo__destino .bandera { grid-area: 1 / 1 / span 2; width: 60px; height: 40px; }
-.rumbo__nombre { grid-column: 2; font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
-.rumbo__dato { grid-column: 2; font-size: .9375rem; line-height: 1.45; text-wrap: pretty; }
-.rumbo__nombre:last-child { grid-row: 1 / span 2; }
-@media (hover: hover) {
-	.rumbo__opcion:hover { background: #fff; color: var(--wp--preset--color--indigo); }
-	.rumbo__destino:hover { background: rgba(255, 255, 255, .1); }
-	.rumbo__destino:hover::after { transform: translateX(4px); }
+.rumbo__ficha .bandera { grid-area: 1 / 1 / span 2; width: 42px; height: 28px; border-radius: 6px; }
+@container (max-width: 320px) {
+	.rumbo__ficha .bandera { display: none; }
+	.rumbo__ficha { grid-template-columns: 0 minmax(0, 1fr) 36px; column-gap: .375rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel .rumbo__rutas { animation: rumbo-ruta .45s cubic-bezier(.23, 1, .32, 1) both; }
-	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel .rumbo__destino { animation: rumbo-llega .4s .12s cubic-bezier(.23, 1, .32, 1) both; }
-	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel li::before { animation: rumbo-vuela .5s cubic-bezier(.23, 1, .32, 1) both; }
+.rumbo__nombre { grid-column: 2; font-size: 1.125rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.rumbo__nombre:last-child { grid-row: 1 / span 2; }
+.rumbo__dato { grid-column: 2; font-size: .875rem; line-height: 1.4; text-wrap: pretty; }
+.rumbo:has(.rumbo__opcion:nth-of-type(1) :checked) [data-rumbo~="1"],
+.rumbo:has(.rumbo__opcion:nth-of-type(2) :checked) [data-rumbo~="2"],
+.rumbo:has(.rumbo__opcion:nth-of-type(3) :checked) [data-rumbo~="3"],
+.rumbo:has(.rumbo__opcion:nth-of-type(4) :checked) [data-rumbo~="4"],
+.rumbo:has(.rumbo__opcion:nth-of-type(5) :checked) [data-rumbo~="5"],
+.rumbo:has(.rumbo__opcion:nth-of-type(6) :checked) [data-rumbo~="6"],
+.rumbo:has(.rumbo__opcion:nth-of-type(7) :checked) [data-rumbo~="7"],
+.rumbo:has(.rumbo__opcion:nth-of-type(8) :checked) [data-rumbo~="8"] { --ist-abierto: 1; }
+.rumbo__panel > a:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+	.rumbo__opcion:not(:has(:checked)):hover { color: var(--wp--preset--color--naranja-texto); }
+	.rumbo__panel > a:hover::after { opacity: calc(.45 * (1 - var(--ist-abierto))); }
+	.rumbo__panel > a:hover .rumbo__ficha::after { transform: translateX(4px); }
+}
+@media (max-width: 1000px) {
+	.rumbo__opciones { flex-wrap: nowrap; justify-content: flex-start; margin-inline: -1rem; padding: 4px 1rem; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 1rem; }
+	.rumbo__comienzo { font-size: 1.125rem; margin-right: .125rem; }
+	.rumbo__fotos { flex-direction: column; gap: .5rem; height: calc(var(--ist-total) * 3.25rem + 20rem); }
+	.rumbo__panel { order: calc(-1 * var(--ist-abierto)); flex-basis: 44px; min-height: 0; }
+	.rumbo__panel > a { border-radius: 16px; }
+	.rumbo__foto { top: 50%; width: 100%; height: max(100%, 14rem); translate: -50% -50%; }
+	.rumbo__corto { inset: 0 auto auto .875rem; height: 44px; flex-direction: row; font-size: 1rem; }
+	.rumbo__corto > span { writing-mode: initial; rotate: none; }
+	.rumbo__corto .bandera { width: 30px; height: 20px; }
+	.rumbo__ficha { inset: auto .5rem .5rem; max-width: none; padding: .5rem .625rem; border-radius: 12px; }
+	.rumbo__nombre { font-size: 1.0625rem; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.rumbo :is(*, ::before, ::after) { transition: none; }
-}
-@keyframes rumbo-ruta { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
-@keyframes rumbo-llega { from { opacity: 0; transform: translateX(-16px); } }
-@keyframes rumbo-vuela { from { opacity: 0; translate: -28px 0; } }
-@media (max-width: 1000px) {
-	.rumbo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .25rem; }
-	.rumbo__opcion { min-height: 56px; padding: .25rem 1.25rem .25rem .25rem; font-size: 1.0625rem; }
-	.rumbo__opcion::after { display: none; }
-	.rumbo__opcion .info__icono { width: 46px; height: 46px; }
-	.rumbo__panel { grid-area: calc(var(--ist-total) + 1) / 1; grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 1rem; padding: 1.25rem .75rem .75rem; border-radius: 24px; }
-	.rumbo__origen { display: flex; align-items: center; gap: .625rem; padding: 0 .75rem .5rem; }
-	.rumbo__origen strong { font-size: 1.5rem; }
-	.rumbo__origen::after { content: ""; flex: 1; border-top: 3px dotted var(--wp--preset--color--naranja); }
-	.rumbo__rutas, .rumbo__destinos li::before { display: none; }
-	.rumbo__destinos { grid-auto-rows: auto; }
-	.rumbo__destino { padding: .75rem; }
-	.rumbo__destino .bandera { width: 48px; height: 32px; }
-	.rumbo__nombre { font-size: 1.1875rem; }
 }
 
 .duo {

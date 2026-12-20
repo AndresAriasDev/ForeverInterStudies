@@ -220,36 +220,54 @@ function ist_hijos_nombrados( string $detalle, array $hijos ): array {
 }
 
 function ist_info_rumbo( array $elementos, array $rumbos, string $titulo ): void {
-	$grupo = wp_unique_id( 'rumbo-' );
+	$grupo     = wp_unique_id( 'rumbo-' );
+	$nombres   = array_column( $elementos, 'nombre' );
+	$comienzos = array_unique( array_map( static fn( $nombre ) => strtok( $nombre, ' ' ), $nombres ) );
+	$comienzo  = 1 === count( $comienzos ) && ! in_array( $comienzos[0], $nombres, true ) ? $comienzos[0] : '';
+	$paneles   = array();
+	foreach ( $rumbos as $i => $hijos ) {
+		foreach ( $hijos as $hijo ) {
+			$paneles[ $hijo->ID ][] = $i + 1;
+		}
+	}
+	$paneles = array_replace( array_intersect_key( array_flip( wp_list_pluck( ist_hijos( get_the_ID() ), 'ID' ) ), $paneles ), $paneles );
 	?>
-	<fieldset class="rumbo" style="--ist-total: <?php echo count( $elementos ); ?>">
+	<fieldset class="rumbo" style="--ist-total: <?php echo count( $paneles ); ?>">
 		<legend class="rumbo__titulo"><?php echo esc_html( str_replace( '*', '', $titulo ) ?: 'Elige lo que buscas' ); ?></legend>
-		<?php foreach ( $elementos as $i => $e ) : ?>
-			<?php $total = count( $rumbos[ $i ] ); ?>
-			<input class="rumbo__radio" type="radio" name="<?php echo esc_attr( $grupo ); ?>" id="<?php echo esc_attr( "{$grupo}-{$i}" ); ?>"<?php checked( 0, $i ); ?>>
-			<label class="rumbo__opcion" for="<?php echo esc_attr( "{$grupo}-{$i}" ); ?>"><?php ist_marca_elemento( $e ); ?><span><?php echo esc_html( $e['nombre'] ); ?></span></label>
-			<div class="rumbo__panel">
-				<p class="rumbo__origen"><strong>GYE</strong><span>Guayaquil</span></p>
-				<svg class="rumbo__rutas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-					<?php for ( $n = 0; $n < $total; $n++ ) : ?>
-						<?php $y = round( ( $n + .5 ) * 100 / $total, 2 ); ?>
-						<path d="M0 50C55 50 35 <?php echo esc_attr( "{$y} 100 {$y}" ); ?>"/>
-					<?php endfor; ?>
-				</svg>
-				<ul class="rumbo__destinos">
-					<?php foreach ( $rumbos[ $i ] as $hijo ) : ?>
-						<?php $dato = (string) ist_meta( 'ist_subtitulo', $hijo->ID ); ?>
-						<li>
-							<a class="rumbo__destino" href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
-								<?php ist_bandera( (int) ist_meta( 'ist_destino', $hijo->ID ) ); ?>
-								<span class="rumbo__nombre"><?php echo esc_html( $hijo->post_title ); ?></span>
-								<?php if ( '' !== $dato ) : ?><span class="rumbo__dato"><?php echo esc_html( $dato ); ?></span><?php endif; ?>
-							</a>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-		<?php endforeach; ?>
+		<div class="rumbo__opciones">
+			<?php if ( '' !== $comienzo ) : ?><span class="rumbo__comienzo" aria-hidden="true"><?php echo esc_html( $comienzo ); ?>…</span><?php endif; ?>
+			<?php foreach ( $nombres as $i => $nombre ) : ?>
+				<label class="rumbo__opcion">
+					<input type="radio" name="<?php echo esc_attr( $grupo ); ?>" aria-label="<?php echo esc_attr( $nombre ); ?>"<?php checked( 0, $i ); ?>>
+					<?php echo esc_html( trim( mb_substr( $nombre, mb_strlen( $comienzo ) ) ) ); ?>
+				</label>
+			<?php endforeach; ?>
+		</div>
+		<ul class="rumbo__fotos">
+			<?php foreach ( $paneles as $hijo => $opciones ) : ?>
+				<?php
+				$destino = (int) ist_meta( 'ist_destino', $hijo );
+				$nombre  = get_post_field( 'post_title', $hijo, 'raw' );
+				$dato    = trim( explode( '·', (string) ist_meta( 'ist_subtitulo', $hijo ) )[0] );
+				$img     = ist_foto( $hijo, 'ist_foto_vive_1' ) ?: ist_foto( $hijo, 'ist_foto_tarjeta' );
+				?>
+				<li class="rumbo__panel" data-rumbo="<?php echo esc_attr( implode( ' ', $opciones ) ); ?>">
+					<a href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
+						<?php
+						if ( $img ) {
+							echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'rumbo__foto', 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 1000px) 92vw, 690px' ) );
+						}
+						?>
+						<span class="rumbo__corto" aria-hidden="true"><?php ist_bandera( $destino ); ?><span><?php echo esc_html( preg_replace( '/^.*\sen\s/u', '', $nombre ) ); ?></span></span>
+						<span class="rumbo__ficha">
+							<?php ist_bandera( $destino ); ?>
+							<span class="rumbo__nombre"><?php echo esc_html( $nombre ); ?></span>
+							<?php if ( '' !== $dato ) : ?><span class="rumbo__dato"><?php echo esc_html( $dato ); ?></span><?php endif; ?>
+						</span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</fieldset>
 	<?php
 }
@@ -340,7 +358,7 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$elementos = $bloque['elementos'];
 		$total     = count( $elementos );
 		$lecturas  = array_map( static fn( $e ) => ist_leer_detalle( $e['detalle'] ), $elementos );
-		$rumbos    = $total > 3 && ! array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? array_filter( array_map( static fn( $e ) => ist_hijos_nombrados( $e['detalle'], $hijos ), $elementos ) ) : array();
+		$rumbos    = $total > 3 && $total < 9 && ! array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? array_filter( array_map( static fn( $e ) => ist_hijos_nombrados( $e['detalle'], $hijos ), $elementos ) ) : array();
 		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		$fondo     = $bloque['fondo'] && wp_attachment_is_image( $bloque['fondo'] ) ? $bloque['fondo'] : 0;
