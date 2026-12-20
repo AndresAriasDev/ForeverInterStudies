@@ -29,7 +29,7 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 10. Maestrías en Canadá: permiso de trabajo para la pareja y educación de los hijos, según las reglas actuales.  
 11. Maestrías en España: límite de horas de trabajo (el documento dice 30 por semana).  
 12. Opciones de financiamiento en diplomados: ¿quién las da y en qué consisten?  
-13. Maestrías y pregrados: el 20 de abril sugirieron quitarlos porque la página daba error. Ya tienen página. ¿Se quedan?  
+13. Maestrías y pregrados: el 20 de abril sugirieron quitarlos porque la página daba error. Ya tienen página. ¿Se quedan? En Pregrados en España decimos que la familia del estudiante puede participar en la asesoría, y no está en el documento: ¿es correcto?  
 14. Diplomados en Australia: el documento habla de ingresos de 22 a 25 AUD por hora. No se publica hasta confirmar el dato vigente.  
 15. Nombre: varios textos dicen “Forever Experience” e “INTERESTUDIE”. En el sitio va InterStudies. ¿Forever Experience participa en esos programas?  
 16. Áreas de pasantías: ¿Hotelería aplica en Estados Unidos y Emiratos, Turismo en Estados Unidos y España, y Gastronomía en los tres? ¿Qué puestos ofrecen en cada área?  
