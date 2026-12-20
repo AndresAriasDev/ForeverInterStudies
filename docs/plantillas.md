@@ -17,7 +17,7 @@ El orden de las secciones es **fijo** (lo decide la plantilla). El cliente solo 
 
 La duración **no lleva sección propia** (ya no sale la del punto 5): va en el pase de abordar y en la primera pregunta frecuente de cada programa.
 
-**Lo que ganas, Qué incluye y Requisitos** comparten diseño (`ist_seccion_incluye()`): título, descripción y lista editables, con líneas y checks. La foto alterna de lado y el fondo, entre claro y blanco. Los requisitos migratorios van dentro de Requisitos, en H3.
+**Lo que ganas, Qué incluye y Requisitos** comparten diseño (`ist_seccion_incluye()`): título, descripción y lista editables, con líneas y checks. La foto alterna de lado y el fondo, entre claro y blanco. Los requisitos migratorios van dentro de Requisitos, en H3. Un bloque de Más información con cuatro o más elementos cuyo detalle nombra destinos del programa sale como selector: se toca una frase y aparece la ruta con enlace a cada programa (Idiomas).
 
 ## Hub de programa `/programas/<programa>/`
 Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasantías: Internship vs. Trainee; Diplomados: áreas) · sección de opciones con las tarjetas de países (automática; título y descripción editables; carrusel en móvil) · bloque global · FAQ · sección de asesoría con el formulario.

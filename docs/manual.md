@@ -48,6 +48,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 | Solo nombres | Píldoras que el visitante toca; el botón abre WhatsApp con lo que eligió ya escrito. La indicación y el botón se editan en Datos generales |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 | Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
+| Nombre y detalle, 4 o más, y cada detalle nombra uno o más destinos que el programa tiene (por ejemplo, Idiomas: "Malta para inglés, Alemania para alemán") | Selector: el visitante toca una frase y sale la ruta desde Guayaquil con la bandera, el nombre y el enlace de cada programa. Para cambiar los destinos de una frase, cambia los países del detalle; el resto del detalle no se muestra |
 
 El ícono es opcional: en Automático sale un check (en las píldoras, un más que cambia a check), o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **imagen de fondo**: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
@@ -196,6 +197,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.pildoras`, `.pildora` | Opciones para elegir que arman el mensaje de WhatsApp (`ist_pildoras()`, `assets/js/pildoras.js`, que solo se carga donde hay píldoras) |
 | `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación |
 | `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
+| `.rumbo` | Selector de destinos de Más información (`ist_info_rumbo()`). Son botones de opción con CSS, sin JS |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 

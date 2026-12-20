@@ -142,6 +142,7 @@ Descripción de "Qué incluye": Estudies inglés o alemán, tu curso de idiomas 
 Todos los cursos incluyen: clases según tu nivel · material académico · certificado al terminar · actividades culturales · asesoría en el proceso.
 
 ¿Qué destino va contigo?  
+Descripción: Elige lo que buscas y mira qué cursos de idiomas van con tu plan.  
 Quiero estudiar y trabajar: Australia  
 Quiero empezar con un curso de 3 meses: Estados Unidos, Canadá o Australia  
 Quiero Europa: Malta para inglés, Alemania para alemán  

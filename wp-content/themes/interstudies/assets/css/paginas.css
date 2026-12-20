@@ -145,6 +145,86 @@
 .info--filas > li:first-child { border-top: 1px solid var(--ist-linea); }
 .info--filas h3 { font-size: 1.25rem; }
 
+.rumbo {
+	display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--ist-total), minmax(4.25rem, auto)); gap: .5rem 2.5rem;
+	position: relative; min-width: 0; margin: 0; padding: 0; border: 0;
+}
+.rumbo__titulo, .rumbo__radio { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.rumbo__opcion {
+	grid-column: 1; align-self: center; min-height: 4.25rem; position: relative; display: flex; align-items: center; gap: 1rem; padding: .5rem 1.5rem .5rem .5rem; border-radius: 999px; cursor: pointer;
+	font-size: 1.1875rem; font-weight: 500; line-height: 1.3; text-wrap: balance;
+	transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.rumbo__opcion .info__icono { transition: background-color .2s ease, color .2s ease; }
+.rumbo__opcion::after {
+	content: ""; position: absolute; left: 100%; width: 2.5rem; border-top: 3px dotted var(--wp--preset--color--naranja);
+	clip-path: inset(0 100% 0 0); transition: clip-path .3s cubic-bezier(.23, 1, .32, 1);
+}
+.rumbo__radio:checked + .rumbo__opcion { background: #fff; color: var(--wp--preset--color--indigo); box-shadow: 0 10px 28px color-mix(in srgb, var(--wp--preset--color--indigo) 12%, transparent); }
+.rumbo__radio:checked + .rumbo__opcion::after { clip-path: inset(0); }
+.rumbo__radio:checked + .rumbo__opcion .info__icono { background: var(--wp--preset--color--naranja-texto); color: #fff; }
+.rumbo__radio:focus-visible + .rumbo__opcion { outline: 3px solid var(--wp--preset--color--ambar); outline-offset: 2px; }
+.rumbo__panel {
+	grid-area: 1 / 2 / span var(--ist-total) / auto; display: grid; grid-template-columns: auto minmax(2rem, 1fr) minmax(0, 27rem); align-content: center; align-items: center;
+	padding: 1.5rem 1.25rem 1.5rem 2.25rem; border-radius: 28px; background: var(--wp--preset--color--indigo); color: #fff;
+	opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s;
+}
+.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel { z-index: 1; opacity: 1; visibility: visible; transition: opacity .2s ease; }
+.rumbo__origen { display: grid; margin: 0; padding-right: 1rem; line-height: 1.3; }
+.rumbo__origen strong { font-size: 2.25rem; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.rumbo__rutas { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.rumbo__rutas path { fill: none; stroke: var(--wp--preset--color--naranja); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 9; vector-effect: non-scaling-stroke; }
+.rumbo__destinos { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+.rumbo__destinos li { display: flex; align-items: center; }
+.rumbo__destinos li::before {
+	content: ""; flex: none; width: 26px; height: 26px; margin-inline: .375rem .25rem; background: var(--wp--preset--color--naranja); rotate: 90deg;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rumbo__destino {
+	flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 40px; gap: .25rem .875rem; align-items: center; align-content: center;
+	padding: 1rem .625rem; border-radius: 18px; color: #fff; transition: background-color .2s ease;
+}
+.rumbo__destino::after {
+	content: ""; grid-area: 1 / 3 / span 2; width: 40px; height: 40px; border-radius: 50%;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 18px no-repeat, var(--wp--preset--color--naranja-texto);
+	transition: transform .2s ease;
+}
+.rumbo__destino .bandera { grid-area: 1 / 1 / span 2; width: 60px; height: 40px; }
+.rumbo__nombre { grid-column: 2; font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.rumbo__dato { grid-column: 2; font-size: .9375rem; line-height: 1.45; text-wrap: pretty; }
+.rumbo__nombre:last-child { grid-row: 1 / span 2; }
+@media (hover: hover) {
+	.rumbo__opcion:hover { background: #fff; color: var(--wp--preset--color--indigo); }
+	.rumbo__destino:hover { background: rgba(255, 255, 255, .1); }
+	.rumbo__destino:hover::after { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel .rumbo__rutas { animation: rumbo-ruta .45s cubic-bezier(.23, 1, .32, 1) both; }
+	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel .rumbo__destino { animation: rumbo-llega .4s .12s cubic-bezier(.23, 1, .32, 1) both; }
+	.rumbo__radio:checked + .rumbo__opcion + .rumbo__panel li::before { animation: rumbo-vuela .5s cubic-bezier(.23, 1, .32, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.rumbo :is(*, ::before, ::after) { transition: none; }
+}
+@keyframes rumbo-ruta { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+@keyframes rumbo-llega { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes rumbo-vuela { from { opacity: 0; translate: -28px 0; } }
+@media (max-width: 1000px) {
+	.rumbo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .25rem; }
+	.rumbo__opcion { min-height: 56px; padding: .25rem 1.25rem .25rem .25rem; font-size: 1.0625rem; }
+	.rumbo__opcion::after { display: none; }
+	.rumbo__opcion .info__icono { width: 46px; height: 46px; }
+	.rumbo__panel { grid-area: calc(var(--ist-total) + 1) / 1; grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 1rem; padding: 1.25rem .75rem .75rem; border-radius: 24px; }
+	.rumbo__origen { display: flex; align-items: center; gap: .625rem; padding: 0 .75rem .5rem; }
+	.rumbo__origen strong { font-size: 1.5rem; }
+	.rumbo__origen::after { content: ""; flex: 1; border-top: 3px dotted var(--wp--preset--color--naranja); }
+	.rumbo__rutas, .rumbo__destinos li::before { display: none; }
+	.rumbo__destinos { grid-auto-rows: auto; }
+	.rumbo__destino { padding: .75rem; }
+	.rumbo__destino .bandera { width: 48px; height: 32px; }
+	.rumbo__nombre { font-size: 1.1875rem; }
+}
+
 .duo {
 	--ist-eje: 13rem;
 	position: relative; isolation: isolate; display: block; max-width: 1080px; margin-inline: auto; text-align: center;
