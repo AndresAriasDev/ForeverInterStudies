@@ -512,3 +512,138 @@ Van después de la de duración.
 ¿Dónde voy a vivir? En la casa de tu familia anfitriona, con habitación privada y alimentación completa. Las familias están en todo el país, sobre todo cerca de Ámsterdam, Utrecht y Róterdam.  
 ¿Necesito hablar neerlandés? No es un requisito. Te piden inglés intermedio o avanzado, y recibes un aporte para tomar clases de idiomas mientras estás allá.  
 ¿Puedo aplicar si ya fui Au Pair en otro país? No. Para Holanda es requisito no haber participado antes en un programa Au Pair. Si ya lo hiciste, te mostramos otras opciones.  
+
+# Descripciones de "Lo que ganas" y "Requisitos"
+
+Salen debajo del título de cada sección.
+
+## Descripciones de Camp Counselor
+
+Lo que ganas: Un verano como consejero de campamento te deja mucho más que un trabajo: guías a niños y adolescentes, practicas inglés a diario y sumas experiencia internacional a tu hoja de vida.  
+Requisitos: Camp Counselor es para jóvenes a quienes les gusta trabajar con niños y enseñar lo que saben hacer. Revisa lo que necesitas antes de inscribirte.  
+
+## Descripciones de Pregrados en España
+
+Lo que ganas: Estudiar tu pregrado en España combina una carrera universitaria con la vida en Europa. Te gradúas con un título europeo y una red de contactos internacional.  
+Requisitos: Para estudiar tu carrera en España necesitas la aceptación de la universidad y los documentos de la visa. Te ayudamos a reunirlos a tiempo para la inscripción.  
+
+## Descripciones de Work and Travel
+
+Requisitos: Work and Travel es para estudiantes de Ecuador que quieren trabajar en Estados Unidos en sus vacaciones. Con estos tres puntos ya puedes empezar tu proceso.  
+
+## Descripciones de Work and Travel Spring
+
+Lo que ganas: Una temporada en Estados Unidos te da ingresos en dólares y práctica real de inglés. Con Work and Travel Spring vuelves con más independencia y experiencia para tu currículum.  
+Requisitos: Para viajar en Spring tienes que estar estudiando en Ecuador de forma presencial. Si cumples estos puntos, conviene empezar el trámite con anticipación.  
+
+## Descripciones de Work and Travel Summer
+
+Lo que ganas: En Work and Travel Summer trabajas con personas de muchos países y usas el inglés todos los días. Regresas más independiente y con experiencia internacional.  
+Requisitos: Para trabajar en Estados Unidos de junio a septiembre necesitas ser estudiante activo en Ecuador y defenderte en inglés.  
+
+## Descripciones de Maestrías
+
+Requisitos: Estos tres requisitos son comunes a todas las maestrías en el extranjero. El idioma y los demás documentos cambian según el país y la universidad.  
+
+## Descripciones de Pasantías en Estados Unidos
+
+Requisitos: La pasantía en Estados Unidos es para estudiantes y profesionales que quieren crecer en su área. La experiencia que te piden depende de la modalidad.  
+
+## Descripciones de Pasantías en Emiratos Árabes Unidos
+
+Requisitos: Para una pasantía en Dubái o Abu Dabi cuentan tu inglés, tu experiencia en el área y tu capacidad de adaptarte a un entorno exigente.  
+
+## Descripciones de Pasantías en España
+
+Requisitos: Las pasantías en España son para el área de turismo y gastronomía. Además de tu perfil, hay requisitos migratorios que revisamos contigo.  
+
+## Descripciones de Inglés en Estados Unidos
+
+Requisitos: Para estudiar inglés en Estados Unidos no te pedimos un título. Necesitas ser mayor de edad, tener tu pasaporte al día y demostrar que puedes cubrir el curso.  
+
+## Descripciones de Inglés en Australia
+
+Lo que ganas: Estudiar inglés en Australia te permite aprender en clase y practicar en la vida diaria, con la posibilidad de trabajar mientras estudias.  
+Requisitos: Para tu curso de inglés en Australia necesitas la visa de estudiante y algunos documentos de respaldo. Te orientamos para prepararlos en orden.  
+
+## Descripciones de Inglés en Canadá
+
+Lo que ganas: En Canadá aprendes inglés con profesores nativos, en grupos pequeños y con talleres para practicar. Todo en ciudades donde conviven muchas culturas.  
+Requisitos: Para estudiar inglés en Canadá primero consigues la carta de admisión de la escuela y con ella pides la visa. Te apoyamos en cada trámite.  
+
+## Descripciones de Inglés en Dubái
+
+Lo que ganas: Estudias inglés en una de las ciudades más modernas y multiculturales del mundo, con clases prácticas y eventos para hacer contactos.  
+Requisitos: Estudiar inglés en Dubái pide pocos requisitos. Lo principal es tener el pasaporte vigente y demostrar que puedes cubrir tu programa.  
+
+## Descripciones de Inglés en Nueva Zelanda
+
+Lo que ganas: En Nueva Zelanda practicas inglés dentro y fuera del aula, en un país seguro y rodeado de naturaleza.  
+Requisitos: Con estos tres requisitos puedes aplicar a tu curso de inglés en Nueva Zelanda. Te acompañamos con los documentos y la visa.  
+
+## Descripciones de Inglés en Malta
+
+Lo que ganas: Aprendes inglés en una isla del Mediterráneo, con clases dinámicas y compañeros de distintas nacionalidades para practicar todos los días.  
+Requisitos: Para estudiar inglés en Malta necesitas cumplir estos tres puntos. Nosotros te guiamos con los documentos del viaje.  
+
+## Descripciones de Alemán en Alemania
+
+Lo que ganas: Aprender alemán en Alemania te pone en contacto diario con hablantes nativos. Eliges el curso según tu nivel y también cómo quieres alojarte.  
+Requisitos: Alemania pide más documentos que otros destinos de idiomas, sobre todo para demostrar solvencia. Te ayudamos a prepararlos uno por uno.  
+
+## Descripciones de Diplomados en Estados Unidos
+
+Lo que ganas: Un diplomado en Estados Unidos te prepara en un área con alta demanda y te conecta con estudiantes y profesionales de otros países.  
+Requisitos: Para un diplomado en Estados Unidos te basta el bachillerato, un inglés intermedio y los documentos que respaldan tus estudios.  
+
+## Descripciones de Diplomados en Australia
+
+Lo que ganas: Con un diplomado en Australia te formas y puedes trabajar al mismo tiempo. Así sumas una certificación y experiencia a tu perfil.  
+Requisitos: Estos son los requisitos para estudiar un diplomado en Australia, incluido el seguro médico que el país exige a los estudiantes.  
+
+## Descripciones de Diplomados en Canadá
+
+Lo que ganas: Un diplomado en Canadá te da la opción de trabajar mientras estudias, en un país con demanda en tecnología, negocios, salud y hospitalidad.  
+Requisitos: Para tu diplomado en Canadá necesitas comprobar tu idioma y tener la carta de aceptación antes de pedir la visa de estudiante.  
+
+## Descripciones de Diplomados en Nueva Zelanda
+
+Lo que ganas: Un diplomado en Nueva Zelanda une estudio y experiencia en un país seguro, con buena calidad de vida. Te apoyamos también cuando llegas.  
+Requisitos: Con el bachillerato y un inglés intermedio puedes aplicar a un diplomado en Nueva Zelanda. Te orientamos con los documentos y la visa.  
+
+## Descripciones de Maestrías en Estados Unidos
+
+Lo que ganas: Una maestría en Estados Unidos te especializa en tu área, mejora tu inglés y te abre una red de contactos internacionales.  
+Requisitos: Las universidades de Estados Unidos revisan tu título, tus notas y tu nivel de inglés. Cada una puede sumar sus propios requisitos de admisión.  
+
+## Descripciones de Maestrías en Australia
+
+Lo que ganas: Estudiar una maestría en Australia te permite avanzar en tu carrera y ganar experiencia laboral en el mismo país.  
+Requisitos: Para tu maestría en Australia necesitas un título universitario completo y cumplir con el idioma que pida la universidad.  
+
+## Descripciones de Maestrías en Canadá
+
+Lo que ganas: Una maestría en Canadá fortalece tu perfil académico y laboral, con prácticas profesionales y la posibilidad de trabajar mientras estudias.  
+Requisitos: Para una maestría en Canadá, la carta de aceptación es el paso clave: con ella y tus documentos de respaldo pides la visa de estudiante.  
+
+## Descripciones de Maestrías en España
+
+Lo que ganas: Una maestría en España te da un título europeo y prácticas en empresas, en un país con un costo de vida accesible frente a otros destinos de Europa.  
+Requisitos: Las universidades españolas piden tus documentos apostillados. Te ayudamos a ordenar cada uno para la admisión y la visa.  
+
+## Descripciones de Maestrías en Alemania
+
+Lo que ganas: Una maestría en Alemania te da un título de prestigio y acceso a un país fuerte en investigación y tecnología, dentro del espacio Schengen.  
+Requisitos: Para una maestría en Alemania, tu título tiene que estar reconocido en el país y tus documentos, apostillados y traducidos.  
+
+## Descripciones de Au Pair en Estados Unidos
+
+Requisitos: Las familias de Estados Unidos buscan personas responsables y con experiencia cuidando niños. Estos son los requisitos para ser Au Pair.  
+
+## Descripciones de Au Pair en Alemania
+
+Requisitos: Para ser Au Pair en Alemania necesitas manejar lo básico del alemán y poder demostrar tu experiencia con niños.  
+
+## Descripciones de Au Pair en Holanda
+
+Requisitos: Para ser Au Pair en Holanda te piden experiencia con niños, licencia de conducir y buena adaptación a la vida en familia.  

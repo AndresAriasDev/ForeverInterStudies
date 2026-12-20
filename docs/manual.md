@@ -32,7 +32,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 | Pestaña | Qué tiene |
 |---|---|
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
-| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. Qué incluye lleva además una **descripción** corta debajo del título (distinta en cada página, ayuda en Google), y `Matrícula: explicación` hace que ese punto se abra al tocarlo |
+| Listas | Lo que ganas, Qué incluye y Requisitos, los tres con el mismo diseño: **título** (con *asteriscos* para resaltar; vacío sale el general), **descripción** corta, distinta en cada página porque ayuda en Google, y la lista, un punto por línea. `Matrícula: explicación` hace que ese punto se abra al tocarlo. Requisitos migratorios sale debajo de Requisitos, con su subtítulo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
 | Preguntas | Preguntas frecuentes. La primera es cuánto dura el programa; la duración corta va también en los datos del pase de abordar |
 | Fotos | Cada espacio de foto, con su nombre |
@@ -197,7 +197,6 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación |
 | `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
-| `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 
 Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.

@@ -54,39 +54,28 @@ while ( have_posts() ) :
 
 	<?php
 	$arena   = ! $hijos;
-	$listas  = array();
-	$incluye = array_filter( (array) ist_meta( 'ist_incluye' ) );
-	$img_inc = $incluye ? ist_foto( $id, 'ist_foto_incluye' ) : 0;
-	$hay     = (bool) $incluye;
+	$derecha = false;
+	$hay     = false;
 	foreach (
 		array(
-			'ist_vivir'                  => array( 'Lo que ganas', 'ist_foto_vivir' ),
-			'ist_incluye'                => array(),
-			'ist_requisitos'             => array( 'Requisitos', 'ist_foto_requisitos' ),
-			'ist_requisitos_migratorios' => array( 'Requisitos migratorios', '' ),
-		) as $clave => $def
+			'vivir'      => 'Lo que *ganas*',
+			'incluye'    => 'Qué *incluye*',
+			'requisitos' => 'Requisitos para *aplicar*',
+		) as $clave => $titulo
 	) {
-		if ( 'ist_incluye' === $clave ) {
-			if ( $incluye ) {
-				if ( $listas ) {
-					ist_seccion_listas( $listas, $arena, $img_inc > 0 );
-					$arena  = ! $arena;
-					$listas = array();
-				}
-				ist_seccion_incluye( $incluye, (string) ist_meta( 'ist_incluye_texto' ), $img_inc, $arena );
-				$arena = ! $arena;
-			}
+		$grupos = array( '' => array_filter( (array) ist_meta( "ist_{$clave}" ) ) );
+		if ( 'requisitos' === $clave ) {
+			$grupos['Requisitos migratorios'] = array_filter( (array) ist_meta( 'ist_requisitos_migratorios' ) );
+		}
+		$grupos = array_filter( $grupos );
+		if ( ! $grupos ) {
 			continue;
 		}
-		$items = array_filter( (array) ist_meta( $clave ) );
-		if ( $items ) {
-			$hay      = true;
-			$listas[] = array( $def[0], $items, '' !== $def[1] ? ist_foto( $id, $def[1] ) : 0 );
-		}
-	}
-	if ( $listas ) {
-		ist_seccion_listas( $listas, $arena, $img_inc > 0 );
-		$arena = ! $arena;
+		$img = ist_foto( $id, "ist_foto_{$clave}" );
+		ist_seccion_incluye( (string) ist_meta( "ist_{$clave}_titulo" ) ?: $titulo, (string) ist_meta( "ist_{$clave}_texto" ), $grupos, $img, $arena, $derecha );
+		$hay     = true;
+		$arena   = ! $arena;
+		$derecha = $img ? ! $derecha : $derecha;
 	}
 	ist_seccion_bloques( $id, ! $hay || $arena );
 	?>
