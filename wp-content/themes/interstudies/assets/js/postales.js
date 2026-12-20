@@ -28,7 +28,7 @@
 			if (!vistas.some((v) => v.isIntersecting)) return;
 			ojo.disconnect();
 			mesa.classList.remove('por-repartir');
-			setTimeout(() => mesa.querySelector('.es-girada') || girar(postales[0], true), 1100);
+			setTimeout(() => getComputedStyle(mesa).overflowX !== 'visible' || mesa.querySelector('.es-girada') || girar(postales[0], true), 1100);
 		}, { threshold: .35 }).observe(mesa);
 	});
 })();

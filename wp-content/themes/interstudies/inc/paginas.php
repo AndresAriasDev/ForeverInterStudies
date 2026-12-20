@@ -225,13 +225,13 @@ function ist_info_postales( array $elementos, array $rumbos ): void {
 	$palabras = array_unique( array_map( static fn( $e ) => strtok( $e['nombre'], ' ' ), $elementos ) );
 	$comienzo = 1 === count( $palabras ) ? $palabras[0] : '';
 	?>
-	<ul class="postales carrusel" data-postales data-carrusel style="--ist-columnas: <?php echo (int) ( $total < 6 ? $total : ceil( $total / 2 ) ); ?>">
+	<ul class="postales carrusel" data-postales data-carrusel="5" style="--ist-columnas: <?php echo (int) ( $total < 6 ? $total : ceil( $total / 2 ) ); ?>">
 		<?php foreach ( $elementos as $i => $e ) : ?>
 			<?php
 			$resto = trim( mb_substr( $e['nombre'], mb_strlen( $comienzo ) ) );
 			$fotos = array_filter( array_map( static fn( $hijo ) => ist_foto( $hijo->ID, 'ist_foto_vive_1' ) ?: ist_foto( $hijo->ID, 'ist_foto_tarjeta' ), $rumbos[ $i ] ) );
 			?>
-			<li class="postal" style="--ist-i: <?php echo (int) $i; ?>">
+			<li class="postal" style="--ist-i: <?php echo (int) $i; ?>; --ist-lado: <?php echo $i % 2 ? 1 : -1; ?>">
 				<div class="postal__giro">
 					<button class="postal__frente" type="button">
 						<span class="postal__foto"><?php echo $fotos ? wp_get_attachment_image( reset( $fotos ), 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 76vw, (max-width: 1000px) 30vw, 240px' ) ) : ''; ?></span>

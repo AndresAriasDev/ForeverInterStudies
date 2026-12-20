@@ -565,7 +565,7 @@ Texto: En clase aprendes la regla. En la calle, en el supermercado y con tus com
 Todos los cursos incluyen: clases según tu nivel · material académico · certificado al terminar · actividades culturales · asesoría en el proceso.
 
 ¿Qué destino va contigo?  
-Descripción: Elige lo que buscas y mira qué cursos de idiomas van con tu plan.  
+Descripción: El mejor destino depende de lo que quieres lograr. Elige la frase que más se parece a tu plan, toca la postal y descubre en qué países puedes estudiar inglés o alemán y desde cuántos meses.  
 Quiero estudiar y trabajar: Australia  
 Quiero empezar con un curso de 3 meses: Estados Unidos, Canadá o Australia  
 Quiero Europa: Malta para inglés, Alemania para alemán  

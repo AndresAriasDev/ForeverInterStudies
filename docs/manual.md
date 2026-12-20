@@ -191,7 +191,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
-| `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
+| `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, deslizable con el dedo y con puntos (`assets/js/carrusel.js`). Con un número, `data-carrusel="5"`, además no tiene fin y avanza solo cada 5 segundos; se detiene con el cursor encima, al tocarlo, con algo desplegado dentro o si el visitante pidió menos movimiento |
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
 | `.pildoras`, `.pildora` | Opciones para elegir que arman el mensaje de WhatsApp (`ist_pildoras()`, `assets/js/pildoras.js`, que solo se carga donde hay píldoras) |
