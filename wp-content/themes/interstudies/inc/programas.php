@@ -67,31 +67,9 @@ function ist_programas_lista( array $programas ): void {
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
-			<?php
-			ist_opciones( $opciones );
-			ist_programas_duda();
-			?>
+			<?php ist_opciones( $opciones ); ?>
 		</div>
 	</section>
-	<?php
-}
-
-function ist_programas_duda(): void {
-	$titulo = ist_general( 'programas_duda_titulo' );
-	if ( '' === $titulo ) {
-		return;
-	}
-	?>
-	<div class="duda section--oscura">
-		<div>
-			<h3><?php echo esc_html( $titulo ); ?></h3>
-			<p><?php echo esc_html( ist_general( 'programas_duda_texto' ) ); ?></p>
-		</div>
-		<div class="botones">
-			<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'programas_boton' ) ?: 'Quiero asesoría' ); ?></a>
-			<a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url( 'Hola, InterStudies. Quiero información sobre sus programas en el extranjero.' ) ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-		</div>
-	</div>
 	<?php
 }
 

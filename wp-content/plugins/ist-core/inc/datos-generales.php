@@ -39,14 +39,12 @@ function ist_datos_programas(): array {
 			'programas_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita desde Guayaquil' ),
 			'programas_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Programas para estudiar y trabajar *en el extranjero*' ),
 			'programas_texto'    => array( 'Texto', 'parrafo', 'Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Mira a dónde te lleva cada programa y elige con calma.' ),
-			'programas_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea. Sale también en el aviso que va después de los programas.' ),
+			'programas_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
 			'programas_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 		),
 		'Programas (cada tarjeta se edita en la ficha de su programa)' => array(
 			'programas_lista_titulo'    => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Encuentra *tu programa*' ),
 			'programas_lista_texto'     => array( 'Descripción', 'parrafo', 'Elige qué quieres hacer y mira a qué países puedes ir con cada programa.' ),
-			'programas_duda_titulo'     => array( 'Aviso después de los programas: título', 'texto', '¿Todavía no sabes qué elegir?' ),
-			'programas_duda_texto'      => array( 'Aviso después de los programas: texto', 'parrafo', 'Cuéntanos qué quieres lograr y te mostramos dos o tres opciones para comparar. La asesoría es gratuita.' ),
 		),
 		'Por qué InterStudies' => array(
 			'programas_porque_foto'   => array( 'Foto', 'foto', '' ),
