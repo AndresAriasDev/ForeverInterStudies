@@ -9,7 +9,7 @@ const IST_PLANTILLA_INICIO = 'plantilla-inicio.php';
 function ist_inicio_pestanas(): array {
 	return array(
 		'portada'    => 'Portada',
-		'orientar'   => 'Buscador y etapas',
+		'etapas'   => 'Etapas',
 		'listados'   => 'Programas y destinos',
 		'confianza'  => 'Por qué y proceso',
 		'preguntas'  => 'Preguntas',
@@ -30,12 +30,9 @@ function ist_inicio_campos(): array {
 		'ist_boton'             => array( 'pestana' => 'portada', 'label' => 'Botón principal', 'tipo' => 'texto', 'ayuda' => $boton ),
 		'ist_datos_portada'     => array( 'pestana' => 'portada', 'label' => 'Datos debajo de los botones', 'tipo' => 'lista', 'ayuda' => 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 
-		'ist_buscador_titulo'   => array( 'pestana' => 'orientar', 'label' => 'Título del buscador', 'tipo' => 'texto', 'ayuda' => $resaltar . $ocultar ),
-		'ist_buscador_texto'    => array( 'pestana' => 'orientar', 'label' => 'Descripción del buscador', 'tipo' => 'parrafo' ),
-		'ist_buscador_nota'     => array( 'pestana' => 'orientar', 'label' => 'Frase debajo del buscador', 'tipo' => 'texto', 'ayuda' => 'Lleva al formulario. Los programas y destinos del buscador salen solos.' ),
-		'ist_etapas_titulo'     => array( 'pestana' => 'orientar', 'label' => 'Título de las etapas', 'tipo' => 'texto', 'ayuda' => $resaltar . $ocultar ),
-		'ist_etapas_texto'      => array( 'pestana' => 'orientar', 'label' => 'Descripción de las etapas', 'tipo' => 'parrafo' ),
-		'ist_etapas'            => array( 'pestana' => 'orientar', 'label' => 'Etapas', 'tipo' => 'etapas', 'ayuda' => 'Cada una sale como una postal que se gira: delante, la foto y el nombre; detrás, el texto y los programas marcados.' ),
+		'ist_etapas_titulo'     => array( 'pestana' => 'etapas', 'label' => 'Título de las etapas', 'tipo' => 'texto', 'ayuda' => $resaltar . $ocultar ),
+		'ist_etapas_texto'      => array( 'pestana' => 'etapas', 'label' => 'Descripción de las etapas', 'tipo' => 'parrafo' ),
+		'ist_etapas'            => array( 'pestana' => 'etapas', 'label' => 'Etapas', 'tipo' => 'etapas', 'ayuda' => 'Cada una sale como una postal que se gira: delante, la foto y el nombre; detrás, el texto y los programas marcados.' ),
 
 		'ist_programas_titulo'  => array( 'pestana' => 'listados', 'label' => 'Título de los programas', 'tipo' => 'texto', 'ayuda' => $resaltar . $ocultar ),
 		'ist_programas_texto'   => array( 'pestana' => 'listados', 'label' => 'Descripción de los programas', 'tipo' => 'parrafo', 'ayuda' => 'Las tarjetas salen solas. La foto se cambia en la ficha de cada programa.' ),

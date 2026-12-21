@@ -47,17 +47,14 @@ function ist_inicio_paises(): array {
 }
 
 function ist_inicio_buscador(): void {
-	$titulo    = (string) ist_meta( 'ist_buscador_titulo' );
 	$programas = ist_programas_principales();
-	if ( '' === $titulo || ! $programas ) {
+	if ( ! $programas ) {
 		return;
 	}
-	$nota = (string) ist_meta( 'ist_buscador_nota' );
 	?>
-	<section class="section section--arena">
+	<section class="section section--arena section--buscador">
 		<div class="wrap">
-			<?php ist_inicio_cabecera( $titulo, (string) ist_meta( 'ist_buscador_texto' ) ); ?>
-			<form class="buscador" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" data-buscador>
+			<form class="buscador" role="search" aria-label="Buscar programas" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" data-buscador>
 				<label class="buscador__campo">
 					<span>Quiero hacer…</span>
 					<select name="ist_programa">
@@ -79,7 +76,6 @@ function ist_inicio_buscador(): void {
 				</label>
 				<button class="btn" type="submit">Ver opciones</button>
 			</form>
-			<?php if ( '' !== $nota ) : ?><p class="buscador__nota"><a href="#formulario"><?php echo esc_html( $nota ); ?></a></p><?php endif; ?>
 		</div>
 	</section>
 	<?php

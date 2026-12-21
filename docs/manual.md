@@ -88,10 +88,10 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
 
 ## Editar la página de inicio
-**Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Buscador y etapas, Programas y destinos, Por qué y proceso, Preguntas, Guías y formulario. Al terminar, **Actualizar**.
+**Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Etapas, Programas y destinos, Por qué y proceso, Preguntas, Guías y formulario. Al terminar, **Actualizar**.
 
-- Una sección **sin título no sale**. Así se oculta sin borrar su contenido. Las preguntas se ocultan quitándolas; la portada y el formulario salen siempre.
-- **Buscador:** los programas y destinos salen solos. Lleva a la página del programa en ese país; si solo se elige uno, a la de ese programa o destino.
+- Una sección **sin título no sale**. Así se oculta sin borrar su contenido. Las preguntas se ocultan quitándolas; la portada, el buscador y el formulario salen siempre.
+- **Buscador:** no tiene textos que editar. Los programas y destinos salen solos y, al elegir uno, la otra lista muestra solo lo disponible. Lleva a la página del programa en ese país; si solo se elige uno, a la de ese programa o destino.
 - **Etapas:** cada una es una postal con foto, nombre, texto y los programas que marques. Quedan mejor cuatro, con hasta tres programas cada una.
 - **Tarjetas de programas y países:** salen solas. La foto se cambia en la ficha de cada uno (Fotos → Foto de la tarjeta) y la frase del país en Destinos → el país → Portada → **Frase de la tarjeta**. El primer país sale en grande; el orden se cambia en la ficha del destino.
 - **Guías:** las tres últimas entradas publicadas del blog. Sin entradas, la sección no sale.

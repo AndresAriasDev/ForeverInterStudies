@@ -42,7 +42,7 @@ Grilla automática desde los CPT. Debajo, la sección de asesoría con el formul
 ## Inicio
 Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos están en los campos de la propia página.
 1. Portada (`ist_banner()`): fotos que cambian solas y texto fijo, con el **H1**
-2. Buscador (H2): programa y destino; `ist_buscador_url()` lleva a la página que corresponde, también sin JavaScript
+2. Buscador, sin título: programa y destino. Al elegir en una lista, la otra muestra solo lo disponible; `ist_buscador_url()` lleva a la página que corresponde, también sin JavaScript
 3. Etapas (H2): postales que se giran (`ist_postales()`) con sus programas
 4. Programas (H2): las tarjetas automáticas de `/programas/`, sin filtros
 5. Por qué InterStudies (H2), con el diseño de Qué incluye

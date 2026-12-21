@@ -5,6 +5,7 @@ Textos oficiales en el orden en que se verán en la página. Los datos salen de 
 Diferencias en el sitio, por decisiones posteriores de diseño:
 - Portada: un solo texto fijo con fotos que cambian. Las diapositivas 2, 3 y 4 no salen.
 - Botones cortos, de una línea: "Quiero asesoría", "Empezar ahora", "WhatsApp".
+- Buscador: sale sin título, texto ni frase debajo; solo las dos listas y el botón.
 - Programas: las tarjetas llevan foto, nombre y destinos, igual que en `/programas/`; los datos y descripciones van en cada programa. Por eso el texto de la sección dice: "Mira a dónde te lleva cada uno y entra en el que más te llame para ver qué ganas, cuánto dura y qué te piden."
 - Destinos: salen todos en la página, sin el botón "Ver todos los destinos".
 - Blog: aparece cuando haya entradas publicadas.
