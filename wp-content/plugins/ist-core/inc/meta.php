@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function ist_pestanas( string $tipo ): array {
+	if ( 'inicio' === $tipo ) {
+		return ist_inicio_pestanas();
+	}
 	if ( 'destino' === $tipo ) {
 		return array(
 			'portada'   => 'Portada',
@@ -25,11 +28,15 @@ function ist_pestanas( string $tipo ): array {
 }
 
 function ist_campos( string $tipo ): array {
+	if ( 'inicio' === $tipo ) {
+		return ist_inicio_campos();
+	}
 	$faq = array( 'pestana' => 'preguntas', 'label' => 'Preguntas frecuentes', 'tipo' => 'faq' );
 
 	if ( 'destino' === $tipo ) {
 		return array(
 			'ist_titulo'     => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
+			'ist_frase'      => array( 'pestana' => 'portada', 'label' => 'Frase de la tarjeta', 'tipo' => 'texto', 'ayuda' => 'Una frase corta con lo que se puede hacer en este país. Sale en los destinos de la página de inicio.' ),
 			'ist_opciones_titulo' => array( 'pestana' => 'portada', 'label' => 'Título de la sección de programas', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los programas de este país. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
 			'ist_opciones_texto'  => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de programas', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
 			'ist_para_quien' => array( 'pestana' => 'datos', 'label' => 'Para quién es', 'tipo' => 'parrafo' ),
@@ -69,6 +76,9 @@ function ist_campos( string $tipo ): array {
 }
 
 function ist_fotos( string $tipo ): array {
+	if ( 'inicio' === $tipo ) {
+		return array();
+	}
 	$secciones = 'destino' === $tipo
 		? array( 'ist_foto_para_quien' => 'Junto a "Para quién es"' )
 		: array(
@@ -167,6 +177,22 @@ function ist_sanear_campo( string $tipo, $valor ) {
 		case 'lista':
 			$items = is_array( $valor ) ? $valor : preg_split( '/\R/', (string) $valor );
 			return array_values( array_filter( array_map( 'sanitize_text_field', $items ), 'strlen' ) );
+		case 'fotos':
+			return array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $valor ) ) ) ), 0, 6 );
+		case 'etapas':
+			$out = array();
+			foreach ( (array) $valor as $etapa ) {
+				$nombre = sanitize_text_field( $etapa['nombre'] ?? '' );
+				if ( '' !== $nombre ) {
+					$out[] = array(
+						'nombre'    => $nombre,
+						'texto'     => sanitize_textarea_field( $etapa['texto'] ?? '' ),
+						'foto'      => absint( $etapa['foto'] ?? 0 ),
+						'programas' => array_values( array_filter( array_map( 'absint', (array) ( $etapa['programas'] ?? array() ) ) ) ),
+					);
+				}
+			}
+			return $out;
 		case 'filtros':
 			return array_values( array_intersect( array_keys( ist_filtros() ), (array) $valor ) );
 		case 'faq':
@@ -197,6 +223,20 @@ add_action(
 	static function () {
 		$esquemas = array(
 			'destino' => array( 'integer', array() ),
+			'foto'    => array( 'integer', array() ),
+			'fotos'   => array( 'array', array( 'type' => 'integer' ) ),
+			'etapas'  => array(
+				'array',
+				array(
+					'type'       => 'object',
+					'properties' => array(
+						'nombre'    => array( 'type' => 'string' ),
+						'texto'     => array( 'type' => 'string' ),
+						'foto'      => array( 'type' => 'integer' ),
+						'programas' => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ) ),
+					),
+				),
+			),
 			'lista'   => array( 'array', array( 'type' => 'string' ) ),
 			'filtros' => array( 'array', array( 'type' => 'string' ) ),
 			'faq'     => array(
@@ -234,8 +274,8 @@ add_action(
 			),
 		);
 
-		foreach ( array( 'programa', 'destino' ) as $post_type ) {
-			foreach ( ist_fotos( $post_type ) as $espacios ) {
+		foreach ( array( 'programa' => 'programa', 'destino' => 'destino', 'inicio' => 'page' ) as $ficha => $post_type ) {
+			foreach ( ist_fotos( $ficha ) as $espacios ) {
 				foreach ( array_keys( $espacios ) as $clave ) {
 					if ( 'ist_foto_principal' === $clave ) {
 						continue;
@@ -252,7 +292,7 @@ add_action(
 					);
 				}
 			}
-			foreach ( ist_campos( $post_type ) as $clave => $campo ) {
+			foreach ( ist_campos( $ficha ) as $clave => $campo ) {
 				list( $type, $items ) = $esquemas[ $campo['tipo'] ] ?? array( 'string', array() );
 				register_post_meta(
 					$post_type,

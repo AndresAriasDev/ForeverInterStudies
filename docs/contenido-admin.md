@@ -7,7 +7,8 @@
 |---|---|---|
 | Programas y países | Ficha de cada `programa` | Una pantalla con pestañas: Portada, Listas, Más información, Preguntas, Fotos |
 | Destinos | Ficha de cada `destino` | Pestañas: Portada, Datos del país, Más información, Preguntas, Fotos |
-| Inicio, Nosotros, Contacto | La página | Una caja por sección (título, texto, botón, imagen) |
+| Inicio | Páginas → Inicio | Pestañas, en el orden de la página |
+| Nosotros, Contacto (pendientes) | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |
 | Página Programas | Menú **InterStudies → Página Programas** | Portada (hasta seis fotos de fondo), título de los programas, razones y preguntas |
 | Blog | Entradas | Editor de bloques limitado |

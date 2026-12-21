@@ -87,6 +87,19 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
 
+## Editar la página de inicio
+**Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Buscador y etapas, Programas y destinos, Por qué y proceso, Preguntas, Guías y formulario. Al terminar, **Actualizar**.
+
+- Una sección **sin título no sale**. Así se oculta sin borrar su contenido. Las preguntas se ocultan quitándolas; la portada y el formulario salen siempre.
+- **Buscador:** los programas y destinos salen solos. Lleva a la página del programa en ese país; si solo se elige uno, a la de ese programa o destino.
+- **Etapas:** cada una es una postal con foto, nombre, texto y los programas que marques. Quedan mejor cuatro, con hasta tres programas cada una.
+- **Tarjetas de programas y países:** salen solas. La foto se cambia en la ficha de cada uno (Fotos → Foto de la tarjeta) y la frase del país en Destinos → el país → Portada → **Frase de la tarjeta**. El primer país sale en grande; el orden se cambia en la ficha del destino.
+- **Guías:** las tres últimas entradas publicadas del blog. Sin entradas, la sección no sale.
+
+**Duplicar:** la página se puede copiar con un plugin de duplicar. La copia lleva sus propios textos y fotos, y editarla no cambia la original. Para que una copia sea la portada del sitio, elígela en **Ajustes → Lectura → Página de inicio**. Si vas a dejar las dos publicadas, cambia en la copia el título y la descripción de Yoast.
+
+**Hacer otra desde cero:** crea una página, elige la plantilla **Inicio**, guarda y vuelve a abrirla: aparecen las pestañas.
+
 ## Editar la página Programas
 **InterStudies → Página Programas** tiene, en el orden de la página, la portada con sus fotos de fondo, las razones para elegir InterStudies y las preguntas frecuentes.
 
@@ -160,6 +173,7 @@ Dentro del tema:
 | `inc/contact.php` | Datos de contacto, en un solo lugar |
 | `inc/menu.php` | Elementos del menú, con Programas y Destinos leídos de WordPress. El footer usa lo mismo |
 | `inc/paginas.php` | Piezas compartidas por las páginas de programa y destino |
+| `plantilla-inicio.php`, `inc/inicio.php` | Plantilla y secciones de la página de inicio |
 | `single-*.php`, `archive-*.php` | Plantillas de programa, destino y sus listados |
 | `inc/sitio-pruebas.php` | Apaga la caché solo en dominios `hostingersite.com` |
 
@@ -227,7 +241,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Header, menú, footer y 404 | Hecho |
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Página Programas | Hecho; faltan fotos reales en siete tarjetas |
-| Inicio (issue 106) | Pendiente |
+| Inicio (issue 106) | Hecho; faltan fotos reales de seis países y las guías del blog |
 | Nosotros y Contacto (issue 107) | Pendiente |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
