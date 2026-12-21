@@ -514,6 +514,15 @@ b, strong { font-weight: 600; }
 	.acordeon details > :not(summary) { margin-left: 0; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	:is(.acordeon, .incluye) details { interpolate-size: allow-keywords; }
+	:is(.acordeon, .incluye) details::details-content {
+		block-size: 0; overflow: hidden; opacity: 0;
+		transition: block-size .28s cubic-bezier(.23, 1, .32, 1), opacity .2s ease, content-visibility .28s allow-discrete;
+	}
+	:is(.acordeon, .incluye) details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.btn, .btn::after, .tarjeta, .acordeon details, .acordeon summary, .acordeon summary::after { transition: none; }
 	.btn:hover, .btn:hover::after, .tarjeta:hover { transform: none; }
