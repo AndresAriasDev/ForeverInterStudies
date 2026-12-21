@@ -169,29 +169,31 @@ function ist_inicio_destinos(): void {
 	}
 	$cuenta = array_count_values( array_merge( array(), ...array_map( 'ist_programa_destinos', ist_programas_principales() ) ) );
 	?>
-	<section class="section section--arena">
+	<section class="section section--arena section--paises">
 		<div class="wrap">
 			<?php ist_inicio_cabecera( $titulo, (string) ist_meta( 'ist_destinos_texto' ) ); ?>
-			<ul class="paises carrusel" data-carrusel>
-				<?php foreach ( $destinos as $i => $d ) : ?>
-					<?php
-					$img   = ist_foto( $d->ID, 'ist_foto_tarjeta' );
-					$frase = (string) ist_meta( 'ist_frase', $d->ID );
-					$total = $cuenta[ $d->ID ] ?? 0;
-					$sizes = $i ? '(max-width: 760px) 80vw, (max-width: 1000px) 46vw, 280px' : '(max-width: 760px) 80vw, (max-width: 1000px) 92vw, 580px';
-					?>
-					<li>
-						<a class="pais" href="<?php echo esc_url( get_permalink( $d ) ); ?>">
-							<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'pais__foto', 'alt' => '', 'loading' => 'lazy', 'sizes' => $sizes ) ) : ''; ?>
-							<?php ist_bandera( $d->ID ); ?>
-							<h3><?php echo esc_html( $d->post_title ); ?></h3>
-							<?php if ( '' !== $frase ) : ?><p><?php echo esc_html( $frase ); ?></p><?php endif; ?>
-							<?php if ( $total ) : ?><span class="pais__total"><?php echo esc_html( 1 === $total ? '1 programa' : "{$total} programas" ); ?></span><?php endif; ?>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ul>
 		</div>
+		<ul class="paises" data-paises="6">
+			<?php foreach ( $destinos as $d ) : ?>
+				<?php
+				$img   = ist_foto( $d->ID, 'ist_foto_tarjeta' );
+				$frase = (string) ist_meta( 'ist_frase', $d->ID );
+				$total = $cuenta[ $d->ID ] ?? 0;
+				?>
+				<li class="pais">
+					<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'pais__foto', 'alt' => '', 'loading' => 'lazy', 'draggable' => 'false', 'sizes' => '(max-width: 760px) 80vw, 460px' ) ) : ''; ?>
+					<?php ist_bandera( $d->ID ); ?>
+					<h3><?php echo esc_html( $d->post_title ); ?></h3>
+					<?php if ( $total ) : ?><p class="pais__total"><?php echo esc_html( 1 === $total ? '1 programa' : "{$total} programas" ); ?></p><?php endif; ?>
+					<div class="pais__info">
+						<div>
+							<?php if ( '' !== $frase ) : ?><p><?php echo esc_html( $frase ); ?></p><?php endif; ?>
+							<a class="btn" href="<?php echo esc_url( get_permalink( $d ) ); ?>" draggable="false"><span>Ver destino<span class="solo-lector">: <?php echo esc_html( $d->post_title ); ?></span></span></a>
+						</div>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</section>
 	<?php
 }
@@ -221,6 +223,7 @@ add_action(
 		if ( ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-inicio', get_theme_file_uri( 'assets/css/inicio.css' ), array( 'ist-paginas', 'ist-programas' ), ist_asset_version( 'assets/css/inicio.css' ) );
 			wp_enqueue_script( 'ist-buscador', get_theme_file_uri( 'assets/js/buscador.js' ), array(), ist_asset_version( 'assets/js/buscador.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_enqueue_script( 'ist-paises', get_theme_file_uri( 'assets/js/paises.js' ), array(), ist_asset_version( 'assets/js/paises.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},
 	27

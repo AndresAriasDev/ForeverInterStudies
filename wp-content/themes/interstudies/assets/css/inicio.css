@@ -19,22 +19,56 @@
 .postal__destinos a { grid-template-columns: minmax(0, 1fr); }
 .postal__destinos .bandera { display: none; }
 
-.paises { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 18rem; gap: var(--ist-espacio-grilla); margin: 0; padding: 0; list-style: none; }
-.paises > li { display: flex; font-size: 1rem; }
+/* Destinos: la tarjeta del centro va completa; las de los lados, más pequeñas y solo con país y programas. */
+.section--paises { overflow-x: clip; }
+.paises {
+	--ist-ancho: 460px; --ist-chica: .8; --ist-hueco: 1.75rem; --ist-curva: cubic-bezier(.32, .72, 0, 1);
+	display: flex; gap: var(--ist-hueco); margin: var(--ist-espacio-bloque) 0 0; padding: 0 1.25rem; overflow-x: auto; list-style: none;
+}
 .pais {
-	position: relative; isolation: isolate; overflow: hidden;
-	display: flex; flex-direction: column; justify-content: flex-end; width: 100%; padding: 1.25rem; border-radius: 20px;
+	position: relative; isolation: isolate; overflow: hidden; flex: none;
+	display: flex; flex-direction: column; justify-content: flex-end; width: var(--ist-ancho); height: 33rem; padding: 2rem; border-radius: 24px;
 	background: var(--wp--preset--color--indigo); color: #fff;
 }
-.pais__foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
-.pais::before {
-	content: ""; position: absolute; z-index: -1; inset: 0;
-	background: linear-gradient(transparent 22%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 72%, transparent) 48%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 94%, transparent) 78%);
+.pais__foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pais::before, .pais::after { content: ""; position: absolute; z-index: -1; inset: 0; }
+.pais::before { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 90%, transparent) 88%); }
+.pais::after { background: linear-gradient(transparent 34%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 86%, transparent) 66%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 96%, transparent)); }
+.pais .bandera { position: absolute; left: 2rem; top: 2rem; width: 60px; height: 40px; box-shadow: 0 0 0 2px #fff; }
+.pais h3 { margin: 0; color: #fff; font-size: 2.125rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.pais p { margin: 0; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+.pais .pais__total { margin-top: .375rem; color: var(--wp--preset--color--ambar); font-size: 1.25rem; font-weight: 500; }
+.pais__info { display: grid; grid-template-rows: 1fr; }
+.pais__info > div { min-height: 0; }
+.pais__info p { padding-top: .75rem; }
+.pais .btn { width: auto; min-width: 12rem; margin-top: 1.25rem; }
+
+.paises.es-carrusel { position: relative; display: block; height: 33rem; padding: 0; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; }
+.es-carrusel .pais {
+	--ist-uno: clamp(-1, var(--ist-d), 1);
+	position: absolute; left: calc(50% - var(--ist-ancho) / 2); top: 0;
+	translate: calc(var(--ist-uno) * (var(--ist-ancho) * (1 + var(--ist-chica)) / 2 + var(--ist-hueco)) + (var(--ist-d) - var(--ist-uno)) * (var(--ist-ancho) * var(--ist-chica) + var(--ist-hueco)));
+	scale: calc(1 - (1 - var(--ist-chica)) * max(var(--ist-uno), -1 * var(--ist-uno)));
+	transition: translate .55s var(--ist-curva), scale .55s var(--ist-curva);
 }
-.pais .bandera { position: absolute; left: 1.25rem; top: 1.25rem; width: 45px; height: 30px; box-shadow: 0 0 0 2px #fff; }
-.pais h3 { margin: 0; color: #fff; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
-.pais p { margin: .375rem 0 0; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
-.pais__total { margin-top: .5rem; color: var(--wp--preset--color--ambar); font-weight: 500; }
+.es-carrusel .pais.es-salto, .es-arrastrando .pais { transition: none; }
+.es-arrastrando { cursor: grabbing; }
+.es-carrusel .pais::after { opacity: 0; transition: opacity .4s ease; }
+.es-carrusel .pais__info { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ist-curva), opacity .15s ease; }
+.es-carrusel .pais__info > div { overflow: hidden; visibility: hidden; margin: 0 -.5rem -.5rem; padding: 0 .5rem; transition: visibility .4s; }
+.es-carrusel .pais:not(.es-activa) { cursor: pointer; }
+.es-carrusel .es-activa::after { opacity: 1; }
+.es-carrusel .es-activa .pais__info { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .5s var(--ist-curva), opacity .35s ease .15s; }
+.es-carrusel .es-activa .pais__info > div { visibility: visible; transition: none; padding-bottom: .5rem; }
+
+.paises__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.paises__nav .carrusel__nav { display: flex; }
+.paises__flecha {
+	display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; cursor: pointer;
+	border: 1.5px solid color-mix(in srgb, var(--wp--preset--color--indigo) 35%, transparent); background: #fff; color: var(--wp--preset--color--indigo);
+	transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .16s ease-out;
+}
+.paises__flecha:active { transform: scale(.95); }
 
 .botones--cierre { margin-top: var(--ist-espacio-accion); }
 .botones--centro { justify-content: center; margin-top: var(--ist-espacio-bloque); }
@@ -47,34 +81,33 @@
 .asesoria__lista li { display: flex; align-items: flex-start; gap: .75rem; font-weight: 500; line-height: 1.4; }
 .asesoria__lista svg { flex: none; padding: 4px; border-radius: 50%; background: var(--wp--preset--color--naranja-texto); color: #fff; stroke-width: 2.5; }
 
-@media (min-width: 761px) {
-	.paises > :first-child { grid-area: span 2 / span 2; }
-	.paises > :first-child .pais { padding: 2rem; }
-	.paises > :first-child h3 { font-size: 2.25rem; }
-	.paises > :first-child p { max-width: 24rem; font-size: 1.125rem; }
-	.paises > :first-child .bandera { left: 2rem; top: 2rem; width: 60px; height: 40px; }
-	.paises > :first-child .pais::before { background: linear-gradient(transparent 52%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 82%, transparent) 74%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 94%, transparent)); }
-}
 @media (hover: hover) and (pointer: fine) {
 	.buscador select:not(:focus):hover { border-color: var(--wp--preset--color--indigo); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.pais:hover .pais__foto { transform: scale(1.05); }
+	.paises__flecha:hover { border-color: transparent; background: var(--wp--preset--color--indigo); color: #fff; }
 }
 @media (max-width: 1000px) {
 	.buscador { grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr); }
 	.buscador .btn { grid-column: 1 / -1; width: 100%; }
-	.paises { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.paises { --ist-ancho: 400px; --ist-hueco: 1.25rem; }
 }
 @media (max-width: 760px) {
 	.buscador { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
 	.buscador .pase__vuelo { display: none; }
-	.pais { aspect-ratio: 1; }
+	.paises { --ist-ancho: min(76vw, 340px); --ist-chica: .88; --ist-hueco: .75rem; }
+	.pais, .paises.es-carrusel { height: 27.5rem; }
+	.pais { padding: 1.375rem; border-radius: 20px; }
+	.pais .bandera { left: 1.375rem; top: 1.375rem; width: 51px; height: 34px; }
+	.pais h3 { font-size: 1.75rem; }
+	.pais p { font-size: 1.0625rem; }
+	.pais .pais__total { font-size: 1.125rem; }
+	.pais .btn { width: 100%; }
+	.paises__nav { margin-top: .75rem; }
+	.paises__flecha { display: none; }
 	.cierre { flex-direction: column; text-align: center; }
 	.cierre .btn, .botones--cierre .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.pais__foto, .buscador select { transition: none; }
+	.buscador select, .paises__flecha, .es-carrusel .pais, .es-carrusel .pais__info, .es-carrusel .pais__info > div { transition: none; }
 }
 @media (min-width: 1001px) and (max-width: 1240px) {
 	.postales:has(> :nth-child(4):last-child) { --ist-columnas: 4 !important; }

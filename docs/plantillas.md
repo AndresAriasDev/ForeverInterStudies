@@ -47,7 +47,7 @@ Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos 
 4. Programas (H2): las tarjetas automáticas de `/programas/`, sin filtros
 5. Por qué InterStudies (H2), con el diseño de Qué incluye
 6. Proceso (H2), con el diseño de Cómo te acompañamos
-7. Destinos (H2): mosaico automático, el primero en grande; carrusel en móvil
+7. Destinos (H2): carrusel automático sin fin (`assets/js/paises.js`); la tarjeta del centro muestra frase y botón, las demás solo país y número de programas
 8. Preguntas (H2, con schema) y botón de WhatsApp
 9. Guías (H2): tres últimas entradas; sin entradas no sale
 10. Asesoría gratuita con el formulario general
