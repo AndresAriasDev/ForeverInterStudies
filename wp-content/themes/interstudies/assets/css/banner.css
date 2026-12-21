@@ -3,12 +3,12 @@
 .banner__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 45%; }
 .banner--foto::before {
 	content: ""; position: absolute; z-index: -1; inset: 0;
-	background: linear-gradient(90deg, var(--wp--preset--color--indigo-noche) 12%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 88%, transparent) 38%, transparent 72%);
+	background: linear-gradient(90deg, var(--wp--preset--color--indigo-noche) 12%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 88%, transparent) 44%, transparent 76%);
 }
-.banner__texto { max-width: 38rem; }
+.banner__texto > * { max-width: 38rem; }
 .banner__texto > * { margin: 0; }
 .banner__texto > * + * { margin-top: var(--ist-espacio-texto); }
-.banner h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.06; letter-spacing: -.03em; }
+.banner h1 { max-width: 48rem; font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.06; letter-spacing: -.03em; }
 .banner__texto > .botones { margin-top: var(--ist-espacio-accion); }
 .banner .btn { width: min(100%, 15.5rem); }
 .banner__datos { --hueco: 1.75rem; display: flex; flex-wrap: wrap; row-gap: 1.25rem; padding: 0; list-style: none; overflow: clip; }
@@ -30,6 +30,7 @@
 	.banner__foto { height: 24rem; object-position: 82% 30%; }
 	.banner--foto::before { background: linear-gradient(transparent 7rem, var(--wp--preset--color--indigo-noche) 22rem); }
 	.banner:not(.banner--foto) { padding-top: var(--ist-espacio-seccion); min-height: 0; }
+	.banner h1 { font-size: clamp(1.5rem, 7.6vw, 2.25rem); line-height: 1.12; }
 	.banner .btn { width: 100%; }
 	.banner__datos { --hueco: .875rem; }
 	.banner__datos:not(:has(li:nth-child(4))) { flex-wrap: nowrap; }
