@@ -15,33 +15,19 @@ function ist_lineas( string $clave ): array {
 }
 
 function ist_programas_portada(): void {
-	$img      = ist_foto_general( 'programas_foto' );
-	$etiqueta = ist_general( 'programas_etiqueta' );
-	$texto    = ist_general( 'programas_texto' );
-	$datos    = ist_lineas( 'programas_datos' );
-	?>
-	<section class="section section--oscura banner<?php echo $img ? ' banner--foto' : ''; ?>">
-		<?php
-		if ( $img ) {
-			echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'banner__foto', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw' ) );
-		}
-		?>
-		<div class="wrap">
-			<div class="banner__texto">
-				<?php if ( '' !== $etiqueta ) : ?><span class="etiqueta"><?php echo esc_html( $etiqueta ); ?></span><?php endif; ?>
-				<h1><?php echo ist_resaltar( ist_general( 'programas_titulo' ) ); ?></h1>
-				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-				<div class="botones">
-					<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'programas_boton' ) ?: 'Quiero asesoría' ); ?></a>
-					<a class="btn btn--terciario" href="#programas">Ver programas</a>
-				</div>
-				<?php if ( $datos ) : ?>
-					<ul class="banner__datos"><?php foreach ( $datos as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
-				<?php endif; ?>
-			</div>
-		</div>
-	</section>
-	<?php
+	ist_banner(
+		array(
+			'fotos'    => array_map( 'intval', explode( ',', ist_general( 'programas_foto' ) ) ),
+			'etiqueta' => ist_general( 'programas_etiqueta' ),
+			'titulo'   => ist_general( 'programas_titulo' ),
+			'texto'    => ist_general( 'programas_texto' ),
+			'botones'  => array(
+				array( ist_general( 'programas_boton' ) ?: 'Quiero asesoría', '#formulario' ),
+				array( 'Ver programas', '#programas' ),
+			),
+			'datos'    => ist_lineas( 'programas_datos' ),
+		)
+	);
 }
 
 function ist_programas_etapas( array $programas ): void {

@@ -1,0 +1,59 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const IST_BANNER_MAX = 6;
+
+/**
+ * Banner con el contenido fijo y el fondo rotativo. En otra página, agrega esa página a la condición que carga sus archivos.
+ *
+ * @param array $banner fotos (IDs), etiqueta, titulo, texto, botones (lista de texto y enlace) y datos (lista).
+ */
+function ist_banner( array $banner ): void {
+	$banner += array( 'fotos' => array(), 'etiqueta' => '', 'titulo' => '', 'texto' => '', 'botones' => array(), 'datos' => array() );
+	$fotos   = array_slice( array_filter( $banner['fotos'], 'wp_attachment_is_image' ), 0, IST_BANNER_MAX );
+	$primera = array_shift( $fotos );
+	$pintar  = static fn( int $img, array $extra ) => wp_get_attachment_image( $img, 'large', false, $extra + array( 'class' => 'banner__foto', 'alt' => '', 'sizes' => '100vw' ) );
+	?>
+	<section class="section section--oscura banner<?php echo $primera ? ' banner--foto' : ''; ?>">
+		<?php if ( $primera ) : ?>
+			<div class="banner__fondo"<?php echo $fotos ? ' data-banner="6"' : ''; ?>>
+				<?php echo $pintar( $primera, array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
+				<?php if ( $fotos ) : ?>
+					<template><?php foreach ( $fotos as $img ) { echo $pintar( $img, array( 'loading' => 'eager', 'fetchpriority' => 'low' ) ); } ?></template>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<div class="wrap">
+			<div class="banner__texto">
+				<?php if ( '' !== $banner['etiqueta'] ) : ?><span class="etiqueta"><?php echo esc_html( $banner['etiqueta'] ); ?></span><?php endif; ?>
+				<h1><?php echo ist_resaltar( $banner['titulo'] ); ?></h1>
+				<?php if ( '' !== $banner['texto'] ) : ?><p class="lead"><?php echo esc_html( $banner['texto'] ); ?></p><?php endif; ?>
+				<?php if ( $banner['botones'] ) : ?>
+					<div class="botones">
+						<?php foreach ( $banner['botones'] as $i => list( $rotulo, $enlace ) ) : ?>
+							<a class="btn<?php echo $i ? ' btn--terciario' : ''; ?>" href="<?php echo esc_url( $enlace ); ?>"><?php echo esc_html( $rotulo ); ?></a>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+				<?php if ( $banner['datos'] ) : ?>
+					<ul class="banner__datos"><?php foreach ( $banner['datos'] as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_post_type_archive( 'programa' ) ) {
+			wp_enqueue_style( 'ist-banner', get_theme_file_uri( 'assets/css/banner.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/banner.css' ) );
+			wp_enqueue_script( 'ist-banner', get_theme_file_uri( 'assets/js/banner.js' ), array(), ist_asset_version( 'assets/js/banner.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
+	},
+	25
+);

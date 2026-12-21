@@ -16,6 +16,7 @@ require_once get_theme_file_path( 'inc/contact.php' );
 require_once get_theme_file_path( 'inc/colores.php' );
 require_once get_theme_file_path( 'inc/menu.php' );
 require_once get_theme_file_path( 'inc/paginas.php' );
+require_once get_theme_file_path( 'inc/banner.php' );
 require_once get_theme_file_path( 'inc/pasos.php' );
 require_once get_theme_file_path( 'inc/programas.php' );
 require_once get_theme_file_path( 'inc/asesoria.php' );

@@ -88,8 +88,9 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
 
 ## Editar la página Programas
-**InterStudies → Página Programas** tiene, en el orden de la página, la portada con su foto de fondo, las etapas, los títulos de los dos grupos, el aviso de asesoría, las razones para elegir InterStudies y las preguntas frecuentes.
+**InterStudies → Página Programas** tiene, en el orden de la página, la portada con sus fotos de fondo, las etapas, los títulos de los dos grupos, el aviso de asesoría, las razones para elegir InterStudies y las preguntas frecuentes.
 
+- **Fotos de fondo:** hasta seis. Cambian solas cada 6 segundos, en el orden de los espacios, y el texto queda fijo. Con una sola foto, el fondo no cambia; sin fotos, sale azul. Si el visitante pidió menos movimiento en su equipo, ve solo la primera.
 - **Etapas:** marca los programas que recomiendas en cada una. Una etapa sin título o sin programas no sale.
 - **Razones:** una por línea, `Título: explicación`.
 - **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
@@ -200,6 +201,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, deslizable con el dedo y con puntos (`assets/js/carrusel.js`). Con un número, `data-carrusel="5"`, además no tiene fin y avanza solo cada 5 segundos; se detiene con el cursor encima, al tocarlo, con algo desplegado dentro o si el visitante pidió menos movimiento |
+| `ist_banner()` | Banner con texto fijo y hasta seis fotos de fondo que cambian solas con un fundido, sin flechas ni puntos (`inc/banner.php`, `assets/css/banner.css`, `assets/js/banner.js`). Recibe fotos, etiqueta, título, texto, botones y datos. Para usarlo en otra plantilla, llámalo y agrega esa página a la condición que carga sus archivos |
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
 | `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación. Con `.incluye--derecha`, la foto va a la derecha (`ist_seccion_nombres()`, bloques como Áreas) |

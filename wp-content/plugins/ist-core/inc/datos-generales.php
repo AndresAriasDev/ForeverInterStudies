@@ -52,7 +52,7 @@ function ist_datos_programas(): array {
 
 	return array(
 		'Portada' => array(
-			'programas_foto'     => array( 'Foto de fondo', 'foto', '', 'Horizontal, de 1600 px de ancho o más, con la persona a la derecha: el texto va a la izquierda. Sin foto, el fondo sale azul.' ),
+			'programas_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con la persona a la derecha: el texto va a la izquierda.' ),
 			'programas_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita desde Guayaquil' ),
 			'programas_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Programas para estudiar y trabajar *en el extranjero*' ),
 			'programas_texto'    => array( 'Texto', 'parrafo', 'Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Compara duración, edad e idioma, y elige con calma.' ),
@@ -96,6 +96,9 @@ function ist_dato( string $clave ): string {
 function ist_sanear_dato( string $tipo, $valor ): string {
 	if ( 'programas' === $tipo ) {
 		return implode( ',', array_filter( array_map( 'sanitize_title', is_array( $valor ) ? $valor : explode( ',', (string) $valor ) ) ) );
+	}
+	if ( 'fotos' === $tipo ) {
+		return implode( ',', array_slice( array_unique( array_filter( array_map( 'absint', is_array( $valor ) ? $valor : explode( ',', (string) $valor ) ) ) ), 0, 6 ) );
 	}
 	$valor = is_scalar( $valor ) ? (string) $valor : '';
 	if ( 'foto' === $tipo ) {
@@ -146,6 +149,14 @@ function ist_pintar_dato( string $clave, array $campo ): void {
 		case 'foto':
 			echo '<div style="width: 190px">';
 			ist_pintar_selector_foto( $nombre, (int) $valor, $campo[0] );
+			echo '</div>';
+			break;
+		case 'fotos':
+			$fotos = array_map( 'intval', explode( ',', $valor ) );
+			echo '<div class="ist-fotos__grilla">';
+			for ( $n = 0; $n < 6; $n++ ) {
+				ist_pintar_selector_foto( $nombre . '[]', $fotos[ $n ] ?? 0, 'Foto ' . ( $n + 1 ) );
+			}
 			echo '</div>';
 			break;
 		case 'programas':
