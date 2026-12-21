@@ -17,7 +17,7 @@ Título: Estudia y trabaja en el extranjero con un equipo que te guía paso a pa
 Texto: Idiomas, maestrías, pasantías pagadas, Work and Travel, Au Pair y más, en 9 países. Te ayudamos a elegir el programa que va con tu perfil, tus metas y tu presupuesto.  
 Botón principal: Quiero mi asesoría gratuita  
 Botón secundario: Ver programas  
-Debajo de los botones: 8 programas · 9 destinos · Guía con documentos y visa
+Debajo de los botones: 8 programas · 9 destinos
 
 DIAPOSITIVA 2: WORK AND TRAVEL  
 Título: Trabaja en Estados Unidos en tus vacaciones de la universidad  
