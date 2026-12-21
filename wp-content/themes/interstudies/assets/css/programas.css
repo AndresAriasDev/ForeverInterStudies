@@ -1,22 +1,5 @@
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.banner { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: min(44rem, 100svh - 113px); }
-.banner__foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 45%; }
-.banner--foto::before {
-	content: ""; position: absolute; z-index: -1; inset: 0;
-	background: linear-gradient(90deg, var(--wp--preset--color--indigo-noche) 12%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 88%, transparent) 38%, transparent 72%);
-}
-.banner__texto { max-width: 38rem; }
-.banner__texto > * { margin: 0; }
-.banner__texto > * + * { margin-top: var(--ist-espacio-texto); }
-.banner h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.06; letter-spacing: -.03em; }
-.banner__texto > .botones { margin-top: var(--ist-espacio-accion); }
-.banner .btn { width: min(100%, 15.5rem); }
-.banner__datos { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding: 0; list-style: none; }
-.banner__texto > .banner__datos { margin-top: var(--ist-espacio-accion); }
-.banner__datos li { display: flex; align-items: center; gap: .625rem; font-size: 1rem; font-weight: 500; line-height: 1.4; }
-.banner__datos li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--ambar); }
-
 .salidas { margin: 0; padding: .5rem 2.5rem; border-radius: 22px; background: var(--wp--preset--color--indigo-noche); color: #fff; list-style: none; }
 .salidas > li {
 	display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 25rem); align-items: center; gap: .75rem 2.5rem;
@@ -84,18 +67,10 @@
 	.salidas__enlaces { grid-column: 2; }
 }
 @media (max-width: 1000px) {
-	.banner--foto::before { background: linear-gradient(90deg, var(--wp--preset--color--indigo-noche) 10%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 80%, transparent) 60%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 25%, transparent)); }
 	.duda { flex-direction: column; text-align: center; }
 	.duda .botones { justify-content: center; }
 }
 @media (max-width: 760px) {
-	.banner { align-items: end; min-height: min(46rem, 100svh - 73px); padding-top: 17rem; }
-	.banner__foto { height: 24rem; object-position: 82% 30%; }
-	.banner--foto::before { background: linear-gradient(transparent 7rem, var(--wp--preset--color--indigo-noche) 22rem); }
-	.banner:not(.banner--foto) { padding-top: var(--ist-espacio-seccion); min-height: 0; }
-	.banner .btn { width: 100%; }
-	.banner__datos { flex-direction: column; }
-	.banner .etiqueta::before, .banner .etiqueta::after { content: none; }
 	.salidas { padding: .25rem 1.25rem; }
 	.salidas > li { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem; }
 	.salidas__enlaces { grid-column: 1; }
