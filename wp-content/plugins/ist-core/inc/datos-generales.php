@@ -57,7 +57,7 @@ function ist_datos_programas(): array {
 			'programas_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Programas para estudiar y trabajar *en el extranjero*' ),
 			'programas_texto'    => array( 'Texto', 'parrafo', 'Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Compara duración, edad e idioma, y elige con calma.' ),
 			'programas_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea. Sale también en el aviso que va después de los programas.' ),
-			'programas_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa" ),
+			'programas_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 		),
 		'Según la etapa' => $campos_etapas,
 		'Programas (cada tarjeta se edita en la ficha de su programa)' => array(

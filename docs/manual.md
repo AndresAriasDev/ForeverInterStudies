@@ -91,6 +91,7 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 **InterStudies → Página Programas** tiene, en el orden de la página, la portada con sus fotos de fondo, las etapas, los títulos de los dos grupos, el aviso de asesoría, las razones para elegir InterStudies y las preguntas frecuentes.
 
 - **Fotos de fondo:** hasta seis. Cambian solas cada 6 segundos, en el orden de los espacios, y el texto queda fijo. Con una sola foto, el fondo no cambia; sin fotos, sale azul. Si el visitante pidió menos movimiento en su equipo, ve solo la primera.
+- **Datos debajo de los botones:** uno por línea, de preferencia tres y cortos. Si la línea empieza con un número (`8 programas`), el número sale destacado; las demás llevan un ícono: el de documento si hablan de documentos o visa, y un visto en otro caso.
 - **Etapas:** marca los programas que recomiendas en cada una. Una etapa sin título o sin programas no sale.
 - **Razones:** una por línea, `Título: explicación`.
 - **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
