@@ -15,27 +15,15 @@
 .opcion__banderas .bandera { width: 28px; height: 19px; border-radius: 4px; }
 .opcion__destinos p { min-height: 2lh; font-weight: 500; }
 
-.duda { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--ist-espacio-bloque); padding: 2.25rem 2.5rem; border-radius: 22px; }
-.duda h3 { margin: 0; }
-.duda p { max-width: 34rem; margin: .5rem 0 0; line-height: 1.6; text-wrap: pretty; }
-.duda .botones { flex: none; }
-.duda .btn { width: auto; }
-
 @media (hover: hover) and (pointer: fine) {
 	.filtro button:not([aria-pressed="true"]):hover { border-color: var(--wp--preset--color--indigo); }
 }
 
-@media (max-width: 1000px) {
-	.duda { flex-direction: column; text-align: center; }
-	.duda .botones { justify-content: center; }
-}
 @media (max-width: 760px) {
 	.filtro {
 		flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
 		margin-inline: -1rem; margin-top: -.25rem; margin-bottom: 1.25rem; padding: .25rem 1rem;
 	}
-	.duda { padding: 1.75rem 1.25rem; }
-	.duda .botones, .duda .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.filtro button { transition: none; }
