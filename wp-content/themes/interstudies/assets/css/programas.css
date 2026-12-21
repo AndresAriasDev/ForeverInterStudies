@@ -1,32 +1,19 @@
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.programas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ist-espacio-grilla); margin: 0; padding: 0; list-style: none; }
-.programas > li { display: flex; }
-.programa {
-	position: relative; display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); width: 100%; padding: .625rem; border-radius: 22px;
-	background: #fff; box-shadow: 0 14px 32px -4px color-mix(in srgb, var(--wp--preset--color--indigo) 18%, transparent);
+.filtro { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: var(--ist-espacio-bloque); }
+.filtro button {
+	flex: none; min-height: 44px; padding: .5rem 1.125rem; border-radius: 999px; cursor: pointer;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 14%, transparent); background: #fff;
+	font: inherit; font-size: 1rem; font-weight: 500; color: var(--wp--preset--color--indigo);
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.programa__foto { position: relative; min-height: 12rem; overflow: hidden; border-radius: 14px; background: var(--wp--preset--color--indigo); }
-.programa__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
-.programa__texto { display: flex; flex-direction: column; gap: .75rem; padding: .875rem .75rem .625rem 1.5rem; }
-.programa__texto > * { margin: 0; }
-.programa h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
-.programa h3 a { color: inherit; }
-.programa h3 a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 22px; }
-.programa h3 a:focus-visible { outline: 0; }
-.programa h3 a:focus-visible::after { outline: 3px solid var(--wp--preset--color--ambar); outline-offset: 2px; }
-.programa p { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
-.programa__destinos { display: flex; flex-wrap: wrap; gap: .375rem; padding: 0; list-style: none; }
-.programa__destinos li { position: relative; display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 500; line-height: 1.3; }
-.programa__destinos .bandera { width: 30px; height: 20px; border-radius: 4px; }
-.programa dl { margin-top: auto; }
-.programa dl div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem; padding-block: .4375rem; border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 13%, transparent); font-size: .9375rem; line-height: 1.4; }
-.programa dt { color: var(--wp--preset--color--naranja-texto); font-weight: 500; }
-.programa dd { margin: 0; font-weight: 500; }
-.programa__acciones { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-.programa__acciones .btn { flex: none; width: auto; min-height: 46px; padding: .3125rem .375rem .3125rem 1rem; gap: .75rem; font-size: 1rem; }
-.programa__acciones .btn::after { width: 34px; height: 34px; }
-.programa__acciones a { position: relative; z-index: 2; display: flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 500; line-height: 1.25; white-space: nowrap; transition: color .2s ease; }
+.filtro button[aria-pressed="true"] { background: var(--wp--preset--color--indigo); border-color: transparent; color: #fff; }
+.opciones > li[hidden] { display: none; }
+
+.opcion__destinos { position: relative; display: grid; gap: .625rem; margin-block: .25rem .75rem; }
+.opcion__banderas { display: flex; flex-wrap: wrap; gap: .3125rem; }
+.opcion__banderas .bandera { width: 28px; height: 19px; border-radius: 4px; }
+.opcion__destinos p { min-height: 2lh; font-weight: 500; }
 
 .duda { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--ist-espacio-bloque); padding: 2.25rem 2.5rem; border-radius: 22px; }
 .duda h3 { margin: 0; }
@@ -35,29 +22,21 @@
 .duda .btn { width: auto; }
 
 @media (hover: hover) and (pointer: fine) {
-	.programa__acciones a:hover { color: var(--wp--preset--color--indigo); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.programa:hover .programa__foto img { transform: scale(1.06); }
-	.programa:hover .btn::after { transform: translateX(3px); }
+	.filtro button:not([aria-pressed="true"]):hover { border-color: var(--wp--preset--color--indigo); }
 }
 
-@media (max-width: 1160px) {
-	.programa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-	.programa__foto { min-height: 0; aspect-ratio: 16 / 9; }
-	.programa__texto { padding: 1.125rem .625rem .375rem; }
-}
 @media (max-width: 1000px) {
 	.duda { flex-direction: column; text-align: center; }
 	.duda .botones { justify-content: center; }
 }
 @media (max-width: 760px) {
-	.programas.carrusel.carrusel > * { flex-basis: 86%; }
-	.programa__acciones { flex-direction: column; align-items: stretch; gap: .25rem; }
-	.programa__acciones a { justify-content: center; }
+	.filtro {
+		flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+		margin-inline: -1rem; margin-top: -.25rem; margin-bottom: 1.25rem; padding: .25rem 1rem;
+	}
 	.duda { padding: 1.75rem 1.25rem; }
 	.duda .botones, .duda .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.programa__foto img, .programa__acciones a { transition: none; }
+	.filtro button { transition: none; }
 }

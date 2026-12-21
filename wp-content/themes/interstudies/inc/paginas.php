@@ -474,6 +474,25 @@ function ist_opcion_destino( WP_Post $d ): array {
 	);
 }
 
+function ist_opcion_destinos( array $ids ): void {
+	if ( ! $ids ) {
+		return;
+	}
+	$nombres = array_map( 'get_the_title', $ids );
+	$resto   = array_splice( $nombres, 3 );
+	?>
+	<div class="opcion__destinos">
+		<div class="opcion__banderas"><?php array_map( 'ist_bandera', $ids ); ?></div>
+		<p>
+			<?php echo esc_html( implode( "\u{00A0}· ", $nombres ) ); ?>
+			<?php if ( $resto ) : ?>
+				<span aria-hidden="true">+<?php echo count( $resto ); ?></span><span class="solo-lector"><?php echo esc_html( implode( ', ', $resto ) ); ?></span>
+			<?php endif; ?>
+		</p>
+	</div>
+	<?php
+}
+
 function ist_opciones( array $opciones, bool $carrusel = true ): void {
 	$total    = count( $opciones );
 	$columnas = in_array( $total, array( 4, 7, 8 ), true ) || $total > 9 ? 4 : 3;
@@ -481,7 +500,7 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 	<ul class="opciones opciones--<?php echo (int) $columnas; ?><?php echo $carrusel ? ' carrusel' : ''; ?>"<?php echo $carrusel ? ' data-carrusel' : ''; ?>>
 		<?php foreach ( $opciones as $opcion ) : ?>
 			<?php $img = ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
-			<li>
+			<li<?php echo isset( $opcion['filtros'] ) ? ' data-filtros="' . esc_attr( implode( ' ', $opcion['filtros'] ) ) . '"' : ''; ?>>
 				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
 					<div class="opcion__foto">
 						<?php
@@ -494,6 +513,7 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 					<div class="opcion__texto">
 						<h3><?php echo esc_html( $opcion['nombre'] ); ?></h3>
 						<?php if ( '' !== $opcion['texto'] ) : ?><p><?php echo esc_html( $opcion['texto'] ); ?></p><?php endif; ?>
+						<?php ist_opcion_destinos( $opcion['destinos'] ?? array() ); ?>
 						<span class="opcion__accion"><?php echo esc_html( $opcion['accion'] ); ?></span>
 					</div>
 				</a>

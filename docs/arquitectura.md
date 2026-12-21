@@ -21,7 +21,7 @@ Cambiar el diseño no debe perder programas, destinos ni el formulario.
 **programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos` (cada una con su `_titulo` y su `_texto`), `ist_requisitos_migratorios` (listas), `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques` (título/texto/fondo/elementos con ícono, nombre, detalle y países; `ist_bloque()` lee también el formato anterior con puntos), `ist_vive_titulo`, `ist_vive_texto`, `ist_faq` (pregunta/respuesta).
 **destino:** `ist_titulo`, `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques`, `ist_vive_titulo`, `ist_vive_texto`, `ist_faq`. La bandera sale del tema por slug.
 **Fotos** (ambos): un campo por espacio, `ist_foto_*` con el ID del adjunto, definidos en `ist_fotos()`. La foto principal es la imagen destacada (`_thumbnail_id`). Nada se toma automáticamente de una galería.
-`ist_filtros` (decide el grupo en `/programas/`), `ist_resumen` y `ist_comparar` (tarjeta de `/programas/`) solo se usan en programas principales (sin padre).
+`ist_filtros` (filtros de `/programas/`) solo se usa en programas principales (sin padre).
 Los textos y fotos de la página `/programas/` se guardan con los datos generales, en la opción `ist_datos` (`ist_datos_programas()`).
 Definidos en `ist-core/inc/meta.php`, con la pestaña de cada uno. La pantalla de edición está en `inc/campos.php`.
 
