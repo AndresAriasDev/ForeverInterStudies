@@ -19,18 +19,22 @@
 		const ir = (item, behavior) => pista.scrollTo({ left: pista.scrollLeft + lejos(item), behavior });
 		const pasar = (item) => ir(item, quieto.matches ? 'instant' : 'smooth');
 
-		const puntos = items.map((item, i) => {
+		const puntos = items.map((item) => {
 			const punto = document.createElement('button');
 			punto.type = 'button';
-			punto.setAttribute('aria-label', `Ir a ${i + 1} de ${items.length}`);
 			punto.addEventListener('click', () => pasar(item));
 			return punto;
 		});
 		const pintar = () => {
 			cuadro = 0;
-			actual = items.reduce((cerca, item) => (Math.abs(lejos(item)) < Math.abs(lejos(cerca)) ? item : cerca));
+			const vistos = items.filter((item) => !item.hidden);
+			actual = vistos.reduce((cerca, item) => (Math.abs(lejos(item)) < Math.abs(lejos(cerca)) ? item : cerca));
 			nav.classList.toggle('es-visible', desliza());
-			puntos.forEach((punto, i) => punto.setAttribute('aria-current', items[i] === actual));
+			puntos.forEach((punto, i) => {
+				punto.hidden = items[i].hidden;
+				punto.setAttribute('aria-current', items[i] === actual);
+				punto.setAttribute('aria-label', `Ir a ${vistos.indexOf(items[i]) + 1} de ${vistos.length}`);
+			});
 		};
 
 		// Sin fin: con la pista quieta, el elemento del extremo pasa al otro lado. No se clona nada.

@@ -36,77 +36,44 @@ function ist_programa_destinos( WP_Post $p ): array {
 	return array_values( array_unique( array_filter( $ids, static fn( $id ) => $id && 'publish' === get_post_status( $id ) ) ) );
 }
 
-function ist_programa_tarjeta( WP_Post $p ): void {
-	$img      = ist_foto( $p->ID, 'ist_foto_tarjeta' );
-	$url      = get_permalink( $p );
-	$resumen  = (string) ist_meta( 'ist_resumen', $p->ID );
-	$datos    = array_map( static fn( $d ) => array_pad( explode( ': ', $d, 2 ), 2, '' ), array_filter( (array) ist_meta( 'ist_comparar', $p->ID ) ) );
-	$destinos = ist_programa_destinos( $p );
-	?>
-	<li>
-		<article class="programa">
-			<div class="programa__foto">
-				<?php
-				if ( $img ) {
-					echo wp_get_attachment_image( $img, 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 80vw, (max-width: 1000px) 260px, 220px' ) );
-				}
-				?>
-			</div>
-			<div class="programa__texto">
-				<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $p->post_title ); ?></a></h3>
-				<?php if ( $destinos ) : ?>
-					<ul class="programa__destinos" aria-label="Destinos">
-						<?php foreach ( $destinos as $d ) : ?>
-							<li title="<?php echo esc_attr( get_the_title( $d ) ); ?>"><?php ist_bandera( $d ); ?><span<?php echo count( $destinos ) > 1 ? ' class="solo-lector"' : ''; ?>><?php echo esc_html( get_the_title( $d ) ); ?></span></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-				<?php if ( '' !== $resumen ) : ?><p><?php echo esc_html( $resumen ); ?></p><?php endif; ?>
-				<?php if ( $datos ) : ?>
-					<dl>
-						<?php foreach ( $datos as list( $rotulo, $valor ) ) : ?>
-							<div><dt><?php echo esc_html( $rotulo ); ?></dt><dd><?php echo esc_html( $valor ); ?></dd></div>
-						<?php endforeach; ?>
-					</dl>
-				<?php endif; ?>
-				<div class="programa__acciones">
-					<span class="btn btn--compacto" aria-hidden="true">Ver programa</span>
-					<a href="#formulario" aria-label="<?php echo esc_attr( 'Quiero asesoría sobre ' . $p->post_title ); ?>">Quiero asesoría</a>
-				</div>
-			</div>
-		</article>
-	</li>
-	<?php
-}
-
-function ist_programas_grupos( array $programas ): void {
-	$grupos = array( 'estudiar' => array(), 'trabajar' => array() );
+function ist_programas_lista( array $programas ): void {
+	if ( ! $programas ) {
+		return;
+	}
+	$opciones = array();
+	$usados   = array();
 	foreach ( $programas as $p ) {
-		$es_trabajo = array_intersect( array( 'trabajar', 'practicas' ), (array) ist_meta( 'ist_filtros', $p->ID ) );
-		$grupos[ $es_trabajo ? 'trabajar' : 'estudiar' ][] = $p;
+		$filtros    = array_filter( (array) ist_meta( 'ist_filtros', $p->ID ) );
+		$usados     = array_merge( $usados, $filtros );
+		$opciones[] = array_merge(
+			ist_opcion_programa( $p ),
+			array( 'texto' => '', 'destino' => 0, 'destinos' => ist_programa_destinos( $p ), 'filtros' => $filtros )
+		);
 	}
-	$grupos = array_filter( $grupos );
-	$ancla  = ' id="programas"';
-	foreach ( $grupos as $clave => $lista ) {
-		$texto = ist_general( "programas_{$clave}_texto" );
-		?>
-		<section class="section<?php echo 'trabajar' === $clave ? ' section--arena' : ''; ?>"<?php echo $ancla; ?>>
-			<div class="wrap">
-				<div class="cabecera">
-					<h2><?php echo ist_resaltar( ist_general( "programas_{$clave}_titulo" ) ); ?></h2>
-					<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-				</div>
-				<ul class="programas carrusel" data-carrusel><?php array_map( 'ist_programa_tarjeta', $lista ); ?></ul>
-				<?php
-				if ( array_key_last( $grupos ) === $clave ) {
-					ist_programas_duda();
-				}
-				?>
+	$filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtros(), array_flip( $usados ) ) : array();
+	$texto   = ist_general( 'programas_lista_texto' );
+	?>
+	<section class="section section--arena" id="programas">
+		<div class="wrap">
+			<div class="cabecera">
+				<h2><?php echo ist_resaltar( ist_general( 'programas_lista_titulo' ) ); ?></h2>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
 			</div>
-		</section>
-		<?php
-		$ancla = '';
-	}
+			<?php if ( count( $filtros ) > 1 ) : ?>
+				<div class="filtro" role="group" aria-label="Filtrar programas">
+					<button type="button" aria-pressed="true" data-filtro="">Todos</button>
+					<?php foreach ( $filtros as $clave => $nombre ) : ?>
+						<button type="button" aria-pressed="false" data-filtro="<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $nombre ); ?></button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+			<?php
+			ist_opciones( $opciones );
+			ist_programas_duda();
+			?>
+		</div>
+	</section>
+	<?php
 }
 
 function ist_programas_duda(): void {
@@ -150,6 +117,7 @@ add_action(
 	static function () {
 		if ( is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_style( 'ist-programas', get_theme_file_uri( 'assets/css/programas.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/programas.css' ) );
+			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},
 	26
