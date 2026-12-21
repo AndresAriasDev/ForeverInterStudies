@@ -530,6 +530,209 @@ Van después de la de duración.
 ¿Necesito hablar neerlandés? No es un requisito. Te piden inglés intermedio o avanzado, y recibes un aporte para tomar clases de idiomas mientras estás allá.  
 ¿Puedo aplicar si ya fui Au Pair en otro país? No. Para Holanda es requisito no haber participado antes en un programa Au Pair. Si ya lo hiciste, te mostramos otras opciones.  
 
+# Preguntas para tener mínimo seis por página
+
+Van después de las que ya tenía cada página. Se editan en la pestaña Preguntas del programa.
+
+## Más preguntas de Work and Travel
+
+¿Qué requisitos pide Work and Travel? Tener de 18 a 27 años, estudiar en una universidad o tecnológico de Ecuador en modalidad presencial y tener un inglés intermedio.  
+¿En qué voy a trabajar en Estados Unidos? En atención al cliente, hotelería, parques y servicios. Los lugares más comunes son hoteles y resorts, restaurantes y cafeterías, parques de diversiones y centros turísticos.  
+¿Qué incluye el programa Work and Travel? Una oferta de empleo con pago mínimo garantizado, asesoría durante la selección y la aplicación, los formularios DS-160 y DS-2019, charlas antes del viaje y seguro médico internacional.  
+¿Qué visa necesito para Work and Travel? La visa J-1. Te entregamos los documentos para aplicar y te preparamos para la entrevista. La decisión final es del consulado.  
+
+## Más preguntas de Work and Travel Spring
+
+¿Quién puede aplicar a Work and Travel Spring? Estudiantes de universidad o instituto tecnológico en Ecuador, con clases presenciales, de 18 a 27 años y con inglés intermedio.  
+¿Cómo consigo el empleo para la temporada Spring? El programa incluye la gestión de una oferta laboral con salario mínimo asegurado. Te asesoramos durante todo el proceso.  
+¿Me ayudan con la visa J-1? Sí. Recibes los documentos DS-160 y DS-2019 para aplicar y te orientamos para la entrevista. La decisión final es del consulado.  
+¿Tengo seguro médico durante el programa? Sí. El programa incluye un seguro médico internacional durante tu estadía en Estados Unidos.  
+
+## Más preguntas de Work and Travel Summer
+
+¿Qué necesito para aplicar a Work and Travel Summer? Tener de 18 a 27 años, ser estudiante activo de una universidad o tecnológico en Ecuador, estudiar en modalidad presencial y tener un inglés intermedio.  
+¿Puedo viajar por Estados Unidos al terminar el trabajo? Sí, existe la posibilidad de viajar dentro de Estados Unidos al finalizar el programa. En la asesoría te explicamos las condiciones.  
+¿Qué documentos me dan para la visa J-1? Los formularios DS-160 y DS-2019, que necesitas para aplicar. También te preparamos para la entrevista. La decisión final es del consulado.  
+¿Me acompañan cuando ya estoy en Estados Unidos? Sí. Tienes charlas de preparación antes del viaje, seguimiento durante tu estadía y apoyo si surge alguna inquietud.  
+
+## Más preguntas de Pasantías en Estados Unidos
+
+¿En qué áreas puedo hacer una pasantía en Estados Unidos? En hotelería, turismo, gastronomía y agricultura, entre otras. La modalidad Trainee acepta todas las carreras.  
+¿Quién puede aplicar a una pasantía pagada en Estados Unidos? Estudiantes, egresados o graduados, universitarios o técnicos, de 18 a 34 años y con un inglés intermedio conversacional. La experiencia que te piden depende de la modalidad.  
+¿Qué incluye la pasantía pagada en Estados Unidos? Una posición laboral por 12 meses con salario garantizado, los documentos para la visa, la preparación de la entrevista, charlas antes del viaje y seguro médico internacional durante toda tu estadía.  
+
+## Más preguntas de Pasantías en Emiratos Árabes Unidos
+
+¿Me pagan durante la pasantía en Dubái o Abu Dabi? Sí. Recibes una remuneración mensual garantizada durante el programa.  
+¿Qué nivel de inglés necesito para trabajar en Dubái? De intermedio a avanzado. Vas a trabajar en un ambiente internacional, con personas de muchos países.  
+¿Quién se encarga de la visa para Emiratos Árabes Unidos? El programa incluye la gestión y el patrocinio de la visa, además de la documentación y las cartas para los trámites migratorios. La decisión final es de las autoridades.  
+
+## Más preguntas de Pasantías en España
+
+¿Dónde se hacen las prácticas en España? En hoteles, resorts y restaurantes de alto nivel. Te asesoramos y te acompañamos en la colocación.  
+¿Cuánto dinero necesito demostrar para ir a España? Un respaldo económico mínimo de 1.800 EUR y una solvencia de 300 EUR por cada mes del programa, según los requisitos vigentes.  
+¿Qué incluye el programa de pasantías en España? Las prácticas en empresas del sector, la asesoría para la colocación, la documentación oficial del programa, talleres de preparación y orientación durante la aplicación.  
+
+## Más preguntas de Idiomas
+
+¿Cuánto dura un curso de idiomas en el extranjero? Desde 3 meses en Estados Unidos, Australia y Canadá, y desde 4 meses en Dubái, Nueva Zelanda, Malta y Alemania.  
+¿Qué requisitos necesito para estudiar un idioma en otro país? Tener 18 años o más, pasaporte vigente y respaldo económico para el curso. Algunos países piden algo más: por ejemplo, título de bachiller en Australia o carta de admisión de la escuela en Canadá.  
+¿Puedo estudiar inglés y trabajar al mismo tiempo? En Australia puedes trabajar legalmente mientras estudias, y en Nueva Zelanda depende del programa. En los dos casos se aplican las condiciones de tu visa.  
+¿Recibo un certificado al terminar el curso? Sí. Al terminar el curso recibes un certificado que puedes sumar a tu hoja de vida.  
+
+## Más preguntas de Inglés en Estados Unidos
+
+¿Qué requisitos hay para estudiar inglés en Estados Unidos? Tener 18 años o más, pasaporte vigente, solvencia económica para cubrir el programa y ganas de aprender. Para viajar necesitas la visa de estudiante.  
+¿Qué incluye el curso de inglés en Estados Unidos? Un curso intensivo en una escuela acreditada, el material académico, un certificado oficial al terminar, actividades culturales y recreativas, y asesoría con la inscripción y el viaje.  
+
+## Más preguntas de Inglés en Australia
+
+¿Puedo estudiar inglés y trabajar en Australia? Sí. Con la visa de estudiante puedes tomar cursos de inglés y trabajar legalmente, bajo las condiciones que fija inmigración. Así generas ingresos que ayudan con tus gastos básicos.  
+¿Necesito saber inglés para estudiar en Australia? No. Puedes empezar sin nivel previo.  
+¿Qué requisitos hay para estudiar inglés en Australia? Tener 18 años o más, título de bachiller o estudios universitarios, pasaporte vigente, respaldo económico, seguro médico estudiantil y visa de estudiante. También pagas la tasa consular.  
+¿El seguro médico es obligatorio en Australia? Sí. Para estudiar en Australia necesitas un seguro médico estudiantil. Te orientamos con este y los demás documentos.  
+
+## Más preguntas de Inglés en Canadá
+
+¿Necesito saber inglés para estudiar en Canadá? No. La escuela te hace una prueba de ubicación y empiezas en el nivel que te corresponde.  
+¿En qué ciudades de Canadá puedo estudiar inglés? Nuestras instituciones aliadas están en ciudades como Toronto y Vancouver. Te ayudamos a elegir la ciudad y la escuela.  
+¿Qué requisitos hay para estudiar inglés en Canadá? Tener 18 años o más, pasaporte vigente, estar estudiando o trabajando al aplicar, respaldo económico, la carta de admisión de la escuela (LOA) y la visa de estudiante.  
+¿Necesito seguro médico para estudiar inglés en Canadá? Es recomendado. En la asesoría lo revisamos junto con los demás documentos de tu viaje.  
+
+## Más preguntas de Inglés en Dubái
+
+¿Necesito saber inglés para estudiar en Dubái? No necesitas un nivel específico. Hay cursos para todos los niveles y te inscribimos en el que va contigo.  
+¿Qué requisitos hay para estudiar inglés en Dubái? Tener 18 años o más, ser estudiante universitario o adulto interesado en aprender, pasaporte vigente durante toda tu estadía y solvencia económica para cubrir el programa.  
+¿Qué incluye el curso de inglés en Dubái? La inscripción, el curso según tu nivel, material de estudio y recursos digitales, actividades culturales y académicas, certificación oficial al terminar y acompañamiento durante tu estadía.  
+¿Cómo son las clases de inglés en Dubái? Son participativas, en grupos reducidos y con profesores nativos. También puedes ir a talleres y eventos de networking.  
+
+## Más preguntas de Inglés en Nueva Zelanda
+
+¿Puedo trabajar mientras estudio inglés en Nueva Zelanda? Depende del programa que elijas y de las condiciones de tu visa. En la asesoría te decimos qué opciones permiten trabajar.  
+¿Necesito saber inglés para estudiar en Nueva Zelanda? No necesitas un nivel específico. Los cursos son para todos los niveles y te inscribimos en el que te corresponde.  
+¿Qué requisitos hay para estudiar inglés en Nueva Zelanda? Tener 18 años o más, ser estudiante universitario o adulto interesado en aprender, pasaporte vigente durante toda tu estadía y solvencia económica para cubrir el programa.  
+¿Qué incluye el curso de inglés en Nueva Zelanda? La inscripción y el curso según tu nivel, material de estudio y recursos digitales, actividades culturales y académicas, certificación oficial y acompañamiento durante tu estadía.  
+
+## Más preguntas de Inglés en Malta
+
+¿Necesito saber inglés para estudiar en Malta? No necesitas un nivel específico. Hay cursos para todos los niveles y empiezas en el que va contigo.  
+¿Qué requisitos hay para estudiar inglés en Malta? Tener 18 años o más, ser estudiante universitario o adulto interesado en aprender, pasaporte vigente durante toda tu estadía y solvencia económica para cubrir el programa.  
+¿Qué incluye el curso de inglés en Malta? La inscripción y el curso según tu nivel, material de estudio y recursos digitales, actividades culturales y de integración, certificación oficial y acompañamiento durante tu estadía.  
+¿Cómo son las clases de inglés en Malta? Son prácticas y comunicativas, en grupos reducidos y con profesores nativos. Compartes el aula con estudiantes de distintas nacionalidades.  
+
+## Más preguntas de Alemán en Alemania
+
+¿Puedo estudiar alemán en Alemania desde cero? Sí. Hay cursos para principiantes y para niveles avanzados, desde A1 hasta C1.  
+¿Dónde me puedo alojar mientras estudio alemán? Hay opciones de alojamiento con familias anfitrionas o en residencias. Te ayudamos a elegir la ciudad y la escuela.  
+¿Qué documentos necesito para estudiar alemán en Alemania? Pasaporte vigente, formulario de aplicación firmado, carta de motivación, seguro médico internacional, certificado de matrícula de la escuela y prueba de solvencia económica, según los requisitos vigentes.  
+¿Me ayudan con la visa para Alemania? Sí. Te apoyamos con los documentos y el trámite de la visa, y te acompañamos antes del viaje y durante tu estadía. La decisión final es del consulado.  
+
+## Más preguntas de Diplomados en Estados Unidos
+
+¿Qué requisitos hay para estudiar un diplomado en Estados Unidos? Tener 18 años o más, bachillerato terminado, inglés intermedio, pasaporte vigente y respaldo económico para tus estudios y tu manutención.  
+¿Necesito título universitario para el diplomado? No. El nivel mínimo es el bachillerato terminado.  
+¿Puedo trabajar con un diplomado en Estados Unidos? El programa ofrece la oportunidad de complementar tus estudios con experiencia laboral, y te orientamos para aplicar a los permisos de trabajo. Depende de tu programa y de tu visa.  
+¿Qué incluye el diplomado en Estados Unidos? La inscripción y el diplomado en el área que elijas, certificación oficial, seminarios y talleres, orientación sobre permisos de trabajo y apoyo con los documentos y la solicitud de visa.  
+
+## Más preguntas de Diplomados en Australia
+
+¿Puedo trabajar mientras estudio un diplomado en Australia? Sí, puedes trabajar legalmente durante tus estudios, según las condiciones de tu visa. También te orientamos para buscar opciones laborales.  
+¿Qué requisitos hay para estudiar un diplomado en Australia? Tener 18 años o más, bachillerato o estudios superiores, inglés intermedio o avanzado, pasaporte vigente durante todo el programa, respaldo económico y seguro médico para estudiantes.  
+¿Qué es el seguro OSHC? Es el seguro médico obligatorio para estudiantes en Australia. Lo necesitas para tu diplomado.  
+¿Qué incluye el diplomado en Australia? La matrícula y el diplomado en el área que elijas, certificación oficial, talleres y seminarios, orientación para combinar estudio y trabajo, y acompañamiento con la admisión y los trámites migratorios.  
+
+## Más preguntas de Diplomados en Canadá
+
+¿Puedo trabajar mientras estudio un diplomado en Canadá? Sí, según las condiciones de tu permiso. Los sectores con más demanda son tecnología, negocios, salud y hospitalidad.  
+¿Qué examen de idioma necesito para un diplomado en Canadá? Puedes comprobar tu nivel de inglés con IELTS, TOEFL o Duolingo, según el caso. También hay opciones en francés.  
+¿Puedo aplicar a un diplomado en Canadá sin título universitario? Sí. Puedes aplicar con el bachillerato terminado, con estudios superiores o con experiencia afín al área.  
+¿Qué documentos necesito para estudiar un diplomado en Canadá? Pasaporte con al menos 6 meses de vigencia, carta de aceptación de la institución, comprobante de idioma, respaldo financiero y visa de estudiante. Te ayudamos a prepararlos.  
+
+## Más preguntas de Diplomados en Nueva Zelanda
+
+¿Qué requisitos hay para estudiar un diplomado en Nueva Zelanda? Tener 18 años o más, bachillerato como mínimo, inglés intermedio, pasaporte vigente y respaldo económico demostrable.  
+¿Puedo sumar experiencia laboral durante el diplomado? Sí, el programa ofrece la oportunidad de adquirir experiencia laboral mientras estudias. Depende de tu programa y de las condiciones de tu visa.  
+¿Qué incluye el diplomado en Nueva Zelanda? La inscripción y la matrícula en una institución aliada, el diplomado con certificación oficial, la orientación con tus documentos y la asesoría durante la aplicación.  
+¿Me acompañan cuando llego a Nueva Zelanda? Sí. Te acompañamos antes, durante y después del viaje, y te apoyamos mientras te adaptas al país.  
+
+## Más preguntas de Maestrías
+
+¿En qué países puedo estudiar una maestría? En Estados Unidos, Australia, Canadá, España y Alemania. Te ayudamos a elegir según tu área, tu idioma y tus objetivos.  
+¿Cuánto dura una maestría en el extranjero? Mínimo 12 meses en los cinco países. La duración depende de la universidad y del programa.  
+¿Qué requisitos necesito para una maestría en el extranjero? Título universitario, récord académico, pasaporte vigente, respaldo económico y el nivel de idioma que pida el programa. Cada universidad puede sumar sus propios requisitos.  
+¿Puedo trabajar mientras estudio la maestría? Depende del país y de tu visa. En Australia, Canadá, España y Alemania hay opciones de trabajar durante los estudios.  
+¿Dónde es más baja la matrícula de una maestría? En Alemania, la matrícula es casi gratuita en universidades públicas. En España, el costo de vida es más accesible que en otros países europeos.  
+
+## Más preguntas de Maestrías en Estados Unidos
+
+¿Qué requisitos hay para estudiar una maestría en Estados Unidos? Título universitario de tercer nivel, récord académico oficial, examen de inglés, respaldo financiero, pasaporte vigente y los requisitos de admisión de la universidad que elijas.  
+¿Me acompañan durante la maestría en Estados Unidos? Sí. Te orientamos con la admisión y los trámites de visa, y te acompañamos antes del viaje y durante tu experiencia en Estados Unidos.  
+
+## Más preguntas de Maestrías en Australia
+
+¿Qué nivel de inglés necesito para una maestría en Australia? Lo define cada universidad. Cuando elijas tu programa, revisamos contigo el nivel que te piden.  
+¿Me ayudan con la admisión y la visa para Australia? Sí. Gestionamos la admisión y tu documentación académica, te orientamos con la visa y te acompañamos durante tu estadía. La decisión final de la visa es de las autoridades australianas.  
+
+## Más preguntas de Maestrías en Canadá
+
+¿Necesito seguro médico para estudiar una maestría en Canadá? No es un requisito para aplicar, y puedes adquirirlo en Canadá. En la asesoría revisamos los requisitos vigentes de tu programa.  
+¿Hay prácticas profesionales en las maestrías de Canadá? Sí, hay acceso a prácticas profesionales según el programa. Cuéntanos tu área y buscamos opciones que las incluyan.  
+
+## Más preguntas de Maestrías en España
+
+¿Puedo estudiar una maestría en España en inglés? Sí. Hay programas en español y en inglés. Te piden dominar el idioma del programa que elijas.  
+¿Puedo trabajar mientras estudio una maestría en España? Sí, hay permiso de trabajo durante los estudios, según los requisitos vigentes. En la asesoría te damos el límite de horas actual.  
+¿Qué documentos necesito para una maestría en España? Título universitario y notas apostillados, hoja de vida, carta de intención, pasaporte con al menos 6 meses de vigencia, carta de aceptación, prueba de fondos, seguro médico y visa de estudiante.  
+¿Las maestrías en España incluyen prácticas? Puedes hacer prácticas profesionales en empresas españolas, según el programa. Te ayudamos a comparar opciones.  
+
+## Más preguntas de Maestrías en Alemania
+
+¿Es gratis estudiar una maestría en Alemania? La matrícula es casi gratuita en universidades públicas. Además, necesitas cubrir tus gastos de estadía.  
+¿Qué requisitos hay para estudiar una maestría en Alemania? Un título universitario reconocido en Alemania, certificado de inglés o alemán, carta de motivación, hoja de vida, pasaporte vigente y documentos apostillados y traducidos. Algunas universidades piden cartas de recomendación.  
+¿Puedo trabajar mientras estudio en Alemania? Sí, hay permiso de trabajo durante los estudios, según las condiciones de tu visa.  
+¿Hay becas para estudiar una maestría en Alemania? Sí, hay becas y apoyos financieros para estudiantes internacionales a los que puedes postular. Quien otorga la beca decide si la concede.  
+
+## Más preguntas de Au Pair
+
+¿Hasta qué edad puedo ser Au Pair? Puedes aplicar desde los 18 años. El límite es de 26 años para Estados Unidos y Alemania, y de 25 para Holanda.  
+¿Cuánto pagan a una Au Pair? Depende del destino. En Estados Unidos recibes un estipendio semanal de la familia anfitriona, en Alemania un apoyo económico mensual y en Holanda un pago mensual en euros. En la asesoría te damos el monto vigente.  
+¿Qué idioma necesito para ser Au Pair? Inglés intermedio en los tres destinos. Para Alemania necesitas nivel B2 de inglés y, además, un certificado de alemán A1.  
+¿Qué hace una Au Pair? Vive con una familia anfitriona, cuida a los niños y practica el idioma en el día a día, mientras conoce la cultura del país.  
+
+## Más preguntas de Au Pair en Estados Unidos
+
+¿Qué requisitos hay para ser Au Pair en Estados Unidos? Tener de 18 a 26 años al iniciar, bachillerato, inglés intermedio conversacional, licencia de conducir vigente, experiencia con niños, examen médico y antecedentes penales limpios.  
+¿Cuánta experiencia con niños necesito para Estados Unidos? Se recomienda un mínimo de 500 horas de cuidado de niños. Cuéntanos qué experiencia tienes y la revisamos contigo.  
+¿Tengo apoyo mientras vivo con la familia anfitriona? Sí. Cuentas con una red de coordinadores locales que te acompaña durante todo el programa.  
+
+## Más preguntas de Au Pair en Alemania
+
+¿Qué requisitos hay para ser Au Pair en Alemania? Tener de 18 a 26 años, bachillerato, inglés B2, alemán A1 con certificado, experiencia comprobable con niños, buena salud y antecedentes limpios. También piden ser soltero o soltera, sin hijos, y no fumar.  
+¿Me pagan como Au Pair en Alemania? Sí. La familia anfitriona te da un apoyo económico mensual, y además tienes 4 semanas de vacaciones pagadas.  
+¿Necesito licencia de conducir para Alemania? No es obligatoria, pero es recomendable tenerla vigente.  
+
+## Más preguntas de Au Pair en Holanda
+
+¿Me pagan como Au Pair en Holanda? Sí. Recibes un pago mensual en euros, y el cuidado de niños tiene un máximo de 30 horas por semana.  
+¿Cuánta experiencia con niños necesito para Holanda? Mínimo 200 horas de cuidado de niños.  
+¿Necesito licencia de conducir para ser Au Pair en Holanda? Sí, es obligatoria. Conviene tenerla lista antes de empezar tu aplicación.  
+¿Tengo seguro médico como Au Pair en Holanda? Sí, el programa incluye seguro médico. No cubre enfermedades preexistentes.  
+
+## Más preguntas de Camp Counselor
+
+¿Qué hace un Camp Counselor? Guía a niños y adolescentes en un campamento de verano, cuida su seguridad y ayuda a planificar actividades recreativas y educativas. Antes de empezar recibes una capacitación.  
+¿Qué requisitos hay para ser Camp Counselor? Tener de 18 a 27 años, ser bachiller o universitario, inglés intermedio alto, certificación en primeros auxilios y experiencia en áreas como deportes, arte, música, enseñanza o cuidado de niños.  
+¿Qué nivel de inglés necesito para trabajar en un campamento? De intermedio alto a avanzado. Después de inscribirte rindes un examen obligatorio de idioma.  
+¿El alojamiento y la comida están incluidos? Sí, los da el campamento. También recibes dinero de bolsillo durante el verano y seguro médico durante todo el programa.  
+¿Qué visa necesito para ser Camp Counselor? La visa J-1. Te asesoramos con el trámite y te orientamos antes del viaje. La decisión final es del consulado.  
+
+## Más preguntas de Pregrados en España
+
+¿Qué requisitos hay para estudiar un pregrado en España? Carta de aceptación de la universidad, visa de estudios, seguro médico internacional durante toda tu estadía, solvencia económica y certificado de antecedentes penales.  
+¿Cuánto dinero necesito para estudiar en España? Tienes que demostrar una solvencia de aproximadamente USD 12.000 por año, según los requisitos vigentes. En la asesoría lo revisamos con tu caso.  
+¿Puedo trabajar mientras estudio la universidad en España? Sí, hay permiso para trabajar medio tiempo durante los estudios, bajo ciertas condiciones de tu visa.  
+¿Hay becas para estudiar un pregrado en España? Sí, hay becas y programas de movilidad para estudiantes internacionales a los que puedes postular. Quien otorga la beca decide si la concede.  
+
 # Descripciones de "Lo que ganas" y "Requisitos"
 
 Salen debajo del título de cada sección.
