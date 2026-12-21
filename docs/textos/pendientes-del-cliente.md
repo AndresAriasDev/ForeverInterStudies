@@ -39,7 +39,11 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 20. Diplomados: ¿cuánto cuesta el programa y qué monto de respaldo económico piden en cada país?  
 21. Diplomados en Estados Unidos y Nueva Zelanda: ¿se puede trabajar durante los estudios, con qué permiso y cuántas horas? El documento habla de práctica y experiencia laboral, sin detallarlo.  
 22. Diplomados: ¿qué examen de inglés y qué puntaje aceptan en Estados Unidos, Australia y Nueva Zelanda? El documento solo nombra exámenes para Canadá.  
-23. Diplomados: ¿hay edad máxima? El documento dice desde los 18 años, sin límite.
+23. Diplomados: ¿hay edad máxima? El documento dice desde los 18 años, sin límite.  
+24. Au Pair en Holanda: ¿el programa incluye los vuelos? El documento solo los menciona en Estados Unidos y Alemania.  
+25. Au Pair: ¿cuál es el monto vigente del pago en cada país? El documento no da cifras.  
+26. Inglés en Nueva Zelanda: ¿qué programas permiten trabajar y cuántas horas? Un documento dice que se puede trabajar y el otro no lo menciona.  
+27. Maestrías en Estados Unidos: ¿se puede trabajar durante los estudios? El documento lo ofrece, pero no dice con qué permiso. No se publica hasta confirmar.  
 
 ## Para Nosotros, Destinos, Blog y Contacto
 
