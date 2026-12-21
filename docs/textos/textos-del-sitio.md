@@ -477,7 +477,7 @@ Requisitos: tener de 18 a 27 años · estudiar en una universidad o tecnológico
 Preguntas  
 ¿Puedo aplicar si estudio en línea? No. El programa pide modalidad presencial.  
 ¿Spring o Summer? Depende de cuándo tienes vacaciones. Los requisitos y lo que incluye son los mismos.  
-Botón: Ver si cumplo los requisitos
+Botón: Quiero aplicar
 
 ## Work and Travel Spring
 
@@ -487,7 +487,7 @@ Texto: Si tus vacaciones caen a inicios de año, esta es tu temporada. Llegas co
 Incluye y requisitos: los mismos de Work and Travel.  
 Lo que ganas: ingresos en dólares · inglés en uso diario · experiencia laboral internacional para tu hoja de vida · compañeros de muchos países.  
 Pregunta: ¿Cuándo empiezo el trámite? Con varios meses de anticipación, porque la temporada abre en febrero.  
-Botón: Quiero viajar en Spring
+Botón: Solicitar Asesoría
 
 ## Work and Travel Summer
 
@@ -497,7 +497,7 @@ Texto: El verano es temporada alta para hoteles, parques y centros turísticos. 
 Incluye y requisitos: los mismos de Work and Travel.  
 Lo que ganas: empleo formal y remunerado · más fluidez en inglés · independencia · experiencia que suma cuando busques trabajo.  
 Pregunta: ¿El empleo lo busco yo? No. El programa incluye la gestión de una oferta laboral con pago asegurado.  
-Botón: Quiero viajar en Summer
+Botón: Quiero aplicar
 
 # Pasantías pagadas
 
@@ -535,7 +535,7 @@ Texto: Aplica lo que estudiaste en una empresa estadounidense, aprende cómo se 
 Incluye: posición laboral por 12 meses con salario garantizado · documentos DS-160 y DS-2019 · preparación para la entrevista de visa · charlas antes del viaje · seguro médico.  
 Requisitos: 18 a 34 años · estudiante, egresado o graduado universitario o técnico · inglés intermedio conversacional.  
 Experiencia: Internship, mínimo 6 meses. Trainee, 1 año en tu área si tienes título, o 5 años si no lo tienes.  
-Botón: Quiero mi pasantía en Estados Unidos
+Botón: Quiero aplicar
 
 ## Pasantías en Emiratos Árabes Unidos
 
@@ -545,7 +545,7 @@ Texto: Trabaja en hoteles, resorts y restaurantes con huéspedes de todo el mund
 Incluye: sueldo mensual · alojamiento · comida durante los turnos · uniforme y lavandería · patrocinio de la visa · seguro médico · orientación antes del viaje.  
 Según la empresa: bonificación al terminar y boleto aéreo.  
 Requisitos: 18 a 35 años · estudiante, egresado o graduado universitario o técnico · inglés intermedio a avanzado · 6 meses de experiencia en el área · respaldo para los gastos iniciales.  
-Botón: Quiero mi pasantía en Dubái o Abu Dabi
+Botón: Quiero aplicar
 
 ## Pasantías en España
 
@@ -555,7 +555,7 @@ Texto: Entra a hoteles, resorts y restaurantes de uno de los países con más tu
 Incluye: prácticas en empresas del sector · asesoría para la colocación · documentación del programa · talleres previos.  
 Requisitos: 18 a 34 años · carreras de turismo o gastronomía · estudiante o graduado hace máximo 24 meses · respaldo económico de 1.800 EUR · español intermedio (el inglés suma).  
 Requisitos migratorios: pasaporte vigente, biométrico o de lectura mecánica · solvencia de 300 EUR por cada mes · alojamiento justificado · seguro médico internacional · documentación oficial del programa.  
-Botón: Quiero mi pasantía en España
+Botón: Quiero aplicar
 
 # Idiomas
 
@@ -575,7 +575,7 @@ Preguntas
 ¿Dónde puedo estudiar? Nuestras instituciones aliadas están en ciudades como Toronto, Vancouver, Nueva York, Boston, San Diego y San Francisco, y también en Malta, Alemania, Australia, Nueva Zelanda y Dubái. Cerca de Nueva York hay programas intensivos de inglés de 18 a 20 horas por semana.  
 ¿Necesito saber el idioma? No para empezar en Australia o Canadá. En los demás destinos el curso se ajusta a tu nivel.  
 ¿Puedo quedarme más tiempo? Sí, los cursos se pueden extender según tus metas y tu visa.  
-Botón: Ayúdenme a elegir destino
+Botón: Quiero asesoría
 
 ## Inglés en Estados Unidos
 
@@ -586,7 +586,7 @@ Duración: desde 3 meses. Lo más común es 6, 9 o hasta 12\. Se puede extender 
 Incluye: curso intensivo de inglés en escuelas acreditadas · material académico · certificado oficial al terminar · actividades culturales y recreativas · asesoría con la inscripción y el viaje.  
 Requisitos: 18 años o más · pasaporte vigente · solvencia económica para el curso.  
 Visa: de estudiante (F-1).  
-Botón: Quiero estudiar inglés en Estados Unidos
+Botón: Quiero aplicar
 
 ## Inglés en Australia
 
@@ -598,7 +598,7 @@ Extensión: hasta 1 año o más, con posibilidad de renovación.
 Lo que ganas: permiso de trabajo según tu visa · clases prácticas con docentes nativos · grupos reducidos · compañeros de muchos países.  
 Requisitos: 18 años o más · título de bachiller · pasaporte vigente · respaldo económico · seguro médico estudiantil · visa de estudiante y pago de la tasa consular.  
 Pregunta: ¿Cuántas horas puedo trabajar? Hay un límite que fija el gobierno australiano. En la asesoría te damos el vigente.  
-Botón: Quiero estudiar y trabajar en Australia
+Botón: Quiero aplicar
 
 ## Inglés en Canadá
 
@@ -609,7 +609,7 @@ Lo que ganas: grupos pequeños · talleres de práctica · certificado al termin
 Requisitos: 18 años o más · pasaporte vigente · estar estudiando o trabajando al aplicar · respaldo económico · carta de admisión de la escuela (LOA) · visa de estudiante. Seguro médico recomendado.  
 Pregunta: ¿Quién tramita la carta de admisión? La emite la escuela. Te guiamos para obtenerla.  
 Extensión: posible, según tus objetivos.  
-Botón: Quiero estudiar inglés en Canadá
+Botón: Quiero aplicar
 
 ## Inglés en Dubái
 
@@ -620,7 +620,7 @@ Lo que ganas: clases participativas · talleres y eventos de networking · mater
 Requisitos: 18 años o más · pasaporte vigente durante toda la estadía · solvencia económica.  
 Pregunta: ¿Puedo combinarlo con una pasantía? También tenemos pasantías pagadas en Dubái. Tu asesor te dice si cumples los requisitos.  
 Extensión: posible, según tus objetivos.  
-Botón: Quiero estudiar inglés en Dubái
+Botón: Quiero aplicar
 
 ## Inglés en Nueva Zelanda
 
@@ -631,7 +631,7 @@ Lo que ganas: clases interactivas · grupos reducidos · actividades culturales 
 Requisitos: 18 años o más · pasaporte vigente durante toda la estadía · solvencia económica.  
 Pregunta: ¿Y si después quiero seguir estudiando? Puedes ver los diplomados en Nueva Zelanda, que duran 12 meses.  
 Extensión: posible, según tus objetivos.  
-Botón: Quiero estudiar inglés en Nueva Zelanda
+Botón: Quiero aplicar
 
 ## Inglés en Malta
 
@@ -642,7 +642,7 @@ Lo que ganas: grupos reducidos · metodología comunicativa · actividades cultu
 Requisitos: 18 años o más · pasaporte vigente durante toda la estadía · solvencia económica.  
 Pregunta: ¿De verdad se habla inglés en la calle? Sí, convive con el maltés y se usa a diario.  
 Extensión: posible, según tus objetivos.  
-Botón: Quiero estudiar inglés en Malta
+Botón: Quiero aplicar
 
 ## Alemán en Alemania
 
@@ -653,7 +653,7 @@ Lo que ganas: cursos para cada nivel · alojamiento en familia o residencia · t
 Requisitos: 18 años o más · pasaporte vigente · formulario de aplicación y carta de motivación · seguro médico internacional · matrícula de la escuela · cuenta bloqueada o respaldo equivalente por el monto que exige Alemania (992 EUR por mes en 2026).  
 Pregunta: ¿Qué es la cuenta bloqueada? Una cuenta donde depositas el dinero para tu estadía y retiras una parte cada mes. Sirve para demostrar solvencia.  
 Extensión: posible, según tus objetivos.  
-Botón: Quiero estudiar alemán en Alemania
+Botón: Quiero aplicar
 
 # Diplomados
 
@@ -663,7 +663,7 @@ Texto: Especialízate en 12 meses y sal con una certificación internacional, si
 Todos incluyen: matrícula · certificación al terminar · seminarios y talleres · asesoría con la admisión y la visa.
 
 Pregunta: ¿Diplomado o maestría? El diplomado pide bachillerato. La maestría pide título universitario.  
-Botón: Ver qué diplomado va conmigo
+Botón: Quiero asesoría
 
 ## Diplomados en Estados Unidos
 
@@ -674,7 +674,7 @@ Lo que ganas: formación especializada · orientación para aplicar a permisos d
 Requisitos: 18 años o más · bachillerato · inglés intermedio demostrable · respaldo para estudios y manutención · pasaporte vigente.  
 Pregunta: ¿Necesito tener la visa para aplicar? No. Primero va la admisión y luego te guiamos con la visa.  
 Extensión: posible, según el área de estudio.  
-Botón: Quiero un diplomado en Estados Unidos
+Botón: Quiero aplicar
 
 ## Diplomados en Australia
 
@@ -685,7 +685,7 @@ Lo que ganas: permiso de trabajo según tu visa · certificación internacional 
 Requisitos: 18 años o más · bachillerato · inglés intermedio o avanzado · pasaporte vigente · respaldo económico · seguro médico para estudiantes (OSHC).  
 Pregunta: ¿Y si mi inglés no alcanza? Puedes empezar con un curso de inglés en Australia y seguir con el diplomado.  
 Extensión: posible, según el área de estudio.  
-Botón: Quiero un diplomado en Australia
+Botón: Quiero aplicar
 
 ## Diplomados en Canadá
 
@@ -696,7 +696,7 @@ Lo que ganas: programas flexibles · empleo durante los estudios · certificaci�
 Requisitos: 18 años o más · bachillerato, estudios superiores o experiencia afín · IELTS, TOEFL o Duolingo según el caso · pasaporte con 6 meses de vigencia · carta de aceptación · respaldo financiero · visa de estudiante.  
 Pregunta: ¿El seguro médico se saca antes? Puede gestionarse en Canadá. Te explicamos cómo.  
 Extensión: posible, según el área de estudio.  
-Botón: Quiero un diplomado en Canadá
+Botón: Quiero aplicar
 
 ## Diplomados en Nueva Zelanda
 
@@ -707,7 +707,7 @@ Lo que ganas: experiencia laboral internacional · certificación · inglés en 
 Requisitos: 18 años o más · bachillerato · inglés intermedio · pasaporte vigente · respaldo económico.  
 Pregunta: ¿Necesito la visa para empezar el trámite? No. Te asesoramos en todo el proceso.  
 Extensión: posible, según el programa elegido.  
-Botón: Quiero un diplomado en Nueva Zelanda
+Botón: Quiero aplicar
 
 # Maestrías
 
@@ -719,7 +719,7 @@ Para todas: título universitario y récord académico, pasaporte vigente y resp
 Preguntas  
 ¿Puedo estudiar en español? Sí, en España.  
 ¿Me piden examen de inglés? En la mayoría de programas en inglés, sí: IELTS, TOEFL u otro que acepte la universidad.  
-Botón: Quiero comparar maestrías
+Botón: Quiero asesoría
 
 ## Maestrías en Estados Unidos
 
@@ -728,7 +728,7 @@ Debajo del título: Desde 12 meses · Inglés intermedio alto · Prácticas en t
 Texto: Especialízate en una universidad estadounidense, con profesores y compañeros que serán tu red de contactos. La duración cambia según la universidad y el área.  
 Lo que ganas: título con reconocimiento internacional · posibilidad de prácticas en tu área · inglés académico y profesional.  
 Requisitos: título de tercer nivel · récord académico oficial · IELTS o TOEFL según la universidad · respaldo financiero · pasaporte vigente.  
-Botón: Quiero mi maestría en Estados Unidos
+Botón: Quiero aplicar
 
 ## Maestrías en Australia
 
@@ -737,7 +737,7 @@ Debajo del título: Desde 12 meses · Estudia y trabaja
 Texto: Avanza en tu posgrado y gana experiencia laboral en el mismo país. Es una buena opción si no quieres pausar tu vida profesional.  
 Lo que ganas: empleo durante los estudios según tu visa · título internacional · contactos en un entorno multicultural.  
 Requisitos: título de tercer nivel · nivel de idioma que pida la universidad · pasaporte vigente · respaldo económico · seguro médico para estudiantes (OSHC).  
-Botón: Quiero mi maestría en Australia
+Botón: Quiero aplicar
 
 ## Maestrías en Canadá
 
@@ -746,7 +746,7 @@ Debajo del título: Desde 12 meses · En inglés o francés · Trabajo según tu
 Texto: Programas de corta y larga duración en un país con demanda en tecnología, negocios, salud y hospitalidad.  
 Lo que ganas: trabajo durante los estudios según tu permiso · prácticas profesionales · vida en ciudades multiculturales.  
 Requisitos: título universitario o experiencia relevante, según el programa · IELTS, TOEFL o Duolingo · pasaporte con 6 meses de vigencia · carta de aceptación · prueba de fondos · visa de estudiante.  
-Botón: Quiero mi maestría en Canadá
+Botón: Quiero aplicar
 
 ## Maestrías en España
 
@@ -756,7 +756,7 @@ Texto: Estudia en Europa sin que el idioma sea una barrera. Muchos programas sum
 Lo que ganas: título europeo · prácticas profesionales · permiso de trabajo de hasta 30 horas semanales · opción de extender tu estadía para buscar empleo.  
 Requisitos: título universitario y notas apostillados · hoja de vida · carta de intención · carta de aceptación · prueba de fondos · seguro médico · visa de estudiante · español o inglés, según el programa · pasaporte con 6 meses de vigencia.  
 Pregunta: ¿Qué es apostillar? Es la certificación que hace válido tu título en otro país. Te decimos dónde y cuándo hacerlo.  
-Botón: Quiero mi maestría en España
+Botón: Quiero aplicar
 
 ## Maestrías en Alemania
 
@@ -766,7 +766,7 @@ Texto: En Alemania, buena parte de tu presupuesto se va en vivir, no en la matr�
 Lo que ganas: título con prestigio internacional · permiso de trabajo durante los estudios · becas y apoyos a los que puedes postular · movilidad en el espacio Schengen.  
 Requisitos: título universitario reconocido en Alemania · certificado de inglés o alemán · carta de motivación y hoja de vida · documentos apostillados y traducidos · cartas de recomendación en algunas universidades · pasaporte vigente.  
 Pregunta: ¿Tengo que hablar alemán? No siempre. Hay maestrías que se dictan en inglés.  
-Botón: Quiero mi maestría en Alemania
+Botón: Quiero aplicar
 
 # Au Pair
 
@@ -776,7 +776,7 @@ Texto: Vive 12 meses con una familia anfitriona, cuida a sus niños y aprende el
 Preguntas  
 ¿Cuánta experiencia con niños me piden? En Estados Unidos se recomiendan 500 horas. En Holanda son mínimo 200\. En Alemania tiene que ser comprobable.  
 ¿Necesito licencia de conducir? En Estados Unidos y Holanda, sí. En Alemania es recomendable.  
-Botón: Ver si puedo ser Au Pair
+Botón: Quiero ser Au Pair
 
 ## Au Pair en Estados Unidos
 
@@ -785,7 +785,7 @@ Debajo del título: 12 meses · 18 a 26 años · Inglés intermedio · Vuelos in
 Texto: Tu familia anfitriona te recibe en casa y te paga cada semana. Además, el programa te ayuda a pagar estudios y te deja 30 días para viajar al terminar.  
 Incluye: vuelo de ida y regreso al completar el programa · estipendio semanal · apoyo económico para estudiar · 2 semanas de vacaciones pagadas · coordinadores locales de la agencia patrocinadora · opción de extender 6, 9 o 12 meses.  
 Requisitos: 18 a 26 años al iniciar el programa · inglés intermedio conversacional · bachillerato · licencia de conducir vigente · experiencia con niños (500 horas recomendadas) · examen médico · antecedentes penales limpios.  
-Botón: Quiero ser Au Pair en Estados Unidos
+Botón: Quiero aplicar
 
 ## Au Pair en Alemania
 
@@ -794,7 +794,7 @@ Debajo del título: 12 meses · 18 a 26 años · Alemán A1 e inglés B2 · 4 se
 Texto: Vive con una familia alemana, practica el idioma a diario y aprovecha tus días libres para conocer Europa.  
 Incluye: vuelos de ida y regreso al completar los 12 meses · apoyo económico mensual · costos de visa cubiertos por la familia · 2 días libres por semana y un fin de semana libre al mes · contrato y seguro · reuniones con otras Au Pairs.  
 Requisitos: 18 a 26 años · inglés B2 · alemán A1 con certificado · bachillerato · experiencia comprobable con niños · soltero o soltera y sin hijos · no fumar · antecedentes limpios. Licencia de conducir recomendada.  
-Botón: Quiero ser Au Pair en Alemania
+Botón: Quiero aplicar
 
 ## Au Pair en Holanda
 
@@ -803,7 +803,7 @@ Debajo del título: 12 meses · 18 a 25 años · 200 horas de experiencia · Má
 Texto: Cuida niños un máximo de 30 horas por semana y usa el resto para estudiar, viajar o hacer amigos. Las familias suelen vivir cerca de Ámsterdam, Utrecht y Róterdam.  
 Incluye: habitación privada · alimentación completa · pago mensual en euros · aporte para clases de idiomas · seguro médico (no cubre enfermedades preexistentes) · actividades con otros Au Pairs · gestión de documentos para la visa.  
 Requisitos: 18 a 25 años · inglés intermedio o avanzado · bachillerato · 200 horas de experiencia con niños · licencia de conducir · nacionalidad ecuatoriana · soltero o soltera y sin hijos · no haber sido Au Pair antes · antecedentes limpios · certificado médico · pasaporte vigente.  
-Botón: Quiero ser Au Pair en Holanda
+Botón: Quiero aplicar
 
 # Camp Counselor
 
@@ -817,7 +817,7 @@ Requisitos: 18 a 27 años · bachiller o universitario · inglés intermedio alt
 Preguntas  
 ¿Camp Counselor o Work and Travel? En Camp trabajas con niños y vives en el campamento. En Work and Travel trabajas en hoteles, parques o servicios.  
 ¿Puedo aplicar si no estoy en la universidad? Sí, también es para bachilleres.  
-Botón: Quiero ser Camp Counselor
+Botón: Quiero aplicar
 
 # Pregrados en España
 
@@ -831,7 +831,7 @@ Preguntas
 ¿Me acompañan durante todo el proceso? Sí. Te ayudamos a elegir la universidad, reunir los documentos, tramitar la visa, preparar el viaje y adaptarte a la vida de estudiante en España. Tu familia también puede participar en la asesoría y resolver sus dudas antes de decidir.  
 ¿Qué pasa si se me pasa la inscripción? Hay una sola convocatoria al año, así que toca esperar a la siguiente. Por eso conviene empezar antes de febrero.  
 ¿Qué carreras hay? La oferta es amplia. Cuéntanos qué quieres estudiar y revisamos universidades.  
-Botón: Quiero estudiar mi carrera en España
+Botón: Quiero aplicar
 
 # Destinos
 

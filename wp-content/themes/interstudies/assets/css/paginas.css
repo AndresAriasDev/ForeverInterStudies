@@ -1,7 +1,7 @@
 .portada .cabecera { margin-bottom: 0; }
-.portada .botones .btn { width: min(100%, 15.5rem); }
+.portada .botones .btn { width: auto; min-width: min(100%, 15.5rem); max-width: 100%; }
 @media (max-width: 600px) {
-	.portada .botones .btn { width: min(100%, 19rem); }
+	.portada .botones .btn { min-width: min(100%, 19rem); }
 }
 .section .grilla { grid-template-columns: repeat(auto-fit, minmax(0, 17.25rem)); justify-content: center; }
 @media (max-width: 600px) {
