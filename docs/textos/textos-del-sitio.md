@@ -565,16 +565,15 @@ Texto: En clase aprendes la regla. En la calle, en el supermercado y con tus com
 Todos los cursos incluyen: clases según tu nivel · material académico · certificado al terminar · actividades culturales · asesoría en el proceso.
 
 ¿Qué destino va contigo?  
+Descripción: El mejor destino depende de lo que quieres lograr. Elige la frase que más se parece a tu plan, toca la postal y descubre en qué países puedes estudiar inglés o alemán y desde cuántos meses.  
 Quiero estudiar y trabajar: Australia  
 Quiero empezar con un curso de 3 meses: Estados Unidos, Canadá o Australia  
 Quiero Europa: Malta para inglés, Alemania para alemán  
 Quiero un ambiente de negocios: Dubái  
 Quiero naturaleza y tranquilidad: Nueva Zelanda
 
-Dónde puedes estudiar  
-Nuestras instituciones aliadas están en ubicaciones estratégicas, como Toronto, Vancouver, Nueva York, Boston, San Diego, San Francisco, Malta, Alemania, Australia, Nueva Zelanda y Dubái. Cerca de Nueva York hay programas intensivos de inglés de 18 a 20 horas por semana.
-
 Preguntas  
+¿Dónde puedo estudiar? Nuestras instituciones aliadas están en ciudades como Toronto, Vancouver, Nueva York, Boston, San Diego y San Francisco, y también en Malta, Alemania, Australia, Nueva Zelanda y Dubái. Cerca de Nueva York hay programas intensivos de inglés de 18 a 20 horas por semana.  
 ¿Necesito saber el idioma? No para empezar en Australia o Canadá. En los demás destinos el curso se ajusta a tu nivel.  
 ¿Puedo quedarme más tiempo? Sí, los cursos se pueden extender según tus metas y tu visa.  
 Botón: Ayúdenme a elegir destino
@@ -829,10 +828,8 @@ Texto: Haz tu carrera completa en España, en tu idioma, y gradúate con un tít
 Lo que ganas: título con reconocimiento internacional · permiso para trabajar medio tiempo, bajo ciertas condiciones · becas y programas de movilidad a los que puedes postular · costo de vida más bajo que en otros países de Europa Occidental.  
 Requisitos: carta de aceptación · visa de estudios · seguro médico internacional · solvencia de unos USD 12.000 por año · certificado de antecedentes penales.
 
-Para mamá y papá  
-Te explicamos costos, plazos, alojamiento y documentos antes de decidir. Pueden venir juntos a la asesoría.
-
 Preguntas  
+¿Me acompañan durante todo el proceso? Sí. Te ayudamos a elegir la universidad, reunir los documentos, tramitar la visa, preparar el viaje y adaptarte a la vida de estudiante en España. Tu familia también puede participar en la asesoría y resolver sus dudas antes de decidir.  
 ¿Qué pasa si se me pasa la inscripción? Hay una sola convocatoria al año, así que toca esperar a la siguiente. Por eso conviene empezar antes de febrero.  
 ¿Qué carreras hay? La oferta es amplia. Cuéntanos qué quieres estudiar y revisamos universidades.  
 Botón: Quiero estudiar mi carrera en España

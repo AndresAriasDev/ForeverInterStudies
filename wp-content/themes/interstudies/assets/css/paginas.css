@@ -23,9 +23,6 @@
 }
 
 .listas { display: grid; gap: var(--ist-espacio-bloque) var(--ist-espacio-grilla); }
-.listas--dos { grid-template-columns: 1fr 1fr; align-items: start; }
-.listas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-.listas--una { max-width: 720px; margin-inline: auto; }
 .listas__bloque h2 { margin: 0 0 var(--ist-espacio-grilla); text-align: center; letter-spacing: -.025em; }
 
 .info {
@@ -54,9 +51,15 @@
 .incluye { max-width: 720px; }
 .incluye--foto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ist-espacio-bloque); max-width: none; }
 .incluye__foto { position: relative; min-height: 26rem; }
+@media (min-width: 761px) {
+	.incluye__foto { position: sticky; top: 8rem; max-height: 40rem; }
+	.incluye--derecha > .incluye__foto { order: 1; }
+}
 .incluye__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
 .incluye--foto > :last-child { align-self: center; }
 .incluye h2 { margin: 0; letter-spacing: -.025em; }
+.incluye h3 { margin: var(--ist-espacio-accion) 0 0; font-size: 1.375rem; }
+@media (max-width: 760px) { .incluye h3 { text-align: center; } }
 .incluye .lead { margin: var(--ist-espacio-texto) 0 0; }
 .incluye__lista { --ist-linea: color-mix(in srgb, var(--wp--preset--color--indigo) 16%, transparent); margin: var(--ist-espacio-grilla) 0 0; padding: 0; list-style: none; }
 .incluye__lista > li {
@@ -122,6 +125,72 @@
 }
 .info--filas > li:first-child { border-top: 1px solid var(--ist-linea); }
 .info--filas h3 { font-size: 1.25rem; }
+
+.postales { display: grid; grid-template-columns: repeat(var(--ist-columnas), minmax(0, 1fr)); gap: 2.5rem 0; margin: 0; padding: .75rem 0 1.5rem; list-style: none; }
+.postal {
+	--ist-vuelta: -5deg; --ist-baja: 0rem;
+	position: relative; margin-inline: -.375rem; perspective: 1200px; rotate: var(--ist-vuelta); translate: 0 var(--ist-baja);
+	transition: rotate .6s cubic-bezier(.22, 1, .36, 1), translate .8s cubic-bezier(.22, 1, .36, 1), scale .6s cubic-bezier(.22, 1, .36, 1);
+}
+.postal:nth-child(5n + 2) { --ist-vuelta: 3deg; --ist-baja: 1.75rem; }
+.postal:nth-child(5n + 3) { --ist-vuelta: -2deg; --ist-baja: .25rem; }
+.postal:nth-child(5n + 4) { --ist-vuelta: 4deg; --ist-baja: 1.5rem; }
+.postal:nth-child(5n) { --ist-vuelta: -3deg; --ist-baja: .375rem; }
+.postal__giro { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, 1.2, .4, 1); }
+.postal__frente, .postal__dorso {
+	display: flex; flex-direction: column; border-radius: 10px; backface-visibility: hidden;
+	box-shadow: 0 14px 34px color-mix(in srgb, var(--wp--preset--color--indigo) 20%, transparent);
+}
+.postal__frente {
+	width: 100%; height: 100%; padding: .625rem .625rem 1.125rem; border: 0; background: #fff; cursor: pointer;
+	font: inherit; color: var(--wp--preset--color--indigo); text-align: left;
+}
+.postal__foto { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--wp--preset--color--indigo); }
+.postal__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+.postal__frase { padding: 1rem .5rem .75rem; font-size: 1.25rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.postal__frase .resalte { display: block; }
+.postal__pista { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-inline: .5rem; font-size: .9375rem; font-weight: 500; line-height: 1.3; }
+.postal__pista::before {
+	content: ""; flex: none; width: 18px; height: 18px; background: var(--wp--preset--color--naranja-texto); transition: rotate .6s cubic-bezier(.22, 1, .36, 1);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.postal__dorso { position: absolute; inset: 0; padding: 1.25rem 1rem .75rem; transform: rotateY(180deg); background: var(--wp--preset--color--indigo); color: #fff; cursor: pointer; }
+.postal__titulo { margin: 0 .5rem; padding: 0 0 1rem; border-bottom: 2px dashed rgba(255, 255, 255, .3); color: var(--wp--preset--color--ambar); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.postal__destinos { flex: 1; display: grid; align-content: center; gap: .25rem; margin: 0; padding: .5rem 0; list-style: none; }
+.postal__destinos a { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: .75rem; padding: .625rem .5rem; border-radius: 12px; color: #fff; transition: background-color .2s ease; }
+.postal__destinos .bandera { width: 44px; height: 30px; border-radius: 4px; box-shadow: 0 0 0 3px #fff; }
+.postal__destinos a > span { display: grid; gap: .125rem; font-size: .9375rem; line-height: 1.35; }
+.postal__destinos strong { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.postal__destinos li:only-child a { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
+.postal__destinos li:only-child .bandera { width: 84px; height: 56px; border-radius: 6px; }
+.postal__destinos li:only-child strong { font-size: 1.5rem; letter-spacing: -.02em; }
+.postal__destinos .postal__ver { color: var(--wp--preset--color--ambar); font-size: 1rem; font-weight: 500; }
+.postal__volver { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; }
+.postal.es-girada { z-index: 3; rotate: 0deg; scale: 1.06; }
+.postal.es-girada .postal__giro { transform: rotateY(180deg); }
+@media (hover: hover) {
+	.postal:not(.es-girada):hover { z-index: 4; rotate: 0deg; translate: 0 calc(var(--ist-baja) - .75rem); }
+	.postal:hover .postal__foto img { scale: 1.05; }
+	.postal:hover .postal__pista::before { rotate: 180deg; }
+	.postal__destinos a:hover { background: rgba(255, 255, 255, .12); }
+	.postal__volver:hover { color: var(--wp--preset--color--ambar); }
+}
+@media (min-width: 1241px) and (prefers-reduced-motion: no-preference) {
+	.por-repartir .postal { translate: calc(((var(--ist-columnas) - 1) / 2 - var(--ist-i)) * 94%) 2rem; }
+}
+@media (max-width: 1240px) { .postales { --ist-columnas: 3 !important; padding-inline: 1.25rem; } }
+@media (max-width: 760px) {
+	.postal { margin: 0; }
+	.postal:nth-child(n) { --ist-baja: 0rem; --ist-vuelta: calc(var(--ist-lado) * 1.5deg); }
+	.postal.es-girada { scale: 1; }
+	.postales.carrusel.carrusel { padding: 1.25rem 1rem 3.25rem; }
+	.postales.carrusel.carrusel > * { flex-basis: 76%; }
+	.postal__frase { font-size: 1.375rem; }
+	.postal__destinos strong { font-size: 1.1875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.postal, .postal :is(*, ::before), .carrusel__nav button::before { transition: none; }
+}
 
 .duo {
 	--ist-eje: 13rem;
@@ -269,9 +338,6 @@
 
 .listas--filas { gap: var(--ist-espacio-bloque); }
 .listas__bloque--foto { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ist-espacio-bloque); align-items: center; }
-.listas__bloque--foto:nth-child(even) .listas__foto, .listas--derecha .listas__bloque--foto:nth-child(odd) .listas__foto { order: 1; }
-.listas--derecha .listas__bloque--foto:nth-child(even) .listas__foto { order: 0; }
-.listas--filas .listas__bloque:not(.listas__bloque--foto) { width: 100%; max-width: 720px; margin-inline: auto; }
 .listas__foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
 .listas__texto { text-align: center; margin: 0; }
 
@@ -379,14 +445,13 @@ html:has(.visor[open]) { overflow: hidden; }
 	.opcion:hover .opcion__accion::after { transform: translateX(4px); }
 }
 
-.carrusel__nav { display: none; align-items: center; justify-content: center; gap: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--wp--preset--color--indigo); }
-.carrusel__nav button {
-	width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center / 22px no-repeat, var(--wp--preset--color--indigo);
-	transition: opacity .2s ease;
+.carrusel__nav { display: none; align-items: center; justify-content: center; height: 52px; }
+.carrusel__nav button { display: grid; place-items: center; min-width: 26px; height: 44px; padding: 0 6px; border: 0; background: none; cursor: pointer; }
+.carrusel__nav button::before {
+	content: ""; width: 10px; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--wp--preset--color--indigo) 45%, #fff);
+	transition: width .3s ease, background-color .3s ease;
 }
-.carrusel__nav button:first-child { transform: scaleX(-1); }
-.carrusel__nav button:disabled { opacity: .3; cursor: default; }
+.carrusel__nav button[aria-current="true"]::before { width: 28px; background: var(--wp--preset--color--naranja-texto); }
 
 @media (max-width: 900px) {
 	.pase-caja { max-width: 20rem; }
@@ -399,7 +464,6 @@ html:has(.visor[open]) { overflow: hidden; }
 
 @media (max-width: 1000px) {
 	.opciones { --ist-columnas: 2; }
-	.listas--tres { grid-template-columns: minmax(0, 720px); justify-content: center; }
 }
 @media (max-width: 760px) {
 	.incluye--foto { grid-template-columns: minmax(0, 1fr); gap: var(--ist-espacio-grilla); }
@@ -430,9 +494,8 @@ html:has(.visor[open]) { overflow: hidden; }
 	.info--columnas > li + li { border-left: 0; border-top: 1px solid var(--ist-linea); }
 	.info--filas > li { grid-template-columns: 52px minmax(0, 1fr); }
 	.info--filas > li > :nth-child(3) { grid-column: 2; }
-	.listas--dos, .listas__bloque--foto { grid-template-columns: 1fr; }
+	.listas__bloque--foto { grid-template-columns: 1fr; }
 	.listas__bloque--foto { gap: var(--ist-espacio-grilla); }
-	.listas .listas__bloque--foto:nth-child(n) .listas__foto { order: 0; }
 	.opciones { --ist-columnas: 1; }
 	.opciones--4 .opcion h3 { font-size: 1.375rem; }
 	.carrusel.carrusel {
@@ -442,6 +505,7 @@ html:has(.visor[open]) { overflow: hidden; }
 	}
 	.carrusel.carrusel > * { flex: 0 0 82%; width: auto; scroll-snap-align: start; }
 	.carrusel.carrusel > :only-child { flex-basis: 100%; }
+	.carrusel.carrusel:not([data-carrusel=""]) > * { scroll-snap-align: center; scroll-snap-stop: always; }
 	.carrusel__nav.es-visible { position: relative; display: flex; margin-top: -1.25rem; }
 	.mosaico__foto { aspect-ratio: 4 / 5; }
 	.section--opciones:has(.carrusel__nav.es-visible) { --ist-blanco: 21rem; }

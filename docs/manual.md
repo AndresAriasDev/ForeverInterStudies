@@ -32,10 +32,9 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 | Pestaña | Qué tiene |
 |---|---|
 | Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
-| Listas | Lo que ganas, Qué incluye, Requisitos y Requisitos migratorios. Un punto por línea. Qué incluye lleva además una **descripción** corta debajo del título (distinta en cada página, ayuda en Google), y `Matrícula: explicación` hace que ese punto se abra al tocarlo |
+| Listas | Lo que ganas, Qué incluye y Requisitos, los tres con el mismo diseño: **título** (con *asteriscos* para resaltar; vacío sale el general), **descripción** corta, distinta en cada página porque ayuda en Google, y la lista, un punto por línea. `Matrícula: explicación` hace que ese punto se abra al tocarlo. Requisitos migratorios sale debajo de Requisitos, con su subtítulo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
-| Duración | Duración fija y fechas, o mínima, más elegida y extensión. Llena solo las que apliquen |
-| Preguntas | Preguntas frecuentes |
+| Preguntas | Preguntas frecuentes. La primera es cuánto dura el programa; la duración corta va también en los datos del pase de abordar |
 | Fotos | Cada espacio de foto, con su nombre |
 
 4. **Actualizar**. Guarda todas las pestañas a la vez. Una sección que dejes vacía no se muestra.
@@ -49,6 +48,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 | Solo nombres | Título, descripción y lista a la izquierda, foto a la derecha (arriba en móvil). Con más de cinco nombres, la lista va en dos columnas. El título (con *asteriscos* para resaltar) y la descripción se escriben en el bloque |
 | Algún elemento con países | Fichas con ícono, texto y las banderas de esos países |
 | Dos elementos, cada uno con dos o más líneas `Rótulo: dato` en el detalle | Comparación de dos columnas con los rótulos al centro. Usa los mismos rótulos en las dos opciones para que queden en la misma fila. La línea sin rótulo sale como frase de entrada |
+| Nombre y detalle, de 4 a 8, y cada detalle nombra uno o más destinos que el programa tiene (por ejemplo, Idiomas: "Malta para inglés, Alemania para alemán") | Postales que se giran: delante, una foto y la frase; detrás, los destinos con bandera, dato y enlace. Para cambiar los destinos de una postal, cambia los países del detalle; el resto del detalle y el ícono no se muestran. La foto es la primera de la galería del programa del primer país (pestaña Fotos) o, si falta, la de su tarjeta; el dato es el primero de "Datos del pase de abordar" |
 
 El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **Foto**. Si solo lleva nombres, como Áreas, sale a la derecha de la lista; sin foto, la lista queda centrada. En los demás diseños va de fondo: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
@@ -191,13 +191,13 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.resalte` | Palabras de un título destacadas en naranja |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
-| `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, con flechas y contador (`assets/js/carrusel.js`) |
+| `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, deslizable con el dedo y con puntos (`assets/js/carrusel.js`). Con un número, `data-carrusel="5"`, además no tiene fin y avanza solo cada 5 segundos; se detiene con el cursor encima, al tocarlo, con algo desplegado dentro o si el visitante pidió menos movimiento |
 | `data-galeria` | Abre en grande las fotos enlazadas que contiene, con flechas, teclado, contador y desplazamiento con el dedo (`assets/js/visor.js`) |
 | `ist_seccion_acompanamos()` | Pasos de "Cómo te acompañamos" con la ruta punteada (`inc/pasos.php`, `assets/css/pasos.css`). Para usarla en otra plantilla, llámala y agrega esa página a la condición que carga el CSS |
 | `.incluye` | Sección "Qué incluye": foto a la izquierda; título, descripción y puntos a la derecha, que se abren si tienen explicación. Con `.incluye--derecha`, la foto va a la derecha (`ist_seccion_nombres()`, bloques como Áreas) |
 | `.section--foto` + `ist_fondo()` | Sección con foto de fondo y velo azul. Va junto a `.section--oscura` |
+| `.postales` + `data-postales` | Postales que se giran, en Más información (`ist_info_postales()`, `assets/js/postales.js`, que solo se carga donde hay postales). En móvil usan `.carrusel` |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
-| `.lista-check` | Lista con checks |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 
 Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.

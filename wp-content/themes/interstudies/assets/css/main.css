@@ -446,37 +446,6 @@ b, strong { font-weight: 600; }
 .tarjeta > * { margin: 0; }
 .tarjeta h3 { font-size: 1.25rem; }
 
-.lista-check { display: grid; gap: .625rem; margin: 0; padding: 0; list-style: none; }
-.lista-check li {
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: .75rem;
-	padding: .625rem .75rem;
-	border-radius: 10px;
-	background: var(--wp--preset--color--arena);
-	font-weight: 500;
-	line-height: 1.4;
-}
-.lista-check li::before {
-	content: "";
-	flex: none;
-	width: 28px; height: 28px; border-radius: 8px;
-	background: var(--wp--preset--color--naranja);
-}
-.lista-check li::after {
-	content: "";
-	position: absolute;
-	left: calc(.75rem + 5.5px);
-	top: 50%;
-	width: 17px; height: 17px; margin-top: -8.5px;
-	background: var(--wp--preset--color--indigo);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.section--arena .lista-check li:not(.tarjeta li) { background: #fff; }
-.section--oscura .lista-check li:not(.tarjeta li) { background: rgba(255, 255, 255, .08); }
-
 .acordeon {
 	--ist-linea: color-mix(in srgb, var(--wp--preset--color--indigo) 14%, transparent);
 	--ist-numero: var(--wp--preset--color--naranja-texto);

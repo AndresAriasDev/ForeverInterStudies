@@ -197,6 +197,70 @@ function ist_info_duo( array $elementos, array $lecturas ): void {
 	<?php
 }
 
+/**
+ * Programas hijos que nombra el detalle ("Malta para inglés, Alemania para alemán"), en ese orden.
+ * Vale el nombre del destino o el del título del programa ("Inglés en Dubái").
+ */
+function ist_hijos_nombrados( string $detalle, array $hijos ): array {
+	$hallados = array();
+	foreach ( $hijos as $hijo ) {
+		$destino = (int) ist_meta( 'ist_destino', $hijo->ID );
+		$nombres = array( $destino ? get_post_field( 'post_title', $destino, 'raw' ) : '', preg_replace( '/^.*\sen\s/u', '', $hijo->post_title ) );
+		foreach ( array_filter( $nombres, 'strlen' ) as $nombre ) {
+			$lugar = mb_stripos( $detalle, $nombre );
+			if ( false !== $lugar ) {
+				$hallados[ $lugar ] = $hijo;
+				break;
+			}
+		}
+	}
+	ksort( $hallados );
+
+	return array_values( $hallados );
+}
+
+function ist_info_postales( array $elementos, array $rumbos ): void {
+	wp_enqueue_script( 'ist-postales', get_theme_file_uri( 'assets/js/postales.js' ), array(), ist_asset_version( 'assets/js/postales.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$total    = count( $elementos );
+	$palabras = array_unique( array_map( static fn( $e ) => strtok( $e['nombre'], ' ' ), $elementos ) );
+	$comienzo = 1 === count( $palabras ) ? $palabras[0] : '';
+	?>
+	<ul class="postales carrusel" data-postales data-carrusel="5" style="--ist-columnas: <?php echo (int) ( $total < 6 ? $total : ceil( $total / 2 ) ); ?>">
+		<?php foreach ( $elementos as $i => $e ) : ?>
+			<?php
+			$resto = trim( mb_substr( $e['nombre'], mb_strlen( $comienzo ) ) );
+			$fotos = array_filter( array_map( static fn( $hijo ) => ist_foto( $hijo->ID, 'ist_foto_vive_1' ) ?: ist_foto( $hijo->ID, 'ist_foto_tarjeta' ), $rumbos[ $i ] ) );
+			?>
+			<li class="postal" style="--ist-i: <?php echo (int) $i; ?>; --ist-lado: <?php echo $i % 2 ? 1 : -1; ?>">
+				<div class="postal__giro">
+					<button class="postal__frente" type="button">
+						<span class="postal__foto"><?php echo $fotos ? wp_get_attachment_image( reset( $fotos ), 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 76vw, (max-width: 1000px) 30vw, 240px' ) ) : ''; ?></span>
+						<span class="postal__frase"><?php if ( '' !== $comienzo ) : ?><span class="resalte"><?php echo esc_html( $comienzo ); ?></span> <?php endif; ?><?php echo esc_html( $resto ); ?></span>
+						<span class="postal__pista"><?php echo 1 === count( $rumbos[ $i ] ) ? 'Ver destino' : esc_html( 'Ver ' . count( $rumbos[ $i ] ) . ' destinos' ); ?></span>
+					</button>
+					<div class="postal__dorso">
+						<p class="postal__titulo"><?php echo esc_html( $e['nombre'] ); ?></p>
+						<ul class="postal__destinos">
+							<?php foreach ( $rumbos[ $i ] as $hijo ) : ?>
+								<?php $dato = trim( explode( '·', (string) ist_meta( 'ist_subtitulo', $hijo->ID ) )[0] ); ?>
+								<li>
+									<a href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
+										<?php ist_bandera( (int) ist_meta( 'ist_destino', $hijo->ID ) ); ?>
+										<span><strong><?php echo esc_html( $hijo->post_title ); ?></strong><?php if ( '' !== $dato ) : ?><span><?php echo esc_html( $dato ); ?></span><?php endif; ?></span>
+										<?php if ( 1 === count( $rumbos[ $i ] ) ) : ?><span class="postal__ver">Ver programa</span><?php endif; ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+						<button class="postal__volver" type="button">Volver a la foto</button>
+					</div>
+				</div>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+	<?php
+}
+
 function ist_fondo( int $img ): void {
 	if ( $img ) {
 		echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'fondo', 'alt' => '', 'loading' => 'lazy', 'sizes' => '100vw' ) );
@@ -207,59 +271,36 @@ function ist_clase_seccion( bool $arena, int $fondo ): string {
 	return $fondo ? ' section--oscura section--foto' : ( $arena ? ' section--arena' : '' );
 }
 
-function ist_seccion_listas( array $listas, bool $arena, bool $foto_derecha = false ): void {
-	$con_fotos = (bool) array_filter( array_column( $listas, 2 ) );
-	$clase     = $con_fotos ? 'filas' : ( array( 1 => 'una', 3 => 'tres' )[ count( $listas ) ] ?? 'dos' );
+function ist_seccion_incluye( string $titulo, string $texto, array $listas, int $img, bool $arena, bool $derecha = false ): void {
+	$grupo = wp_unique_id( 'lista-' );
+	$clase = $img ? ' incluye--foto' . ( $derecha ? ' incluye--derecha' : '' ) : '';
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
-		<div class="wrap">
-			<div class="listas listas--<?php echo esc_attr( $clase . ( $foto_derecha ? ' listas--derecha' : '' ) ); ?>">
-				<?php foreach ( $listas as list( $nombre, $items, $img ) ) : ?>
-					<div class="listas__bloque<?php echo $img ? ' listas__bloque--foto' : ''; ?>">
-						<?php if ( $img ) : ?>
-							<?php echo wp_get_attachment_image( $img, 'large', false, array( 'class' => 'listas__foto', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?>
-						<?php endif; ?>
-						<div>
-							<h2><?php echo esc_html( $nombre ); ?></h2>
-							<ul class="lista-check">
-								<?php foreach ( $items as $item ) : ?>
-									<li><?php echo esc_html( $item ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		</div>
-	</section>
-	<?php
-}
-
-function ist_seccion_incluye( array $items, string $texto, int $img, bool $arena ): void {
-	?>
-	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
-		<div class="wrap incluye<?php echo $img ? ' incluye--foto' : ''; ?>">
+		<div class="wrap incluye<?php echo esc_attr( $clase ); ?>">
 			<?php if ( $img ) : ?>
 				<div class="incluye__foto"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?></div>
 			<?php endif; ?>
 			<div>
-				<h2>Qué <span class="resalte">incluye</span></h2>
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
 				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo nl2br( esc_html( $texto ) ); ?></p><?php endif; ?>
-				<ul class="incluye__lista">
-					<?php foreach ( $items as $item ) : ?>
-						<?php list( $nombre, $detalle ) = array_pad( array_map( 'trim', explode( ': ', $item, 2 ) ), 2, '' ); ?>
-						<li>
-							<?php if ( '' !== $detalle ) : ?>
-								<details name="incluye">
-									<summary><span class="incluye__nombre"><?php echo esc_html( $nombre ); ?></span></summary>
-									<p><?php echo esc_html( $detalle ); ?></p>
-								</details>
-							<?php else : ?>
-								<span class="incluye__nombre"><?php echo esc_html( $item ); ?></span>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
-				</ul>
+				<?php foreach ( $listas as $subtitulo => $items ) : ?>
+					<?php if ( $subtitulo ) : ?><h3><?php echo esc_html( $subtitulo ); ?></h3><?php endif; ?>
+					<ul class="incluye__lista">
+						<?php foreach ( $items as $item ) : ?>
+							<?php list( $nombre, $detalle ) = array_pad( array_map( 'trim', explode( ': ', $item, 2 ) ), 2, '' ); ?>
+							<li>
+								<?php if ( '' !== $detalle ) : ?>
+									<details name="<?php echo esc_attr( $grupo ); ?>">
+										<summary><span class="incluye__nombre"><?php echo esc_html( $nombre ); ?></span></summary>
+										<p><?php echo esc_html( $detalle ); ?></p>
+									</details>
+								<?php else : ?>
+									<span class="incluye__nombre"><?php echo esc_html( $item ); ?></span>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>
@@ -300,11 +341,13 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 	if ( ! function_exists( 'ist_bloque' ) ) {
 		return;
 	}
+	$hijos = ist_hijos( $id );
 	foreach ( array_filter( (array) ist_meta( 'ist_bloques', $id ) ) as $bloque ) {
 		$bloque    = ist_bloque( (array) $bloque );
 		$elementos = $bloque['elementos'];
 		$total     = count( $elementos );
 		$lecturas  = array_map( static fn( $e ) => ist_leer_detalle( $e['detalle'] ), $elementos );
+		$rumbos    = $total > 3 && $total < 9 && ! array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? array_filter( array_map( static fn( $e ) => ist_hijos_nombrados( $e['detalle'], $hijos ), $elementos ) ) : array();
 		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		$fondo     = $bloque['fondo'] && wp_attachment_is_image( $bloque['fondo'] ) ? $bloque['fondo'] : 0;
@@ -323,7 +366,9 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 						<?php if ( '' !== $bloque['texto'] ) : ?><p class="lead"><?php echo nl2br( esc_html( $bloque['texto'] ) ); ?></p><?php endif; ?>
 					</div>
 				<?php endif; ?>
-				<?php if ( $duo ) : ?>
+				<?php if ( $rumbos && count( $rumbos ) === $total ) : ?>
+					<?php ist_info_postales( $elementos, $rumbos ); ?>
+				<?php elseif ( $duo ) : ?>
 					<?php ist_info_duo( $elementos, $lecturas ); ?>
 				<?php elseif ( $elementos ) : ?>
 					<ul class="info info--<?php echo esc_attr( $forma ); ?>" style="--ist-total: <?php echo (int) $total; ?>">

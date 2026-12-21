@@ -16,6 +16,7 @@
 | SEO con Yoast gratis (D30); el código no imprime metadatos | El administrador edita título, descripción y frase clave sin tocar código |
 | Programas y destinos sin editor de bloques: una ficha con pestañas en el orden de la página | Todo se edita en un solo lugar; el diseño fijo no necesita bloques sueltos |
 | Contenido editable desde el admin; diseño y orden fijos | Cambios sin desarrollador, sin romper el diseño |
+| La duración va en el pase de abordar y en las preguntas frecuentes, sin sección ni campos propios | Se repetía en la página y rompía la armonía con la galería |
 | Eventos, Convenios, Plataforma, testimonios, cifras y logos de aliados fuera por ahora | Sin datos reales no se muestran |
 | Skills de diseño: Impeccable + Emil Kowalski, con `PRODUCT.md` y `DESIGN.md` (D25) | Evitar el aspecto genérico sin reglas que se contradigan |
 | Primero planificar y documentar; luego issues (D29) | Trabajar en orden |

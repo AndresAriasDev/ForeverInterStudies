@@ -148,16 +148,15 @@ Descripción de "Qué incluye": Estudies inglés o alemán, tu curso de idiomas 
 Todos los cursos incluyen: clases según tu nivel · material académico · certificado al terminar · actividades culturales · asesoría en el proceso.
 
 ¿Qué destino va contigo?  
+Descripción: El mejor destino depende de lo que quieres lograr. Elige la frase que más se parece a tu plan, toca la postal y descubre en qué países puedes estudiar inglés o alemán y desde cuántos meses.  
 Quiero estudiar y trabajar: Australia  
 Quiero empezar con un curso de 3 meses: Estados Unidos, Canadá o Australia  
 Quiero Europa: Malta para inglés, Alemania para alemán  
 Quiero un ambiente de negocios: Dubái  
 Quiero naturaleza y tranquilidad: Nueva Zelanda
 
-Dónde puedes estudiar  
-Nuestras instituciones aliadas están en ubicaciones estratégicas, como Toronto, Vancouver, Nueva York, Boston, San Diego, San Francisco, Malta, Alemania, Australia, Nueva Zelanda y Dubái. Cerca de Nueva York hay programas intensivos de inglés de 18 a 20 horas por semana.
-
 Preguntas  
+¿Dónde puedo estudiar? Nuestras instituciones aliadas están en ciudades como Toronto, Vancouver, Nueva York, Boston, San Diego y San Francisco, y también en Malta, Alemania, Australia, Nueva Zelanda y Dubái. Cerca de Nueva York hay programas intensivos de inglés de 18 a 20 horas por semana.  
 ¿Necesito saber el idioma? No para empezar en Australia o Canadá. En los demás destinos el curso se ajusta a tu nivel.  
 ¿Puedo quedarme más tiempo? Sí, los cursos se pueden extender según tus metas y tu visa.  
 Botón: Ayúdenme a elegir destino
@@ -428,11 +427,240 @@ Texto: Haz tu carrera completa en España, en tu idioma, y gradúate con un tít
 Lo que ganas: título con reconocimiento internacional · permiso para trabajar medio tiempo, bajo ciertas condiciones · becas y programas de movilidad a los que puedes postular · costo de vida más bajo que en otros países de Europa Occidental.  
 Requisitos: carta de aceptación · visa de estudios · seguro médico internacional · solvencia de unos USD 12.000 por año · certificado de antecedentes penales.
 
-Para mamá y papá  
-Te explicamos costos, plazos, alojamiento y documentos antes de decidir. Pueden venir juntos a la asesoría.
-
 Preguntas  
+¿Me acompañan durante todo el proceso? Sí. Te ayudamos a elegir la universidad, reunir los documentos, tramitar la visa, preparar el viaje y adaptarte a la vida de estudiante en España. Tu familia también puede participar en la asesoría y resolver sus dudas antes de decidir.  
 ¿Qué pasa si se me pasa la inscripción? Hay una sola convocatoria al año, así que toca esperar a la siguiente. Por eso conviene empezar antes de febrero.  
 ¿Qué carreras hay? La oferta es amplia. Cuéntanos qué quieres estudiar y revisamos universidades.  
 Botón: Quiero estudiar mi carrera en España
 
+# Preguntas de duración
+
+Cada una es la primera pregunta frecuente de su página.
+
+¿Cuánto dura Work and Travel? Unos 3 meses, en la temporada que calce con tus vacaciones: Spring, de febrero a mayo, o Summer, de junio a septiembre.  
+¿Cuánto dura Work and Travel Spring? Unos 3 meses, dentro de la temporada que va de febrero a mayo.  
+¿Cuánto dura Work and Travel Summer? Unos 3 meses, dentro de la temporada que va de junio a septiembre.  
+¿Cuánto dura la pasantía en Estados Unidos? Dura 12 meses, tanto en la modalidad Internship como en Trainee.  
+¿Cuánto dura la pasantía en Emiratos Árabes Unidos? Dura 12 meses. Los pasas trabajando en hoteles, resorts o restaurantes de ciudades como Dubái y Abu Dabi.  
+¿Cuánto dura la pasantía en España? Dura 12 meses, con prácticas en turismo o gastronomía.  
+¿Cuánto dura el curso de inglés en Estados Unidos? Desde 3 meses. Lo más común es estudiar 6, 9 o hasta 12 meses. Puedes extender el curso dentro de Estados Unidos, sujeto a aprobación académica.  
+¿Cuánto dura el curso de inglés en Australia? Desde 3 meses. Lo más elegido es 3, 6 o hasta 12 meses, y también hay programas de 1 año o más, con posibilidad de renovación.  
+¿Cuánto dura el curso de inglés en Canadá? Mínimo 3 meses. Puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Dubái? Mínimo 4 meses. Puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Nueva Zelanda? Mínimo 4 meses. Si quieres seguir avanzando, puedes extenderlo según tus objetivos.  
+¿Cuánto dura el curso de inglés en Malta? Mínimo 4 meses, con opción de extenderlo según tus objetivos.  
+¿Cuánto dura el curso de alemán en Alemania? Mínimo 4 meses. Puedes extenderlo según el nivel al que quieras llegar.  
+¿Cuánto dura un diplomado en Estados Unidos? Mínimo 12 meses. Puedes extender o complementar tu formación según el área de estudio.  
+¿Cuánto dura un diplomado en Australia? Mínimo 12 meses. Según el área que elijas, puedes extender o complementar tus estudios.  
+¿Cuánto dura un diplomado en Canadá? Mínimo 12 meses. Hay opciones de extensión según el área de estudio.  
+¿Cuánto dura un diplomado en Nueva Zelanda? Mínimo 12 meses. Puedes extender tus estudios según el programa elegido.  
+¿Cuánto dura una maestría en Estados Unidos? Mínimo 12 meses. La duración puede variar según la universidad y el área de estudio.  
+¿Cuánto dura una maestría en Australia? Mínimo 12 meses. La duración puede variar según la universidad y la especialización.  
+¿Cuánto dura una maestría en Canadá? Mínimo 12 meses. Hay programas de corta y larga duración, según tus objetivos profesionales.  
+¿Cuánto dura una maestría en España? Mínimo 12 meses. Al terminar, existe la posibilidad de extender tu estancia para buscar empleo.  
+¿Cuánto dura una maestría en Alemania? Mínimo 12 meses. Después hay una opción de residencia de posgrado para ampliar tus oportunidades laborales.  
+¿Cuánto dura el programa Au Pair? Dura 12 meses en los tres destinos. En Estados Unidos, además, puedes extenderlo 6, 9 o 12 meses más.  
+¿Cuánto dura el Au Pair en Estados Unidos? Dura 12 meses, con opción de extenderlo 6, 9 o 12 meses más. Al finalizar, tienes 30 días adicionales para viajar por Estados Unidos.  
+¿Cuánto dura el Au Pair en Alemania? Dura 12 meses, con 4 semanas de vacaciones pagadas.  
+¿Cuánto dura el Au Pair en Holanda? Dura 12 meses, con un máximo de 30 horas de cuidado de niños por semana.  
+¿Cuánto dura Camp Counselor? Entre 8 y 10 semanas, durante el verano de Estados Unidos, de mayo a agosto.  
+¿Cuánto dura un pregrado en España? De 4 a 5 años. La inscripción va de febrero a abril y las clases empiezan en septiembre, con una sola convocatoria al año.  
+
+# Más preguntas por página
+
+Van después de la de duración.
+
+## Preguntas de Pasantías en Estados Unidos
+
+¿Qué diferencia hay entre Internship y Trainee? Internship es para estudiantes o personas con menos de un año de haber terminado sus estudios, en hotelería, turismo o gastronomía. Trainee es para quienes ya tienen experiencia profesional y acepta todas las carreras.  
+¿Qué nivel de inglés necesito para la pasantía? Un inglés intermedio conversacional. Lo vas a usar todos los días en el trabajo y también en la entrevista de la visa.  
+¿Qué visa necesito y me ayudan con el trámite? La visa J-1. Gestionamos los documentos DS-160 y DS-2019 y te preparamos para la entrevista. La decisión final es del consulado.  
+
+## Preguntas de Pasantías en Emiratos Árabes Unidos
+
+¿Tengo que pagar alojamiento y comida? El empleador te da el alojamiento, la comida durante tus turnos, los uniformes y la lavandería.  
+¿Cuánta experiencia me piden para Dubái o Abu Dabi? Mínimo 6 meses de experiencia laboral en el área. Puedes ser estudiante, egresado o graduado, universitario o técnico, y tener de 18 a 35 años.  
+¿El boleto aéreo está incluido? Depende de la empresa: algunas lo cubren. También hay posibilidad de recibir una bonificación al terminar el programa.  
+
+## Preguntas de Pasantías en España
+
+¿Qué carreras pueden aplicar a las pasantías en España? Turismo y gastronomía. Puedes aplicar si estudias o si ya terminaste, siempre que no hayan pasado más de 24 meses desde que acabaste tus estudios.  
+¿Necesito hablar inglés para ir a España? No es obligatorio. Trabajas en español, con un nivel intermedio como mínimo, y el inglés suma puntos a tu perfil.  
+¿Qué documentos necesito para viajar? Pasaporte vigente, biométrico o de lectura mecánica, seguro médico internacional, justificación de tu alojamiento, prueba de solvencia económica y la documentación oficial del programa, que recibes con nosotros.  
+
+## Preguntas de Inglés en Estados Unidos
+
+¿En qué ciudades puedo estudiar inglés? En Nueva York, Boston, San Diego y San Francisco. Te ayudamos a elegir la ciudad y la escuela que van contigo.  
+¿Cuántas horas de clase tengo por semana? En los campus cercanos a Nueva York, los programas intensivos van de 18 a 20 horas semanales. En las demás ciudades depende de la escuela que elijas.  
+¿Qué visa necesito para estudiar inglés? La visa de estudiante F-1. Te apoyamos con los trámites y la documentación. La decisión final es del consulado.  
+
+## Preguntas de Maestrías en Estados Unidos
+
+¿Necesito IELTS o TOEFL para la maestría? Sí, uno de los dos, según la universidad. El nivel que piden es de inglés intermedio alto.  
+¿Puedo hacer prácticas durante la maestría? Hay posibilidad de realizar prácticas en tu área, según el programa y las condiciones de tu visa. Cuéntanos qué quieres estudiar y buscamos opciones que las incluyan.  
+¿Me ayudan con la admisión en la universidad? Sí. Te orientamos para elegir la universidad y el programa, preparar tus documentos académicos y hacer el trámite de la visa. La admisión la decide cada universidad.  
+
+## Preguntas de Maestrías en Australia
+
+¿Puedo trabajar mientras estudio la maestría en Australia? Sí, puedes trabajar durante tus estudios, según las condiciones de tu visa. En la asesoría te damos el límite de horas vigente.  
+¿Qué es el seguro OSHC? Es el seguro médico para estudiantes internacionales en Australia. Es obligatorio, así que lo necesitas para tu maestría.  
+¿Qué necesito para aplicar? Título universitario de tercer nivel, el nivel de idioma que pida la universidad, pasaporte vigente durante toda tu estadía y respaldo económico demostrable.  
+
+## Preguntas de Maestrías en Canadá
+
+¿Puedo estudiar la maestría en francés? Sí. En Canadá hay programas en inglés y en francés. El idioma se comprueba con un examen, como IELTS, TOEFL o Duolingo para el inglés.  
+¿Puedo trabajar mientras estudio en Canadá? Sí, según las condiciones de tu permiso. Los sectores con más demanda son tecnología, negocios, salud y hospitalidad.  
+¿Qué necesito para pedir la visa de estudiante? La carta de aceptación de la institución canadiense, la prueba de fondos económicos y tu pasaporte, con al menos 6 meses de vigencia. Te acompañamos con los documentos.  
+
+## Preguntas de Au Pair en Estados Unidos
+
+¿Me pagan como Au Pair en Estados Unidos? Sí. La familia anfitriona te paga un estipendio cada semana. Además, recibes apoyo económico para estudiar y 2 semanas de vacaciones pagadas.  
+¿Los vuelos están incluidos? Sí. El programa incluye el vuelo a Estados Unidos y el de regreso a tu país cuando completas el programa.  
+¿Qué pasa si no tengo licencia de conducir? La necesitas antes de aplicar: es un requisito indispensable en Estados Unidos y tiene que estar vigente. Si todavía no la tienes, ese es tu primer paso.  
+
+## Preguntas de Au Pair en Alemania
+
+¿Necesito saber alemán para ser Au Pair? Sí, un nivel básico. Te piden un certificado de alemán A1 y también un inglés intermedio B2.  
+¿Cuánto tiempo libre tengo? Tienes 2 días libres por semana, un fin de semana libre al mes y 4 semanas de vacaciones pagadas.  
+¿Quién paga la visa y los vuelos? La familia anfitriona cubre los costos de la visa en Alemania. El programa incluye el vuelo de ida, y el de regreso cuando completas los 12 meses.  
+
+## Preguntas de Au Pair en Holanda
+
+¿Dónde voy a vivir? En la casa de tu familia anfitriona, con habitación privada y alimentación completa. Las familias están en todo el país, sobre todo cerca de Ámsterdam, Utrecht y Róterdam.  
+¿Necesito hablar neerlandés? No es un requisito. Te piden inglés intermedio o avanzado, y recibes un aporte para tomar clases de idiomas mientras estás allá.  
+¿Puedo aplicar si ya fui Au Pair en otro país? No. Para Holanda es requisito no haber participado antes en un programa Au Pair. Si ya lo hiciste, te mostramos otras opciones.  
+
+# Descripciones de "Lo que ganas" y "Requisitos"
+
+Salen debajo del título de cada sección.
+
+## Descripciones de Camp Counselor
+
+Lo que ganas: Un verano como consejero de campamento te deja mucho más que un trabajo: guías a niños y adolescentes, practicas inglés a diario y sumas experiencia internacional a tu hoja de vida.  
+Requisitos: Camp Counselor es para jóvenes a quienes les gusta trabajar con niños y enseñar lo que saben hacer. Revisa lo que necesitas antes de inscribirte.  
+
+## Descripciones de Pregrados en España
+
+Lo que ganas: Estudiar tu pregrado en España combina una carrera universitaria con la vida en Europa. Te gradúas con un título europeo y una red de contactos internacional.  
+Requisitos: Para estudiar tu carrera en España necesitas la aceptación de la universidad y los documentos de la visa. Te ayudamos a reunirlos a tiempo para la inscripción.  
+
+## Descripciones de Work and Travel
+
+Requisitos: Work and Travel es para estudiantes de Ecuador que quieren trabajar en Estados Unidos en sus vacaciones. Con estos tres puntos ya puedes empezar tu proceso.  
+
+## Descripciones de Work and Travel Spring
+
+Lo que ganas: Una temporada en Estados Unidos te da ingresos en dólares y práctica real de inglés. Con Work and Travel Spring vuelves con más independencia y experiencia para tu currículum.  
+Requisitos: Para viajar en Spring tienes que estar estudiando en Ecuador de forma presencial. Si cumples estos puntos, conviene empezar el trámite con anticipación.  
+
+## Descripciones de Work and Travel Summer
+
+Lo que ganas: En Work and Travel Summer trabajas con personas de muchos países y usas el inglés todos los días. Regresas más independiente y con experiencia internacional.  
+Requisitos: Para trabajar en Estados Unidos de junio a septiembre necesitas ser estudiante activo en Ecuador y defenderte en inglés.  
+
+## Descripciones de Maestrías
+
+Requisitos: Estos tres requisitos son comunes a todas las maestrías en el extranjero. El idioma y los demás documentos cambian según el país y la universidad.  
+
+## Descripciones de Pasantías en Estados Unidos
+
+Requisitos: La pasantía en Estados Unidos es para estudiantes y profesionales que quieren crecer en su área. La experiencia que te piden depende de la modalidad.  
+
+## Descripciones de Pasantías en Emiratos Árabes Unidos
+
+Requisitos: Para una pasantía en Dubái o Abu Dabi cuentan tu inglés, tu experiencia en el área y tu capacidad de adaptarte a un entorno exigente.  
+
+## Descripciones de Pasantías en España
+
+Requisitos: Las pasantías en España son para el área de turismo y gastronomía. Además de tu perfil, hay requisitos migratorios que revisamos contigo.  
+
+## Descripciones de Inglés en Estados Unidos
+
+Requisitos: Para estudiar inglés en Estados Unidos no te pedimos un título. Necesitas ser mayor de edad, tener tu pasaporte al día y demostrar que puedes cubrir el curso.  
+
+## Descripciones de Inglés en Australia
+
+Lo que ganas: Estudiar inglés en Australia te permite aprender en clase y practicar en la vida diaria, con la posibilidad de trabajar mientras estudias.  
+Requisitos: Para tu curso de inglés en Australia necesitas la visa de estudiante y algunos documentos de respaldo. Te orientamos para prepararlos en orden.  
+
+## Descripciones de Inglés en Canadá
+
+Lo que ganas: En Canadá aprendes inglés con profesores nativos, en grupos pequeños y con talleres para practicar. Todo en ciudades donde conviven muchas culturas.  
+Requisitos: Para estudiar inglés en Canadá primero consigues la carta de admisión de la escuela y con ella pides la visa. Te apoyamos en cada trámite.  
+
+## Descripciones de Inglés en Dubái
+
+Lo que ganas: Estudias inglés en una de las ciudades más modernas y multiculturales del mundo, con clases prácticas y eventos para hacer contactos.  
+Requisitos: Estudiar inglés en Dubái pide pocos requisitos. Lo principal es tener el pasaporte vigente y demostrar que puedes cubrir tu programa.  
+
+## Descripciones de Inglés en Nueva Zelanda
+
+Lo que ganas: En Nueva Zelanda practicas inglés dentro y fuera del aula, en un país seguro y rodeado de naturaleza.  
+Requisitos: Con estos tres requisitos puedes aplicar a tu curso de inglés en Nueva Zelanda. Te acompañamos con los documentos y la visa.  
+
+## Descripciones de Inglés en Malta
+
+Lo que ganas: Aprendes inglés en una isla del Mediterráneo, con clases dinámicas y compañeros de distintas nacionalidades para practicar todos los días.  
+Requisitos: Para estudiar inglés en Malta necesitas cumplir estos tres puntos. Nosotros te guiamos con los documentos del viaje.  
+
+## Descripciones de Alemán en Alemania
+
+Lo que ganas: Aprender alemán en Alemania te pone en contacto diario con hablantes nativos. Eliges el curso según tu nivel y también cómo quieres alojarte.  
+Requisitos: Alemania pide más documentos que otros destinos de idiomas, sobre todo para demostrar solvencia. Te ayudamos a prepararlos uno por uno.  
+
+## Descripciones de Diplomados en Estados Unidos
+
+Lo que ganas: Un diplomado en Estados Unidos te prepara en un área con alta demanda y te conecta con estudiantes y profesionales de otros países.  
+Requisitos: Para un diplomado en Estados Unidos te basta el bachillerato, un inglés intermedio y los documentos que respaldan tus estudios.  
+
+## Descripciones de Diplomados en Australia
+
+Lo que ganas: Con un diplomado en Australia te formas y puedes trabajar al mismo tiempo. Así sumas una certificación y experiencia a tu perfil.  
+Requisitos: Estos son los requisitos para estudiar un diplomado en Australia, incluido el seguro médico que el país exige a los estudiantes.  
+
+## Descripciones de Diplomados en Canadá
+
+Lo que ganas: Un diplomado en Canadá te da la opción de trabajar mientras estudias, en un país con demanda en tecnología, negocios, salud y hospitalidad.  
+Requisitos: Para tu diplomado en Canadá necesitas comprobar tu idioma y tener la carta de aceptación antes de pedir la visa de estudiante.  
+
+## Descripciones de Diplomados en Nueva Zelanda
+
+Lo que ganas: Un diplomado en Nueva Zelanda une estudio y experiencia en un país seguro, con buena calidad de vida. Te apoyamos también cuando llegas.  
+Requisitos: Con el bachillerato y un inglés intermedio puedes aplicar a un diplomado en Nueva Zelanda. Te orientamos con los documentos y la visa.  
+
+## Descripciones de Maestrías en Estados Unidos
+
+Lo que ganas: Una maestría en Estados Unidos te especializa en tu área, mejora tu inglés y te abre una red de contactos internacionales.  
+Requisitos: Las universidades de Estados Unidos revisan tu título, tus notas y tu nivel de inglés. Cada una puede sumar sus propios requisitos de admisión.  
+
+## Descripciones de Maestrías en Australia
+
+Lo que ganas: Estudiar una maestría en Australia te permite avanzar en tu carrera y ganar experiencia laboral en el mismo país.  
+Requisitos: Para tu maestría en Australia necesitas un título universitario completo y cumplir con el idioma que pida la universidad.  
+
+## Descripciones de Maestrías en Canadá
+
+Lo que ganas: Una maestría en Canadá fortalece tu perfil académico y laboral, con prácticas profesionales y la posibilidad de trabajar mientras estudias.  
+Requisitos: Para una maestría en Canadá, la carta de aceptación es el paso clave: con ella y tus documentos de respaldo pides la visa de estudiante.  
+
+## Descripciones de Maestrías en España
+
+Lo que ganas: Una maestría en España te da un título europeo y prácticas en empresas, en un país con un costo de vida accesible frente a otros destinos de Europa.  
+Requisitos: Las universidades españolas piden tus documentos apostillados. Te ayudamos a ordenar cada uno para la admisión y la visa.  
+
+## Descripciones de Maestrías en Alemania
+
+Lo que ganas: Una maestría en Alemania te da un título de prestigio y acceso a un país fuerte en investigación y tecnología, dentro del espacio Schengen.  
+Requisitos: Para una maestría en Alemania, tu título tiene que estar reconocido en el país y tus documentos, apostillados y traducidos.  
+
+## Descripciones de Au Pair en Estados Unidos
+
+Requisitos: Las familias de Estados Unidos buscan personas responsables y con experiencia cuidando niños. Estos son los requisitos para ser Au Pair.  
+
+## Descripciones de Au Pair en Alemania
+
+Requisitos: Para ser Au Pair en Alemania necesitas manejar lo básico del alemán y poder demostrar tu experiencia con niños.  
+
+## Descripciones de Au Pair en Holanda
+
+Requisitos: Para ser Au Pair en Holanda te piden experiencia con niños, licencia de conducir y buena adaptación a la vida en familia.  
