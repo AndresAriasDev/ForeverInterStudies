@@ -41,6 +41,8 @@ Título: Work and Travel desde Ecuador
 Texto: Trabaja legalmente en Estados Unidos durante tus vacaciones de la universidad, con visa J-1. Ganas en dólares, usas el inglés todos los días y conoces el país.  
 Descripción de "Qué incluye": Tu Work and Travel en Estados Unidos empieza antes del vuelo: te acompañamos con la oferta de empleo, los formularios de la visa J-1 y la preparación del viaje desde Ecuador.  
 Dónde se trabaja: hotelería, parques temáticos, atención al cliente y servicios.  
+Título de esa sección: ¿Dónde *vas a trabajar*?  
+Descripción de esa sección: Con Work and Travel trabajas legalmente en Estados Unidos durante tus vacaciones de la universidad. Estas son las áreas donde puedes ganar en dólares y usar tu inglés cada día.  
 Elige tu temporada: Spring, de febrero a mayo · Summer, de junio a septiembre
 
 Qué incluye: oferta de empleo con pago mínimo garantizado · asesoría en la selección y la aplicación · formularios DS-160 y DS-2019 para la visa J-1 · charlas antes del viaje · seguro médico internacional.  
@@ -107,6 +109,8 @@ Debajo del título: 12 meses con visa J-1 · 18 a 34 años · Inglés intermedio
 Texto: Aplica lo que estudiaste en una empresa estadounidense, aprende cómo se trabaja ahí y cobra mientras te formas.  
 Descripción de "Qué incluye": Tu pasantía pagada en Estados Unidos dura 12 meses y tiene salario garantizado. También te preparamos para la entrevista de la visa J-1 y te ayudamos con los documentos.  
 Áreas: hotelería, turismo, gastronomía y agricultura. Trainee: todas las carreras.  
+Título de esa sección: Áreas para tu *pasantía pagada*  
+Descripción de esa sección: Haz prácticas de 12 meses en una empresa de Estados Unidos y cobra mientras te formas. En la modalidad Trainee se aceptan todas las carreras.  
 Incluye: posición laboral por 12 meses con salario garantizado · documentos DS-160 y DS-2019 · preparación para la entrevista de visa · charlas antes del viaje · seguro médico.  
 Requisitos: 18 a 34 años · estudiante, egresado o graduado universitario o técnico · inglés intermedio conversacional.  
 Experiencia: Internship, mínimo 6 meses. Trainee, 1 año en tu área si tienes título, o 5 años si no lo tienes.  
@@ -120,6 +124,8 @@ Texto: Trabaja en hoteles, resorts y restaurantes con huéspedes de todo el mund
 Descripción de "Qué incluye": En tu pasantía en Dubái o Abu Dabi recibes un sueldo mensual y el empleador cubre el alojamiento, la comida durante los turnos y el uniforme. Así tienes menos gastos fijos mientras ganas experiencia en hotelería.  
 Incluye: sueldo mensual · alojamiento · comida durante los turnos · uniforme y lavandería · patrocinio de la visa · seguro médico · orientación antes del viaje.  
 Según la empresa: bonificación al terminar y boleto aéreo.  
+Título de esa sección: Beneficios *según la empresa*  
+Descripción de esa sección: Además del sueldo y el alojamiento, algunas empresas de Dubái y Abu Dabi suman estos beneficios a tu pasantía. Depende de dónde hagas tus prácticas.  
 Requisitos: 18 a 35 años · estudiante, egresado o graduado universitario o técnico · inglés intermedio a avanzado · 6 meses de experiencia en el área · respaldo para los gastos iniciales.  
 Botón: Quiero mi pasantía en Dubái o Abu Dabi
 
@@ -241,6 +247,8 @@ Título: Diplomados en el extranjero
 Texto: Especialízate en 12 meses y sal con una certificación internacional, sin pasar por una carrera completa. Para aplicar basta con el bachillerato y un inglés intermedio.  
 Descripción de "Qué incluye": Al estudiar un diplomado en el extranjero tienes cubierta la matrícula, complementas las clases con seminarios y talleres, y terminas con una certificación. Te asesoramos con la admisión y la visa.  
 Áreas: marketing · gestión hotelera · comercio internacional · administración de empresas · enfermería práctica · tecnologías de la información · emprendimiento e innovación · idiomas para la empresa. Las áreas cambian según el país y la institución.  
+Título de esa sección: Elige tu *área de especialización*  
+Descripción de esa sección: Un diplomado en el extranjero te permite especializarte en 12 meses y salir con una certificación internacional. Elige el área que va con tus planes; la oferta cambia según el país y la institución.  
 Todos incluyen: matrícula · certificación al terminar · seminarios y talleres · asesoría con la admisión y la visa.
 
 Pregunta: ¿Diplomado o maestría? El diplomado pide bachillerato. La maestría pide título universitario.  

@@ -266,33 +266,33 @@ function ist_seccion_incluye( array $items, string $texto, int $img, bool $arena
 	<?php
 }
 
-function ist_pildoras( array $elementos, string $pagina ): void {
-	wp_enqueue_script( 'ist-pildoras', get_theme_file_uri( 'assets/js/pildoras.js' ), array(), ist_asset_version( 'assets/js/pildoras.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	$ayuda = ist_general( 'pildoras_ayuda' );
+function ist_seccion_nombres( array $bloque, int $img, bool $arena ): void {
+	$total = count( $bloque['elementos'] );
 	?>
-	<div class="pildoras" data-pildoras="<?php echo esc_attr( "Hola, vi {$pagina} en la web y me interesa: " ); ?>">
-		<ul class="pildoras__lista">
-			<?php foreach ( $elementos as $e ) : ?>
-				<li>
-					<label class="pildora">
-						<input type="checkbox" value="<?php echo esc_attr( $e['nombre'] ); ?>" autocomplete="off">
-						<?php
-						if ( '' !== $e['icono'] || ist_destino_por_nombre( $e['nombre'] ) ) {
-							ist_marca_elemento( $e );
-						} else {
-							echo '<span class="pildora__marca" aria-hidden="true"></span>';
-						}
-						?>
-						<span><?php echo esc_html( $e['nombre'] ); ?></span>
-					</label>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-		<div class="pildoras__pie">
-			<p aria-live="polite" data-pildoras-texto><?php echo esc_html( $ayuda ); ?></p>
-			<a class="btn" href="<?php echo esc_url( ist_whatsapp_url( "Hola, vi {$pagina} en la web y quiero más información." ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( ist_general( 'pildoras_boton' ) ?: 'WhatsApp' ); ?></a>
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
+		<div class="wrap incluye incluye--derecha<?php echo $img ? ' incluye--foto' : ''; ?>">
+			<?php if ( $img ) : ?>
+				<div class="incluye__foto"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?></div>
+			<?php endif; ?>
+			<div>
+				<?php if ( '' !== $bloque['titulo'] ) : ?><h2><?php echo ist_resaltar( $bloque['titulo'] ); ?></h2><?php endif; ?>
+				<?php if ( '' !== $bloque['texto'] ) : ?><p class="lead"><?php echo nl2br( esc_html( $bloque['texto'] ) ); ?></p><?php endif; ?>
+				<ul class="incluye__lista<?php echo $total > 5 ? ' incluye__lista--dos' : ''; ?>">
+					<?php foreach ( $bloque['elementos'] as $e ) : ?>
+						<?php $propia = '' !== $e['icono'] || ist_destino_por_nombre( $e['nombre'] ); ?>
+						<li<?php echo $propia ? ' class="incluye__propia"' : ''; ?>>
+							<?php
+							if ( $propia ) {
+								ist_marca_elemento( $e );
+							}
+							?>
+							<span class="incluye__nombre"><?php echo esc_html( $e['nombre'] ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 		</div>
-	</div>
+	</section>
 	<?php
 }
 
@@ -308,6 +308,11 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$duo       = 2 === $total && min( array_map( static fn( $l ) => count( $l['datos'] ), $lecturas ) ) >= 2;
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		$fondo     = $bloque['fondo'] && wp_attachment_is_image( $bloque['fondo'] ) ? $bloque['fondo'] : 0;
+		if ( $elementos && 'lista' === $forma ) {
+			ist_seccion_nombres( $bloque, $fondo, $arena );
+			$arena = ! $arena;
+			continue;
+		}
 		?>
 		<section class="section<?php echo esc_attr( ist_clase_seccion( $arena, $fondo ) ); ?>">
 			<?php ist_fondo( $fondo ); ?>
@@ -320,8 +325,6 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 				<?php endif; ?>
 				<?php if ( $duo ) : ?>
 					<?php ist_info_duo( $elementos, $lecturas ); ?>
-				<?php elseif ( $elementos && 'lista' === $forma ) : ?>
-					<?php ist_pildoras( $elementos, get_post_field( 'post_title', $id, 'raw' ) ); ?>
 				<?php elseif ( $elementos ) : ?>
 					<ul class="info info--<?php echo esc_attr( $forma ); ?>" style="--ist-total: <?php echo (int) $total; ?>">
 						<?php foreach ( $elementos as $e ) : ?>
