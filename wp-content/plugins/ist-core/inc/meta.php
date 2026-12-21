@@ -46,7 +46,7 @@ function ist_campos( string $tipo ): array {
 	return array(
 		'ist_titulo'                 => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar inglés y *trabajar en Australia*' ),
 		'ist_subtitulo'              => array( 'pestana' => 'portada', 'label' => 'Datos del pase de abordar', 'tipo' => 'texto', 'ayuda' => 'Separa los datos con " · ". Ejemplo: Desde 4 meses · Sin nivel previo de inglés. Salen también en la tarjeta del programa.' ),
-		'ist_boton'                  => array( 'pestana' => 'portada', 'label' => 'Texto del botón principal', 'tipo' => 'texto', 'ayuda' => 'Si lo dejas vacío dice "Asesoría gratuita".' ),
+		'ist_boton'                  => array( 'pestana' => 'portada', 'label' => 'Texto del botón principal', 'tipo' => 'texto', 'ayuda' => 'Corto y directo, de 2 a 4 palabras (hasta 18 letras) para que quede en una sola línea. Ejemplo: Quiero aplicar. Si lo dejas vacío dice "Asesoría gratuita".' ),
 		'ist_destino'                => array( 'pestana' => 'portada', 'label' => 'País', 'tipo' => 'destino', 'ayuda' => 'Solo para páginas de un país. Pone la bandera y hace que el programa aparezca en ese destino.' ),
 		'ist_filtros'                => array( 'pestana' => 'portada', 'label' => 'Aparece en el filtro de la página Programas', 'tipo' => 'filtros', 'solo_principal' => true ),
 		'ist_opciones_titulo'        => array( 'pestana' => 'portada', 'label' => 'Título de la sección de opciones', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los países u opciones de este programa. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.', 'solo_principal' => true ),

@@ -78,7 +78,7 @@ function ist_forms_ejemplo( string $tipo ): string {
 		<?php endforeach; ?>
 		<div class="zcwf_row ist-completo"><label class="ist-casilla"><input type="checkbox"><span>Acepto que InterStudies use mis datos para contactarme.</span></label></div>
 		<div class="zcwf_row ist-completo">
-			<button type="submit">Solicita tu asesoría gratuita</button>
+			<button type="submit">Quiero mi asesoría</button>
 			<p class="ist-form__aviso" role="status" hidden>Este formulario es un ejemplo: todavía no envía datos. Escríbenos por WhatsApp.</p>
 		</div>
 	</form>
