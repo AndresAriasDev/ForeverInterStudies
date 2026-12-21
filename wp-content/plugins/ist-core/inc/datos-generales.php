@@ -33,23 +33,6 @@ function ist_datos_generales(): array {
 }
 
 function ist_datos_programas(): array {
-	$etapas = array(
-		array( 'Terminé el colegio', 'Estudia tu carrera en España, aprende un idioma o vive un año con una familia anfitriona.', 'pregrados,idiomas,au-pair' ),
-		array( 'Estoy en la universidad', 'Usa tus vacaciones para trabajar en Estados Unidos, o haz una pasantía pagada en tu área.', 'work-and-travel,camp-counselor,pasantias-pagadas' ),
-		array( 'Ya me gradué', 'Especialízate fuera del país o suma experiencia internacional a tu hoja de vida.', 'maestrias,diplomados,pasantias-pagadas' ),
-		array( 'Quiero aprender un idioma', 'Inglés en seis países o alemán en Alemania, desde 3 meses según el destino.', 'idiomas' ),
-	);
-	$campos_etapas = array(
-		'programas_etapas_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿En qué *etapa estás*?' ),
-		'programas_etapas_texto'  => array( 'Descripción', 'parrafo', 'No tienes que conocer todos los programas. Empieza por tu momento y te decimos cuáles van contigo.' ),
-	);
-	foreach ( $etapas as $i => list( $titulo, $texto, $programas ) ) {
-		$n = $i + 1;
-		$campos_etapas[ "programas_etapa_{$n}_titulo" ]    = array( "Etapa {$n}", 'texto', $titulo, 'Si la dejas vacía, esta etapa no sale.' );
-		$campos_etapas[ "programas_etapa_{$n}_texto" ]     = array( "Etapa {$n}: descripción", 'parrafo', $texto );
-		$campos_etapas[ "programas_etapa_{$n}_programas" ] = array( "Etapa {$n}: programas que recomiendas", 'programas', $programas );
-	}
-
 	return array(
 		'Portada' => array(
 			'programas_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con la persona a la derecha: el texto va a la izquierda.' ),
@@ -59,7 +42,6 @@ function ist_datos_programas(): array {
 			'programas_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea. Sale también en el aviso que va después de los programas.' ),
 			'programas_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 		),
-		'Según la etapa' => $campos_etapas,
 		'Programas (cada tarjeta se edita en la ficha de su programa)' => array(
 			'programas_estudiar_titulo' => array( 'Grupo para estudiar: título', 'texto', 'Programas para *estudiar*' ),
 			'programas_estudiar_texto'  => array( 'Grupo para estudiar: descripción', 'parrafo', 'Un idioma, un diplomado, una carrera completa o un posgrado. Elige según lo que ya estudiaste y el tiempo que tienes.' ),
@@ -94,9 +76,6 @@ function ist_dato( string $clave ): string {
 }
 
 function ist_sanear_dato( string $tipo, $valor ): string {
-	if ( 'programas' === $tipo ) {
-		return implode( ',', array_filter( array_map( 'sanitize_title', is_array( $valor ) ? $valor : explode( ',', (string) $valor ) ) ) );
-	}
 	if ( 'fotos' === $tipo ) {
 		return implode( ',', array_slice( array_unique( array_filter( array_map( 'absint', is_array( $valor ) ? $valor : explode( ',', (string) $valor ) ) ) ), 0, 6 ) );
 	}
@@ -158,12 +137,6 @@ function ist_pintar_dato( string $clave, array $campo ): void {
 				ist_pintar_selector_foto( $nombre . '[]', $fotos[ $n ] ?? 0, 'Foto ' . ( $n + 1 ) );
 			}
 			echo '</div>';
-			break;
-		case 'programas':
-			echo '<input type="hidden" name="' . esc_attr( $nombre ) . '" value="">';
-			foreach ( get_posts( array( 'post_type' => 'programa', 'post_parent' => 0, 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) {
-				echo '<label class="ist-campo__check"><input type="checkbox" name="' . esc_attr( $nombre ) . '[]" value="' . esc_attr( $p->post_name ) . '"' . checked( in_array( $p->post_name, explode( ',', $valor ), true ), true, false ) . '> ' . esc_html( $p->post_title ) . '</label>';
-			}
 			break;
 		default:
 			echo '<input class="large-text" type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $nombre ) . '" value="' . esc_attr( $valor ) . '">';

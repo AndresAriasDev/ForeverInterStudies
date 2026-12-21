@@ -30,45 +30,6 @@ function ist_programas_portada(): void {
 	);
 }
 
-function ist_programas_etapas( array $programas ): void {
-	$por_slug = array_column( $programas, null, 'post_name' );
-	$etapas   = array();
-	for ( $n = 1; $n <= 4; $n++ ) {
-		$titulo  = ist_general( "programas_etapa_{$n}_titulo" );
-		$enlaces = array_intersect_key( $por_slug, array_flip( explode( ',', ist_general( "programas_etapa_{$n}_programas" ) ) ) );
-		if ( '' !== $titulo && $enlaces ) {
-			$etapas[] = array( $titulo, ist_general( "programas_etapa_{$n}_texto" ), $enlaces );
-		}
-	}
-	if ( ! $etapas ) {
-		return;
-	}
-	$texto = ist_general( 'programas_etapas_texto' );
-	?>
-	<section class="section section--arena">
-		<div class="wrap">
-			<div class="cabecera">
-				<h2><?php echo ist_resaltar( ist_general( 'programas_etapas_titulo' ) ); ?></h2>
-				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-			</div>
-			<ul class="salidas">
-				<?php foreach ( $etapas as list( $titulo, $detalle, $enlaces ) ) : ?>
-					<li>
-						<h3><?php echo esc_html( $titulo ); ?></h3>
-						<p><?php echo esc_html( $detalle ); ?></p>
-						<ul class="salidas__enlaces" aria-label="<?php echo esc_attr( $titulo ); ?>">
-							<?php foreach ( $enlaces as $p ) : ?>
-								<li><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php echo esc_html( $p->post_title ); ?></a></li>
-							<?php endforeach; ?>
-						</ul>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-	</section>
-	<?php
-}
-
 function ist_programa_destinos( WP_Post $p ): array {
 	$ids = array_map( static fn( $x ) => (int) ist_meta( 'ist_destino', $x->ID ), array_merge( array( $p ), ist_hijos( $p->ID ) ) );
 
