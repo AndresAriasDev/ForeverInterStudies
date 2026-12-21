@@ -141,14 +141,19 @@ function ist_destino_por_nombre( string $nombre ): int {
 	return (int) ( $destinos[ $nombre ] ?? 0 );
 }
 
+function ist_icono( string $slug ): string {
+	$trazo = ist_iconos()[ $slug ][1] ?? 'M5 12.5l4.5 4.5L19 7.5';
+
+	return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . esc_attr( $trazo ) . '"/></svg>';
+}
+
 function ist_marca_elemento( array $elemento ): void {
 	$destino = ist_destino_por_nombre( $elemento['nombre'] );
 	if ( '' === $elemento['icono'] && $destino && '' !== ist_bandera_url( $destino ) ) {
 		ist_bandera( $destino );
 		return;
 	}
-	$trazo = ist_iconos()[ $elemento['icono'] ][1] ?? 'M5 12.5l4.5 4.5L19 7.5';
-	echo '<span class="info__icono"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . esc_attr( $trazo ) . '"/></svg></span>';
+	echo '<span class="info__icono">' . ist_icono( $elemento['icono'] ) . '</span>';
 }
 
 function ist_leer_detalle( string $detalle ): array {

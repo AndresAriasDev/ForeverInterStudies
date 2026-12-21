@@ -4,7 +4,7 @@ PÁGINA GENERAL DE PROGRAMAS
 
 Título: Programas para estudiar y trabajar en el extranjero  
 Texto: Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Compara duración, edad e idioma, y elige con calma.  
-Etapas, razones y preguntas: las de Inicio.  
+Razones y preguntas: las de Inicio.  
 Grupo 1: Programas para estudiar. Un idioma, un diplomado, una carrera completa o un posgrado. Elige según lo que ya estudiaste y el tiempo que tienes. (Idiomas, Diplomados, Maestrías, Pregrados)  
 Grupo 2: Programas para trabajar y hacer prácticas. Gana experiencia y usa el idioma todos los días: en un trabajo de temporada, en una pasantía de tu área o con una familia anfitriona. (Work and Travel, Pasantías pagadas, Au Pair, Camp Counselor)  
 Aviso: ¿Todavía no sabes qué elegir? Cuéntanos qué quieres lograr y te mostramos dos o tres opciones para comparar. La asesoría es gratuita.  

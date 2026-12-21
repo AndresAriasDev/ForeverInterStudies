@@ -6,6 +6,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const IST_BANNER_MAX = 6;
 
+/** Un dato que empieza con un número lo lleva destacado; los demás llevan un ícono. */
+function ist_banner_dato( string $dato ): void {
+	if ( preg_match( '/^(\+?\d[\d.,]*[+%]?)\s+(.+)$/u', $dato, $partes ) ) {
+		echo '<li><strong class="banner__cifra">' . esc_html( $partes[1] ) . '</strong> <span>' . esc_html( $partes[2] ) . '</span></li>';
+		return;
+	}
+	$icono = preg_match( '/documento|visa/iu', $dato ) ? 'documento' : '';
+	echo '<li>' . ist_icono( $icono ) . '<span>' . esc_html( $dato ) . '</span></li>';
+}
+
 /**
  * Banner con el contenido fijo y el fondo rotativo. En otra página, agrega esa página a la condición que carga sus archivos.
  *
@@ -39,7 +49,7 @@ function ist_banner( array $banner ): void {
 					</div>
 				<?php endif; ?>
 				<?php if ( $banner['datos'] ) : ?>
-					<ul class="banner__datos"><?php foreach ( $banner['datos'] as $dato ) : ?><li><?php echo esc_html( $dato ); ?></li><?php endforeach; ?></ul>
+					<ul class="banner__datos"><?php foreach ( $banner['datos'] as $dato ) { ist_banner_dato( $dato ); } ?></ul>
 				<?php endif; ?>
 			</div>
 		</div>

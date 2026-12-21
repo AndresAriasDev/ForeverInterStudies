@@ -9,7 +9,7 @@
 | Destinos | Ficha de cada `destino` | Pestañas: Portada, Datos del país, Más información, Preguntas, Fotos |
 | Inicio, Nosotros, Contacto | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |
-| Página Programas | Menú **InterStudies → Página Programas** | Portada (hasta seis fotos de fondo), etapas, títulos de los grupos, razones y preguntas |
+| Página Programas | Menú **InterStudies → Página Programas** | Portada (hasta seis fotos de fondo), títulos de los grupos, razones y preguntas |
 | Blog | Entradas | Editor de bloques limitado |
 | SEO | Caja de Yoast en cada página | Título, descripción, frase clave |
 | Formularios | Menú Formularios: pegar el código de Zoho | Ver `formularios.md` |
