@@ -303,8 +303,12 @@ add_action(
 		if ( ! $pantalla || 'post' !== $pantalla->base || ! in_array( $pantalla->post_type, IST_TIPOS_FICHA, true ) ) {
 			return;
 		}
-		wp_enqueue_media();
-		wp_enqueue_style( 'ist-campos', IST_CORE_URL . 'assets/campos.css', array(), IST_CORE_VERSION );
-		wp_enqueue_script( 'ist-campos', IST_CORE_URL . 'assets/campos.js', array(), IST_CORE_VERSION, true );
+		ist_cargar_campos();
 	}
 );
+
+function ist_cargar_campos(): void {
+	wp_enqueue_media();
+	wp_enqueue_style( 'ist-campos', IST_CORE_URL . 'assets/campos.css', array(), IST_CORE_VERSION );
+	wp_enqueue_script( 'ist-campos', IST_CORE_URL . 'assets/campos.js', array(), IST_CORE_VERSION, true );
+}
