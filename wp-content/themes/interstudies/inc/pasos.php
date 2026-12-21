@@ -14,14 +14,14 @@ function ist_pasos( string $clave = 'acompanamos_pasos' ): array {
 	return $pasos;
 }
 
-function ist_seccion_acompanamos(): void {
+function ist_seccion_acompanamos( bool $arena = true ): void {
 	$pasos = ist_pasos();
 	if ( ! $pasos ) {
 		return;
 	}
 	$texto = ist_general( 'acompanamos_texto' );
 	?>
-	<section class="section section--arena">
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo esc_html( ist_general( 'acompanamos_titulo' ) ); ?></h2>

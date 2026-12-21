@@ -77,13 +77,9 @@ while ( have_posts() ) :
 		$arena   = ! $arena;
 		$derecha = $img ? ! $derecha : $derecha;
 	}
-	ist_seccion_bloques( $id, ! $hay || $arena, $derecha );
-	?>
-
-	<?php ist_seccion_vive( $id, $lugar ); ?>
-
-	<?php
-	ist_seccion_acompanamos();
+	$arena = ist_seccion_bloques( $id, ! $hay || $arena, $derecha );
+	$arena = ist_seccion_vive( $id, $lugar, $arena );
+	ist_seccion_acompanamos( $arena );
 	ist_seccion_faq( $id );
 	ist_seccion_asesoria();
 
