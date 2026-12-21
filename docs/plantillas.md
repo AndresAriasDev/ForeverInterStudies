@@ -28,8 +28,17 @@ Misma plantilla del programa en país, sin hub ni "otros países".
 ## Destino `/destinos/<pais>/`
 Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · bloques de Más información · FAQ · sección de asesoría con el formulario.
 
-## Listados `/programas/` y `/destinos/`
-Grilla automática desde los CPT, con filtro simple. Debajo, la sección de asesoría con el formulario.
+## Página Programas `/programas/`
+1. Portada con foto de fondo: etiqueta, **H1**, texto, botones Quiero asesoría y Ver programas, datos
+2. ¿En qué etapa estás? (H2): cuatro momentos con enlaces a los programas recomendados
+3. Programas para estudiar (H2) y Programas para trabajar y hacer prácticas (H2): tarjetas automáticas con foto, banderas, descripción corta y datos para comparar; carrusel en móvil. Al final del último grupo, aviso con asesoría y WhatsApp
+4. Por qué elegir InterStudies (H2), con el diseño de Qué incluye
+5. Cómo te acompañamos, preguntas frecuentes generales (con schema) y asesoría gratuita
+
+Los fondos alternan entre claro y blanco. El código está en `inc/programas.php` y `assets/css/programas.css`.
+
+## Listado `/destinos/`
+Grilla automática desde los CPT. Debajo, la sección de asesoría con el formulario.
 
 ## Inicio, Nosotros, Contacto
 Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[ist_formulario]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.

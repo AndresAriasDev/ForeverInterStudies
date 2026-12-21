@@ -47,7 +47,7 @@ function ist_seccion_acompanamos( bool $arena = true ): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_singular( 'programa' ) ) {
+		if ( is_singular( 'programa' ) || is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_style( 'ist-pasos', get_theme_file_uri( 'assets/css/pasos.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/pasos.css' ) );
 		}
 	},

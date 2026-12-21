@@ -52,7 +52,7 @@ En **Más información**, cada bloque lleva título, descripción y los elemento
 
 El ícono es opcional: en Automático sale un check, o la bandera si el nombre es igual al de un destino (por ejemplo, España). Cada bloque puede llevar una **Foto**. Si solo lleva nombres, como Áreas, sale a la derecha de la lista; sin foto, la lista queda centrada. En los demás diseños va de fondo: se cubre con un velo azul parejo y el texto pasa a blanco. Dentro no llevan fotos: las tarjetas con foto se reservan para lo que lleva a otra página. El fondo de los bloques se alterna entre claro y blanco.
 
-En los programas principales (sin Superior), Portada tiene también las casillas del filtro de la página Programas y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
+En los programas principales (sin Superior), Portada tiene también lo que sale en su tarjeta de la página Programas (**Para qué sirve este programa**, que decide su grupo, **Descripción corta** y **Datos para comparar**) y el **título y la descripción de la sección de opciones**, que salen sobre las tarjetas de los países. Si los dejas vacíos, sale un texto general. En los destinos, los mismos campos cambian el texto que va sobre sus programas.
 
 En el **título grande**, lo que pongas entre asteriscos sale resaltado en naranja: `Estudiar inglés y *trabajar en Australia*`. La etiqueta de arriba del título es el nombre del programa padre.
 
@@ -81,11 +81,19 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y los títulos de las páginas Programas y Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y el título de la página Destinos. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
+
+## Editar la página Programas
+**InterStudies → Página Programas** tiene, en el orden de la página, la portada con su foto de fondo, las etapas, los títulos de los dos grupos, el aviso de asesoría, las razones para elegir InterStudies y las preguntas frecuentes.
+
+- **Etapas:** marca los programas que recomiendas en cada una. Una etapa sin título o sin programas no sale.
+- **Razones:** una por línea, `Título: explicación`.
+- **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
+- **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y el resto en Portada. En **Datos para comparar** va un dato por línea, `Duración: Desde 3 meses`, con los mismos nombres en todos. Las banderas salen solas de los países del programa.
 
 ## Formularios de Zoho
 Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
@@ -216,6 +224,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Colores editables | Hecho |
 | Header, menú, footer y 404 | Hecho |
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
+| Página Programas | Hecho; faltan fotos reales en siete tarjetas |
 | Inicio (issue 106) | Pendiente |
 | Nosotros y Contacto (issue 107) | Pendiente |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |

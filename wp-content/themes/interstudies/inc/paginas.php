@@ -406,7 +406,10 @@ function ist_seccion_bloques( int $id, bool $arena = true, bool $derecha = true 
 }
 
 function ist_seccion_faq( int $id ): void {
-	$faq = array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) );
+	ist_seccion_preguntas( array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) ) );
+}
+
+function ist_seccion_preguntas( array $faq ): void {
 	if ( ! $faq ) {
 		return;
 	}
@@ -453,7 +456,6 @@ function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {
 		'texto'   => (string) ist_meta( 'ist_subtitulo', $p->ID ),
 		'destino' => (int) ist_meta( 'ist_destino', $p->ID ),
 		'accion'  => 'Ver programa',
-		'filtros' => (array) ( ist_meta( 'ist_filtros', $p->ID ) ?: array() ),
 	);
 }
 
@@ -464,7 +466,6 @@ function ist_opcion_destino( WP_Post $d ): array {
 		'texto'   => '',
 		'destino' => $d->ID,
 		'accion'  => 'Ver programas',
-		'filtros' => array(),
 	);
 }
 
@@ -475,7 +476,7 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 	<ul class="opciones opciones--<?php echo (int) $columnas; ?><?php echo $carrusel ? ' carrusel' : ''; ?>"<?php echo $carrusel ? ' data-carrusel' : ''; ?>>
 		<?php foreach ( $opciones as $opcion ) : ?>
 			<?php $img = ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
-			<li data-filtros="<?php echo esc_attr( implode( ' ', $opcion['filtros'] ) ); ?>">
+			<li>
 				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
 					<div class="opcion__foto">
 						<?php
@@ -534,12 +535,11 @@ add_action(
 		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) ) {
 			wp_enqueue_style( 'ist-paginas', get_theme_file_uri( 'assets/css/paginas.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/paginas.css' ) );
 		}
-		if ( is_singular( array( 'programa', 'destino' ) ) ) {
+		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-			wp_enqueue_script( 'ist-visor', get_theme_file_uri( 'assets/js/visor.js' ), array(), ist_asset_version( 'assets/js/visor.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
-		if ( is_post_type_archive( 'programa' ) ) {
-			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( is_singular( array( 'programa', 'destino' ) ) ) {
+			wp_enqueue_script( 'ist-visor', get_theme_file_uri( 'assets/js/visor.js' ), array(), ist_asset_version( 'assets/js/visor.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},
 	25

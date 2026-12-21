@@ -4,10 +4,13 @@ PÁGINA GENERAL DE PROGRAMAS
 
 Título: Programas para estudiar y trabajar en el extranjero  
 Texto: Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Compara duración, edad e idioma, y elige con calma.  
-Filtros: Quiero estudiar · Quiero trabajar · Quiero hacer prácticas · Quiero aprender un idioma  
-Tarjetas: las ocho de Inicio, con sus mismos datos.
+Etapas, razones y preguntas: las de Inicio.  
+Grupo 1: Programas para estudiar. Un idioma, un diplomado, una carrera completa o un posgrado. Elige según lo que ya estudiaste y el tiempo que tienes. (Idiomas, Diplomados, Maestrías, Pregrados)  
+Grupo 2: Programas para trabajar y hacer prácticas. Gana experiencia y usa el idioma todos los días: en un trabajo de temporada, en una pasantía de tu área o con una familia anfitriona. (Work and Travel, Pasantías pagadas, Au Pair, Camp Counselor)  
+Aviso: ¿Todavía no sabes qué elegir? Cuéntanos qué quieres lograr y te mostramos dos o tres opciones para comparar. La asesoría es gratuita.  
+Tarjetas: las ocho de Inicio, con su descripción y los datos del comparador.
 
-COMPARADOR  
+COMPARADOR (dentro de cada tarjeta)  
 Idiomas: desde 3 meses · desde 18 años · nivel de idioma según el destino  
 Work and Travel: unos 3 meses · 18 a 27 años · inglés intermedio  
 Pasantías pagadas: 12 meses · 18 a 34 o 35 años · inglés intermedio (España: español)  
