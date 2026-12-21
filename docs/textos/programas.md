@@ -5,8 +5,7 @@ PÁGINA GENERAL DE PROGRAMAS
 Título: Programas para estudiar y trabajar en el extranjero  
 Texto: Ocho programas, nueve países y una pregunta para empezar: ¿qué quieres lograr? Mira a dónde te lleva cada programa y elige con calma.  
 Razones y preguntas: las de Inicio.  
-Tarjetas, título: Encuentra tu programa. Descripción: Elige qué quieres hacer y mira a qué países puedes ir con cada programa.  
-Tarjetas: las ocho de Inicio, con foto, nombre y destinos.
+Tarjetas, sin título, con los filtros arriba: las ocho de Inicio, con foto, nombre y destinos.
 
 COMPARADOR (no sale en las tarjetas)  
 Idiomas: desde 3 meses · desde 18 años · nivel de idioma según el destino  
