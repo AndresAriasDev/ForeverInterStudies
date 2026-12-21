@@ -470,7 +470,6 @@ Los montos, edades y reglas de visa se publican con la nota "según los requisit
 Título: Work and Travel desde Ecuador  
 Texto: Trabaja legalmente en Estados Unidos durante tus vacaciones de la universidad, con visa J-1. Ganas en dólares, usas el inglés todos los días y conoces el país.  
 Dónde se trabaja: hotelería, parques temáticos, atención al cliente y servicios.  
-Elige tu temporada: Spring, de febrero a mayo · Summer, de junio a septiembre
 
 Qué incluye: oferta de empleo con pago mínimo garantizado · asesoría en la selección y la aplicación · formularios DS-160 y DS-2019 para la visa J-1 · charlas antes del viaje · seguro médico internacional.  
 Requisitos: tener de 18 a 27 años · estudiar en una universidad o tecnológico de Ecuador en modalidad presencial · inglés intermedio.

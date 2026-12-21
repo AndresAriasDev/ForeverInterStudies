@@ -43,7 +43,6 @@ Descripción de "Qué incluye": Tu Work and Travel en Estados Unidos empieza ant
 Dónde se trabaja: hotelería, parques temáticos, atención al cliente y servicios.  
 Título de esa sección: ¿Dónde *vas a trabajar*?  
 Descripción de esa sección: Con Work and Travel trabajas legalmente en Estados Unidos durante tus vacaciones de la universidad. Estas son las áreas donde puedes ganar en dólares y usar tu inglés cada día.  
-Elige tu temporada: Spring, de febrero a mayo · Summer, de junio a septiembre
 
 Qué incluye: oferta de empleo con pago mínimo garantizado · asesoría en la selección y la aplicación · formularios DS-160 y DS-2019 para la visa J-1 · charlas antes del viaje · seguro médico internacional.  
 Requisitos: tener de 18 a 27 años · estudiar en una universidad o tecnológico de Ecuador en modalidad presencial · inglés intermedio.

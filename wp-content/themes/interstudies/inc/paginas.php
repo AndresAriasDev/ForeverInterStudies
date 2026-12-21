@@ -89,7 +89,7 @@ function ist_pase( int $id, int $destino, string $lugar, array $datos ): void {
 	<?php
 }
 
-function ist_seccion_vive( int $id, string $lugar ): void {
+function ist_seccion_vive( int $id, string $lugar, bool $arena = false ): bool {
 	$fotos = array();
 	for ( $n = 1; $n <= 5; $n++ ) {
 		$img = ist_foto( $id, "ist_foto_vive_{$n}" );
@@ -98,12 +98,12 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 		}
 	}
 	if ( ! $fotos ) {
-		return;
+		return $arena;
 	}
 	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Un día cualquiera en *{$lugar}*" : 'Lo que vas a *contar al volver*' );
 	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: ( '' !== $lugar ? 'Las clases o el trabajo, los amigos nuevos y las calles que van a ser tu barrio: mira cómo se vive allá antes de hacer la maleta.' : 'Amigos de otros países, una rutina nueva y lugares que hoy solo ves en pantalla. Abre una foto y empieza a imaginarlo.' );
 	?>
-	<section class="section">
+	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
@@ -119,6 +119,8 @@ function ist_seccion_vive( int $id, string $lugar ): void {
 		</div>
 	</section>
 	<?php
+
+	return ! $arena;
 }
 
 function ist_hijos( int $id ): array {
@@ -337,9 +339,9 @@ function ist_seccion_nombres( array $bloque, int $img, bool $arena, bool $derech
 	<?php
 }
 
-function ist_seccion_bloques( int $id, bool $arena = true, bool $derecha = true ): void {
+function ist_seccion_bloques( int $id, bool $arena = true, bool $derecha = true ): bool {
 	if ( ! function_exists( 'ist_bloque' ) ) {
-		return;
+		return $arena;
 	}
 	$hijos = ist_hijos( $id );
 	foreach ( array_filter( (array) ist_meta( 'ist_bloques', $id ) ) as $bloque ) {
@@ -399,6 +401,8 @@ function ist_seccion_bloques( int $id, bool $arena = true, bool $derecha = true 
 		<?php
 		$arena = ! $arena;
 	}
+
+	return $arena;
 }
 
 function ist_seccion_faq( int $id ): void {
