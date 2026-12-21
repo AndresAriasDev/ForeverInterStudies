@@ -307,11 +307,11 @@ function ist_seccion_incluye( string $titulo, string $texto, array $listas, int 
 	<?php
 }
 
-function ist_seccion_nombres( array $bloque, int $img, bool $arena ): void {
+function ist_seccion_nombres( array $bloque, int $img, bool $arena, bool $derecha = true ): void {
 	$total = count( $bloque['elementos'] );
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
-		<div class="wrap incluye incluye--derecha<?php echo $img ? ' incluye--foto' : ''; ?>">
+		<div class="wrap incluye<?php echo $img ? ' incluye--foto' : ''; ?><?php echo $derecha || ! $img ? ' incluye--derecha' : ''; ?>">
 			<?php if ( $img ) : ?>
 				<div class="incluye__foto"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?></div>
 			<?php endif; ?>
@@ -337,7 +337,7 @@ function ist_seccion_nombres( array $bloque, int $img, bool $arena ): void {
 	<?php
 }
 
-function ist_seccion_bloques( int $id, bool $arena = true ): void {
+function ist_seccion_bloques( int $id, bool $arena = true, bool $derecha = true ): void {
 	if ( ! function_exists( 'ist_bloque' ) ) {
 		return;
 	}
@@ -352,7 +352,8 @@ function ist_seccion_bloques( int $id, bool $arena = true ): void {
 		$forma     = array_filter( array_column( $elementos, 'paises' ), 'strlen' ) ? 'fichas' : ( ! array_filter( array_column( $elementos, 'detalle' ), 'strlen' ) ? 'lista' : ( $total <= 3 ? 'columnas' : 'filas' ) );
 		$fondo     = $bloque['fondo'] && wp_attachment_is_image( $bloque['fondo'] ) ? $bloque['fondo'] : 0;
 		if ( $elementos && 'lista' === $forma ) {
-			ist_seccion_nombres( $bloque, $fondo, $arena );
+			ist_seccion_nombres( $bloque, $fondo, $arena, $derecha );
+			$derecha = $fondo ? ! $derecha : $derecha;
 			$arena = ! $arena;
 			continue;
 		}

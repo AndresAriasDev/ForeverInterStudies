@@ -77,7 +77,7 @@ while ( have_posts() ) :
 		$arena   = ! $arena;
 		$derecha = $img ? ! $derecha : $derecha;
 	}
-	ist_seccion_bloques( $id, ! $hay || $arena );
+	ist_seccion_bloques( $id, ! $hay || $arena, $derecha );
 	?>
 
 	<?php ist_seccion_vive( $id, $lugar ); ?>
