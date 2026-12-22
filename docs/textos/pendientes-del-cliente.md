@@ -45,6 +45,20 @@ Lo que InterStudies tiene que confirmar o enviar. Pueden responder debajo de cad
 26. Inglés en Nueva Zelanda: ¿qué programas permiten trabajar y cuántas horas? Un documento dice que se puede trabajar y el otro no lo menciona.  
 27. Maestrías en Estados Unidos: ¿se puede trabajar durante los estudios? El documento lo ofrece, pero no dice con qué permiso. No se publica hasta confirmar.  
 
+## Para las preguntas frecuentes de los destinos
+
+Ya están publicadas en cada país con los datos de los documentos. Falta que InterStudies los confirme.
+
+1. Estados Unidos: ¿qué visa llevan Au Pair, diplomados y maestrías? El documento solo la nombra en los demás programas, y la respuesta de visa no las menciona.  
+2. Canadá: ¿se puede trabajar con un curso de inglés? Decimos que hay opción en diplomados y maestrías, según el permiso.  
+3. Canadá: ¿el seguro médico es obligatorio o solo recomendado?  
+4. Australia y España: límite de horas de trabajo vigente. La respuesta dice que se da en la asesoría.  
+5. Nueva Zelanda, Malta y Dubái (curso de inglés): ¿qué visa corresponde a un curso de 4 meses o más? El documento no lo dice.  
+6. Malta: ¿se puede trabajar mientras se estudia? El documento no lo menciona, así que no hay pregunta sobre eso.  
+7. España: solvencia de USD 12.000 por año en pregrado, y 1.800 EUR más 300 EUR por mes en pasantías.  
+8. Alemania: cuenta bloqueada de 992 EUR por mes en 2026, y si se puede trabajar durante el curso de alemán.  
+9. Holanda: requisitos de soltero, sin hijos y no haber sido Au Pair antes.
+
 ## Para Nosotros, Destinos, Blog y Contacto
 
 1. Nosotros: año de inicio, quién fundó InterStudies y por qué.  
