@@ -1,7 +1,8 @@
 <?php
 /**
  * Trae el paquete por partes, para no depender del límite de subida ni del tiempo máximo de PHP.
- * Solo agrega: no borra entradas ni archivos, y lo ya importado no se pisa salvo que se pida.
+ * No borra entradas ni archivos. Al importar otra vez, agrega lo nuevo y cambia solo los campos que
+ * siguen como los dejó la importación anterior; lo editado en este sitio se respeta, salvo que se pida reemplazarlo.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -51,6 +52,74 @@ function ist_tr_paquete(): array {
 	}
 
 	return $paquete;
+}
+
+/** Paquete de la importación anterior, para saber qué cambió desde entonces. Vacío la primera vez. */
+function ist_tr_base( array $paquete ): array {
+	$base = get_option( 'ist_traspaso_base' );
+	if ( is_string( $base ) && '' !== $base ) {
+		return (array) json_decode( (string) gzuncompress( (string) base64_decode( $base ) ), true );
+	}
+
+	// La versión 1.0 no lo guardaba: lo trae el propio paquete.
+	return ist_tr_mapa()['entrada'] ? (array) ( $paquete['anterior'] ?? array() ) : array();
+}
+
+function ist_tr_guardar_base( array $paquete ): void {
+	$base = array_intersect_key( $paquete, array_flip( array( 'entradas', 'medios', 'terminos', 'datos', 'mods', 'yoast' ) ) );
+	update_option( 'ist_traspaso_base', base64_encode( (string) gzcompress( (string) wp_json_encode( $base ) ) ), false );
+}
+
+/** Un elemento (entradas, medios o terminos) de la importación anterior, por su ID de origen. */
+function ist_tr_en_base( array $base, string $lista, int $id ): ?array {
+	foreach ( $base[ $lista ] ?? array() as $elemento ) {
+		if ( $id === (int) $elemento['id'] ) {
+			return $elemento;
+		}
+	}
+
+	return null;
+}
+
+/** Forma comparable de un valor: 5 y "5" son iguales, y vacío es lo mismo que no tenerlo. */
+function ist_tr_comparable( $valor ): string {
+	$limpiar = static function ( $v ) use ( &$limpiar ) {
+		if ( is_array( $v ) ) {
+			$v = array_map( $limpiar, $v );
+			if ( ! array_is_list( $v ) ) {
+				ksort( $v );
+			}
+			return $v;
+		}
+
+		return trim( str_replace( "\r\n", "\n", (string) $v ) );
+	};
+	$valor = $limpiar( $valor );
+
+	return in_array( $valor, array( '', '0', array() ), true ) ? '' : (string) wp_json_encode( $valor );
+}
+
+/**
+ * Qué campos hay que cambiar: los que trae distintos el paquete nuevo y aquí siguen como se importaron.
+ * Los que se editaron en este sitio se dejan y se avisa.
+ */
+function ist_tr_cambios( array $base, array $nuevo, array $actual, string $nombre ): array {
+	$cambios = array();
+	foreach ( $nuevo as $clave => $valor ) {
+		$aqui  = ist_tr_comparable( $actual[ $clave ] ?? '' );
+		$antes = ist_tr_comparable( $base[ $clave ] ?? '' );
+		$ahora = ist_tr_comparable( $valor );
+		if ( $antes === $ahora || $aqui === $ahora ) {
+			continue;
+		}
+		if ( $aqui === $antes ) {
+			$cambios[ $clave ] = $valor;
+		} else {
+			ist_tr_avisar( sprintf( '%s: el campo "%s" se cambió en este sitio, así que se dejó como está.', $nombre, $clave ) );
+		}
+	}
+
+	return $cambios;
 }
 
 /** Pone los ID y la dirección de este sitio donde el paquete trae marcas. */
@@ -104,6 +173,13 @@ function ist_tr_problemas( array $paquete ): array {
 			$problemas[] = sprintf( 'La dirección "%s" ya la usa "%s" (%s). Cámbiale la dirección o mándala a la papelera, y vuelve a importar.', $entrada['slug'], $ocupa->post_title, 'attachment' === $ocupa->post_type ? 'una foto de Medios' : 'Páginas o entradas' );
 		}
 	}
+	$zip = ist_tr_abrir();
+	foreach ( $paquete['medios'] as $medio ) {
+		if ( ! isset( $mapa['adjunto'][ $medio['id'] ] ) && false === $zip->locateName( 'medios/' . $medio['archivo'] ) ) {
+			$problemas[] = 'Este paquete solo actualiza lo que ya se importó, y aquí falta la primera importación o no terminó. Importa antes el paquete completo.';
+			break;
+		}
+	}
 	foreach ( array( 'programas', 'destinos' ) as $slug ) {
 		if ( get_page_by_path( $slug ) ) {
 			$problemas[] = "Ya existe una página con la dirección /{$slug}/, que usa el sitio nuevo. Cámbiale la dirección o mándala a la papelera.";
@@ -125,11 +201,17 @@ function ist_tr_importar_medio( array $medio ): void {
 		}
 		return;
 	}
+	if ( $id && ! ist_tr_curso()['actualizar'] ) {
+		return; // Se borró en este sitio: no se vuelve a traer.
+	}
 	$tipo = wp_check_filetype( basename( $medio['archivo'] ) );
 	if ( ! preg_match( '#^(\d{4}/\d{2}/)?[^/\\\\]+$#', $medio['archivo'] ) || ! $tipo['type'] ) {
 		throw new RuntimeException( "Archivo no permitido en el paquete: {$medio['archivo']}" );
 	}
 	$bytes = ist_tr_abrir()->getFromName( 'medios/' . $medio['archivo'] );
+	if ( false === $bytes && $id ) {
+		return;
+	}
 	if ( false === $bytes || sha1( $bytes ) !== $medio['sha1'] ) {
 		throw new RuntimeException( "La foto {$medio['archivo']} llegó dañada. Vuelve a elegir el paquete." );
 	}
@@ -195,7 +277,12 @@ function ist_tr_importar_terminos( array $paquete ): void {
 			continue;
 		}
 		$padre  = (int) ( $mapa['termino'][ $termino['padre'] ] ?? 0 );
-		$existe = get_term_by( 'slug', $termino['slug'], $termino['taxonomia'] );
+		$previo = (int) ( $mapa['termino'][ $termino['id'] ] ?? 0 );
+		$existe = $previo ? get_term( $previo, $termino['taxonomia'] ) : null;
+		$existe = $existe instanceof WP_Term ? $existe : get_term_by( 'slug', $termino['slug'], $termino['taxonomia'] );
+		if ( ! $existe && $previo && ! $actualizar ) {
+			continue; // Se borró en este sitio.
+		}
 		$datos  = array( 'slug' => $termino['slug'], 'description' => $termino['descripcion'], 'parent' => $padre );
 		if ( ! $existe ) {
 			$nuevo = wp_insert_term( wp_slash( $termino['nombre'] ), $termino['taxonomia'], wp_slash( $datos ) );
@@ -222,8 +309,8 @@ function ist_tr_importar_terminos( array $paquete ): void {
 /** Primera vuelta: crea la entrada vacía, para que todas tengan ID antes de enlazarlas entre sí. */
 function ist_tr_crear_entrada( array $entrada ): void {
 	$mapa = ist_tr_mapa();
-	if ( isset( $mapa['entrada'][ $entrada['id'] ] ) && get_post( $mapa['entrada'][ $entrada['id'] ] ) ) {
-		return;
+	if ( isset( $mapa['entrada'][ $entrada['id'] ] ) && ( ! ist_tr_curso()['actualizar'] || get_post( $mapa['entrada'][ $entrada['id'] ] ) ) ) {
+		return; // Si se borró en este sitio, solo vuelve cuando se pide reemplazar.
 	}
 	if ( ! in_array( $entrada['tipo'], array( 'programa', 'destino', 'page', 'post' ), true ) ) {
 		throw new RuntimeException( "Tipo de contenido no permitido: {$entrada['tipo']}" );
@@ -253,10 +340,17 @@ function ist_tr_crear_entrada( array $entrada ): void {
 }
 
 /** Segunda vuelta: campos, fotos, categorías, texto y estado. */
-function ist_tr_llenar_entrada( array $entrada ): void {
+function ist_tr_llenar_entrada( array $entrada, array $base ): void {
 	$mapa = ist_tr_mapa();
 	$id   = (int) ( $mapa['entrada'][ $entrada['id'] ] ?? 0 );
-	if ( ! $id || ( ! ist_tr_curso()['actualizar'] && ! get_post_meta( $id, '_ist_tr_pendiente', true ) ) ) {
+	if ( ! $id || ! get_post( $id ) ) {
+		return;
+	}
+	if ( ! ist_tr_curso()['actualizar'] && ! get_post_meta( $id, '_ist_tr_pendiente', true ) ) {
+		$antes = ist_tr_en_base( $base, 'entradas', (int) $entrada['id'] );
+		if ( $antes ) {
+			ist_tr_combinar_entrada( $id, $antes, $entrada, $mapa );
+		}
 		return;
 	}
 	foreach ( $entrada['metas'] as $clave => $valor ) {
@@ -291,6 +385,59 @@ function ist_tr_llenar_entrada( array $entrada ): void {
 	}
 }
 
+/** Pasa a una entrada ya importada solo lo que cambió en el paquete y aquí nadie tocó. */
+function ist_tr_combinar_entrada( int $id, array $antes, array $entrada, array $mapa ): void {
+	$post = get_post( $id );
+	if ( 'trash' === $post->post_status ) {
+		return;
+	}
+	// El valor anterior se compara como lo guardó WordPress, ya saneado.
+	$sanear = static function ( array $metas ) use ( $mapa, $post ): array {
+		foreach ( $metas as $clave => $valor ) {
+			$metas[ $clave ] = sanitize_meta( $clave, ist_tr_resolver( $valor, $mapa ), 'post', $post->post_type );
+		}
+		return $metas;
+	};
+	$actual = array();
+	foreach ( array_keys( $entrada['metas'] ) as $clave ) {
+		$actual[ $clave ] = metadata_exists( 'post', $id, $clave ) ? get_post_meta( $id, $clave, true ) : '';
+	}
+	foreach ( ist_tr_cambios( $sanear( $antes['metas'] ), $sanear( $entrada['metas'] ), $actual, $post->post_title ) as $clave => $valor ) {
+		update_post_meta( $id, $clave, wp_slash( $valor ) );
+	}
+
+	$campos = array( 'titulo' => 'post_title', 'slug' => 'post_name', 'contenido' => 'post_content', 'extracto' => 'post_excerpt', 'estado' => 'post_status', 'orden' => 'menu_order' );
+	$fila   = $antes_fila = $nueva_fila = $aqui = array();
+	foreach ( $campos as $clave => $columna ) {
+		$antes_fila[ $clave ] = ist_tr_resolver( $antes[ $clave ], $mapa );
+		$nueva_fila[ $clave ] = ist_tr_resolver( $entrada[ $clave ], $mapa );
+		$aqui[ $clave ]       = $post->$columna;
+	}
+	foreach ( ist_tr_cambios( $antes_fila, $nueva_fila, $aqui, $post->post_title ) as $clave => $valor ) {
+		$fila[ $campos[ $clave ] ] = $valor;
+	}
+	if ( $fila ) {
+		$listo = wp_update_post( wp_slash( array( 'ID' => $id ) + $fila ), true );
+		if ( is_wp_error( $listo ) ) {
+			throw new RuntimeException( "{$post->post_title}: " . $listo->get_error_message() );
+		}
+	}
+
+	foreach ( $entrada['terminos'] as $taxonomia => $ids ) {
+		$locales = static function ( array $lista ) use ( $mapa ): array {
+			$lista = array_values( array_filter( array_map( static fn( $t ) => (int) ( $mapa['termino'][ $t ] ?? 0 ), $lista ) ) );
+			sort( $lista );
+			return $lista;
+		};
+		$puestos = array_map( 'intval', (array) wp_get_object_terms( $id, $taxonomia, array( 'fields' => 'ids' ) ) );
+		sort( $puestos );
+		$cambio = ist_tr_cambios( array( $taxonomia => $locales( $antes['terminos'][ $taxonomia ] ?? array() ) ), array( $taxonomia => $locales( $ids ) ), array( $taxonomia => $puestos ), $post->post_title );
+		if ( $cambio ) {
+			wp_set_object_terms( $id, $cambio[ $taxonomia ], $taxonomia );
+		}
+	}
+}
+
 function ist_tr_importar_ajustes( array $paquete ): void {
 	global $wp_rewrite;
 	$mapa       = ist_tr_mapa();
@@ -307,9 +454,23 @@ function ist_tr_importar_ajustes( array $paquete ): void {
 		add_option( 'ist_traspaso_previo', $previo, '', false );
 	}
 
-	foreach ( array( 'ist_datos' => $paquete['datos'], 'theme_mods_' . IST_TR_TEMA => $paquete['mods'] ) as $clave => $valor ) {
-		if ( $actualizar || ! get_option( $clave ) ) {
-			update_option( $clave, ist_tr_resolver( $valor, $mapa ) );
+	$base = ist_tr_base( $paquete );
+	foreach ( array( 'ist_datos' => 'datos', 'theme_mods_' . IST_TR_TEMA => 'mods' ) as $clave => $parte ) {
+		$nuevo  = ist_tr_resolver( $paquete[ $parte ], $mapa );
+		$actual = get_option( $clave );
+		if ( $actualizar || ! $actual ) {
+			update_option( $clave, $nuevo );
+		} elseif ( $base ) {
+			$cambios = ist_tr_cambios( ist_tr_resolver( $base[ $parte ], $mapa ), $nuevo, (array) $actual, 'InterStudies' );
+			if ( $cambios ) {
+				update_option( $clave, array_merge( (array) $actual, $cambios ) );
+			}
+		}
+	}
+	if ( ! $primera && ! $actualizar && $base ) {
+		$cambios = ist_tr_cambios( ist_tr_resolver( $base['yoast'], $mapa ), ist_tr_resolver( $paquete['yoast'], $mapa ), $titulos, 'Yoast' );
+		if ( $cambios ) {
+			update_option( 'wpseo_titles', array_merge( $titulos, $cambios ) );
 		}
 	}
 	if ( $primera || $actualizar ) {
@@ -331,6 +492,9 @@ function ist_tr_importar_ajustes( array $paquete ): void {
 			'blog'   => (int) ( $mapa['entrada'][ $paquete['blog'] ] ?? 0 ),
 		)
 	);
+	if ( ! $primera ) {
+		return;
+	}
 	$otras = get_posts( array( 'post_type' => 'post', 'numberposts' => -1, 'fields' => 'ids', 'post__not_in' => array_values( $mapa['entrada'] ) ) );
 	foreach ( $otras as $otra ) {
 		ist_tr_avisar( sprintf( 'La entrada "%s" ya estaba en este sitio y también saldrá en el blog. Si no la quieres ahí, pásala a borrador.', get_the_title( $otra ) ) );
@@ -404,12 +568,13 @@ function ist_tr_ajax_paso(): void {
 				ist_tr_crear_entrada( $paquete['entradas'][ $indice ] );
 				break;
 			case 'llenar':
-				ist_tr_llenar_entrada( $paquete['entradas'][ $indice ] );
+				ist_tr_llenar_entrada( $paquete['entradas'][ $indice ], ist_tr_base( $paquete ) );
 				break;
 			case 'ajustes':
 				ist_tr_importar_ajustes( $paquete );
 				break;
 			case 'terminar':
+				ist_tr_guardar_base( $paquete );
 				flush_rewrite_rules( false );
 				ist_tr_vaciar_cache();
 				ist_tr_borrar_paquete();
@@ -452,6 +617,7 @@ function ist_tr_quitar(): void {
 		update_option( 'wpseo_titles', array_merge( (array) get_option( 'wpseo_titles', array() ), $previo['yoast'] ) );
 		delete_option( 'ist_traspaso_previo' );
 	}
+	delete_option( 'ist_traspaso_base' );
 	$GLOBALS['wp_rewrite']->init();
 	flush_rewrite_rules( false );
 	ist_tr_vaciar_cache();

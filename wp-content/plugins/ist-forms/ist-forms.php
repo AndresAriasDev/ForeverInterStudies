@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IST Forms
  * Description: Muestra en el sitio los formularios de Zoho. El código se pega en el menú Formularios.
- * Version: 0.5.0
+ * Version: 0.6.0
  * Requires PHP: 8.2
  * Text Domain: ist-forms
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IST_FORMS_VERSION', '0.5.0' );
+define( 'IST_FORMS_VERSION', '0.6.0' );
 define( 'IST_FORMS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'ejemplo.php';

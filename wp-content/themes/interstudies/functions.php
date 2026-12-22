@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IST_THEME_VERSION', '0.1.1' );
+define( 'IST_THEME_VERSION', '0.2.0' );
 
 require_once get_theme_file_path( 'inc/setup.php' );
 require_once get_theme_file_path( 'inc/contact.php' );

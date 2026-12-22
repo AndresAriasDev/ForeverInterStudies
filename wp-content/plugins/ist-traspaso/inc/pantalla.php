@@ -142,11 +142,14 @@ function ist_tr_pantalla(): void {
 			<?php endif; ?>
 
 			<h2>Importar el contenido</h2>
-			<p>Elige el ZIP <strong>contenido-interstudies</strong>. Solo agrega: la landing, sus fotos y sus páginas no se tocan. No cierres esta pestaña hasta que termine.</p>
+			<p>Elige el ZIP <strong>contenido-interstudies</strong>. La landing, sus fotos y sus páginas no se tocan. No cierres esta pestaña hasta que termine.</p>
+			<?php if ( $importado ) : ?>
+				<p>Agrega lo que falta y actualiza lo que no hayas cambiado aquí. Lo que ya editaste en este sitio se queda como está, y al terminar te dice qué fue.</p>
+			<?php endif; ?>
 			<form id="ist-tr-importar">
 				<p><input type="file" name="paquete" accept=".zip" required aria-label="Paquete de contenido"></p>
 				<?php if ( $importado ) : ?>
-					<p><label><input type="checkbox" name="actualizar" value="1"> Reemplazar también lo que ya se importó. Se pierde lo que hayas cambiado aquí en esas páginas.</label></p>
+					<p><label><input type="checkbox" name="actualizar" value="1"> Reemplazarlo todo, también lo que cambié aquí. Se pierden tus cambios en esas páginas.</label></p>
 				<?php endif; ?>
 				<p><button class="button button-primary">Importar</button></p>
 				<progress max="100" value="0" hidden style="width: min(100%, 480px)"></progress>
