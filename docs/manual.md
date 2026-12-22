@@ -186,7 +186,7 @@ Esto aún no tiene pantalla en WordPress. Hay que pedírselo a un desarrollador 
 | Qué | Archivo, dentro de `wp-content/themes/interstudies/` |
 |---|---|
 | Correo, WhatsApp, dirección, enlace del mapa | `inc/contact.php` |
-| Opciones fijas del menú (Nosotros, Blog). El botón "Asesoría gratuita" lleva a Contacto. Programas y Destinos salen solos | `inc/menu.php` |
+| Opciones fijas del menú (Inicio, Nosotros, Blog). El botón "Asesoría gratuita" lleva a Contacto. Programas y Destinos salen solos | `inc/menu.php` |
 | Texto y columnas del footer | `footer.php` |
 | Pixel de Meta y Google Tag Manager | `header.php` |
 
