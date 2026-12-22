@@ -5,16 +5,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
-?>
-<section class="section portada">
-	<div class="wrap">
-		<div class="cabecera">
-			<h1><?php echo esc_html( ist_general( 'destinos_titulo' ) ); ?></h1>
-			<p class="lead"><?php echo esc_html( ist_general( 'destinos_texto' ) ); ?></p>
-		</div>
-		<?php ist_opciones( array_map( 'ist_opcion_destino', $wp_query->posts ), false ); ?>
-	</div>
-</section>
-<?php
-ist_seccion_asesoria();
+
+ist_destinos_portada( $wp_query->posts );
+ist_destinos_lista( $wp_query->posts );
+ist_destinos_elegir();
+ist_destinos_galeria( $wp_query->posts );
+ist_preguntas_generales( 'destinos_faq' );
+ist_seccion_asesoria(
+	array(
+		'titulo' => ist_general( 'destinos_asesoria_titulo' ),
+		'texto'  => ist_general( 'destinos_asesoria_texto' ),
+	)
+);
+
 get_footer();

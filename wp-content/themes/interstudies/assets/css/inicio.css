@@ -70,9 +70,6 @@
 }
 .paises__flecha:active { transform: scale(.95); }
 
-.botones--cierre { margin-top: var(--ist-espacio-accion); }
-.botones--centro { justify-content: center; margin-top: var(--ist-espacio-bloque); }
-
 .asesoria__rotulo { margin: var(--ist-espacio-accion) 0 0; font-size: 1.25rem; }
 .asesoria__lista { display: grid; gap: .875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .asesoria__lista li { display: flex; align-items: flex-start; gap: .75rem; font-weight: 500; line-height: 1.4; }
@@ -100,7 +97,6 @@
 	.pais .btn { width: 100%; }
 	.paises__nav { margin-top: .75rem; }
 	.paises__flecha { display: none; }
-	.botones--cierre .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.buscador select, .paises__flecha, .es-carrusel .pais, .es-carrusel .pais__info, .es-carrusel .pais__info > div { transition: none; }

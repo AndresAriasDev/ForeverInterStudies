@@ -66,7 +66,6 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Foto principal | Dentro del pase de abordar |
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
 | Junto a "Lo que ganas" / "Qué incluye" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil). La de Qué incluye va siempre a la izquierda y las otras dos pasan a la derecha para alternar |
-| Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
@@ -81,7 +80,7 @@ Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales
 **Destinos →** el país. Funciona igual, con las pestañas Portada, Datos del país, Más información, Preguntas y Fotos. La bandera sale sola para los nueve países actuales; una bandera nueva la agrega un desarrollador en `assets/img/banderas/`.
 
 ## Textos que se repiten
-**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes, la sección del formulario, y el título de la página Destinos. Se escriben una vez y cambian en todas las páginas.
+**InterStudies** en el menú de la izquierda (Datos generales): "Cómo te acompañamos", el título de las preguntas frecuentes y la sección del formulario. Se escriben una vez y cambian en todas las páginas.
 
 En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: Revisamos tu perfil académico`. Lo que está antes de los dos puntos sale como título. Puedes añadir o quitar pasos; el último sale resaltado.
 
@@ -108,6 +107,13 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 - **Razones:** una por línea, `Título: explicación`.
 - **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
 - **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y hasta tres nombres.
+
+## Editar la página Destinos
+**InterStudies → Página Destinos** tiene, en el orden de la página, la portada, el título de los países, cómo elegir, la galería, las preguntas y los textos del formulario. Se escribe igual que la página Programas.
+
+- **Fotos:** si no eliges ninguna, la portada usa las fotos de los primeros países y la galería, la primera foto de cada país.
+- **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.
+- **Título y descripción de Google:** Yoast SEO → Ajustes → Destinos → Archivo de Destinos.
 
 ## Formularios de Zoho
 Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.

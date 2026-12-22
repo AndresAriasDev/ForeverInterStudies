@@ -4,8 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Todos los campos de las tres pantallas, por clave. */
 function ist_datos_campos(): array {
-	return ist_datos_generales() + ist_datos_programas();
+	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ) );
 }
 
 function ist_datos_generales(): array {
@@ -24,10 +25,6 @@ function ist_datos_generales(): array {
 			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
 			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
 			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
-		),
-		'Página Destinos' => array(
-			'destinos_titulo'        => array( 'Título', 'texto', 'Países para estudiar y trabajar en el extranjero' ),
-			'destinos_texto'         => array( 'Texto', 'parrafo', 'A veces primero eliges el país y después el programa. Mira qué puedes hacer en cada uno y cuál va con tu idioma, tu presupuesto y tu plan.' ),
 		),
 	);
 }
@@ -54,17 +51,49 @@ function ist_datos_programas(): array {
 	);
 }
 
+function ist_datos_destinos(): array {
+	return array(
+		'Portada' => array(
+			'destinos_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Si no eliges ninguna, salen las fotos de los primeros países. Usa fotos horizontales, de 1600 px de ancho o más: el texto va a la izquierda.' ),
+			'destinos_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita desde Guayaquil' ),
+			'destinos_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Países para estudiar y trabajar *en el extranjero*' ),
+			'destinos_texto'    => array( 'Texto', 'parrafo', 'Elige primero el país y después el programa. Mira cuál va con tu idioma, tu presupuesto y tu plan.' ),
+			'destinos_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'destinos_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "9 destinos\n8 programas", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono.' ),
+		),
+		'Países (las tarjetas salen solas: foto y frase se cambian en la ficha de cada destino)' => array(
+			'destinos_lista_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿A qué país *quieres ir*?' ),
+			'destinos_lista_texto'  => array( 'Descripción', 'parrafo', 'Entra en el que más te llame y mira qué puedes estudiar o en qué puedes trabajar allá.', 'Sin título, tampoco sale.' ),
+		),
+		'Cómo elegir' => array(
+			'destinos_elegir_foto'   => array( 'Foto', 'foto', '' ),
+			'destinos_elegir_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Cómo elegir *tu destino*' ),
+			'destinos_elegir_texto'  => array( 'Descripción', 'parrafo', 'No hay un país ideal para todos. Hay uno que va con tu meta, y estas pistas te acercan.' ),
+			'destinos_elegir_lista'  => array( 'Pistas: una por línea, con el título, dos puntos y la explicación', 'parrafo', "El idioma que quieres usar: En España estudias y haces prácticas en español. Para inglés tienes Estados Unidos, Canadá, Australia, Nueva Zelanda, Malta y Dubái; para alemán, Alemania.\nTu presupuesto: Suma la matrícula y lo que cuesta vivir allá. En Alemania, las universidades públicas tienen matrícula casi gratuita; en Emiratos Árabes Unidos, las pasantías incluyen alojamiento.\nTrabajar mientras estudias: Australia te permite estudiar inglés y trabajar, según tu visa y el límite de horas vigente.\nEl tiempo que tienes: Hay cursos de idiomas desde 3 meses, Work and Travel de unos 3 meses y programas de 12 meses, como Au Pair o las pasantías.", 'La explicación se abre al tocar. Sin pistas, la sección no sale.' ),
+			'destinos_elegir_boton'  => array( 'Botón que lleva al formulario', 'texto', 'Comparar con un asesor', 'Vacío, no sale.' ),
+		),
+		'Galería' => array(
+			'destinos_vive_fotos'  => array( 'Fotos (salen hasta 5)', 'fotos', '', 'La primera sale en grande. Si no eliges ninguna, sale la primera foto de la galería de cada país.' ),
+			'destinos_vive_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Lo que vas a *contar al volver*' ),
+			'destinos_vive_texto'  => array( 'Descripción', 'parrafo', 'Amigos de otros países, una rutina nueva y lugares que hoy solo ves en pantalla.' ),
+		),
+		'Preguntas frecuentes' => array(
+			'destinos_faq' => array( 'Una por línea: la pregunta con sus signos y, seguida, la respuesta', 'parrafo', "¿Cuál es el mejor país para estudiar en el extranjero? Depende de tu meta, tu idioma y tu presupuesto. Estados Unidos es el destino con más programas, Australia combina estudio y trabajo, y Alemania tiene matrícula casi gratuita en universidades públicas.\n¿En qué países puedo estudiar y trabajar a la vez? Depende del programa y de tu visa. En Australia puedes estudiar inglés y trabajar, y durante una maestría también hay opciones en Canadá, España y Alemania. Cada país fija su límite de horas.\n¿A qué país puedo ir si no hablo inglés? A España, donde estudias y haces prácticas en español. Si quieres aprender inglés, en Australia y Canadá puedes empezar sin nivel previo.\n¿Qué país es más económico para estudiar? Compara la matrícula y el costo de vida. En Alemania, la matrícula es casi gratuita en universidades públicas; en España, el costo de vida es más accesible que en otros países europeos.\n¿Qué visa necesito? Depende del país, el programa y la duración. Te explicamos cuál te corresponde y te guiamos con los documentos, según los requisitos vigentes. La decisión final es del consulado.\n¿Y si ya sé qué programa quiero, pero no el país? Entra en el programa y mira en qué países está disponible. En tu asesoría gratuita comparamos dos o tres opciones contigo." ),
+		),
+		'Sección del formulario' => array(
+			'destinos_asesoria_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿Dudas *entre dos países*?', 'Vacío, sale el de Datos generales.' ),
+			'destinos_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Te ayudamos a compararlos sin costo. Déjanos tus datos y un asesor se comunicará contigo.', 'Vacía, sale la de Datos generales.' ),
+		),
+	);
+}
+
 function ist_dato( string $clave ): string {
 	$guardados = get_option( 'ist_datos', array() );
 	if ( is_array( $guardados ) && array_key_exists( $clave, $guardados ) ) {
 		return (string) $guardados[ $clave ];
 	}
-	foreach ( ist_datos_campos() as $campos ) {
-		if ( isset( $campos[ $clave ] ) ) {
-			return $campos[ $clave ][2];
-		}
-	}
-	return '';
+
+	return ist_datos_campos()[ $clave ][2] ?? '';
 }
 
 function ist_sanear_dato( string $tipo, $valor ): string {
@@ -89,18 +118,16 @@ add_action(
 			'ist_datos',
 			array(
 				'type'              => 'array',
-				// Cada pantalla envía solo sus campos: los de la otra conservan lo guardado.
+				// Cada pantalla envía solo sus campos: los de las otras conservan lo guardado.
 				'sanitize_callback' => static function ( $valor ) {
 					$valor = (array) $valor;
 					$out   = (array) get_option( 'ist_datos', array() );
-					foreach ( ist_datos_campos() as $campos ) {
-						foreach ( $campos as $clave => $campo ) {
-							if ( array_key_exists( $clave, $valor ) ) {
-								$out[ $clave ] = ist_sanear_dato( $campo[1], $valor[ $clave ] );
-							}
+					foreach ( ist_datos_campos() as $clave => $campo ) {
+						if ( array_key_exists( $clave, $valor ) ) {
+							$out[ $clave ] = ist_sanear_dato( $campo[1], $valor[ $clave ] );
 						}
 					}
-					return array_intersect_key( $out, array_merge( ...array_values( ist_datos_campos() ) ) );
+					return array_intersect_key( $out, ist_datos_campos() );
 				},
 			)
 		);
@@ -156,7 +183,13 @@ add_action(
 		$generales = static fn() => ist_pintar_datos( 'Datos generales', ist_datos_generales() );
 		add_menu_page( 'Datos generales', 'InterStudies', 'edit_pages', 'ist-datos', $generales, 'dashicons-admin-site-alt3', 19 );
 		add_submenu_page( 'ist-datos', 'Datos generales', 'Datos generales', 'edit_pages', 'ist-datos', $generales );
-		$pagina = add_submenu_page( 'ist-datos', 'Página Programas', 'Página Programas', 'edit_pages', 'ist-datos-programas', static fn() => ist_pintar_datos( 'Página Programas', ist_datos_programas() ) );
-		add_action( "admin_print_styles-{$pagina}", 'ist_cargar_campos' );
+		$paginas = array(
+			'ist-datos-programas' => array( 'Página Programas', 'ist_datos_programas' ),
+			'ist-datos-destinos'  => array( 'Página Destinos', 'ist_datos_destinos' ),
+		);
+		foreach ( $paginas as $slug => list( $titulo, $campos ) ) {
+			$pagina = add_submenu_page( 'ist-datos', $titulo, $titulo, 'edit_pages', $slug, static fn() => ist_pintar_datos( $titulo, $campos() ) );
+			add_action( "admin_print_styles-{$pagina}", 'ist_cargar_campos' );
+		}
 	}
 );

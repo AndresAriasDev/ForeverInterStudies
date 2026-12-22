@@ -51,6 +51,21 @@ function ist_opcion_principal( WP_Post $p ): array {
 	return array_merge( ist_opcion_programa( $p ), array( 'texto' => '', 'destino' => 0, 'destinos' => ist_programa_destinos( $p ) ) );
 }
 
+/** Programas principales de cada destino, por ID de destino. */
+function ist_destinos_programas(): array {
+	static $lista = null;
+	if ( null === $lista ) {
+		$lista = array();
+		foreach ( ist_programas_principales() as $p ) {
+			foreach ( ist_programa_destinos( $p ) as $destino ) {
+				$lista[ $destino ][] = $p;
+			}
+		}
+	}
+
+	return $lista;
+}
+
 function ist_programas_lista( array $programas ): void {
 	if ( ! $programas ) {
 		return;
@@ -88,9 +103,10 @@ function ist_programas_porque(): void {
 	}
 }
 
-function ist_programas_preguntas(): void {
+/** Preguntas de una página general: una por línea, la pregunta con sus signos y la respuesta. */
+function ist_preguntas_generales( string $clave ): void {
 	$faq = array();
-	foreach ( ist_lineas( 'programas_faq' ) as $linea ) {
+	foreach ( ist_lineas( $clave ) as $linea ) {
 		if ( preg_match( '/^(.+?\?)\s+(.+)$/u', $linea, $par ) ) {
 			$faq[] = array( 'pregunta' => $par[1], 'respuesta' => $par[2] );
 		}
@@ -101,7 +117,7 @@ function ist_programas_preguntas(): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
+		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-programas', get_theme_file_uri( 'assets/css/programas.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/programas.css' ) );
 		}
 		if ( is_post_type_archive( 'programa' ) ) {

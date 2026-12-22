@@ -6,7 +6,7 @@ Formato: URL · título SEO · palabra clave
 GENERALES  
 /nosotros/ · Agencia de estudios en el exterior en Guayaquil · agencia de estudios en el extranjero Guayaquil  
 /programas/ · Programas para estudiar y trabajar afuera · programas internacionales para estudiantes  
-/destinos/ · Países para estudiar y trabajar · países para estudiar en el extranjero  
+/destinos/ · Países para estudiar en el extranjero · países para estudiar en el extranjero  
 /blog/ · Guías para estudiar en el extranjero · cada artículo tiene la suya  
 /contacto/ · Contacto y asesoría gratuita · InterStudies Guayaquil
 

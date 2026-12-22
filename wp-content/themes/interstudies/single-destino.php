@@ -45,43 +45,6 @@ while ( have_posts() ) :
 	?>
 
 	<?php
-	$para  = (string) ist_meta( 'ist_para_quien' );
-	$datos = array_filter(
-		array(
-			'Idioma' => (string) ist_meta( 'ist_idioma' ),
-			'Moneda' => (string) ist_meta( 'ist_moneda' ),
-			'Visa'   => (string) ist_meta( 'ist_visa' ),
-		),
-		'strlen'
-	);
-	if ( '' !== $para || $datos ) :
-		?>
-		<section class="section">
-			<div class="wrap">
-				<?php if ( '' !== $para ) : ?>
-					<?php $foto_para = ist_foto( $id, 'ist_foto_para_quien' ); ?>
-					<?php if ( $foto_para ) : ?>
-						<div class="listas listas--filas"><div class="listas__bloque listas__bloque--foto">
-							<?php echo wp_get_attachment_image( $foto_para, 'large', false, array( 'class' => 'listas__foto', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 92vw, 570px' ) ); ?>
-							<div><h2>Para quién <span class="resalte">es</span></h2><p class="lead listas__texto"><?php echo esc_html( $para ); ?></p></div>
-						</div></div>
-					<?php else : ?>
-						<div class="cabecera"><h2>Para quién <span class="resalte">es</span></h2><p class="lead"><?php echo esc_html( $para ); ?></p></div>
-					<?php endif; ?>
-				<?php endif; ?>
-				<?php if ( $datos ) : ?>
-					<div class="cabecera"><h2>Datos <span class="resalte">rápidos</span></h2></div>
-					<div class="grilla">
-						<?php foreach ( $datos as $nombre => $valor ) : ?>
-							<div class="tarjeta"><h3><?php echo esc_html( $nombre ); ?></h3><p><?php echo esc_html( $valor ); ?></p></div>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php
 	ist_seccion_bloques( $id );
 	ist_seccion_vive( $id, get_the_title() );
 	ist_seccion_faq( $id );

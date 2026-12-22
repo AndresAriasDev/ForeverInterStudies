@@ -26,7 +26,7 @@ Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasant
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · datos clave (idioma, moneda, visa) · bloques de Más información · FAQ · sección de asesoría con el formulario.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · bloques de Más información · FAQ · sección de asesoría con el formulario.
 
 ## Página Programas `/programas/`
 1. Portada (`ist_banner()`) con hasta seis fotos de fondo que cambian solas y texto fijo: etiqueta, **H1**, texto, botones Quiero asesoría y Ver programas, datos
@@ -37,7 +37,13 @@ Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programa
 Los fondos alternan entre claro y blanco. El código está en `inc/programas.php` y `assets/css/programas.css`.
 
 ## Listado `/destinos/`
-Grilla automática desde los CPT. Debajo, la sección de asesoría con el formulario.
+1. Portada (`ist_banner()`) con **H1** y botones Quiero asesoría y Ver destinos. Sin fotos elegidas, usa las de los primeros países
+2. Destinos (H2 y descripción editables): una tarjeta por país con foto completa, bandera, nombre y número de programas, en cuatro columnas. La frase aparece al pasar el mouse o al enfocar con el teclado; en móvil y pantallas táctiles está siempre visible. Sin filtros ni carrusel: se ven todos los países
+3. Cómo elegir tu destino (H2), con el diseño de Qué incluye y botón a la asesoría
+4. Galería (H2) con el mosaico de fotos (`ist_seccion_mosaico()`). Sin fotos elegidas, sale la primera de cada país
+5. Preguntas frecuentes (con schema) y asesoría gratuita, con título y texto propios
+
+Yoast imprime `CollectionPage`; el tema le añade la lista de países (`ItemList`) con el filtro `wpseo_schema_webpage`. El código está en `inc/destinos.php` y `assets/css/destinos.css`.
 
 ## Inicio
 Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos están en los campos de la propia página.

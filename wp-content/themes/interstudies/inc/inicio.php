@@ -167,7 +167,7 @@ function ist_inicio_destinos(): void {
 	if ( '' === $titulo || ! $destinos ) {
 		return;
 	}
-	$cuenta = array_count_values( array_merge( array(), ...array_map( 'ist_programa_destinos', ist_programas_principales() ) ) );
+	$cuenta = array_map( 'count', ist_destinos_programas() );
 	?>
 	<section class="section section--arena section--paises">
 		<div class="wrap">
