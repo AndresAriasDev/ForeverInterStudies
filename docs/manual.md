@@ -127,14 +127,14 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 4. En la caja de **Yoast SEO**, completa la frase clave, el título y la descripción.
 5. **Publicar**. Sale solo en el blog, en su categoría y en las guías del inicio.
 
-Para dejar un artículo en grande arriba del blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
+Para dejar un artículo siempre de primero en el blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
 
 ### Textos y temas
 - **InterStudies → Página Blog:** título y descripción, invitación al final de los artículos y textos del formulario.
 - **Entradas → Categorías:** el nombre y la descripción salen arriba de cada categoría. Una categoría sin artículos no aparece en los filtros.
 
 ### Ajustes que necesita (se guardan en la base de datos)
-En un sitio nuevo: crea la página **Blog** (`blog`), elígela en **Ajustes → Lectura → Página de entradas** y en **Ajustes → Enlaces permanentes** pon la estructura `/blog/%postname%/`, la categoría base `blog/categoria` y la etiqueta base `blog/etiqueta`. Programas, destinos y páginas no cambian de dirección.
+En un sitio nuevo: crea la página **Blog** (`blog`), elígela en **Ajustes → Lectura → Página de entradas**, pon ahí mismo **12** entradas por página y en **Ajustes → Enlaces permanentes** pon la estructura `/blog/%postname%/`, la categoría base `blog/categoria` y la etiqueta base `blog/etiqueta`. Programas, destinos y páginas no cambian de dirección.
 
 ### Artículos de ejemplo
 Los tres que llevan la etiqueta **Ejemplo** usan datos de las páginas de programas y falta que el cliente los revise. Antes de publicar el sitio: revísalos y quítales la etiqueta y la nota en cursiva, o pásalos a borrador.

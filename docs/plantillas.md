@@ -81,7 +81,7 @@ Se arma con secciones fijas (título, texto, botón, imagen), cada una editable:
 Entradas normales de WordPress. Los textos fijos están en InterStudies → Página Blog.
 
 **Portada `/blog/`, categorías `/blog/categoria/<tema>/` y etiquetas** (`home.php`; `archive.php` la reutiliza)
-1. Listado, sin banner: **H1** y descripción (en una categoría, los suyos), enlaces a las categorías con entradas, la primera entrada en grande, con forma de boleto, y las demás en tarjetas. Paginación de WordPress
+1. Listado, sin banner: **H1** y descripción (en una categoría, los suyos), enlaces a las categorías con entradas, y una tarjeta horizontal por artículo, con forma de boleto (en móvil, foto arriba), solo con la fecha. Paginación de WordPress, cada 12
 2. Asesoría gratuita con el formulario
 
 **Artículo `/blog/<slug>/`** (`single-post.php`)

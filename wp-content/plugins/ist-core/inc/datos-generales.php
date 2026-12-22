@@ -154,7 +154,7 @@ function ist_datos_blog(): array {
 	$titulo = 'Título (entre asteriscos va resaltado)';
 
 	return array(
-		'Inicio del blog (los artículos salen solos, el más reciente en grande)' => array(
+		'Inicio del blog (los artículos salen solos, primero el más reciente)' => array(
 			'blog_titulo' => array( $titulo, 'texto', '¿Sobre qué *quieres leer*?', 'Es el título principal de la página. En una categoría sale su nombre.' ),
 			'blog_texto'  => array( 'Descripción', 'parrafo', 'Guías para estudiar y trabajar en el extranjero. Elige un tema o empieza por lo más nuevo.', 'En una categoría sale su descripción, que se cambia en Entradas → Categorías.' ),
 		),

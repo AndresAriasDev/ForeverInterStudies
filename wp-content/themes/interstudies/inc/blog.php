@@ -65,24 +65,25 @@ function ist_blog_temas(): void {
 	<?php
 }
 
-function ist_blog_tarjeta( WP_Post $entrada, bool $destacada = false ): void {
+/** Boleto horizontal; en móvil, la foto va arriba. La primera del listado se ve al abrir la página y no espera al scroll. */
+function ist_blog_tarjeta( WP_Post $entrada, bool $primera = false ): void {
 	$id        = $entrada->ID;
 	$img       = ist_blog_foto( $id );
 	$categoria = ist_blog_categoria( $id );
-	$extracto  = wp_trim_words( get_the_excerpt( $entrada ), $destacada ? 40 : 30 );
+	$extracto  = wp_trim_words( get_the_excerpt( $entrada ), 40 );
 	?>
-	<li<?php echo $destacada ? ' class="entradas__destacada"' : ''; ?>>
+	<li>
 		<a class="entrada" href="<?php echo esc_url( get_permalink( $entrada ) ); ?>">
 			<div class="entrada__foto">
-				<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'alt' => '', 'loading' => $destacada ? 'eager' : 'lazy', 'fetchpriority' => $destacada ? 'high' : 'auto', 'sizes' => $destacada ? '(max-width: 1000px) 92vw, 640px' : '(max-width: 760px) 92vw, (max-width: 1000px) 46vw, 380px' ) ) : ''; ?>
+				<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'alt' => '', 'loading' => $primera ? 'eager' : 'lazy', 'fetchpriority' => $primera ? 'high' : 'auto', 'sizes' => '(max-width: 760px) 92vw, (max-width: 1212px) 54vw, 661px' ) ) : ''; ?>
 			</div>
 			<div class="entrada__texto">
 				<?php if ( $categoria ) : ?><span class="entrada__tema"><?php echo esc_html( $categoria->name ); ?></span><?php endif; ?>
 				<h3><?php echo esc_html( get_the_title( $entrada ) ); ?></h3>
 				<?php if ( '' !== $extracto ) : ?><p><?php echo esc_html( $extracto ); ?></p><?php endif; ?>
 				<div class="entrada__pie">
-					<span><?php echo ist_blog_fecha( $id ); ?> · <?php echo (int) ist_blog_minutos( $id ); ?> min de lectura</span>
-					<?php if ( $destacada ) : ?><span class="entrada__accion">Leer artículo</span><?php endif; ?>
+					<?php echo ist_blog_fecha( $id ); ?>
+					<span class="entrada__accion">Leer artículo</span>
 				</div>
 			</div>
 		</a>
@@ -90,7 +91,7 @@ function ist_blog_tarjeta( WP_Post $entrada, bool $destacada = false ): void {
 	<?php
 }
 
-/** La primera entrada de cada página va en grande. En la portada del blog es la fijada o, si no hay, la más reciente. */
+/** Cuántas entradas salen por página se elige en Ajustes → Lectura. */
 function ist_blog_lista( array $entradas ): void {
 	$termino = is_home() ? null : get_queried_object();
 	$titulo  = $termino instanceof WP_Term ? $termino->name : ( ist_general( 'blog_titulo' ) ?: 'Blog' );
@@ -299,7 +300,7 @@ function ist_blog_relacionadas( int $id ): void {
 	<section class="section section--arena">
 		<div class="wrap">
 			<?php ist_inicio_cabecera( $titulo, '' ); ?>
-			<ul class="entradas"><?php array_map( 'ist_blog_tarjeta', $entradas ); ?></ul>
+			<ul class="entradas"><?php foreach ( $entradas as $entrada ) { ist_blog_tarjeta( $entrada ); } ?></ul>
 		</div>
 	</section>
 	<?php
