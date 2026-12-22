@@ -6,6 +6,7 @@
 | Tema `interstudies` | Diseño: `theme.json` (v3), plantillas PHP, CSS/JS, menús, header y footer |
 | Plugin `ist-core` | Contenido: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar, pantalla de datos generales |
 | Plugin `ist-forms` | Muestra el formulario de Zoho: ver `formularios.md`. No depende de funciones del tema |
+| Plugin `ist-traspaso` | Landing y sitio nuevo en el mismo WordPress, y traslado del contenido. Temporal: se quita cuando se retire la landing |
 | Yoast SEO (gratis) | Título SEO, descripción, canónica, Open Graph, sitemap, datos de la organización |
 
 Cambiar el diseño no debe perder programas, destinos ni el formulario.

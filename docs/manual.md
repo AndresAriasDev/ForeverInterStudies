@@ -273,8 +273,10 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
 
 ## Publicar en el hosting
-- Se sube el sitio completo con **All-in-One WP Migration**. No se usa SFTP.
-- **Cuando el sitio esté publicado, no se importa encima** sin revisar: se perdería lo que el cliente haya editado allí.
+- La guía paso a paso está en [`subir-al-servidor.md`](subir-al-servidor.md). Se hace todo desde wp-admin, sin SFTP.
+- **All-in-One WP Migration solo se usa para exportar** el respaldo. Importar con él reemplaza el sitio completo y borraría la landing.
+- El plugin `ist-traspaso` decide qué ve la gente (**Herramientas → Landing y sitio nuevo**) y trae el contenido sin borrar nada. En el sitio local, esa misma pantalla crea el paquete.
+- Un cambio de código se sube como ZIP del plugin o del tema, y WordPress ofrece reemplazar el que está.
 
 ---
 
@@ -291,6 +293,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
 | Contacto (issue 107) | Pendiente |
 | Blog | Hecho; faltan los artículos reales. Hay tres de ejemplo |
+| Subida al servidor (plugin `ist-traspaso`) | Paquete y guía listos; falta instalarlo en producción |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |

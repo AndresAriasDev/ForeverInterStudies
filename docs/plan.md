@@ -14,7 +14,7 @@ Estado: el contenido se está cerrando en el Google Docs. **Los issues de GitHub
 | 7 | Copiar/Pegar contenido, rendimiento, redirecciones 301, hosting definitivo | |
 
 ## Entorno
-Todo se trabaja y prueba en local (WSL, `~/proyectos/foreverinterstudies`; repo `github.com/AndresAriasDev/ForeverInterStudies`). Sin conexión SFTP. Para subir al hosting se usa **All-in-One WP Migration** (sitio completo). Una importación reemplaza todo el sitio de destino, así que **una vez publicado y recibiendo solicitudes no se importa encima**: se perderían las solicitudes guardadas y cualquier cambio hecho allá. Después del lanzamiento, los cambios de código se suben de otra forma.
+Todo se trabaja y prueba en local (WSL, `~/proyectos/foreverinterstudies`; repo `github.com/AndresAriasDev/ForeverInterStudies`). Sin conexión SFTP. Para subir al hosting se sigue `subir-al-servidor.md`: ZIP desde wp-admin y contenido con `ist-traspaso`, que solo agrega. All-in-One WP Migration queda para respaldos: importar con él borraría la landing.
 
 ## Pendiente del cliente
 Fotos reales con autorización · política de privacidad y términos · formulario web de Zoho · manual de marca y logo SVG · redes y dirección.
