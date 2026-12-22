@@ -27,9 +27,11 @@ Todo el proceso en orden: Inscripción, documentos y seguimiento con herramienta
 Claridad con la visa: La decide el consulado. Nosotros te ayudamos a llegar bien preparado.
 
 4. MISIÓN Y VISIÓN  
-Título: Lo que nos mueve  
-Misión: Impulsar el desarrollo académico, profesional y personal de jóvenes y profesionales con experiencias internacionales de estudio, trabajo y cultura, acompañándolos en cada etapa.  
-Visión: Ser un referente en programas de intercambio y experiencias internacionales, y ayudar a formar personas con visión global.
+Título: Misión y visión de InterStudies  
+Nuestra misión: Impulsar el desarrollo académico, profesional y personal de jóvenes y profesionales.  
+Apoyo: Lo hacemos con experiencias internacionales de estudio, trabajo y cultura, y te acompañamos en cada etapa.  
+Nuestra visión: Ser un referente en programas de intercambio y experiencias internacionales.  
+Apoyo: Queremos inspirar a jóvenes y profesionales a desarrollarse como ciudadanos del mundo, con visión global y competencias académicas y culturales.
 
 5. DÓNDE PUEDES ESTUDIAR  
 Título: Dónde puedes estudiar y trabajar  

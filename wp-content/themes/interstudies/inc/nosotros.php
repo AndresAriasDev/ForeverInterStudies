@@ -98,26 +98,31 @@ function ist_nosotros_esperar(): void {
 }
 
 function ist_nosotros_mision(): void {
-	$titulo = ist_general( 'nosotros_mision_titulo' );
-	$textos = array_filter(
+	$titulo  = ist_general( 'nosotros_mision_titulo' );
+	$bloques = array_filter(
 		array(
-			'Misión' => ist_general( 'nosotros_mision' ),
-			'Visión' => ist_general( 'nosotros_vision' ),
+			array( 'mision', 'Nuestra misión', 'brujula' ),
+			array( 'vision', 'Nuestra visión', 'estrella' ),
 		),
-		'strlen'
+		static fn( $b ) => '' !== ist_general( "nosotros_{$b[0]}" )
 	);
-	if ( '' === $titulo || ! $textos ) {
+	if ( '' === $titulo || ! $bloques ) {
 		return;
 	}
+	$fondo = ist_foto_general( 'nosotros_mision_foto' );
 	?>
-	<section class="section section--oscura">
+	<section class="section section--oscura<?php echo $fondo ? ' section--foto' : ''; ?>">
+		<?php ist_fondo( $fondo ); ?>
 		<div class="wrap">
 			<?php ist_inicio_cabecera( $titulo, '' ); ?>
 			<div class="proposito">
-				<?php foreach ( $textos as $nombre => $texto ) : ?>
-					<div>
-						<h3><?php echo esc_html( $nombre ); ?></h3>
-						<p><?php echo nl2br( esc_html( $texto ) ); ?></p>
+				<?php foreach ( $bloques as list( $clave, $nombre, $icono ) ) : ?>
+					<?php $texto = ist_general( "nosotros_{$clave}_texto" ); ?>
+					<div class="proposito__bloque proposito__bloque--<?php echo esc_attr( $clave ); ?>">
+						<div class="proposito__rotulo"><span class="proposito__icono"><?php echo ist_icono( $icono ); ?></span><h3><?php echo esc_html( $nombre ); ?></h3></div>
+						<p class="proposito__frase"><?php echo nl2br( esc_html( ist_general( "nosotros_{$clave}" ) ) ); ?></p>
+						<?php if ( '' !== $texto ) : ?><p class="proposito__texto"><?php echo nl2br( esc_html( $texto ) ); ?></p><?php endif; ?>
+						<span class="proposito__marca" aria-hidden="true"><?php echo ist_icono( $icono ); ?></span>
 					</div>
 				<?php endforeach; ?>
 			</div>

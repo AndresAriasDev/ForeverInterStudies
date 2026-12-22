@@ -65,7 +65,7 @@ Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos es
 1. Portada (`ist_banner()`) con el **H1** y botones a la asesoría y a Programas
 2. Nuestra historia (H2): foto y texto
 3. Qué puedes esperar (H2): un boleto por punto, con talón azul e ícono, que sale según el título
-4. Misión y visión (H2), sobre fondo oscuro
+4. Misión y visión (H2): dos bloques con frase principal y texto de apoyo, sobre una foto con velo azul
 5. Cifras (H2), opcional
 6. Dónde puedes estudiar (H2): los países con programas publicados, con su enlace (automático)
 7. Equipo y testimonios (H2), opcionales

@@ -111,9 +111,12 @@ function ist_datos_nosotros(): array {
 			'nosotros_esperar_lista'  => array( 'Puntos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Asesores que conocen cada programa: Te explican diferencias, requisitos y tiempos sin rodeos.\nAtención a tu caso: Partimos de tu perfil, tu nivel de idioma y tu presupuesto.\nTodo el proceso en orden: Inscripción, documentos y seguimiento con herramientas digitales, para que sepas en qué paso estás.\nClaridad con la visa: La decide el consulado. Nosotros te ayudamos a llegar bien preparado.", 'Quedan mejor cuatro o seis. El ícono sale solo, según el título.' ),
 		),
 		'Misión y visión' => array(
-			'nosotros_mision_titulo' => array( $titulo, 'texto', 'Lo que *nos mueve*', $ocultar ),
-			'nosotros_mision'        => array( 'Misión', 'parrafo', 'Impulsar el desarrollo académico, profesional y personal de jóvenes y profesionales con experiencias internacionales de estudio, trabajo y cultura, acompañándolos en cada etapa.', 'Vacía, no sale.' ),
-			'nosotros_vision'        => array( 'Visión', 'parrafo', 'Ser un referente en programas de intercambio y experiencias internacionales, y ayudar a formar personas con visión global.', 'Vacía, no sale.' ),
+			'nosotros_mision_foto'   => array( 'Foto de fondo', 'foto', '', 'Sale detrás, con un velo azul. Sin foto, el fondo queda azul.' ),
+			'nosotros_mision_titulo' => array( $titulo, 'texto', 'Misión y visión *de InterStudies*', $ocultar ),
+			'nosotros_mision'        => array( 'Misión: frase principal', 'parrafo', 'Impulsar el desarrollo académico, profesional y personal de jóvenes y profesionales.', 'Sale en grande. Vacía, el bloque no sale.' ),
+			'nosotros_mision_texto'  => array( 'Misión: texto de apoyo', 'parrafo', 'Lo hacemos con experiencias internacionales de estudio, trabajo y cultura, y te acompañamos en cada etapa.' ),
+			'nosotros_vision'        => array( 'Visión: frase principal', 'parrafo', 'Ser un referente en programas de intercambio y experiencias internacionales.', 'Sale en grande. Vacía, el bloque no sale.' ),
+			'nosotros_vision_texto'  => array( 'Visión: texto de apoyo', 'parrafo', 'Queremos inspirar a jóvenes y profesionales a desarrollarse como ciudadanos del mundo, con visión global y competencias académicas y culturales.' ),
 		),
 		'Cifras (opcional)' => array(
 			'nosotros_cifras_titulo' => array( $titulo, 'texto', 'InterStudies *en cifras*' ),
