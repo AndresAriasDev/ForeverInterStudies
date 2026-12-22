@@ -254,7 +254,7 @@ function ist_nosotros_oficina(): void {
 					<div><dt>Correo</dt><dd><a href="mailto:<?php echo esc_attr( IST_EMAIL ); ?>"><?php echo str_replace( '@', '@<wbr>', esc_html( IST_EMAIL ) ); ?></a></dd></div>
 				</dl>
 				<?php if ( '' !== $boton ) : ?>
-					<div class="botones botones--cierre"><a class="btn" href="<?php echo esc_url( ist_whatsapp_url( ist_general( 'nosotros_oficina_mensaje' ) ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $boton ); ?></a></div>
+					<div class="botones botones--cierre"><a class="btn" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $boton ); ?></a></div>
 				<?php endif; ?>
 			</div>
 		</div>

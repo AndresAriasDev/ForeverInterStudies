@@ -29,7 +29,8 @@ Legal: Política de privacidad · Términos y condiciones
 
 MENSAJE DE WHATSAPP  
 General: Hola, InterStudies. Quiero información sobre sus programas en el extranjero.  
-Desde un programa: Hola, InterStudies. Me interesa [programa] en [país] y quiero saber si cumplo los requisitos.
+Desde un programa: Hola, InterStudies. Me interesa el programa [programa] y quiero saber si cumplo los requisitos.  
+Desde un destino: Hola, InterStudies. Quiero información sobre sus programas en [país].
 
 PÁGINA NO ENCONTRADA  
 Título: Esta página no existe, pero tu próximo destino sí  

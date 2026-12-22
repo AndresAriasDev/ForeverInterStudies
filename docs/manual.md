@@ -86,6 +86,19 @@ En "Cómo te acompañamos", cada paso va en una línea: `Evaluación de perfil: 
 
 Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destino.
 
+## Mensajes de WhatsApp
+Todos los enlaces de WhatsApp (barra superior, botones, footer y botón flotante) abren el chat con un mensaje ya escrito, según la página. La persona puede cambiarlo antes de enviarlo.
+
+| Página | Dónde se cambia el mensaje |
+|---|---|
+| Inicio, listados, blog y demás | InterStudies → Datos generales → Mensajes de WhatsApp → General |
+| Programas | Ahí mismo, **Desde un programa**. `{programa}` se cambia solo por el nombre del programa |
+| Destinos | Ahí mismo, **Desde un destino**. `{pais}` se cambia solo por el nombre del país |
+| Artículos del blog | Ahí mismo, **Desde un artículo del blog**. `{articulo}` se cambia solo por el título |
+| Nosotros | InterStudies → Página Nosotros → Oficina |
+
+Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: pestaña **Portada → Mensaje de WhatsApp**. Vacío, sale el general. El número se cambia desde el código (`inc/contact.php`).
+
 ## Editar la página de inicio
 **Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Etapas, Programas y destinos, Por qué y proceso, Preguntas, Guías y formulario. Al terminar, **Actualizar**.
 
@@ -164,7 +177,7 @@ Esto aún no tiene pantalla en WordPress. Hay que pedírselo a un desarrollador 
 |---|---|
 | Correo, WhatsApp, dirección, enlace del mapa | `inc/contact.php` |
 | Opciones fijas del menú (Nosotros, Blog). Programas y Destinos salen solos | `inc/menu.php` |
-| Texto y columnas del footer, mensaje del WhatsApp flotante | `footer.php` |
+| Texto y columnas del footer | `footer.php` |
 | Textos de la página de error 404 | `404.php` |
 | Pixel de Meta y Google Tag Manager | `header.php` |
 

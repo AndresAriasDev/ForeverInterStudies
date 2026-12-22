@@ -26,6 +26,12 @@ function ist_datos_generales(): array {
 			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
 			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
+		'Mensajes de WhatsApp (se escriben solos al abrir el chat)' => array(
+			'whatsapp_general'  => array( 'General', 'texto', 'Hola, InterStudies. Quiero información sobre sus programas en el extranjero.', 'Sale en el inicio, los listados, el blog y donde no haya otro mensaje. El de Nosotros se cambia en Página Nosotros.' ),
+			'whatsapp_programa' => array( 'Desde un programa', 'texto', 'Hola, InterStudies. Me interesa el programa {programa} y quiero saber si cumplo los requisitos.', '{programa} se cambia solo por el nombre del programa. Para un mensaje distinto en uno, escríbelo en su ficha, pestaña Portada.' ),
+			'whatsapp_destino'  => array( 'Desde un destino', 'texto', 'Hola, InterStudies. Quiero información sobre sus programas en {pais}.', '{pais} se cambia solo por el nombre del país. Para un mensaje distinto en uno, escríbelo en su ficha, pestaña Portada.' ),
+			'whatsapp_articulo' => array( 'Desde un artículo del blog', 'texto', 'Hola, InterStudies. Leí "{articulo}" y quiero más información.', '{articulo} se cambia solo por el título del artículo.' ),
+		),
 	);
 }
 
@@ -141,7 +147,7 @@ function ist_datos_nosotros(): array {
 			'nosotros_oficina_titulo' => array( $titulo, 'texto', 'Nuestra oficina *en Guayaquil*', $ocultar ),
 			'nosotros_oficina_texto'  => array( 'Descripción', 'parrafo', 'Conversa con nosotros en persona, por WhatsApp o por correo.' ),
 			'nosotros_oficina_boton'  => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'De 2 a 4 palabras. Vacío, no sale.' ),
-			'nosotros_oficina_mensaje' => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero información para estudiar en el extranjero.', 'Corto. La persona puede cambiarlo antes de enviarlo.' ),
+			'nosotros_oficina_mensaje' => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero información para estudiar en el extranjero.', 'Corto. Sale en todos los enlaces de WhatsApp de esta página.' ),
 		),
 		'Sección del formulario' => array(
 			'nosotros_asesoria_titulo' => array( $titulo, 'texto', 'Cuéntanos a dónde *quieres llegar*', 'Vacío, sale el de Datos generales.' ),
@@ -162,7 +168,7 @@ function ist_datos_blog(): array {
 			'blog_invita_titulo'       => array( $titulo, 'texto', '¿Prefieres que te lo *expliquemos a ti*?', 'Vacío, el recuadro no sale.' ),
 			'blog_invita_texto'        => array( 'Descripción', 'parrafo', 'Cuéntanos tu caso y te decimos qué opciones van contigo. La primera conversación es gratis.' ),
 			'blog_boton'               => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
-			'blog_invita_whatsapp'     => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'El mensaje se escribe solo, con el título del artículo. Vacío, no sale.' ),
+			'blog_invita_whatsapp'     => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'El mensaje se cambia en Datos generales. Vacío, no sale.' ),
 			'blog_relacionadas_titulo' => array( 'Título de los artículos relacionados (entre asteriscos va resaltado)', 'texto', 'Sigue *leyendo*', 'Salen hasta tres, primero los de la misma categoría. Vacío, la sección no sale.' ),
 		),
 		'Sección del formulario' => array(
