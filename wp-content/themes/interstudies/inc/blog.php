@@ -223,6 +223,69 @@ function ist_blog_relacionadas( int $id ): void {
 	<?php
 }
 
+/**
+ * Prepara las tablas del editor para el móvil: cada celda lleva el nombre de su columna y,
+ * con tres columnas o más, el CSS muestra cada fila como tarjeta. Los `role` conservan la tabla
+ * para los lectores de pantalla cuando el CSS le cambia el `display`.
+ */
+function ist_blog_tabla( string $html ): string {
+	$tabla    = new WP_HTML_Tag_Processor( $html );
+	$rotulos  = array();
+	$columnas = 0;
+	$columna  = -1;
+	$cabecera = false;
+	$en_celda = false;
+	$unidas   = false;
+
+	while ( $tabla->next_token() ) {
+		$nombre = $tabla->get_token_name();
+		$cierra = $tabla->is_tag_closer();
+
+		if ( $cabecera && $en_celda && '#text' === $nombre ) {
+			$rotulos[ $columna ] .= $tabla->get_modifiable_text();
+		} elseif ( $cabecera && $en_celda && 'BR' === $nombre ) {
+			$rotulos[ $columna ] .= ' ';
+		} elseif ( 'THEAD' === $nombre ) {
+			$cabecera = ! $cierra;
+		} elseif ( 'TH' === $nombre || 'TD' === $nombre ) {
+			$en_celda = ! $cierra;
+			if ( $cierra ) {
+				continue;
+			}
+			++$columna;
+			$columnas = max( $columnas, $columna + 1 );
+			$unidas   = $unidas || (int) $tabla->get_attribute( 'colspan' ) > 1 || (int) $tabla->get_attribute( 'rowspan' ) > 1;
+			$tabla->set_attribute( 'role', $cabecera ? 'columnheader' : ( 'TH' === $nombre ? 'rowheader' : 'cell' ) );
+			if ( $cabecera ) {
+				$rotulos[ $columna ] = '';
+			} elseif ( $columna > 0 && '' !== trim( $rotulos[ $columna ] ?? '' ) ) {
+				$tabla->set_attribute( 'data-columna', trim( $rotulos[ $columna ] ) );
+			}
+		} elseif ( ! $cierra && 'TR' === $nombre ) {
+			$columna = -1;
+			$tabla->set_attribute( 'role', 'row' );
+		} elseif ( ! $cierra && 'TABLE' === $nombre ) {
+			$tabla->set_attribute( 'role', 'table' );
+		}
+		if ( ! $cierra && in_array( $nombre, array( 'THEAD', 'TBODY', 'TFOOT' ), true ) ) {
+			$tabla->set_attribute( 'role', 'rowgroup' );
+		}
+	}
+
+	$html = $tabla->get_updated_html();
+	// Con celdas unidas, una fila suelta perdería datos: esas tablas siguen siendo tablas y ajustan el texto.
+	if ( $columnas < 3 || $unidas ) {
+		return $html;
+	}
+	$figura = new WP_HTML_Tag_Processor( $html );
+	if ( $figura->next_tag( array( 'class_name' => 'wp-block-table' ) ) ) {
+		$figura->add_class( 'tabla-tarjetas' );
+	}
+
+	return $figura->get_updated_html();
+}
+add_filter( 'render_block_core/table', static fn( $html ) => ist_es_blog() ? ist_blog_tabla( (string) $html ) : $html );
+
 // La firma es de InterStudies: las páginas de autor y de fecha repetirían el blog.
 add_action(
 	'template_redirect',
