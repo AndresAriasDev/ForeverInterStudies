@@ -83,8 +83,25 @@ En **Herramientas → Landing y sitio nuevo → Qué ve la gente**:
 **No hace falta:** configurar SMTP para los formularios. Las solicitudes van directo a Zoho y WordPress no envía correos por ellas.
 
 ## Actualizar después
-- **Código:** sube el ZIP nuevo del plugin o del tema en el mismo sitio. WordPress pregunta si reemplaza el actual: acepta.
-- **Contenido desde el local:** en el sitio local, **Herramientas → Landing y sitio nuevo → Crear paquete de contenido**, e impórtalo como en el paso 5. Lo que ya existe no se toca, salvo que marques "Reemplazar también lo que ya se importó".
+La landing y la opción elegida en el paso 7 no cambian al actualizar. En este orden:
+
+1. **Respaldo**, como en el paso 1.
+2. **Plugins → Añadir plugin → Subir plugin**: sube el ZIP nuevo y pulsa **Reemplazar el actual con el subido**. IST Traspaso va primero, después IST Core e IST Forms.
+3. **Apariencia → Temas → Añadir tema → Subir tema**: el ZIP del tema, igual. Al terminar **no pulses Activar**.
+4. **Herramientas → Landing y sitio nuevo → Importar el contenido**, si la actualización trae contenido.
+
+Qué hace la importación cuando ya hay contenido:
+
+| En este sitio | Resultado |
+|---|---|
+| No existe y es nuevo en el paquete | Se agrega |
+| Existe y nadie lo cambió desde la última importación | Se actualiza, campo por campo |
+| Se editó aquí | Se deja como está; si el paquete traía otro valor, lo avisa al terminar |
+| Se borró aquí o está en la papelera | No vuelve |
+
+Repetirla no duplica nada. "Reemplazarlo todo" se salta estas reglas y pisa lo editado aquí.
+
+Para saber qué cambió, el sitio guarda el contenido de la última importación (opción `ist_traspaso_base`). La versión 1.0 del plugin no lo guardaba: por eso el primer paquete de actualización lo trae dentro, en `anterior`, y no lleva fotos porque ya están subidas.
 
 ## Retirar la landing para siempre
 Cuando ya no haga falta y ningún formulario vuelva a `/gracias/`:

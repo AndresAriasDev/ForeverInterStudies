@@ -306,7 +306,7 @@ Los espacios salen de las variables `--ist-espacio-*`. En móvil, `--ist-aire` (
 | Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
 | Contacto, Gracias y error 404 (issue 107) | Hecho. Falta el horario y el código de Zoho |
 | Blog | Hecho; faltan los artículos reales. Hay tres de ejemplo |
-| Subida al servidor (plugin `ist-traspaso`) | Paquete y guía listos; falta instalarlo en producción |
+| Subida al servidor (plugin `ist-traspaso`) | Instalado en producción junto a la landing. Para actualizar: `subir-al-servidor.md`, "Actualizar después" |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
