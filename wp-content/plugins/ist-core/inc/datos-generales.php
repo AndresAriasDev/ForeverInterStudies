@@ -61,7 +61,11 @@ function ist_datos_destinos(): array {
 			'destinos_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
 			'destinos_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "9 destinos\n8 programas", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono.' ),
 		),
-		'Cómo elegir (las tarjetas de los países salen solas: foto y frase se cambian en la ficha de cada destino)' => array(
+		'Países (las tarjetas salen solas: foto y frase se cambian en la ficha de cada destino)' => array(
+			'destinos_lista_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿A qué país *quieres ir*?' ),
+			'destinos_lista_texto'  => array( 'Descripción', 'parrafo', 'Entra en el que más te llame y mira qué puedes estudiar o en qué puedes trabajar allá.', 'Sin título, tampoco sale.' ),
+		),
+		'Cómo elegir' => array(
 			'destinos_elegir_foto'   => array( 'Foto', 'foto', '' ),
 			'destinos_elegir_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Cómo elegir *tu destino*' ),
 			'destinos_elegir_texto'  => array( 'Descripción', 'parrafo', 'No hay un país ideal para todos. Hay uno que va con tu meta, y estas pistas te acercan.' ),

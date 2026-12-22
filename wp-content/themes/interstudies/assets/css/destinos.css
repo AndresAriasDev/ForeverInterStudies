@@ -4,13 +4,13 @@
 .destino {
 	position: relative; isolation: isolate; overflow: hidden;
 	display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: 24rem; padding: 1.25rem; border-radius: 22px;
-	background: var(--wp--preset--color--indigo); color: #fff;
+	background: #26262c; color: #fff;
 	box-shadow: 0 14px 32px -4px color-mix(in srgb, var(--wp--preset--color--indigo) 22%, transparent);
 }
 .destino__foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .destino::before, .destino::after { content: ""; position: absolute; z-index: -1; inset: 0; }
-.destino::before { background: linear-gradient(transparent 50%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 88%, transparent) 82%); }
-.destino::after { background: linear-gradient(transparent 20%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 86%, transparent) 60%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 96%, transparent)); }
+.destino::before { background: linear-gradient(transparent 50%, rgb(12 12 16 / .34) 66%, rgb(12 12 16 / .74) 84%, rgb(12 12 16 / .84)); }
+.destino::after { background: linear-gradient(transparent 28%, rgb(12 12 16 / .62) 60%, rgb(12 12 16 / .74)); }
 .destino .bandera { width: 51px; height: 34px; margin-bottom: auto; box-shadow: 0 0 0 2px #fff; }
 .destino h3 { margin: 0; color: #fff; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
 .destino__frase { display: grid; grid-template-rows: 1fr; }
@@ -39,7 +39,7 @@
 @media (max-width: 760px) {
 	.destinos { --ist-columnas: 1; }
 	.destino { min-height: 18rem; border-radius: 20px; }
-	.destino::after { background: linear-gradient(transparent 8%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 84%, transparent) 48%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 96%, transparent)); }
+	.destino::after { background: linear-gradient(transparent 14%, rgb(12 12 16 / .6) 46%, rgb(12 12 16 / .7)); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.destino::after, .destino__foto, .destino__frase, .destino__frase p { transition: none; }

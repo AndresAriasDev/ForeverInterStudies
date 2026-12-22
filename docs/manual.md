@@ -109,7 +109,7 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 - **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y hasta tres nombres.
 
 ## Editar la página Destinos
-**InterStudies → Página Destinos** tiene, en el orden de la página, la portada, cómo elegir, la galería, las preguntas y los textos del formulario. Se escribe igual que la página Programas.
+**InterStudies → Página Destinos** tiene, en el orden de la página, la portada, el título de los países, cómo elegir, la galería, las preguntas y los textos del formulario. Se escribe igual que la página Programas.
 
 - **Fotos:** si no eliges ninguna, la portada usa las fotos de los primeros países y la galería, la primera foto de cada país.
 - **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.

@@ -30,27 +30,42 @@ function ist_destinos_portada( array $destinos ): void {
 	);
 }
 
+/** La foto cubre la tarjeta a lo alto: el ancho que necesita depende de su proporción. Los altos son los de destinos.css. */
+function ist_destino_sizes( int $img, bool $entera ): string {
+	if ( $entera ) {
+		return '(max-width: 1212px) 100vw, 1180px';
+	}
+	$datos = wp_get_attachment_metadata( $img );
+	$forma = empty( $datos['height'] ) ? 1.5 : $datos['width'] / $datos['height'];
+
+	return vsprintf( '(max-width: 760px) max(100vw, %dpx), (max-width: 1000px) max(50vw, %dpx), %dpx', array_map( static fn( $alto ) => (int) ceil( max( 280, $alto * $forma ) ), array( 288, 336, 384 ) ) );
+}
+
 function ist_destinos_lista( array $destinos ): void {
 	if ( ! $destinos ) {
 		return;
 	}
+	$titulo = ist_general( 'destinos_lista_titulo' );
+	// La última, si queda sola en su fila, la ocupa entera.
 	$ultimo = count( $destinos ) % 4 === 1 ? count( $destinos ) - 1 : -1;
 	?>
 	<section class="section section--arena" id="destinos">
 		<div class="wrap">
-			<h2 class="solo-lector">Destinos</h2>
+			<?php if ( '' !== $titulo ) : ?>
+				<?php ist_inicio_cabecera( $titulo, ist_general( 'destinos_lista_texto' ) ); ?>
+			<?php else : ?>
+				<h2 class="solo-lector">Destinos</h2>
+			<?php endif; ?>
 			<ul class="destinos">
 				<?php foreach ( $destinos as $i => $d ) : ?>
 					<?php
 					$img   = ist_foto( $d->ID, 'ist_foto_tarjeta' );
 					$frase = (string) ist_meta( 'ist_frase', $d->ID );
 					$total = count( ist_destinos_programas()[ $d->ID ] ?? array() );
-					// La última, si queda sola en su fila, la ocupa entera y necesita la foto grande.
-					$ancho = $i === $ultimo ? '(max-width: 1180px) 100vw, 1180px' : '(max-width: 760px) 100vw, (max-width: 1000px) 70vw, 580px';
 					?>
 					<li>
 						<a class="destino" href="<?php echo esc_url( get_permalink( $d ) ); ?>">
-							<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'destino__foto', 'loading' => 'lazy', 'sizes' => $ancho ) ) : ''; ?>
+							<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'destino__foto', 'loading' => 'lazy', 'sizes' => ist_destino_sizes( $img, $i === $ultimo ) ) ) : ''; ?>
 							<?php ist_bandera( $d->ID ); ?>
 							<h3><?php echo esc_html( $d->post_title ); ?></h3>
 							<?php if ( '' !== $frase ) : ?><div class="destino__frase"><p><?php echo esc_html( $frase ); ?></p></div><?php endif; ?>

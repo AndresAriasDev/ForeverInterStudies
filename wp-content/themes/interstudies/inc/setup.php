@@ -112,3 +112,6 @@ remove_action( 'wp_head', 'rsd_link' );
 remove_action( 'wp_head', 'wp_shortlink_wp_head' );
 remove_action( 'wp_head', 'rest_output_link_wp_head' );
 remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+
+// "auto" elige la foto por el ancho de su caja, y las recortadas con object-fit salían borrosas. Mandan los `sizes` de cada plantilla.
+add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
