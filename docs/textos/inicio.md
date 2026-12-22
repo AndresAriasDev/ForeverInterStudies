@@ -207,10 +207,10 @@ Botón: Ver todas las guías
 
 Título: Tu próximo destino empieza con una conversación  
 
-QUÉ TE LLEVAS DE TU ASESORÍA  
-• Los programas que van con tu perfil  
-• Los requisitos que ya cumples y los que te faltan  
-• Qué incluye cada opción y los siguientes pasos
+PASOS  
+1. Conocemos tu perfil: Buscamos los programas que van contigo.  
+2. Revisamos los requisitos: Ves cuáles ya cumples y cuáles te faltan.  
+3. Comparas tus opciones: Te explicamos qué incluye cada una y los siguientes pasos.
 
 CAMPOS  
 [ist_form_general] (pestaña Formularios): nombre y apellido · WhatsApp · correo · cuándo te gustaría viajar · programa de interés  

@@ -116,7 +116,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 
 - **Fotos de fondo:** hasta seis. Cambian solas cada 6 segundos, en el orden de los espacios, y el texto queda fijo. Con una sola foto, el fondo no cambia; sin fotos, sale azul. Si el visitante pidió menos movimiento en su equipo, ve solo la primera.
 - **Datos debajo de los botones:** uno por línea, de preferencia tres y cortos. Si la línea empieza con un número (`8 programas`), el número sale destacado; las demás llevan un ícono: el de documento si hablan de documentos o visa, y un visto en otro caso.
-- **Razones:** una por línea, `Título: explicación`.
+- **Razones** y **Pasos junto al formulario:** uno por línea, `Título: explicación`. Sin pasos propios, salen los de Datos generales.
 - **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
 - **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y hasta tres nombres.
 
