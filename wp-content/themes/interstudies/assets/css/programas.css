@@ -12,9 +12,9 @@
 .opciones > li[hidden] { display: none; }
 
 .opcion__destinos { position: relative; display: grid; gap: .625rem; margin-block: .25rem .75rem; }
-.opcion__banderas { display: flex; flex-wrap: wrap; gap: .3125rem; }
-.opcion__banderas .bandera { width: 28px; height: 19px; border-radius: 4px; }
-.opcion__destinos p { min-height: 2lh; font-weight: 500; }
+.opcion__banderas { display: flex; align-items: center; gap: .3125rem; height: 19px; }
+.opcion__banderas .bandera { flex: 0 1 28px; min-width: 0; height: auto; aspect-ratio: 28 / 19; border-radius: 4px; }
+.opcion__destinos p { font-weight: 500; white-space: nowrap; }
 
 @media (hover: hover) and (pointer: fine) {
 	.filtro button:not([aria-pressed="true"]):hover { border-color: var(--wp--preset--color--indigo); }

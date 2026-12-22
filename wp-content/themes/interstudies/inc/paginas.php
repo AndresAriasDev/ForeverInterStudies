@@ -511,14 +511,14 @@ function ist_opcion_destinos( array $ids ): void {
 		return;
 	}
 	$nombres = array_map( 'get_the_title', $ids );
-	$resto   = array_splice( $nombres, 3 );
+	$primero = array_shift( $nombres );
 	?>
 	<div class="opcion__destinos">
 		<div class="opcion__banderas"><?php array_map( 'ist_bandera', $ids ); ?></div>
 		<p>
-			<?php echo esc_html( implode( "\u{00A0}· ", $nombres ) ); ?>
-			<?php if ( $resto ) : ?>
-				<span aria-hidden="true">+<?php echo count( $resto ); ?></span><span class="solo-lector"><?php echo esc_html( implode( ', ', $resto ) ); ?></span>
+			<?php echo esc_html( $primero ); ?>
+			<?php if ( $nombres ) : ?>
+				<span aria-hidden="true">+<?php echo count( $nombres ); ?></span><span class="solo-lector"><?php echo esc_html( implode( ', ', $nombres ) ); ?></span>
 			<?php endif; ?>
 		</p>
 	</div>
