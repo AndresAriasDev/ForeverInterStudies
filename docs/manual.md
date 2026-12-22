@@ -70,7 +70,7 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
-Un espacio sin foto no se muestra. Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
+Un espacio sin foto no se muestra, salvo en "Así se vive" de los destinos: ahí los espacios vacíos llevan "Foto de ejemplo" y cada foto que subes ocupa el lugar de una. Para que dejen de salir, borra de Medios la imagen "Foto de ejemplo". Ninguna foto se coloca sola. Usa fotos reales y con permiso de las personas que salen.
 
 ## Crear un programa nuevo o un país nuevo
 - **Programa nuevo:** Programas → Añadir programa. Al publicarlo aparece solo en el menú, en el footer y en `/programas/`.

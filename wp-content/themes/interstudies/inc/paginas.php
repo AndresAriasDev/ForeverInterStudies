@@ -89,6 +89,21 @@ function ist_pase( int $id, int $destino, string $lugar, array $datos ): void {
 	<?php
 }
 
+/** Imagen "Foto de ejemplo" de Medios. Si se borra de Medios, los espacios vacíos dejan de rellenarse. */
+function ist_foto_ejemplo(): int {
+	static $img = null;
+	$img ??= (int) ( get_posts( array( 'post_type' => 'attachment', 'name' => 'foto-de-ejemplo-reemplazar', 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) )[0] ?? 0 );
+
+	return $img;
+}
+
+/** Rellena los espacios sin foto con la de ejemplo, después de las reales. No guarda nada. */
+function ist_completar_fotos( array $fotos, int $total ): array {
+	$ejemplo = ist_foto_ejemplo();
+
+	return $ejemplo ? array_pad( $fotos, $total, $ejemplo ) : $fotos;
+}
+
 function ist_seccion_vive( int $id, string $lugar, bool $arena = false ): bool {
 	$fotos = array();
 	for ( $n = 1; $n <= 5; $n++ ) {
@@ -96,6 +111,9 @@ function ist_seccion_vive( int $id, string $lugar, bool $arena = false ): bool {
 		if ( $img ) {
 			$fotos[] = $img;
 		}
+	}
+	if ( 'destino' === get_post_type( $id ) ) {
+		$fotos = ist_completar_fotos( $fotos, 5 );
 	}
 	if ( ! $fotos ) {
 		return $arena;
