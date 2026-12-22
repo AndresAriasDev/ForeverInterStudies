@@ -11,9 +11,9 @@
 | Contacto (pendiente) | La página | Una caja por sección (título, texto, botón, imagen) |
 | Datos generales | Menú **InterStudies → Datos generales** | WhatsApp, correo, redes, pie de página, bloques globales (p. ej. "Cómo te acompañamos") |
 | Página Programas | Menú **InterStudies → Página Programas** | Portada (hasta seis fotos de fondo), título de los programas, razones y preguntas |
-| Página Destinos | Menú **InterStudies → Página Destinos** | Portada, cómo elegir, galería, preguntas y textos del formulario |
+| Página Destinos | Menú **InterStudies → Página Destinos** | Portada, cómo elegir, galería, preguntas y título del formulario |
 | Página Nosotros | Menú **InterStudies → Página Nosotros** | Portada, historia, qué puedes esperar, misión y visión, países, oficina y formulario. Cifras, equipo y testimonios son opcionales |
-| Página Blog | Menú **InterStudies → Página Blog** | Título y descripción, invitación al final de cada artículo y textos del formulario |
+| Página Blog | Menú **InterStudies → Página Blog** | Título y descripción, invitación al final de cada artículo y título del formulario |
 | Artículos del blog | Entradas | Editor de bloques limitado a los que cubre el diseño (`ist-core/inc/blog.php`) |
 | SEO | Caja de Yoast en cada página | Título, descripción, frase clave |
 | Formularios | Menú Formularios: pegar el código de Zoho | Ver `formularios.md` |
