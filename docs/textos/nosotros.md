@@ -8,8 +8,9 @@ Se editan en InterStudies → Página Nosotros. Fuente: documento del cliente "P
 Etiqueta: Agencia de estudios en el extranjero en Guayaquil  
 Título: Te ayudamos a estudiar y trabajar en el extranjero con información clara  
 Texto: Somos InterStudies, una agencia educativa de Guayaquil. Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país.  
-Botón principal: Quiero mi asesoría  
-Botón secundario: Ver programas
+Botón principal: Quiero asesoría  
+Botón secundario: Ver programas  
+Datos: 8 programas · 9 destinos · Guía con documentos y visa
 
 2. NUESTRA HISTORIA  
 Título: Somos el puente entre tus sueños y el mundo  

@@ -97,8 +97,8 @@ function ist_datos_nosotros(): array {
 			'nosotros_etiqueta' => array( 'Etiqueta', 'texto', 'Agencia de estudios en el extranjero en Guayaquil' ),
 			'nosotros_titulo'   => array( $titulo, 'texto', 'Te ayudamos a estudiar y trabajar en el extranjero *con información clara*' ),
 			'nosotros_texto'    => array( 'Texto', 'parrafo', 'Somos InterStudies, una agencia educativa de Guayaquil. Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país.' ),
-			'nosotros_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero mi asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
-			'nosotros_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', '', 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
+			'nosotros_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'nosotros_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 		),
 		'Nuestra historia' => array(
 			'nosotros_historia_foto'   => array( 'Foto', 'foto', '', 'Sin foto, sale la imagen de ejemplo.' ),
