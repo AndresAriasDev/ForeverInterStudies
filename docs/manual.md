@@ -132,7 +132,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 ## Contacto, Gracias y error 404
 - **InterStudies → Página Contacto:** portada, formas de contacto, preguntas y título del formulario. El número, el correo y la dirección salen solos. El **horario** está vacío: sale cuando lo escribas.
 - **InterStudies → Página Gracias:** lo que ve la persona después de enviar el formulario. Los artículos salen solos.
-- **InterStudies → Página de error 404:** lo que sale cuando una dirección no existe. En los accesos usa los nombres Programas, Destinos, Blog o Contacto: el enlace sale solo.
+- **InterStudies → Página de error 404:** etiqueta, título y texto de lo que sale cuando una dirección no existe. El buscador sale solo.
 
 En un sitio nuevo, crea dos páginas vacías con las direcciones `contacto` y `gracias-asesoria`. No cambies esas direcciones: el diseño depende de ellas. `/gracias/` es la de la landing y no se toca.
 

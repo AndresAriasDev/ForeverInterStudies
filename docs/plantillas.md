@@ -90,7 +90,7 @@ Página normal con la dirección `gracias-asesoria` (`page-gracias-asesoria.php`
 Lleva `noindex` y no sale en el mapa del sitio. `/gracias/` es de la landing y no se usa aquí. La medición está en `formularios.md`. El código está en `inc/gracias.php`, `assets/js/gracias.js` y `assets/css/aviso.css`.
 
 ## Error 404
-`404.php`, con textos en InterStudies → Página de error 404: **H1**, buscador de programa y destino (el de Inicio, `ist_buscador()`), accesos a Programas, Destinos, Blog y Contacto, y botón de WhatsApp. El código está en `inc/error.php` y `assets/css/aviso.css`.
+`404.php`, con textos en InterStudies → Página de error 404: **H1**, texto y buscador de programa y destino (el de Inicio, `ist_buscador()`), sin nada debajo. El código está en `inc/error.php` y `assets/css/aviso.css`.
 
 ## Blog
 Entradas normales de WordPress. Los textos fijos están en InterStudies → Página Blog.

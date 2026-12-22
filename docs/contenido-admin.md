@@ -15,7 +15,7 @@
 | Página Blog | Menú **InterStudies → Página Blog** | Título y descripción, invitación al final de cada artículo y título del formulario |
 | Página Contacto | Menú **InterStudies → Página Contacto** | Portada, formas de contacto, horario, preguntas y formulario |
 | Página Gracias | Menú **InterStudies → Página Gracias** | Confirmación, botones y título de los artículos |
-| Página de error 404 | Menú **InterStudies → Página de error 404** | Título, texto, accesos y botón |
+| Página de error 404 | Menú **InterStudies → Página de error 404** | Etiqueta, título y texto |
 | Artículos del blog | Entradas | Editor de bloques limitado a los que cubre el diseño (`ist-core/inc/blog.php`) |
 | SEO | Caja de Yoast en cada página | Título, descripción, frase clave |
 | Formularios | Menú Formularios: pegar el código de Zoho | Ver `formularios.md` |

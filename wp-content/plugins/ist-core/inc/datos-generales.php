@@ -231,9 +231,7 @@ function ist_datos_error(): array {
 		'Lo que ve quien abre una dirección que no existe' => array(
 			'error_etiqueta' => array( 'Etiqueta', 'texto', 'Error 404' ),
 			'error_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Esta página no existe, pero *tu próximo destino* sí' ),
-			'error_texto'    => array( 'Texto', 'parrafo', 'Puede que la dirección haya cambiado o esté mal escrita. Busca por programa y país, o sigue por uno de estos caminos.' ),
-			'error_accesos'  => array( 'Accesos: uno por línea, con Programas, Destinos, Blog o Contacto, dos puntos y la explicación', 'parrafo', "Programas: Estudia, trabaja o haz prácticas en otro país.\nDestinos: Mira qué puedes hacer en cada país.\nBlog: Guías sobre visas, idiomas y vida afuera.\nContacto: Cuéntanos qué buscas y te orientamos.", 'El enlace y el ícono salen solos, según el nombre.' ),
-			'error_whatsapp' => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'Vacío, no sale.' ),
+			'error_texto'    => array( 'Texto', 'parrafo', 'Puede que la dirección haya cambiado o esté mal escrita. Busca por programa y país y sigue desde ahí.' ),
 		),
 	);
 }
