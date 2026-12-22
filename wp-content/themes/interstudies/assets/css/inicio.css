@@ -90,7 +90,7 @@
 	.pais p { font-size: 1.0625rem; }
 	.pais .pais__total { font-size: 1.125rem; }
 	.pais .btn { width: 100%; }
-	.paises__nav { margin-top: .75rem; }
+	.paises__nav { margin-top: calc(var(--ist-aire) - 21px); }
 	.paises__flecha { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
