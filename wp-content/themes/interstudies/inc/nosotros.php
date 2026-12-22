@@ -177,7 +177,6 @@ function ist_nosotros_donde(): void {
 					</li>
 				<?php endforeach; ?>
 			</ul>
-			<div class="botones botones--cierre botones--centro"><a class="btn btn--secundario" href="<?php echo esc_url( home_url( '/destinos/' ) ); ?>">Ver todos los destinos</a></div>
 		</div>
 	</section>
 	<?php
