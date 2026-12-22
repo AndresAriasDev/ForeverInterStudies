@@ -186,7 +186,6 @@ function ist_datos_contacto(): array {
 			'contacto_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Dejar mis datos', 'De 2 a 4 palabras, para que quede en una línea.' ),
 			'contacto_whatsapp' => array( 'Botón de WhatsApp', 'texto', 'Ir a WhatsApp', 'De 2 a 3 palabras, para que quede en una línea.' ),
 			'contacto_mensaje'  => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero hablar con un asesor sobre sus programas en el extranjero.', 'Corto. Sale en todos los enlaces de WhatsApp de esta página.' ),
-			'contacto_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono.' ),
 		),
 		'Formas de contacto (el número, el correo y la dirección salen solos)' => array(
 			'contacto_vias_titulo'    => array( $titulo, 'texto', 'Elige cómo *prefieres hablar*', 'Vacío, la sección no sale.' ),

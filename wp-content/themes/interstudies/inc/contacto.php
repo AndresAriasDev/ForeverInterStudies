@@ -19,7 +19,6 @@ function ist_contacto_portada(): void {
 				array( ist_general( 'contacto_boton' ) ?: 'Dejar mis datos', '#formulario' ),
 				array( ist_general( 'contacto_whatsapp' ) ?: 'Ir a WhatsApp', ist_whatsapp_url() ),
 			),
-			'datos'    => ist_lineas( 'contacto_datos' ),
 		)
 	);
 }
