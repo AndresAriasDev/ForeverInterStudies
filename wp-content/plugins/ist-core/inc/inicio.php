@@ -51,7 +51,6 @@ function ist_inicio_campos(): array {
 
 		'ist_faq_titulo'        => array( 'pestana' => 'preguntas', 'label' => 'Título', 'tipo' => 'texto', 'ayuda' => $resaltar . 'Si lo dejas vacío, sale el de Datos generales.' ),
 		'ist_faq'               => array( 'pestana' => 'preguntas', 'label' => 'Preguntas frecuentes', 'tipo' => 'faq' ),
-		'ist_faq_cierre'        => array( 'pestana' => 'preguntas', 'label' => 'Frase de cierre', 'tipo' => 'texto', 'ayuda' => 'Sale debajo de las preguntas, con un botón de WhatsApp. Vacía, no salen ni la frase ni el botón.' ),
 
 		'ist_guias_titulo'      => array( 'pestana' => 'formulario', 'label' => 'Título de las guías del blog', 'tipo' => 'texto', 'ayuda' => $resaltar . 'Muestra las tres últimas entradas publicadas. Sin entradas, la sección no sale.' ),
 		'ist_guias_texto'       => array( 'pestana' => 'formulario', 'label' => 'Descripción de las guías', 'tipo' => 'parrafo' ),

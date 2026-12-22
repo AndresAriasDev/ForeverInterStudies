@@ -22,7 +22,7 @@ while ( have_posts() ) :
 	ist_inicio_porque();
 	ist_inicio_proceso();
 	ist_inicio_destinos();
-	ist_seccion_preguntas( ist_inicio_lista( 'ist_faq' ), (string) ist_meta( 'ist_faq_titulo' ), (string) ist_meta( 'ist_faq_cierre' ) );
+	ist_seccion_preguntas( ist_inicio_lista( 'ist_faq' ), (string) ist_meta( 'ist_faq_titulo' ) );
 	ist_inicio_guias();
 	ist_seccion_asesoria(
 		array(

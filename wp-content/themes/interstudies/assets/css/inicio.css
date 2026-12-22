@@ -72,9 +72,6 @@
 
 .botones--cierre { margin-top: var(--ist-espacio-accion); }
 .botones--centro { justify-content: center; margin-top: var(--ist-espacio-bloque); }
-.cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; margin-top: var(--ist-espacio-bloque); }
-.cierre p { margin: 0; font-size: 1.25rem; font-weight: 500; }
-.cierre .btn { width: auto; min-width: 13rem; }
 
 .asesoria__rotulo { margin: var(--ist-espacio-accion) 0 0; font-size: 1.25rem; }
 .asesoria__lista { display: grid; gap: .875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
@@ -103,8 +100,7 @@
 	.pais .btn { width: 100%; }
 	.paises__nav { margin-top: .75rem; }
 	.paises__flecha { display: none; }
-	.cierre { flex-direction: column; text-align: center; }
-	.cierre .btn, .botones--cierre .btn { width: 100%; }
+	.botones--cierre .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.buscador select, .paises__flecha, .es-carrusel .pais, .es-carrusel .pais__info, .es-carrusel .pais__info > div { transition: none; }

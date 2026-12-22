@@ -432,7 +432,7 @@ function ist_seccion_faq( int $id ): void {
 	ist_seccion_preguntas( array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) ) );
 }
 
-function ist_seccion_preguntas( array $faq, string $titulo = '', string $cierre = '' ): void {
+function ist_seccion_preguntas( array $faq, string $titulo = '' ): void {
 	if ( ! $faq ) {
 		return;
 	}
@@ -453,12 +453,6 @@ function ist_seccion_preguntas( array $faq, string $titulo = '', string $cierre 
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<?php if ( '' !== $cierre ) : ?>
-				<div class="cierre">
-					<p><?php echo esc_html( $cierre ); ?></p>
-					<a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-				</div>
-			<?php endif; ?>
 		</div>
 	</section>
 	<?php
