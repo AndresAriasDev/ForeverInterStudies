@@ -5,12 +5,12 @@ Objetivo de la página: que la persona y su familia confíen en InterStudies ant
 Se editan en InterStudies → Página Nosotros. Fuente: documento del cliente "PAGINA WEB- INTERSTUDIES", resumido.
 
 1. PORTADA  
-Etiqueta: Agencia de estudios en el extranjero en Guayaquil  
-Título: Te ayudamos a estudiar y trabajar en el extranjero con información clara  
-Texto: Somos InterStudies, una agencia educativa de Guayaquil. Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país.  
+Etiqueta: Quiénes somos  
+Título: Somos InterStudies, agencia de estudios en el extranjero en Guayaquil  
+Texto: Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país, con información clara desde la primera conversación.  
 Botón principal: Quiero asesoría  
 Botón secundario: Ver programas  
-Datos: 8 programas · 9 destinos · Guía con documentos y visa
+Datos: 8 programas · 9 destinos
 
 2. NUESTRA HISTORIA  
 Título: Somos el puente entre tus sueños y el mundo  
@@ -45,6 +45,6 @@ Título: Cuéntanos a dónde quieres llegar
 Texto: La primera conversación es gratis y sin compromiso.
 
 SEO (Yoast)  
-Título: Agencia de estudios en el exterior en Guayaquil | InterStudies  
-Descripción: InterStudies es una agencia de estudios en el extranjero en Guayaquil. Conoce cómo te acompañamos con programas, documentos y visa. Asesoría gratuita.  
+Título: Nosotros: agencia de estudios en Guayaquil | InterStudies  
+Descripción: Conoce a InterStudies, agencia de estudios en el extranjero en Guayaquil: quiénes somos, cómo te acompañamos y dónde está la oficina. Asesoría gratis.  
 Frase clave: agencia de estudios en el extranjero Guayaquil

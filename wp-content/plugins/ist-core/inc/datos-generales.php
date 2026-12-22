@@ -94,11 +94,11 @@ function ist_datos_nosotros(): array {
 	return array(
 		'Portada' => array(
 			'nosotros_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con las personas a la derecha: el texto va a la izquierda.' ),
-			'nosotros_etiqueta' => array( 'Etiqueta', 'texto', 'Agencia de estudios en el extranjero en Guayaquil' ),
-			'nosotros_titulo'   => array( $titulo, 'texto', 'Te ayudamos a estudiar y trabajar en el extranjero *con información clara*' ),
-			'nosotros_texto'    => array( 'Texto', 'parrafo', 'Somos InterStudies, una agencia educativa de Guayaquil. Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país.' ),
+			'nosotros_etiqueta' => array( 'Etiqueta', 'texto', 'Quiénes somos' ),
+			'nosotros_titulo'   => array( $titulo, 'texto', 'Somos InterStudies, agencia de estudios en el extranjero *en Guayaquil*' ),
+			'nosotros_texto'    => array( 'Texto', 'parrafo', 'Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país, con información clara desde la primera conversación.' ),
 			'nosotros_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
-			'nosotros_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos\nGuía con documentos y visa", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
+			'nosotros_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
 		),
 		'Nuestra historia' => array(
 			'nosotros_historia_foto'   => array( 'Foto', 'foto', '', 'Sin foto, sale la imagen de ejemplo.' ),

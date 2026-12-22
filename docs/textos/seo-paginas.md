@@ -4,7 +4,7 @@ Una palabra clave principal por página, para que no compitan entre sí. El H1 e
 Formato: URL · título SEO · palabra clave
 
 GENERALES  
-/nosotros/ · Agencia de estudios en el exterior en Guayaquil · agencia de estudios en el extranjero Guayaquil  
+/nosotros/ · Nosotros: agencia de estudios en Guayaquil · agencia de estudios en el extranjero Guayaquil  
 /programas/ · Programas para estudiar y trabajar afuera · programas internacionales para estudiantes  
 /destinos/ · Países para estudiar en el extranjero · países para estudiar en el extranjero  
 /blog/ · Guías para estudiar en el extranjero · cada artículo tiene la suya  
