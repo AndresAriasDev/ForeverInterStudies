@@ -185,8 +185,6 @@
 	.postal.es-girada { scale: 1; }
 	.postales.carrusel.carrusel { padding: 1.25rem 1rem 3.25rem; }
 	.postales.carrusel.carrusel > * { flex-basis: 76%; }
-	/* Misma distancia de los puntos a la tarjeta y al final de la sección. */
-	.postales + .carrusel__nav { margin-bottom: calc(2rem - var(--ist-espacio-seccion)); }
 	.postal__frase { font-size: 1.375rem; }
 	.postal__destinos strong { font-size: 1.1875rem; }
 }
@@ -497,8 +495,10 @@ html:has(.visor[open]) { overflow: hidden; }
 	.carrusel.carrusel > :only-child { flex-basis: 100%; }
 	.carrusel.carrusel:not([data-carrusel=""]) > * { scroll-snap-align: center; scroll-snap-stop: always; }
 	.carrusel__nav.es-visible { position: relative; display: flex; margin-top: -1.25rem; }
+	/* En todos los carruseles, los puntos quedan a la misma distancia de la tarjeta y del final de la sección. */
+	.carrusel__nav.es-visible, .paises__nav { margin-bottom: calc(2rem - var(--ist-espacio-seccion)); }
 	.mosaico__foto { aspect-ratio: 4 / 5; }
-	.section--opciones:has(.carrusel__nav.es-visible) { --ist-blanco: 21rem; }
+	.section--opciones:has(.carrusel__nav.es-visible) { --ist-blanco: 19.5rem; }
 	.section--opciones:has(.carrusel__nav.es-visible):has(+ .section:not([class*="section--"])) { --ist-blanco: 17.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
