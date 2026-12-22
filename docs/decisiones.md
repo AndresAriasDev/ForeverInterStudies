@@ -19,6 +19,7 @@
 | Inicio es una página con plantilla y campos propios, no una pantalla de Datos generales | Se puede duplicar, probar una copia y elegir cuál es la portada |
 | Blog con entradas nativas y editor de bloques limitado, sin constructor ni plugin | Es lo que WordPress ya hace bien: categorías, borradores, programación y Yoast; el tema pone el diseño |
 | Los artículos los firma InterStudies, sin páginas de autor | Lo pidió el cliente y evita páginas repetidas |
+| Entrada suave del contenido al bajar, sin pantalla de carga ni skeletons | El HTML llega completo desde el servidor: no hay nada que esperar, y una pantalla de carga retrasaría lo primero que se ve |
 | Contenido editable desde el admin; diseño y orden fijos | Cambios sin desarrollador, sin romper el diseño |
 | La duración va en el pase de abordar y en las preguntas frecuentes, sin sección ni campos propios | Se repetía en la página y rompía la armonía con la galería |
 | Eventos, Convenios, Plataforma, testimonios, cifras y logos de aliados fuera por ahora | Sin datos reales no se muestran |

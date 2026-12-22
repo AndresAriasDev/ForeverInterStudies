@@ -281,6 +281,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.postales` + `data-postales` | Postales que se giran, en Más información (`ist_info_postales()`, `assets/js/postales.js`, que solo se carga donde hay postales). En móvil usan `.carrusel` |
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
+| Entrada al bajar | Cada bloque de `.section > .wrap` aparece con un movimiento corto la primera vez que se ve (`assets/js/main.js`), sin poner clases ni atributos. Las rejillas entran tarjeta por tarjeta: si creas una, agrégala a la lista `rejillas`. Un carrusel entra completo. No se anima lo que ya se ve al abrir la página, el texto de los artículos, el header, el pie ni el botón de WhatsApp |
 
 Los espacios salen de las variables `--ist-espacio-*`. En móvil, `--ist-aire` (53 px) separa cada foto de su texto y los puntos de un carrusel de lo que tienen arriba y abajo; una sección nueva con la foto encima del texto usa `--ist-espacio-foto`. Las tarjetas, donde la foto y el texto van dentro del mismo recuadro, conservan su espacio propio. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
 

@@ -60,3 +60,46 @@
 		last = y;
 	}, { passive: true });
 })();
+
+// Entrada del contenido al bajar: aparece y sube 16 px, una sola vez. Lo que ya se ve al abrir la página no se oculta ni se mueve.
+(() => {
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	const rejillas = '.opciones, .entradas, .destinos, .boletos, .cifras, .rumbos, .equipo, .testimonios, .mosaico, .info, .proposito, .pasos, .pasos > ol, .acordeon__columna';
+	// En escritorio, las postales ya se reparten solas (postales.js).
+	const aparte = matchMedia('(min-width: 1241px)').matches ? ', .postales' : '';
+	const bloques = new Set();
+	document.querySelectorAll(`:is(.section > .wrap, ${rejillas}) > :not(${rejillas}, .acordeon${aparte}), .section > .paises, .invitacion`).forEach((el) => {
+		const pista = el.parentElement;
+		// Un carrusel entra completo: sus tarjetas ya se mueven de lado.
+		bloques.add(pista.matches('.carrusel') && getComputedStyle(pista).overflowX !== 'visible' ? pista : el);
+	});
+
+	const ojo = new IntersectionObserver((vistas) => {
+		const turnos = new Map();
+		vistas.forEach(({ target: el, isIntersecting, boundingClientRect: caja }) => {
+			if (!el.classList.contains('por-entrar')) {
+				if (!isIntersecting && caja.top >= innerHeight) el.classList.add('por-entrar');
+				else ojo.unobserve(el);
+				return;
+			}
+			if (!isIntersecting) return;
+			ojo.unobserve(el);
+			el.classList.remove('por-entrar');
+			// Lo que quedó arriba tras un salto se muestra sin movimiento.
+			if (caja.top < 0) return;
+			const turno = turnos.get(el.parentElement) ?? 0;
+			turnos.set(el.parentElement, turno + 1);
+			el.animate(
+				{ opacity: [0, 1], translate: ['0 16px', '0 0'] },
+				{ duration: 500, delay: Math.min(turno, 5) * 60, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' },
+			);
+		});
+	}, { rootMargin: '99999px 9999px -5%' });
+
+	const dentroDeOtro = (el) => {
+		for (let caja = el.parentElement; caja; caja = caja.parentElement) if (bloques.has(caja)) return true;
+		return false;
+	};
+	bloques.forEach((el) => dentroDeOtro(el) || ojo.observe(el));
+})();
