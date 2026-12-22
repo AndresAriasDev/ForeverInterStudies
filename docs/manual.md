@@ -180,6 +180,7 @@ Dentro del tema:
 | `inc/menu.php` | Elementos del menú, con Programas y Destinos leídos de WordPress. El footer usa lo mismo |
 | `inc/paginas.php` | Piezas compartidas por las páginas de programa y destino |
 | `plantilla-inicio.php`, `inc/inicio.php` | Plantilla y secciones de la página de inicio |
+| `page-nosotros.php`, `inc/nosotros.php` | Plantilla y secciones de la página Nosotros |
 | `single-*.php`, `archive-*.php` | Plantillas de programa, destino y sus listados |
 | `inc/sitio-pruebas.php` | Apaga la caché solo en dominios `hostingersite.com` |
 
@@ -249,7 +250,8 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Página Programas | Hecho; faltan fotos reales en siete tarjetas |
 | Inicio (issue 106) | Hecho; faltan fotos reales de seis países y las guías del blog |
-| Nosotros y Contacto (issue 107) | Pendiente |
+| Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
+| Contacto (issue 107) | Pendiente |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |
