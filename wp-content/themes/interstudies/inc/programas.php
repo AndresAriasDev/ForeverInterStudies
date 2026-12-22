@@ -51,14 +51,10 @@ function ist_programas_lista( array $programas ): void {
 		);
 	}
 	$filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtros(), array_flip( $usados ) ) : array();
-	$texto   = ist_general( 'programas_lista_texto' );
 	?>
-	<section class="section section--arena" id="programas">
+	<section class="section section--arena section--programas" id="programas">
 		<div class="wrap">
-			<div class="cabecera">
-				<h2><?php echo ist_resaltar( ist_general( 'programas_lista_titulo' ) ); ?></h2>
-				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-			</div>
+			<h2 class="solo-lector">Programas</h2>
 			<?php if ( count( $filtros ) > 1 ) : ?>
 				<div class="filtro" role="group" aria-label="Filtrar programas">
 					<button type="button" aria-pressed="true" data-filtro="">Todos</button>

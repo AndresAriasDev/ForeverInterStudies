@@ -30,7 +30,7 @@ Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programa
 
 ## Página Programas `/programas/`
 1. Portada (`ist_banner()`) con hasta seis fotos de fondo que cambian solas y texto fijo: etiqueta, **H1**, texto, botones Quiero asesoría y Ver programas, datos
-2. Encuentra tu programa (H2): filtros y una sola grilla de tarjetas automáticas con foto, nombre y destinos (todas las banderas y hasta tres nombres, luego "+4"); carrusel en móvil
+2. Programas, sin título visible (H2 solo para lectores de pantalla): filtros arriba y una sola grilla de tarjetas automáticas con foto, nombre y destinos (todas las banderas y hasta tres nombres, luego "+4"); carrusel en móvil
 3. Por qué elegir InterStudies (H2), con el diseño de Qué incluye
 4. Cómo te acompañamos, preguntas frecuentes generales (con schema) y asesoría gratuita
 
