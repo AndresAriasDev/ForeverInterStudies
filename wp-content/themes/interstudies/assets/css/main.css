@@ -40,6 +40,11 @@ img { max-width: 100%; height: auto; }
 	html { scroll-behavior: smooth; }
 }
 
+/* La pone y la quita main.js; sin JavaScript, al imprimir o con menos movimiento, todo se ve. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.por-entrar { opacity: 0; }
+}
+
 h1, h2, h3, h4 { text-wrap: balance; }
 h1 { font-size: 3rem; line-height: 1.1; letter-spacing: -.025em; }
 h2 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -.02em; }
