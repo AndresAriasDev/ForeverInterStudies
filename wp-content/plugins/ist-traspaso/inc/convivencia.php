@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function ist_tr_modos(): array {
 	return array(
 		'privado'   => array( 'Solo la landing', 'La gente ve la landing, como hoy. El sitio nuevo lo ves tú, con la sesión iniciada.' ),
-		'publico'   => array( 'La landing y el sitio nuevo', 'La landing sigue en la portada. El sitio nuevo ya se puede visitar en /inicio/, /programas/, /destinos/, /nosotros/ y /blog/.' ),
+		'publico'   => array( 'La landing y el sitio nuevo', 'La landing sigue en la portada. El sitio nuevo ya se puede visitar en /inicio/, /programas/, /destinos/, /nosotros/, /blog/ y /contacto/.' ),
 		'publicado' => array( 'El sitio nuevo es el principal', 'La portada pasa a ser el inicio nuevo. La landing queda en /landing/.' ),
 	);
 }

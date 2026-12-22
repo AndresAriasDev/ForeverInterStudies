@@ -96,6 +96,8 @@ Todos los enlaces de WhatsApp (barra superior, botones, footer y botón flotante
 | Destinos | Ahí mismo, **Desde un destino**. `{pais}` se cambia solo por el nombre del país |
 | Artículos del blog | Ahí mismo, **Desde un artículo del blog**. `{articulo}` se cambia solo por el título |
 | Nosotros | InterStudies → Página Nosotros → Oficina |
+| Contacto | InterStudies → Página Contacto → Portada |
+| Gracias | InterStudies → Página Gracias |
 
 Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: pestaña **Portada → Mensaje de WhatsApp**. Vacío, sale el general. El número se cambia desde el código (`inc/contact.php`).
 
@@ -126,6 +128,13 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 - **Fotos:** si no eliges ninguna, la portada usa las fotos de los primeros países y la galería, la primera foto de cada país.
 - **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.
 - **Título y descripción de Google:** Yoast SEO → Ajustes → Destinos → Archivo de Destinos.
+
+## Contacto, Gracias y error 404
+- **InterStudies → Página Contacto:** portada, formas de contacto, preguntas y título del formulario. El número, el correo y la dirección salen solos. El **horario** está vacío: sale cuando lo escribas.
+- **InterStudies → Página Gracias:** lo que ve la persona después de enviar el formulario. Los artículos salen solos.
+- **InterStudies → Página de error 404:** etiqueta, título y texto de lo que sale cuando una dirección no existe. El buscador sale solo.
+
+En un sitio nuevo, crea dos páginas vacías con las direcciones `contacto` y `gracias-asesoria`. No cambies esas direcciones: el diseño depende de ellas. `/gracias/` es la de la landing y no se toca.
 
 ## Blog
 ### Publicar un artículo
@@ -177,9 +186,8 @@ Esto aún no tiene pantalla en WordPress. Hay que pedírselo a un desarrollador 
 | Qué | Archivo, dentro de `wp-content/themes/interstudies/` |
 |---|---|
 | Correo, WhatsApp, dirección, enlace del mapa | `inc/contact.php` |
-| Opciones fijas del menú (Nosotros, Blog). Programas y Destinos salen solos | `inc/menu.php` |
+| Opciones fijas del menú (Inicio, Nosotros, Blog). El botón "Asesoría gratuita" lleva a Contacto. Programas y Destinos salen solos | `inc/menu.php` |
 | Texto y columnas del footer | `footer.php` |
-| Textos de la página de error 404 | `404.php` |
 | Pixel de Meta y Google Tag Manager | `header.php` |
 
 **Apariencia → Menús** todavía no controla el header ni el footer: cambiar algo ahí no se verá en el sitio.
@@ -206,7 +214,9 @@ Dentro del tema:
 | Archivo | Para qué |
 |---|---|
 | `header.php`, `footer.php` | Cabecera y pie de todas las páginas |
-| `404.php` | Página de error |
+| `404.php`, `inc/error.php` | Página de error |
+| `page-contacto.php`, `inc/contacto.php` | Contacto |
+| `page-gracias-asesoria.php`, `inc/gracias.php`, `assets/js/gracias.js` | Gracias y aviso de conversión |
 | `index.php` | Plantilla de respaldo |
 | `theme.json` | Paleta, tipografía y ancho de contenido |
 | `assets/css/main.css` | Estilos de todo el sitio |
@@ -293,7 +303,7 @@ Los espacios salen de las variables `--ist-espacio-*`. En móvil, `--ist-aire` (
 | Página Programas | Hecho; faltan fotos reales en siete tarjetas |
 | Inicio (issue 106) | Hecho; faltan fotos reales de seis países |
 | Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
-| Contacto (issue 107) | Pendiente |
+| Contacto, Gracias y error 404 (issue 107) | Hecho. Falta el horario y el código de Zoho |
 | Blog | Hecho; faltan los artículos reales. Hay tres de ejemplo |
 | Subida al servidor (plugin `ist-traspaso`) | Paquete y guía listos; falta instalarlo en producción |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |

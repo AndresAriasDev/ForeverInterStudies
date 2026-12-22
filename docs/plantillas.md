@@ -74,7 +74,23 @@ Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos es
 Las secciones opcionales no salen sin datos. Las fotos de historia y oficina muestran "Foto de ejemplo" hasta elegir una. Yoast imprime la organización; el tema le añade dirección y contacto (`LocalBusiness`) y marca la página como `AboutPage`. El código está en `inc/nosotros.php` y `assets/css/nosotros.css`.
 
 ## Contacto
-Se arma con secciones fijas (título, texto, botón, imagen), cada una editable: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+Página normal con la dirección `contacto` (`page-contacto.php`). Sus textos están en InterStudies → Página Contacto; la página solo guarda el SEO de Yoast.
+1. Portada (`ist_banner()`) con el **H1** y botones al formulario y a WhatsApp
+2. Formas de contacto (H2): un boleto para WhatsApp, correo y oficina, con los datos de `inc/contact.php`. El mapa es un enlace a Google Maps, sin incrustarlo. El horario sale solo si se escribe
+3. Preguntas frecuentes (H2, con schema)
+4. Asesoría gratuita con el formulario general
+
+Yoast marca la página como `ContactPage` y la organización lleva dirección y contacto, igual que en Nosotros. El código está en `inc/contacto.php`; los estilos, en `assets/css/nosotros.css`.
+
+## Gracias `/gracias-asesoria/`
+Página normal con la dirección `gracias-asesoria` (`page-gracias-asesoria.php`). Ahí vuelve la persona después de enviar el formulario. Textos en InterStudies → Página Gracias.
+1. Confirmación con el **H1**, qué pasa después y botones a Programas y WhatsApp
+2. Los tres artículos más recientes del blog
+
+Lleva `noindex` y no sale en el mapa del sitio. `/gracias/` es de la landing y no se usa aquí. La medición está en `formularios.md`. El código está en `inc/gracias.php`, `assets/js/gracias.js` y `assets/css/aviso.css`.
+
+## Error 404
+`404.php`, con textos en InterStudies → Página de error 404: **H1**, texto y buscador de programa y destino (el de Inicio, `ist_buscador()`), sin nada debajo. El código está en `inc/error.php` y `assets/css/aviso.css`.
 
 ## Blog
 Entradas normales de WordPress. Los textos fijos están en InterStudies → Página Blog.

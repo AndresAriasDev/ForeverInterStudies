@@ -1,0 +1,15 @@
+/* Gracias y error 404: un mensaje centrado y a dónde seguir. */
+.aviso h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.06; letter-spacing: -.03em; }
+.aviso .lead { max-width: 640px; }
+.aviso__visto {
+	display: grid; place-items: center; width: 84px; height: 84px; margin-inline: auto; border-radius: 50%;
+	background: var(--wp--preset--color--ambar); color: var(--wp--preset--color--indigo);
+}
+.aviso__visto svg { width: 44px; height: 44px; stroke-width: 2.25; }
+
+.aviso .aviso__visto + * { margin-top: 1.5rem; }
+
+@media (max-width: 760px) {
+	.aviso h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); line-height: 1.12; }
+	.aviso .btn { width: 100%; }
+}

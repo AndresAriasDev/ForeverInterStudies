@@ -25,6 +25,11 @@ function ist_menu_items(): array {
 
 	$items = array(
 		array(
+			'id'    => 'inicio',
+			'label' => 'Inicio',
+			'ruta'  => '/', // Mientras la portada sea la landing, ist-traspaso la cambia por /inicio/.
+		),
+		array(
 			'id'    => 'programas',
 			'label' => 'Programas',
 			'ruta'  => '/programas/',
@@ -58,5 +63,6 @@ function ist_ruta_activa( string $ruta ): bool {
 	$actual = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
 	$base   = (string) wp_parse_url( home_url( $ruta ), PHP_URL_PATH );
 
-	return str_starts_with( trailingslashit( $actual ), $base );
+	// Todas las direcciones empiezan por la de Inicio: esa solo cuenta si es exacta.
+	return '/' === $ruta ? trailingslashit( $actual ) === trailingslashit( $base ) : str_starts_with( trailingslashit( $actual ), $base );
 }

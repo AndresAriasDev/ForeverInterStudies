@@ -5,11 +5,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function ist_hay_asesoria(): bool {
-	return is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() || ist_es_nosotros() || ist_es_blog();
+	return is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() || ist_es_nosotros() || ist_es_contacto() || ist_es_blog();
 }
 
 function ist_url_asesoria(): string {
-	return ist_hay_asesoria() ? '#formulario' : home_url( '/programas/#formulario' );
+	return ist_hay_asesoria() ? '#formulario' : home_url( '/contacto/#formulario' );
 }
 
 function ist_boton_asesoria( string $rotulo, bool $centrado = false ): void {

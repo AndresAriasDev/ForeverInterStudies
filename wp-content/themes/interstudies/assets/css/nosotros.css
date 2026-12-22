@@ -24,6 +24,15 @@
 .boleto h3 { margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
 .boleto p { margin: .625rem 0 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
 
+/* Contacto: los mismos boletos, con el dato y su enlace al pie. */
+.vias .boleto__texto { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.vias .vias__dato { font-weight: 500; overflow-wrap: anywhere; }
+.vias__enlace { margin-top: auto; padding-top: 1.25rem; color: var(--wp--preset--color--naranja-texto); font-size: 1.0625rem; font-weight: 500; }
+.vias__enlace::after { content: ""; position: absolute; inset: 0; }
+.vias .boleto { position: relative; }
+/* En dos líneas, el título no llega a la persona de la foto. */
+.banner:has(+ .section .vias) h1 { max-width: 34rem; }
+
 .proposito { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: var(--ist-espacio-grilla); }
 .proposito__bloque {
 	position: relative; isolation: isolate; overflow: hidden; padding: 2.5rem; border-radius: 24px; background: #fff; color: var(--wp--preset--color--indigo);
@@ -75,6 +84,7 @@
 }
 @media (max-width: 1000px) {
 	.boletos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.vias > :last-child { grid-column: 1 / -1; }
 	.equipo li { width: calc((100% - var(--ist-espacio-grilla)) / 2); }
 }
 @media (max-width: 760px) {
@@ -95,6 +105,8 @@
 	.boleto__texto { flex: 1; align-self: center; min-width: 0; padding: 1.25rem 1.125rem 1.25rem 1.25rem; }
 	.boleto h3 { font-size: 1.1875rem; }
 	.boleto p { margin-top: .375rem; font-size: 1rem; line-height: 1.5; }
+	.vias__enlace { padding-top: .75rem; font-size: 1rem; }
+	.boleto .vias__dato { font-size: .9375rem; }
 	.rumbo { gap: .75rem; font-size: 1rem; }
 	.rumbo .bandera { width: 78px; height: 52px; border-radius: 10px; }
 	.historia .lead { text-align: left; }

@@ -262,13 +262,13 @@ function ist_nosotros_oficina(): void {
 	<?php
 }
 
-add_filter( 'wpseo_schema_webpage_type', static fn( $tipo ) => ist_es_nosotros() ? array( 'WebPage', 'AboutPage' ) : $tipo );
+add_filter( 'wpseo_schema_webpage_type', static fn( $tipo ) => ist_es_nosotros() ? array( 'WebPage', 'AboutPage' ) : ( ist_es_contacto() ? array( 'WebPage', 'ContactPage' ) : $tipo ) );
 
 /** Dirección y contacto dentro de la organización que ya imprime Yoast. */
 add_filter(
 	'wpseo_schema_organization',
 	static function ( $organizacion ) {
-		if ( ! is_array( $organizacion ) || ! ist_es_nosotros() ) {
+		if ( ! is_array( $organizacion ) || ! ( ist_es_nosotros() || ist_es_contacto() ) ) {
 			return $organizacion;
 		}
 
@@ -294,7 +294,7 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ist_es_nosotros() ) {
+		if ( ist_es_nosotros() || ist_es_contacto() ) {
 			wp_enqueue_style( 'ist-nosotros', get_theme_file_uri( 'assets/css/nosotros.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/nosotros.css' ) );
 		}
 	},

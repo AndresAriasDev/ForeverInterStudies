@@ -46,6 +46,34 @@ function ist_inicio_paises(): array {
 	return $destinos ??= get_posts( array( 'post_type' => 'destino', 'numberposts' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ) ) );
 }
 
+/** Programa y destino. También sale en la página de error 404. */
+function ist_buscador( array $programas ): void {
+	?>
+	<form class="buscador" role="search" aria-label="Buscar programas" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" data-buscador>
+		<label class="buscador__campo">
+			<span>Quiero hacer…</span>
+			<select name="ist_programa">
+				<option value="">Elige un programa</option>
+				<?php foreach ( $programas as $p ) : ?>
+					<option value="<?php echo esc_attr( $p->post_name ); ?>" data-destinos="<?php echo esc_attr( implode( ' ', array_map( static fn( $id ) => get_post_field( 'post_name', $id ), ist_programa_destinos( $p ) ) ) ); ?>"><?php echo esc_html( $p->post_title ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</label>
+		<span class="pase__vuelo" aria-hidden="true"></span>
+		<label class="buscador__campo">
+			<span>En…</span>
+			<select name="ist_destino">
+				<option value="">Elige un destino</option>
+				<?php foreach ( ist_inicio_paises() as $d ) : ?>
+					<option value="<?php echo esc_attr( $d->post_name ); ?>"><?php echo esc_html( $d->post_title ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</label>
+		<button class="btn" type="submit">Ver opciones</button>
+	</form>
+	<?php
+}
+
 function ist_inicio_buscador(): void {
 	$programas = ist_programas_principales();
 	if ( ! $programas ) {
@@ -54,28 +82,7 @@ function ist_inicio_buscador(): void {
 	?>
 	<section class="section section--arena section--buscador">
 		<div class="wrap">
-			<form class="buscador" role="search" aria-label="Buscar programas" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" data-buscador>
-				<label class="buscador__campo">
-					<span>Quiero hacer…</span>
-					<select name="ist_programa">
-						<option value="">Elige un programa</option>
-						<?php foreach ( $programas as $p ) : ?>
-							<option value="<?php echo esc_attr( $p->post_name ); ?>" data-destinos="<?php echo esc_attr( implode( ' ', array_map( static fn( $id ) => get_post_field( 'post_name', $id ), ist_programa_destinos( $p ) ) ) ); ?>"><?php echo esc_html( $p->post_title ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
-				<span class="pase__vuelo" aria-hidden="true"></span>
-				<label class="buscador__campo">
-					<span>En…</span>
-					<select name="ist_destino">
-						<option value="">Elige un destino</option>
-						<?php foreach ( ist_inicio_paises() as $d ) : ?>
-							<option value="<?php echo esc_attr( $d->post_name ); ?>"><?php echo esc_html( $d->post_title ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
-				<button class="btn" type="submit">Ver opciones</button>
-			</form>
+			<?php ist_buscador( $programas ); ?>
 		</div>
 	</section>
 	<?php
@@ -201,9 +208,11 @@ function ist_inicio_destinos(): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ist_es_inicio() ) {
-			wp_enqueue_style( 'ist-inicio', get_theme_file_uri( 'assets/css/inicio.css' ), array( 'ist-paginas', 'ist-programas' ), ist_asset_version( 'assets/css/inicio.css' ) );
+		if ( ist_es_inicio() || is_404() ) {
+			wp_enqueue_style( 'ist-inicio', get_theme_file_uri( 'assets/css/inicio.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/inicio.css' ) );
 			wp_enqueue_script( 'ist-buscador', get_theme_file_uri( 'assets/js/buscador.js' ), array(), ist_asset_version( 'assets/js/buscador.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
+		if ( ist_es_inicio() ) {
 			wp_enqueue_script( 'ist-paises', get_theme_file_uri( 'assets/js/paises.js' ), array(), ist_asset_version( 'assets/js/paises.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},

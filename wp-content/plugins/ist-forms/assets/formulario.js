@@ -3,6 +3,13 @@
 	const coincide = (a, b) => a === b || (Math.min(a.length, b.length) > 4 && (a.startsWith(`${b} `) || b.startsWith(`${a} `)));
 
 	document.querySelectorAll('.ist-form').forEach((caja) => {
+		// Marca para la página de gracias, que avisa la conversión una sola vez. Sin datos personales.
+		caja.addEventListener('submit', (e) => {
+			if (e.target.matches('[data-ejemplo]')) return;
+			try {
+				sessionStorage.setItem('ist_solicitud', JSON.stringify({ programa: caja.dataset.programa, destino: caja.dataset.destino, pagina: location.pathname }));
+			} catch {}
+		});
 		caja.querySelector('[data-ejemplo]')?.addEventListener('submit', (e) => {
 			e.preventDefault();
 			e.target.querySelector('.ist-form__aviso').hidden = false;
