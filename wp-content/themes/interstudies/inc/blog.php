@@ -346,7 +346,7 @@ add_filter(
 	) : $datos
 );
 
-/** Sin descripción escrita en Yoast, sale el extracto de la entrada o la descripción de la categoría. */
+/** Sin descripción escrita en Yoast, sale el extracto de la entrada o la descripción de la categoría o etiqueta. */
 add_filter(
 	'wpseo_metadesc',
 	static function ( $texto ) {
@@ -357,7 +357,7 @@ add_filter(
 			return wp_trim_words( get_the_excerpt( get_queried_object_id() ), 26 );
 		}
 
-		return is_category() ? wp_strip_all_tags( category_description() ) : $texto;
+		return is_category() || is_tag() ? wp_strip_all_tags( term_description() ) : $texto;
 	}
 );
 
@@ -374,20 +374,21 @@ add_filter(
 	}
 );
 
-/** Título de Google de una categoría, si no se escribió uno en Yoast. */
+/** Título de Google de una categoría o etiqueta, si no se escribió uno en Yoast. */
 add_filter(
 	'wpseo_title',
 	static function ( $titulo ) {
-		if ( ! is_category() || ( class_exists( 'WPSEO_Taxonomy_Meta' ) && WPSEO_Taxonomy_Meta::get_term_meta( get_queried_object(), 'category', 'title' ) ) ) {
+		$termino = is_category() || is_tag() ? get_queried_object() : null;
+		if ( ! $termino instanceof WP_Term || ( class_exists( 'WPSEO_Taxonomy_Meta' ) && WPSEO_Taxonomy_Meta::get_term_meta( $termino, $termino->taxonomy, 'title' ) ) ) {
 			return $titulo;
 		}
 		$pagina = max( 1, (int) get_query_var( 'paged' ) );
 
-		return single_cat_title( '', false ) . ': guías y consejos' . ( $pagina > 1 ? ", página {$pagina}" : '' ) . ' | InterStudies';
+		return $termino->name . ': guías y consejos' . ( $pagina > 1 ? ", página {$pagina}" : '' ) . ' | InterStudies';
 	}
 );
 
-// Las etiquetas agrupan pocas entradas y repiten las categorías: sirven a quien lee, no a Google.
+// Una etiqueta como Work and Travel competiría en Google con la página del programa: sirve a quien lee.
 add_filter( 'wpseo_robots_array', static fn( $robots ) => is_tag() ? array_merge( (array) $robots, array( 'index' => 'noindex' ) ) : $robots );
 add_filter( 'wpseo_sitemap_exclude_taxonomy', static fn( $fuera, $taxonomia ) => 'post_tag' === $taxonomia ? true : $fuera, 10, 2 );
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );

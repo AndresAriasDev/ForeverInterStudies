@@ -122,7 +122,8 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 3. En la columna derecha, pestaña **Entrada**:
    - **Imagen destacada:** horizontal, de 1600 px de ancho o más, con su texto alternativo. Sale en la tarjeta y arriba del artículo. Sin imagen, sale "Foto de ejemplo".
    - **Extracto:** una o dos frases. Sale en la tarjeta, debajo del título y en Google, si no escribes otra descripción en Yoast.
-   - **Categorías:** elige una. Las etiquetas son opcionales.
+   - **Categorías:** elige una.
+   - **Etiquetas:** de una a cuatro, de las que ya existen: Work and Travel, Visa J-1, Pasantías, Au Pair, Inglés, España y Documentos. Salen al final del artículo y llevan a los demás del mismo tema. Crea una nueva solo si va a tener dos artículos o más, y ponle descripción.
    - **Slug:** la dirección, corta y sin fechas.
 4. En la caja de **Yoast SEO**, completa la frase clave, el título y la descripción.
 5. **Publicar**. Sale solo en el blog, en su categoría y en las guías del inicio.
@@ -136,8 +137,8 @@ Para dejar un artículo siempre de primero en el blog, marca la opción de entra
 ### Ajustes que necesita (se guardan en la base de datos)
 En un sitio nuevo: crea la página **Blog** (`blog`), elígela en **Ajustes → Lectura → Página de entradas**, pon ahí mismo **12** entradas por página y en **Ajustes → Enlaces permanentes** pon la estructura `/blog/%postname%/`, la categoría base `blog/categoria` y la etiqueta base `blog/etiqueta`. Programas, destinos y páginas no cambian de dirección.
 
-### Artículos de ejemplo
-Los tres que llevan la etiqueta **Ejemplo** usan datos de las páginas de programas y falta que el cliente los revise. Antes de publicar el sitio: revísalos y quítales la etiqueta y la nota en cursiva, o pásalos a borrador.
+### Artículos publicados
+Hay nueve, con al menos uno por categoría, escritos con los datos de las páginas de programas. Falta que el cliente los revise: la lista está en `docs/textos/pendientes-del-cliente.md`, en "Para los artículos del blog".
 
 ## Formularios de Zoho
 Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
