@@ -32,11 +32,9 @@ function ist_campos( string $tipo ): array {
 			'ist_titulo'     => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
 			'ist_opciones_titulo' => array( 'pestana' => 'portada', 'label' => 'Título de la sección de programas', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los programas de este país. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
 			'ist_opciones_texto'  => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de programas', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
-			'ist_para_quien' => array( 'pestana' => 'datos', 'label' => 'Para quién es', 'tipo' => 'parrafo' ),
-			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
-			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale también en el pase de abordar.' ),
-			'ist_visa'       => array( 'pestana' => 'datos', 'label' => 'Visa', 'tipo' => 'texto' ),
-			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de los datos del país, en este orden.' ),
+			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale en el pase de abordar.' ),
+			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale en el pase de abordar.' ),
+			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de los programas del país, en este orden.' ),
 			'ist_vive_titulo' => array( 'pestana' => 'fotos', 'label' => 'Título de la galería', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las fotos de "Así se vive". Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
 			'ist_vive_texto'  => array( 'pestana' => 'fotos', 'label' => 'Descripción de la galería', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
 			'ist_faq'        => $faq,
@@ -70,14 +68,14 @@ function ist_campos( string $tipo ): array {
 
 function ist_fotos( string $tipo ): array {
 	$secciones = 'destino' === $tipo
-		? array( 'ist_foto_para_quien' => 'Junto a "Para quién es"' )
+		? array()
 		: array(
 			'ist_foto_vivir'      => 'Junto a "Lo que ganas"',
 			'ist_foto_incluye'    => 'Junto a "Qué incluye"',
 			'ist_foto_requisitos' => 'Junto a "Requisitos"',
 		);
 
-	return array(
+	return array_filter( array(
 		'En el boleto'                  => array(
 			'ist_foto_principal'  => 'Foto principal',
 			'ist_foto_polaroid_1' => 'Polaroid izquierda',
@@ -94,7 +92,7 @@ function ist_fotos( string $tipo ): array {
 		'En los listados'               => array(
 			'ist_foto_tarjeta' => 'Foto de la tarjeta',
 		),
-	);
+	) );
 }
 
 function ist_filtros(): array {

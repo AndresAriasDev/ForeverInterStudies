@@ -26,7 +26,7 @@ Hero con H1 e intro · qué es el programa (Work and Travel: modalidades; Pasant
 Misma plantilla del programa en país, sin hub ni "otros países".
 
 ## Destino `/destinos/<pais>/`
-Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · Para quién es y Datos rápidos (idioma, moneda, visa) juntos en un boleto (`.perfil`) · bloques de Más información · FAQ · sección de asesoría con el formulario.
+Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programas) · programas disponibles (automático, misma sección de opciones) · bloques de Más información · FAQ · sección de asesoría con el formulario.
 
 ## Página Programas `/programas/`
 1. Portada (`ist_banner()`) con hasta seis fotos de fondo que cambian solas y texto fijo: etiqueta, **H1**, texto, botones Quiero asesoría y Ver programas, datos

@@ -66,7 +66,6 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Foto principal | Dentro del pase de abordar |
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
 | Junto a "Lo que ganas" / "Qué incluye" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil). La de Qué incluye va siempre a la izquierda y las otras dos pasan a la derecha para alternar |
-| Junto a "Para quién es" | Solo en destinos, dentro del boleto, al lado de ese texto. Es opcional |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 
@@ -198,7 +197,6 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.wrap` | Contenedor de 1180 px |
 | `.cabecera`, `.etiqueta`, `.lead` | Encabezado de sección, etiqueta con ruta de avión, párrafo de entrada |
 | `.resalte` | Palabras de un título destacadas en naranja |
-| `.perfil` | Boleto de los destinos: "Para quién es" a la izquierda y "Datos rápidos" a la derecha (`single-destino.php`). En móvil, uno debajo del otro. Un campo vacío no sale |
 | `.botones`, `.grilla`, `.tarjeta` | Grupo de botones, rejilla y tarjeta |
 | `.opciones`, `.opcion` | Tarjetas con foto que enlazan a un programa o destino. Se pintan con `ist_opciones()`; la sección con título, con `ist_seccion_opciones()` (`inc/paginas.php`) |
 | `.carrusel` + `data-carrusel` | Convierte cualquier grupo de elementos en carrusel en móvil, deslizable con el dedo y con puntos (`assets/js/carrusel.js`). Con un número, `data-carrusel="5"`, además no tiene fin y avanza solo cada 5 segundos; se detiene con el cursor encima, al tocarlo, con algo desplegado dentro o si el visitante pidió menos movimiento |
