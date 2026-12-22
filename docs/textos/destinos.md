@@ -3,7 +3,7 @@
 PÁGINA GENERAL DE DESTINOS  
 Título: Países para estudiar y trabajar en el extranjero  
 Texto: Elige primero el país y después el programa. Mira cuál va con tu idioma, tu presupuesto y tu plan.  
-Tarjeta: bandera · foto del país · idioma · nombre del país · frase · número de programas  
+Tarjeta: bandera · foto del país · nombre del país · número de programas · frase (al pasar el mouse; en móvil, siempre)  
 Cierre: ¿Dudas entre dos países? Te ayudamos a compararlos sin costo. Botón: Comparar con un asesor  
 Los textos de Cómo elegir, la galería y las preguntas están en `ist_datos_destinos()` (`ist-core/inc/datos-generales.php`) y se editan en InterStudies → Página Destinos.
 

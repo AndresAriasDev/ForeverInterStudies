@@ -112,8 +112,7 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 **InterStudies → Página Destinos** tiene, en el orden de la página, la portada, cómo elegir, la galería, las preguntas y los textos del formulario. Se escribe igual que la página Programas.
 
 - **Fotos:** si no eliges ninguna, la portada usa las fotos de los primeros países y la galería, la primera foto de cada país.
-- **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta), la frase (Portada → Frase de la tarjeta) y el idioma (Datos del país). El número de programas se cuenta solo.
-- **Filtros:** cada país sale con los filtros de sus programas. Para sumarle otro, márcalo en su ficha: Portada → **Filtros extra en la página Destinos**.
+- **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.
 - **Título y descripción de Google:** Yoast SEO → Ajustes → Destinos → Archivo de Destinos.
 
 ## Formularios de Zoho

@@ -37,10 +37,9 @@ function ist_campos( string $tipo ): array {
 		return array(
 			'ist_titulo'     => array( 'pestana' => 'portada', 'label' => 'Título grande de la página', 'tipo' => 'texto', 'ayuda' => 'Para resaltar unas palabras, ponlas entre asteriscos. Ejemplo: Estudiar y *trabajar en Australia*' ),
 			'ist_frase'      => array( 'pestana' => 'portada', 'label' => 'Frase de la tarjeta', 'tipo' => 'texto', 'ayuda' => 'Una frase corta con lo que se puede hacer en este país. Sale en la página de inicio y en la página Destinos.' ),
-			'ist_filtros'    => array( 'pestana' => 'portada', 'label' => 'Filtros extra en la página Destinos', 'tipo' => 'filtros', 'ayuda' => 'El país ya sale con los filtros de sus programas. Marca aquí los que falten. Ejemplo: Australia, donde se puede estudiar y trabajar.' ),
 			'ist_opciones_titulo' => array( 'pestana' => 'portada', 'label' => 'Título de la sección de programas', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las tarjetas de los programas de este país. Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),
 			'ist_opciones_texto'  => array( 'pestana' => 'portada', 'label' => 'Descripción de la sección de programas', 'tipo' => 'parrafo', 'ayuda' => 'Una o dos frases debajo de ese título. Si la dejas vacía, sale una descripción general.' ),
-			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale en el pase de abordar y en la tarjeta de la página Destinos.' ),
+			'ist_idioma'     => array( 'pestana' => 'datos', 'label' => 'Idioma', 'tipo' => 'texto', 'ayuda' => 'Sale en el pase de abordar.' ),
 			'ist_moneda'     => array( 'pestana' => 'datos', 'label' => 'Moneda', 'tipo' => 'texto', 'ayuda' => 'Sale en el pase de abordar.' ),
 			'ist_bloques'    => array( 'pestana' => 'mas', 'label' => 'Bloques de información', 'tipo' => 'bloques', 'ayuda' => 'Para lo que no cabe en las otras pestañas: áreas, modalidades, experiencia. Salen después de los programas del país, en este orden.' ),
 			'ist_vive_titulo' => array( 'pestana' => 'fotos', 'label' => 'Título de la galería', 'tipo' => 'texto', 'ayuda' => 'Sale sobre las fotos de "Así se vive". Las palabras entre asteriscos van resaltadas. Si lo dejas vacío, sale un título general.' ),

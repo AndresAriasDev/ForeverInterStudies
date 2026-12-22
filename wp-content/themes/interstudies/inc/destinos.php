@@ -30,46 +30,30 @@ function ist_destinos_portada( array $destinos ): void {
 	);
 }
 
-/** Idioma corto para la tarjeta: "Neerlandés, con uso amplio del inglés" sale como "Neerlandés e inglés". */
-function ist_destino_idioma( int $id ): string {
-	list( $idioma, $resto ) = array_pad( array_map( 'trim', explode( ',', (string) ist_meta( 'ist_idioma', $id ), 2 ) ), 2, '' );
-	$idioma = mb_strtoupper( mb_substr( $idioma, 0, 1 ) ) . mb_substr( $idioma, 1 );
-
-	return str_contains( $resto, 'inglés' ) ? "{$idioma} e inglés" : $idioma;
-}
-
-/** Cada país sale con los filtros de sus programas y con los que se marquen en su ficha. */
 function ist_destinos_lista( array $destinos ): void {
 	if ( ! $destinos ) {
 		return;
 	}
-	$filtros = array();
-	foreach ( $destinos as $d ) {
-		$propios           = array_map( static fn( $p ) => array_filter( (array) ist_meta( 'ist_filtros', $p->ID ) ), ist_destinos_programas()[ $d->ID ] ?? array() );
-		$filtros[ $d->ID ] = array_unique( array_merge( array_filter( (array) ist_meta( 'ist_filtros', $d->ID ) ), ...$propios ) );
-	}
+	$ultimo = count( $destinos ) % 4 === 1 ? count( $destinos ) - 1 : -1;
 	?>
-	<section class="section section--arena section--programas" id="destinos">
+	<section class="section section--arena" id="destinos">
 		<div class="wrap">
 			<h2 class="solo-lector">Destinos</h2>
-			<?php ist_botones_filtro( array_merge( ...array_values( $filtros ) ), 'Filtrar destinos' ); ?>
 			<ul class="destinos">
-				<?php foreach ( $destinos as $d ) : ?>
+				<?php foreach ( $destinos as $i => $d ) : ?>
 					<?php
-					$img    = ist_foto( $d->ID, 'ist_foto_tarjeta' );
-					$frase  = (string) ist_meta( 'ist_frase', $d->ID );
-					$idioma = ist_destino_idioma( $d->ID );
-					$total  = count( ist_destinos_programas()[ $d->ID ] ?? array() );
+					$img   = ist_foto( $d->ID, 'ist_foto_tarjeta' );
+					$frase = (string) ist_meta( 'ist_frase', $d->ID );
+					$total = count( ist_destinos_programas()[ $d->ID ] ?? array() );
+					// La última, si queda sola en su fila, la ocupa entera y necesita la foto grande.
+					$ancho = $i === $ultimo ? '(max-width: 1180px) 100vw, 1180px' : '(max-width: 760px) 100vw, (max-width: 1000px) 70vw, 580px';
 					?>
-					<li data-filtros="<?php echo esc_attr( implode( ' ', $filtros[ $d->ID ] ) ); ?>">
+					<li>
 						<a class="destino" href="<?php echo esc_url( get_permalink( $d ) ); ?>">
-							<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'destino__foto', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 100vw, (max-width: 1000px) 60vw, 560px' ) ) : ''; ?>
-							<div class="destino__marca">
-								<?php ist_bandera( $d->ID ); ?>
-								<?php if ( '' !== $idioma ) : ?><span class="destino__idioma"><span class="solo-lector">Idioma: </span><?php echo esc_html( $idioma ); ?></span><?php endif; ?>
-							</div>
+							<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'class' => 'destino__foto', 'loading' => 'lazy', 'sizes' => $ancho ) ) : ''; ?>
+							<?php ist_bandera( $d->ID ); ?>
 							<h3><?php echo esc_html( $d->post_title ); ?></h3>
-							<?php if ( '' !== $frase ) : ?><p class="destino__frase"><?php echo esc_html( $frase ); ?></p><?php endif; ?>
+							<?php if ( '' !== $frase ) : ?><div class="destino__frase"><p><?php echo esc_html( $frase ); ?></p></div><?php endif; ?>
 							<span class="destino__accion"><?php echo esc_html( $total ? sprintf( 'Ver %d %s', $total, 1 === $total ? 'programa' : 'programas' ) : 'Ver destino' ); ?></span>
 						</a>
 					</li>
