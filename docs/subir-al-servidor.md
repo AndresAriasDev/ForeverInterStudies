@@ -56,11 +56,11 @@ En **Herramientas → Landing y sitio nuevo → Qué ve la gente**:
 | Opción | Portada | Sitio nuevo | Landing |
 |---|---|---|---|
 | **Solo la landing** (al empezar) | Landing | Solo tú, con la sesión iniciada | En la portada |
-| **La landing y el sitio nuevo** | Landing | Público en `/inicio/`, `/programas/`, `/destinos/`, `/nosotros/` y `/blog/` | En la portada |
+| **La landing y el sitio nuevo** | Landing | Público en `/inicio/`, `/programas/`, `/destinos/`, `/nosotros/`, `/blog/` y `/contacto/` | En la portada |
 | **El sitio nuevo es el principal** | Inicio nuevo | Público | En `/landing/`, fuera de Google |
 
 - La landing no enlaza al sitio nuevo: en la segunda opción, la gente llega por Google o por el enlace que compartas.
-- `/gracias/` funciona igual en las tres.
+- `/gracias/` es de la landing y funciona igual en las tres. El sitio nuevo usa `/gracias-asesoria/`.
 - Después de cambiar, compruébalo en incógnito. Si ves lo anterior, vacía la caché: menú de LiteSpeed Cache o de Hostinger, si aparece en la barra de arriba.
 
 ## Volver atrás
@@ -72,14 +72,13 @@ En **Herramientas → Landing y sitio nuevo → Qué ve la gente**:
 ## Antes de mostrarlo a la gente
 
 **Sin esto no conviene publicar:**
-- [ ] **Formularios.** Los tres espacios de **Formularios** están vacíos: el sitio nuevo muestra un ejemplo que no envía nada. Pega el código de Zoho en Programas, Destinos y General, con `https://interstudiescultural.com/gracias/` como página de retorno, y envía una prueba de cada uno.
+- [ ] **Formularios.** Los tres espacios de **Formularios** están vacíos: el sitio nuevo muestra un ejemplo que no envía nada. Pega el código de Zoho en Programas, Destinos y General, con `https://interstudiescultural.com/gracias-asesoria/` como página de retorno, y envía una prueba de cada uno. La landing sigue con `/gracias/`: no cambies su formulario.
 - [ ] **Datos por confirmar con el cliente.** Requisitos, montos, visas y los nueve artículos del blog: lista en [`textos/pendientes-del-cliente.md`](textos/pendientes-del-cliente.md).
 - [ ] **Foto de ejemplo.** Sale en Malta, en la foto de la oficina y en las galerías incompletas. Pon las fotos reales o borra "Foto de ejemplo" de Medios.
 
 **Se puede completar después:**
 - [ ] Título y descripción para Google de los 9 destinos y los 32 programas (caja de Yoast en cada ficha). Mientras tanto sale el nombre de la página, por ejemplo "Malta - Inter Studies".
 - [ ] Política de privacidad y términos: el pie los muestra solos cuando existan `/politica-de-privacidad/` y `/terminos/`.
-- [ ] `/gracias/` conserva el diseño de la landing. Hay que hacerla en el tema nuevo antes de borrar el tema viejo.
 
 **No hace falta:** configurar SMTP para los formularios. Las solicitudes van directo a Zoho y WordPress no envía correos por ellas.
 
@@ -88,7 +87,7 @@ En **Herramientas → Landing y sitio nuevo → Qué ve la gente**:
 - **Contenido desde el local:** en el sitio local, **Herramientas → Landing y sitio nuevo → Crear paquete de contenido**, e impórtalo como en el paso 5. Lo que ya existe no se toca, salvo que marques "Reemplazar también lo que ya se importó".
 
 ## Retirar la landing para siempre
-Cuando ya no haga falta y `/gracias/` exista en el tema nuevo:
+Cuando ya no haga falta y ningún formulario vuelva a `/gracias/`:
 1. **Apariencia → Temas**: activa InterStudies.
 2. **Ajustes → Lectura**: página estática, con Inicio en la portada y Blog en las entradas.
 3. Desactiva IST Traspaso y revisa el sitio. El logo se elige otra vez en **Apariencia → Personalizar**.

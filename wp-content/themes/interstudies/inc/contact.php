@@ -26,6 +26,10 @@ function ist_whatsapp_mensaje(): string {
 		$mensaje = ist_general( 'whatsapp_articulo' );
 	} elseif ( ist_es_nosotros() ) {
 		$mensaje = ist_general( 'nosotros_oficina_mensaje' );
+	} elseif ( ist_es_contacto() ) {
+		$mensaje = ist_general( 'contacto_mensaje' );
+	} elseif ( ist_es_gracias() ) {
+		$mensaje = ist_general( 'gracias_mensaje' );
 	}
 	$nombre = $id ? html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' ) : '';
 

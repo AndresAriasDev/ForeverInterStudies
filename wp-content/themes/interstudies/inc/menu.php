@@ -49,6 +49,11 @@ function ist_menu_items(): array {
 			'label' => 'Blog',
 			'ruta'  => '/blog/',
 		),
+		array(
+			'id'    => 'contacto',
+			'label' => 'Contacto',
+			'ruta'  => '/contacto/',
+		),
 	);
 
 	return $items;

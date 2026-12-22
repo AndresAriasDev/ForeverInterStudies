@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Todos los campos de todas las pantallas, por clave. */
 function ist_datos_campos(): array {
-	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ), ...array_values( ist_datos_blog() ) );
+	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ), ...array_values( ist_datos_blog() ), ...array_values( ist_datos_contacto() ), ...array_values( ist_datos_gracias() ), ...array_values( ist_datos_error() ) );
 }
 
 function ist_datos_generales(): array {
@@ -26,7 +26,7 @@ function ist_datos_generales(): array {
 			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
 		'Mensajes de WhatsApp (se escriben solos al abrir el chat)' => array(
-			'whatsapp_general'  => array( 'General', 'texto', 'Hola, InterStudies. Quiero información sobre sus programas en el extranjero.', 'Sale en el inicio, los listados, el blog y donde no haya otro mensaje. El de Nosotros se cambia en Página Nosotros.' ),
+			'whatsapp_general'  => array( 'General', 'texto', 'Hola, InterStudies. Quiero información sobre sus programas en el extranjero.', 'Sale en el inicio, los listados, el blog y donde no haya otro mensaje. Los de Nosotros, Contacto y Gracias se cambian en sus pantallas.' ),
 			'whatsapp_programa' => array( 'Desde un programa', 'texto', 'Hola, InterStudies. Me interesa el programa {programa} y quiero saber si cumplo los requisitos.', '{programa} se cambia solo por el nombre del programa. Para un mensaje distinto en uno, escríbelo en su ficha, pestaña Portada.' ),
 			'whatsapp_destino'  => array( 'Desde un destino', 'texto', 'Hola, InterStudies. Quiero información sobre sus programas en {pais}.', '{pais} se cambia solo por el nombre del país. Para un mensaje distinto en uno, escríbelo en su ficha, pestaña Portada.' ),
 			'whatsapp_articulo' => array( 'Desde un artículo del blog', 'texto', 'Hola, InterStudies. Leí "{articulo}" y quiero más información.', '{articulo} se cambia solo por el título del artículo.' ),
@@ -174,6 +174,71 @@ function ist_datos_blog(): array {
 	);
 }
 
+function ist_datos_contacto(): array {
+	$titulo = 'Título (entre asteriscos va resaltado)';
+
+	return array(
+		'Portada' => array(
+			'contacto_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con las personas a la derecha: el texto va a la izquierda.' ),
+			'contacto_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita desde Guayaquil' ),
+			'contacto_titulo'   => array( $titulo, 'texto', 'Habla con un asesor *de InterStudies*' ),
+			'contacto_texto'    => array( 'Texto', 'parrafo', 'Cuéntanos qué te gustaría hacer y te orientamos sin costo. Si todavía no sabes qué programa elegir, también sirve.' ),
+			'contacto_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Dejar mis datos', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'contacto_whatsapp' => array( 'Botón de WhatsApp', 'texto', 'Ir a WhatsApp', 'De 2 a 3 palabras, para que quede en una línea.' ),
+			'contacto_mensaje'  => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero hablar con un asesor sobre sus programas en el extranjero.', 'Corto. Sale en todos los enlaces de WhatsApp de esta página.' ),
+			'contacto_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono.' ),
+		),
+		'Formas de contacto (el número, el correo y la dirección salen solos)' => array(
+			'contacto_vias_titulo'    => array( $titulo, 'texto', 'Elige cómo *prefieres hablar*', 'Vacío, la sección no sale.' ),
+			'contacto_vias_texto'     => array( 'Descripción', 'parrafo', '' ),
+			'contacto_via_whatsapp'   => array( 'WhatsApp: explicación', 'texto', 'Escríbenos y conversa directo con un asesor.' ),
+			'contacto_whatsapp_boton' => array( 'WhatsApp: botón', 'texto', 'Escribir por WhatsApp' ),
+			'contacto_via_correo'     => array( 'Correo: explicación', 'texto', 'Para contarnos tu caso con más detalle.' ),
+			'contacto_correo_boton'   => array( 'Correo: botón', 'texto', 'Enviar un correo' ),
+			'contacto_oficina_boton'  => array( 'Oficina: botón que abre Google Maps', 'texto', 'Ver en Google Maps' ),
+			'contacto_horario'        => array( 'Oficina: horario de atención', 'texto', '', 'Ejemplo de formato: Lunes a viernes, de 9:00 a 18:00. Vacío, no sale.' ),
+		),
+		'Preguntas frecuentes' => array(
+			'contacto_faq_titulo' => array( $titulo, 'texto', 'Antes *de escribirnos*' ),
+			'contacto_faq'        => array( 'Una por línea: la pregunta con sus signos y, seguida, la respuesta', 'parrafo', "¿La asesoría tiene costo? No. La asesoría para conocer los programas y saber cuáles van contigo es gratuita y no te compromete a contratar.\n¿Qué pasa después de enviar el formulario? Un asesor te escribe por WhatsApp o correo para conocer tu caso y orientarte hacia el programa que va contigo.\n¿Y si todavía no sé qué programa elegir? Para eso es la asesoría. Nos cuentas qué quieres lograr y te mostramos dos o tres opciones para comparar.\n¿Me ayudan con la visa? Sí. Te explicamos los requisitos y te guiamos con los documentos y la entrevista, cuando aplica. La aprobación la decide el consulado o la embajada.", 'Quedan mejor cuatro. Vacío, la sección no sale.' ),
+		),
+		'Sección del formulario' => array(
+			'contacto_asesoria_titulo' => array( $titulo, 'texto', 'Déjanos tus datos y *te escribimos*', 'Vacío, sale el de Datos generales.' ),
+		),
+	);
+}
+
+function ist_datos_gracias(): array {
+	$titulo = 'Título (entre asteriscos va resaltado)';
+
+	return array(
+		'Confirmación (sale después de enviar el formulario)' => array(
+			'gracias_etiqueta' => array( 'Etiqueta', 'texto', 'Solicitud enviada' ),
+			'gracias_titulo'   => array( $titulo, 'texto', '¡Listo! Ya *tenemos tus datos*' ),
+			'gracias_texto'    => array( 'Qué pasa después', 'parrafo', 'Un asesor te escribirá por WhatsApp o correo. Mientras tanto, mira los requisitos del programa que te interesa.', 'No prometas un tiempo de respuesta que no se pueda cumplir siempre.' ),
+			'gracias_boton'    => array( 'Botón que lleva a Programas', 'texto', 'Ver programas', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'gracias_whatsapp' => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'Vacío, no sale.' ),
+			'gracias_mensaje'  => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Acabo de dejar mis datos en la web y quiero más información.' ),
+		),
+		'Artículos del blog (salen solos, los tres más recientes)' => array(
+			'gracias_blog_titulo' => array( $titulo, 'texto', 'Mientras tanto, *sigue explorando*', 'Vacío, la sección no sale.' ),
+			'gracias_blog_texto'  => array( 'Descripción', 'parrafo', 'Guías cortas para llegar a tu asesoría con las ideas más claras.' ),
+		),
+	);
+}
+
+function ist_datos_error(): array {
+	return array(
+		'Lo que ve quien abre una dirección que no existe' => array(
+			'error_etiqueta' => array( 'Etiqueta', 'texto', 'Error 404' ),
+			'error_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Esta página no existe, pero *tu próximo destino* sí' ),
+			'error_texto'    => array( 'Texto', 'parrafo', 'Puede que la dirección haya cambiado o esté mal escrita. Busca por programa y país, o sigue por uno de estos caminos.' ),
+			'error_accesos'  => array( 'Accesos: uno por línea, con Programas, Destinos, Blog o Contacto, dos puntos y la explicación', 'parrafo', "Programas: Estudia, trabaja o haz prácticas en otro país.\nDestinos: Mira qué puedes hacer en cada país.\nBlog: Guías sobre visas, idiomas y vida afuera.\nContacto: Cuéntanos qué buscas y te orientamos.", 'El enlace y el ícono salen solos, según el nombre.' ),
+			'error_whatsapp' => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'Vacío, no sale.' ),
+		),
+	);
+}
+
 function ist_dato( string $clave ): string {
 	$guardados = get_option( 'ist_datos', array() );
 	if ( is_array( $guardados ) && array_key_exists( $clave, $guardados ) ) {
@@ -275,6 +340,9 @@ add_action(
 			'ist-datos-destinos'  => array( 'Página Destinos', 'ist_datos_destinos' ),
 			'ist-datos-nosotros'  => array( 'Página Nosotros', 'ist_datos_nosotros' ),
 			'ist-datos-blog'      => array( 'Página Blog', 'ist_datos_blog' ),
+			'ist-datos-contacto'  => array( 'Página Contacto', 'ist_datos_contacto' ),
+			'ist-datos-gracias'   => array( 'Página Gracias', 'ist_datos_gracias' ),
+			'ist-datos-error'     => array( 'Página de error 404', 'ist_datos_error' ),
 		);
 		foreach ( $paginas as $slug => list( $titulo, $campos ) ) {
 			$pagina = add_submenu_page( 'ist-datos', $titulo, $titulo, 'edit_pages', $slug, static fn() => ist_pintar_datos( $titulo, $campos() ) );

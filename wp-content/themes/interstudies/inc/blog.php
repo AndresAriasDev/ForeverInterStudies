@@ -371,7 +371,7 @@ add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ist_es_blog() ) {
+		if ( ist_es_blog() || ist_es_gracias() ) {
 			wp_enqueue_style( 'ist-blog', get_theme_file_uri( 'assets/css/blog.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/blog.css' ) );
 		}
 	},

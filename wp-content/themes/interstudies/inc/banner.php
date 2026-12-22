@@ -44,7 +44,7 @@ function ist_banner( array $banner ): void {
 				<?php if ( $banner['botones'] ) : ?>
 					<div class="botones">
 						<?php foreach ( $banner['botones'] as $i => list( $rotulo, $enlace ) ) : ?>
-							<a class="btn<?php echo $i ? ' btn--terciario' : ''; ?>" href="<?php echo esc_url( $enlace ); ?>"><?php echo esc_html( $rotulo ); ?></a>
+							<a class="btn<?php echo $i ? ' btn--terciario' : ''; ?>" href="<?php echo esc_url( $enlace ); ?>"<?php echo str_starts_with( $enlace, 'https://wa.me/' ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $rotulo ); ?></a>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
@@ -60,7 +60,7 @@ function ist_banner( array $banner ): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() || ist_es_nosotros() ) {
+		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() || ist_es_nosotros() || ist_es_contacto() ) {
 			wp_enqueue_style( 'ist-banner', get_theme_file_uri( 'assets/css/banner.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/banner.css' ) );
 			wp_enqueue_script( 'ist-banner', get_theme_file_uri( 'assets/js/banner.js' ), array(), ist_asset_version( 'assets/js/banner.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}

@@ -14,6 +14,7 @@ El tema y los plugins propios **no** imprimen `<title>`, descripción, canónica
 - La palabra clave va en el H1, el primer párrafo, uno o dos H2, el `alt` de la foto principal y el slug.
 - El administrador edita título, descripción y frase clave desde Yoast, sin tocar código.
 - Blog: `BlogPosting` con autor InterStudies y la categoría en las migas. Sin texto en Yoast, la descripción sale del extracto o de la categoría. Las etiquetas van con `noindex`. Todo por filtros de Yoast (`inc/blog.php`).
+- Con `noindex`: `/gracias-asesoria/`, el error 404 y las etiquetas del blog. El tema lo pone por filtros.
 - Schema `Service`, no `Course` (no hay instituciones nombradas).
 - Todo monto o regla migratoria lleva "según los requisitos vigentes" y se revisa una vez al año.
 - Si algo del desarrollo ayuda al SEO (velocidad, enlazado, imágenes, semántica), se hace.

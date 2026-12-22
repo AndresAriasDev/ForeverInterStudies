@@ -104,14 +104,14 @@ function ist_programas_porque(): void {
 }
 
 /** Preguntas de una página general: una por línea, la pregunta con sus signos y la respuesta. */
-function ist_preguntas_generales( string $clave ): void {
+function ist_preguntas_generales( string $clave, string $titulo = '' ): void {
 	$faq = array();
 	foreach ( ist_lineas( $clave ) as $linea ) {
 		if ( preg_match( '/^(.+?\?)\s+(.+)$/u', $linea, $par ) ) {
 			$faq[] = array( 'pregunta' => $par[1], 'respuesta' => $par[2] );
 		}
 	}
-	ist_seccion_preguntas( $faq );
+	ist_seccion_preguntas( $faq, $titulo );
 }
 
 add_action(

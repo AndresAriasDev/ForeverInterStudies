@@ -258,16 +258,6 @@ b, strong { font-weight: 600; }
 }
 .section--oscura .btn--terciario:hover { --ist-btn-fondo: rgba(255, 255, 255, .1); }
 
-.section.section--404 { padding-block: 8rem; }
-.section--404 .botones { justify-content: center; }
-@media (max-width: 760px) {
-	.section.section--404 {
-		display: grid; align-content: center;
-		min-height: calc(90svh - 73px - var(--ist-admin));
-		padding-block: 4rem;
-	}
-}
-
 .site-footer { --ist-muesca: 20px; color: #fff; }
 .site-footer__cuerpo, .site-footer__talon {
 	position: relative; isolation: isolate;

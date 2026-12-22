@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IST Forms
  * Description: Muestra en el sitio los formularios de Zoho. El código se pega en el menú Formularios.
- * Version: 0.4.0
+ * Version: 0.5.0
  * Requires PHP: 8.2
  * Text Domain: ist-forms
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IST_FORMS_VERSION', '0.4.0' );
+define( 'IST_FORMS_VERSION', '0.5.0' );
 define( 'IST_FORMS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'ejemplo.php';
@@ -20,7 +20,7 @@ function ist_forms_tipos(): array {
 	return array(
 		'programa' => array( 'Programas', 'Sale en todas las páginas de programas.', '/programas/' ),
 		'destino'  => array( 'Destinos', 'Sale en todas las páginas de destinos.', '/destinos/' ),
-		'general'  => array( 'Contacto general', 'Para Inicio, Nosotros y Contacto, cuando esas páginas existan.', '' ),
+		'general'  => array( 'Contacto general', 'Sale en Inicio, Nosotros, Contacto y el blog.', '/contacto/' ),
 	);
 }
 
@@ -57,6 +57,29 @@ function ist_forms_contexto(): array {
 	);
 }
 
+/** Página de gracias del sitio, o vacío si no está publicada. /gracias/ es de la landing: no se usa aquí. */
+function ist_forms_gracias(): string {
+	$pagina = get_page_by_path( 'gracias-asesoria' );
+
+	return $pagina && 'publish' === $pagina->post_status ? (string) get_permalink( $pagina ) : '';
+}
+
+/** El código de Zoho trae escrita la página a la que vuelve la persona (returnURL): aquí se cambia por la del sitio. */
+function ist_forms_retorno( string $codigo ): string {
+	$gracias = ist_forms_gracias();
+	if ( '' === $gracias ) {
+		return $codigo;
+	}
+	$html = new WP_HTML_Tag_Processor( $codigo );
+	while ( $html->next_tag( 'input' ) ) {
+		if ( 'returnurl' === strtolower( (string) $html->get_attribute( 'name' ) ) ) {
+			$html->set_attribute( 'value', $gracias );
+		}
+	}
+
+	return $html->get_updated_html();
+}
+
 function ist_forms_formulario( string $tipo = '' ): string {
 	$tipo     = isset( ist_forms_tipos()[ $tipo ] ) ? $tipo : ist_forms_tipo();
 	$config   = ist_forms_config();
@@ -74,7 +97,7 @@ function ist_forms_formulario( string $tipo = '' ): string {
 	$html = '' === $codigo ? ist_forms_ejemplo( $tipo ) : str_replace(
 		array( '{{programa}}', '{{destino}}', '{{pagina}}' ),
 		array( esc_attr( $contexto['programa'] ), esc_attr( $contexto['destino'] ), esc_url( $contexto['pagina'] ) ),
-		$codigo
+		ist_forms_retorno( $codigo )
 	);
 	echo '<div class="' . ( $diseno ? 'ist-form ist-form--sitio' : 'ist-form' ) . '" data-programa="' . esc_attr( $contexto['programa'] ) . '" data-destino="' . esc_attr( $contexto['destino'] ) . '">' . $html . '</div>';
 
@@ -139,6 +162,17 @@ function ist_forms_pantalla(): void {
 					<td>
 						<label><input type="checkbox" name="ist_forms_zoho[diseno]" value="1"<?php checked( $config['diseno'], '1' ); ?>> Usar el diseño del sitio</label>
 						<p class="description">Desmárcalo para dejar los estilos que trae Zoho.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Página de gracias</th>
+					<td>
+						<?php if ( '' !== ist_forms_gracias() ) : ?>
+							<p>Al enviar, la persona vuelve a <code><?php echo esc_html( ist_forms_gracias() ); ?></code>. El sitio pone esa dirección solo en el código de Zoho (<code>returnURL</code>).</p>
+							<p class="description">Escribe la misma en Zoho, como página de destino del formulario. Si el código es un <code>iframe</code>, solo cuenta la de Zoho.</p>
+						<?php else : ?>
+							<p>Falta publicar la página con la dirección <code>gracias-asesoria</code>. Mientras tanto, la persona vuelve a la que diga el código de Zoho.</p>
+						<?php endif; ?>
 					</td>
 				</tr>
 				<tr>
