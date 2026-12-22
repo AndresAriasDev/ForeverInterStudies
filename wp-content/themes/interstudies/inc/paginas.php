@@ -135,10 +135,10 @@ function ist_seccion_mosaico( string $titulo, string $texto, array $fotos, bool 
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
 				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
 			</div>
-			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel data-galeria>
+			<div class="mosaico mosaico--<?php echo count( $fotos ); ?>" data-galeria>
 				<?php foreach ( $fotos as $i => $img ) : ?>
 					<a class="mosaico__foto" href="<?php echo esc_url( wp_get_attachment_image_url( $img, 'full' ) ); ?>" aria-label="Ver foto <?php echo (int) $i + 1; ?> en grande">
-						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => 0 === $i ? '(max-width: 760px) 82vw, 590px' : '(max-width: 760px) 82vw, 290px' ) ); ?>
+						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => 0 === $i ? '(max-width: 760px) 92vw, 590px' : '(max-width: 760px) 46vw, 290px' ) ); ?>
 					</a>
 				<?php endforeach; ?>
 			</div>
