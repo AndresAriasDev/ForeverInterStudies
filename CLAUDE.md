@@ -13,6 +13,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 - `wp-content/themes/interstudies/` → **diseño** (theme.json, plantillas PHP, CSS/JS).
 - `wp-content/plugins/ist-core/` → **contenido**: CPT `programa` y `destino`, campos `ist_*`, relaciones, bloques, acción Duplicar.
 - `wp-content/plugins/ist-forms/` → **formularios**: pantalla para pegar el código de Zoho CRM y mostrarlo (`[ist_formulario]`).
+- `wp-content/plugins/ist-traspaso/` → **landing y sitio nuevo juntos**, y paquete de contenido para subirlo. Temporal.
 - `docs/` → contexto del código. `.claude/skills/` → procedimientos.
 - Partimos de un tema **sin home ni formulario heredados**. Se conserva el estilo base (`theme.json`, `main.css`, Rubik): no se rehace salvo que estorbe.
 
@@ -36,6 +37,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 | Qué edita el cliente y desde dónde | `docs/contenido-admin.md` |
 | Formularios, shortcodes, Zoho | `docs/formularios.md` |
 | Título SEO, descripción, schema, duplicar | `docs/seo.md` |
+| Subir el sitio a producción | `docs/subir-al-servidor.md` |
 | Colores, botones, tipografía | `docs/marca.md` |
 | Por qué se decidió algo | `docs/decisiones.md` |
 | Manual de uso y traspaso (actualizarlo en cada tarea) | `docs/manual.md` |
@@ -49,7 +51,7 @@ Objetivo: WordPress **sin Divi ni Elementor**, código propio, rápido (Lighthou
 - Diseño y movimiento: `impeccable` y las de Emil Kowalski. Se traducen a PHP, CSS puro y JS vanilla; **las reglas de este archivo mandan**.
 
 ## Flujo (detalle en la skill `ist-tarea`)
-Cada tarea es un issue. Rama `<tipo>/<n>-<tema>`, nunca en `main`. Commits con `Refs #n`, PR con `Closes #n`. Se trabaja y prueba **solo en local**. Se sube con **All-in-One WP Migration** (sitio completo), nunca por SFTP. Cuando el sitio esté publicado y reciba solicitudes, **no se importa encima** (se perderían). Repo **público**: jamás credenciales.
+Cada tarea es un issue. Rama `<tipo>/<n>-<tema>`, nunca en `main`. Commits con `Refs #n`, PR con `Closes #n`. Se trabaja y prueba **solo en local**. Se sube desde wp-admin según `docs/subir-al-servidor.md`, nunca por SFTP. En producción **no se importa con All-in-One WP Migration**: borraría la landing. Repo **público**: jamás credenciales.
 
 ## Autoría y atribución (obligatorio)
 - **Nunca** añadir atribución de herramientas o asistentes: ni `Co-Authored-By`, ni enlaces de sesión, ni "Generated with…", ni menciones a IA en commits, PR, issues, código o documentación.

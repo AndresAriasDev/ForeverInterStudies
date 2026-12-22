@@ -16,6 +16,7 @@
 /wp-content/plugins/*
 !/wp-content/plugins/ist-core/
 !/wp-content/plugins/ist-forms/
+!/wp-content/plugins/ist-traspaso/
 
 # Credenciales y basura, en cualquier carpeta
 sftp.json

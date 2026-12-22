@@ -9,7 +9,7 @@ description: Flujo de cada tarea del sitio InterStudies: issue, rama, commits, P
 2. **Rama** `<tipo>/<n>-<tema>` (ej. `tema/2-fuente-rubik`, `plugin/12-cpt-programa`). Nunca trabajar en `main`.
 3. **Commits pequeños**, mensaje claro en español, con `Refs #n`.
 4. **Antes de codificar**: lee solo el documento de `docs/` que toque (tabla "Qué leer" de `CLAUDE.md`).
-5. **Prueba en local.** No hay conexión SFTP. Subir al hosting se hace con All-in-One WP Migration, y no sobre un sitio publicado que ya recibe solicitudes.
+5. **Prueba en local.** No hay conexión SFTP. Subir al hosting se hace desde wp-admin según `docs/subir-al-servidor.md`; nunca importando con All-in-One WP Migration, que borraría la landing.
 6. **PR** con `Closes #n` en el cuerpo. Un PR por issue.
 7. **Si cambió una decisión** de arquitectura, actualiza `docs/decisiones.md`. Si cambió un campo o una plantilla, actualiza `docs/arquitectura.md` o `docs/plantillas.md`.
 8. **Manual**: si la tarea cambia cómo se usa o se mantiene el sitio, actualiza `docs/manual.md` en el mismo PR, incluida la tabla "Estado del proyecto".

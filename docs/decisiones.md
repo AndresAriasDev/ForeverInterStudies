@@ -9,7 +9,8 @@
 | Sin Node ni compilación (D24) | Lo que está en el repo es lo que corre en el servidor |
 | CPT `programa` jerárquico, `destino` aparte | Una URL por intención de búsqueda; hubs y países sin competir |
 | Schema `Service`, no `Course` | Google exige la institución; el cliente aún no las nombra |
-| Entorno: WSL + GitHub, todo en local, sin SFTP. Subida con All-in-One WP Migration (D33, reemplaza D23) | Feedback inmediato; migración completa mientras no haya sitio publicado con datos |
+| Todo se trabaja en local, sin SFTP. Se sube con ZIP desde wp-admin y el contenido con `ist-traspaso` (reemplaza a D33) | En producción ya hay una landing que no se puede perder, y All-in-One WP Migration reemplaza el sitio completo |
+| La landing y el sitio nuevo conviven con dos temas en el mismo WordPress; el tema activo no se cambia | Cambiar de uno a otro es un botón y se deshace igual; si el plugin se apaga, queda la landing |
 | Solo español, texto en "tú" | Mercado Ecuador |
 | El formulario es el de Zoho: su código se pega en el admin (reemplaza a los formularios propios de D27) | Las solicitudes se gestionan en el CRM del cliente; no se duplican campos ni datos en WordPress |
 | Plugin aparte `ist-forms` (D28) | Datos personales y CRM separados del contenido |
