@@ -118,7 +118,7 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 ## Blog
 ### Publicar un artículo
 1. **Entradas → Añadir entrada**. Escribe el título: es el título grande de la página.
-2. Escribe el texto. Responde la pregunta del título en el primer párrafo y usa **Encabezado H2** para cada parte: con tres o más, la tabla de contenido sale sola.
+2. Escribe el texto. Responde la pregunta del título en el primer párrafo y usa **Encabezado H2** para cada parte.
 3. En la columna derecha, pestaña **Entrada**:
    - **Imagen destacada:** horizontal, de 1600 px de ancho o más, con su texto alternativo. Sale en la tarjeta y arriba del artículo. Sin imagen, sale "Foto de ejemplo".
    - **Extracto:** una o dos frases. Sale en la tarjeta, debajo del título y en Google, si no escribes otra descripción en Yoast.

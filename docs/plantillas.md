@@ -85,8 +85,8 @@ Entradas normales de WordPress. Los textos fijos están en InterStudies → Pág
 2. Asesoría gratuita con el formulario
 
 **Artículo `/blog/<slug>/`** (`single-post.php`)
-1. Migas, **H1**, extracto, firma "InterStudies", fecha (o la de actualización) y tiempo de lectura; debajo, la imagen destacada
-2. Tabla de contenido automática con los H2, desde tres; fija al lado en escritorio, plegada en móvil
+1. Migas, **H1**, extracto, firma "InterStudies" y fecha (o la de actualización); debajo, la imagen destacada
+2. Texto en una sola columna centrada de 750 px, sin tabla de contenido
 3. Contenido, etiquetas, compartir e invitación a la asesoría y a WhatsApp, con el título del artículo en el mensaje
 4. Hasta tres relacionados: primero los de su categoría, luego los más recientes
 5. Asesoría gratuita con el formulario

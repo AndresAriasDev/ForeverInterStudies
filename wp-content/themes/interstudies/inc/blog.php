@@ -4,8 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const IST_BLOG_PALABRAS_POR_MINUTO = 200;
-
 /** Portada del blog, sus categorías y etiquetas, y cada entrada. */
 function ist_es_blog(): bool {
 	return is_home() || is_category() || is_tag() || is_singular( 'post' );
@@ -32,12 +30,6 @@ function ist_blog_categoria( int $id ): ?WP_Term {
 	}
 
 	return $categorias[0] ?? null;
-}
-
-function ist_blog_minutos( int $id ): int {
-	$texto = wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $id ) ) );
-
-	return max( 1, (int) ceil( count( preg_split( '/\s+/u', $texto, -1, PREG_SPLIT_NO_EMPTY ) ) / IST_BLOG_PALABRAS_POR_MINUTO ) );
 }
 
 function ist_blog_fecha( int $id, bool $cambio = false ): string {
@@ -137,39 +129,6 @@ function ist_blog_asesoria(): void {
 	);
 }
 
-/**
- * Pone un id a cada H2 del contenido que no lo tenga y devuelve la lista para la tabla de contenido.
- *
- * @return array{0: string, 1: array<string, string>} El contenido y los títulos por id.
- */
-function ist_blog_indice( string $html ): array {
-	$indice = array();
-	$html   = (string) preg_replace_callback(
-		'#<h2\b([^>]*)>(.*?)</h2>#is',
-		static function ( array $partes ) use ( &$indice ): string {
-			$texto = trim( html_entity_decode( wp_strip_all_tags( $partes[2] ), ENT_QUOTES, 'UTF-8' ) );
-			if ( '' === $texto ) {
-				return $partes[0];
-			}
-			if ( preg_match( '/\sid="([^"]+)"/', $partes[1], $propio ) ) {
-				$indice[ $propio[1] ] = $texto;
-				return $partes[0];
-			}
-			$base = sanitize_title( $texto ) ?: 'seccion';
-			$id   = $base;
-			for ( $n = 2; isset( $indice[ $id ] ) || in_array( $id, array( 'contenido', 'formulario' ), true ); $n++ ) {
-				$id = "{$base}-{$n}";
-			}
-			$indice[ $id ] = $texto;
-
-			return '<h2 id="' . esc_attr( $id ) . '"' . $partes[1] . '>' . $partes[2] . '</h2>';
-		},
-		$html
-	);
-
-	return array( $html, $indice );
-}
-
 function ist_blog_migas( ?WP_Term $categoria ): void {
 	?>
 	<nav class="migas" aria-label="Ruta de navegación">
@@ -195,7 +154,6 @@ function ist_blog_cabecera( int $id ): void {
 			<ul class="articulo__datos">
 				<li>Por InterStudies</li>
 				<li><?php echo $cambio ? 'Actualizado el ' . ist_blog_fecha( $id, true ) : ist_blog_fecha( $id ); ?></li>
-				<li><?php echo (int) ist_blog_minutos( $id ); ?> min de lectura</li>
 			</ul>
 		</div>
 	</header>
@@ -248,25 +206,12 @@ function ist_blog_invitacion( int $id ): void {
 }
 
 function ist_blog_articulo( int $id ): void {
-	list( $contenido, $indice ) = ist_blog_indice( (string) apply_filters( 'the_content', get_the_content( null, false, $id ) ) );
-	$con_indice = count( $indice ) >= 3;
-	$etiquetas  = get_the_tags( $id ) ?: array();
+	$contenido = (string) apply_filters( 'the_content', get_the_content( null, false, $id ) );
+	$etiquetas = get_the_tags( $id ) ?: array();
 	?>
 	<article class="articulo">
 		<?php ist_blog_cabecera( $id ); ?>
-		<div class="wrap articulo__cuerpo<?php echo $con_indice ? ' articulo__cuerpo--indice' : ''; ?>">
-			<?php if ( $con_indice ) : ?>
-				<nav class="indice" aria-label="En este artículo">
-					<details open>
-						<summary>En este artículo</summary>
-						<ol>
-							<?php foreach ( $indice as $ancla => $texto ) : ?>
-								<li><a href="#<?php echo esc_attr( $ancla ); ?>"><?php echo esc_html( $texto ); ?></a></li>
-							<?php endforeach; ?>
-						</ol>
-					</details>
-				</nav>
-			<?php endif; ?>
+		<div class="wrap articulo__cuerpo">
 			<div class="articulo__columna">
 				<div class="prosa"><?php echo $contenido; // phpcs:ignore WordPress.Security.EscapeOutput -- Contenido del editor, ya filtrado por the_content. ?></div>
 				<?php if ( $etiquetas ) : ?>
@@ -337,13 +282,10 @@ add_filter(
 	}
 );
 
-/** Autor y tiempo de lectura de la vista previa en redes, iguales a los de la página. */
+/** La vista previa en redes lleva el autor de la página, sin tiempo de lectura. */
 add_filter(
 	'wpseo_enhanced_slack_data',
-	static fn( $datos ) => is_singular( 'post' ) ? array(
-		'Escrito por'       => 'InterStudies',
-		'Tiempo de lectura' => ist_blog_minutos( (int) get_queried_object_id() ) . ' min',
-	) : $datos
+	static fn( $datos ) => is_singular( 'post' ) ? array( 'Escrito por' => 'InterStudies' ) : $datos
 );
 
 /** Sin descripción escrita en Yoast, sale el extracto de la entrada o la descripción de la categoría o etiqueta. */
