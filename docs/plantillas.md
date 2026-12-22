@@ -67,7 +67,7 @@ Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos es
 3. Qué puedes esperar (H2): un boleto por punto, con talón azul e ícono, que sale según el título
 4. Misión y visión (H2): dos bloques con frase principal y texto de apoyo, sobre una foto con velo azul
 5. Cifras (H2), opcional
-6. Dónde puedes estudiar (H2): los países con programas publicados, con su enlace (automático)
+6. Dónde puedes estudiar (H2): bandera y nombre de los países con programas publicados, con su enlace (automático), y un botón a Destinos
 7. Equipo y testimonios (H2), opcionales
 8. Oficina (H2): foto, dirección, WhatsApp y correo de `inc/contact.php`
 9. Asesoría gratuita con el formulario

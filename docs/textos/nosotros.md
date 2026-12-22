@@ -35,7 +35,7 @@ Apoyo: Queremos inspirar a jóvenes y profesionales a desarrollarse como ciudada
 
 5. DÓNDE PUEDES ESTUDIAR  
 Título: Dónde puedes estudiar y trabajar  
-Texto: Trabajamos con instituciones en ciudades como Nueva York, Boston, San Diego, San Francisco, Toronto y Vancouver. Entra en cada país y mira sus programas.  
+Texto: Elige un país y mira qué programas tiene.  
 Los países salen solos. No se nombran lugares sin programas.
 
 6. OFICINA  

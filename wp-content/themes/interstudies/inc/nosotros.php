@@ -159,8 +159,7 @@ function ist_nosotros_cifras(): void {
 /** Solo los países con programas publicados. */
 function ist_nosotros_donde(): void {
 	$titulo   = ist_general( 'nosotros_donde_titulo' );
-	$cuenta   = array_map( 'count', ist_destinos_programas() );
-	$destinos = array_filter( ist_inicio_paises(), static fn( $d ) => ! empty( $cuenta[ $d->ID ] ) );
+	$destinos = array_filter( ist_inicio_paises(), static fn( $d ) => ! empty( ist_destinos_programas()[ $d->ID ] ) );
 	if ( '' === $titulo || ! $destinos ) {
 		return;
 	}
@@ -173,10 +172,7 @@ function ist_nosotros_donde(): void {
 					<li>
 						<a class="rumbo" href="<?php echo esc_url( get_permalink( $d ) ); ?>">
 							<?php ist_bandera( $d->ID ); ?>
-							<span>
-								<strong><?php echo esc_html( $d->post_title ); ?></strong>
-								<span><?php echo esc_html( 1 === $cuenta[ $d->ID ] ? '1 programa' : "{$cuenta[ $d->ID ]} programas" ); ?></span>
-							</span>
+							<span><?php echo esc_html( $d->post_title ); ?></span>
 						</a>
 					</li>
 				<?php endforeach; ?>

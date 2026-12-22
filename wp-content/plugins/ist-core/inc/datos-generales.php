@@ -124,7 +124,7 @@ function ist_datos_nosotros(): array {
 		),
 		'Dónde puedes estudiar (los países salen solos, con sus programas publicados)' => array(
 			'nosotros_donde_titulo' => array( $titulo, 'texto', 'Dónde puedes *estudiar y trabajar*', $ocultar ),
-			'nosotros_donde_texto'  => array( 'Descripción', 'parrafo', 'Trabajamos con instituciones en ciudades como Nueva York, Boston, San Diego, San Francisco, Toronto y Vancouver. Entra en cada país y mira sus programas.' ),
+			'nosotros_donde_texto'  => array( 'Descripción', 'parrafo', 'Elige un país y mira qué programas tiene.' ),
 		),
 		'Equipo (opcional)' => array(
 			'nosotros_equipo_titulo' => array( $titulo, 'texto', 'Quién *te acompaña*' ),
