@@ -118,7 +118,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 - **Datos debajo de los botones:** uno por línea, de preferencia tres y cortos. Si la línea empieza con un número (`8 programas`), el número sale destacado; las demás llevan un ícono: el de documento si hablan de documentos o visa, y un visto en otro caso.
 - **Razones** y **Pasos junto al formulario:** uno por línea, `Título: explicación`. Sin pasos propios, salen los de Datos generales.
 - **Preguntas:** una por línea, la pregunta con sus signos y luego la respuesta: `¿La asesoría tiene costo? No, es gratuita.`
-- **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y hasta tres nombres.
+- **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y el nombre del primero; si hay más, se suma la cantidad ("Estados Unidos +3").
 
 ## Editar la página Destinos
 **InterStudies → Página Destinos** tiene, en el orden de la página, la portada, el título de los países, cómo elegir, la galería, las preguntas y el título del formulario. Se escribe igual que la página Programas.
