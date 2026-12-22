@@ -140,6 +140,8 @@ function ist_datos_nosotros(): array {
 			'nosotros_oficina_foto'   => array( 'Foto', 'foto', '', 'Sin foto, sale la imagen de ejemplo.' ),
 			'nosotros_oficina_titulo' => array( $titulo, 'texto', 'Nuestra oficina *en Guayaquil*', $ocultar ),
 			'nosotros_oficina_texto'  => array( 'Descripción', 'parrafo', 'Conversa con nosotros en persona, por WhatsApp o por correo.' ),
+			'nosotros_oficina_boton'  => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'De 2 a 4 palabras. Vacío, no sale.' ),
+			'nosotros_oficina_mensaje' => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero información para estudiar en el extranjero.', 'Corto. La persona puede cambiarlo antes de enviarlo.' ),
 		),
 		'Sección del formulario' => array(
 			'nosotros_asesoria_titulo' => array( $titulo, 'texto', 'Cuéntanos a dónde *quieres llegar*', 'Vacío, sale el de Datos generales.' ),

@@ -69,7 +69,7 @@ Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos es
 5. Cifras (H2), opcional
 6. Dónde puedes estudiar (H2): bandera y nombre de los países con programas publicados, con su enlace (automático)
 7. Equipo y testimonios (H2), opcionales
-8. Oficina (H2): foto, dirección, WhatsApp y correo de `inc/contact.php`
+8. Oficina (H2): foto, dirección, WhatsApp y correo de `inc/contact.php`, y botón de WhatsApp con mensaje editable
 9. Asesoría gratuita con el formulario
 
 Las secciones opcionales no salen sin datos. Las fotos de historia y oficina muestran "Foto de ejemplo" hasta elegir una. Yoast imprime la organización; el tema le añade dirección y contacto (`LocalBusiness`) y marca la página como `AboutPage`. El código está en `inc/nosotros.php` y `assets/css/nosotros.css`.

@@ -240,6 +240,7 @@ function ist_nosotros_oficina(): void {
 		return;
 	}
 	$texto = ist_general( 'nosotros_oficina_texto' );
+	$boton = ist_general( 'nosotros_oficina_boton' );
 	?>
 	<section class="section section--arena">
 		<div class="wrap incluye incluye--foto incluye--derecha">
@@ -252,7 +253,9 @@ function ist_nosotros_oficina(): void {
 					<div><dt>WhatsApp</dt><dd><a href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( IST_WHATSAPP_VISIBLE ); ?></a></dd></div>
 					<div><dt>Correo</dt><dd><a href="mailto:<?php echo esc_attr( IST_EMAIL ); ?>"><?php echo str_replace( '@', '@<wbr>', esc_html( IST_EMAIL ) ); ?></a></dd></div>
 				</dl>
-				<div class="botones botones--cierre"><a class="btn btn--secundario" href="<?php echo esc_url( IST_MAPA_URL ); ?>" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>
+				<?php if ( '' !== $boton ) : ?>
+					<div class="botones botones--cierre"><a class="btn" href="<?php echo esc_url( ist_whatsapp_url( ist_general( 'nosotros_oficina_mensaje' ) ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $boton ); ?></a></div>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>

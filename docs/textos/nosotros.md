@@ -40,7 +40,9 @@ Los países salen solos. No se nombran lugares sin programas.
 
 6. OFICINA  
 Título: Nuestra oficina en Guayaquil  
-Texto: Conversa con nosotros en persona, por WhatsApp o por correo.
+Texto: Conversa con nosotros en persona, por WhatsApp o por correo.  
+Botón: Escribir por WhatsApp  
+Mensaje: Hola, InterStudies. Quiero información para estudiar en el extranjero.
 
 7. CIERRE  
 Título: Cuéntanos a dónde quieres llegar  
