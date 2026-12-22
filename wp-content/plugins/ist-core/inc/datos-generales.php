@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Todos los campos de las tres pantallas, por clave. */
+/** Todos los campos de las cuatro pantallas, por clave. */
 function ist_datos_campos(): array {
-	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ) );
+	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ) );
 }
 
 function ist_datos_generales(): array {
@@ -83,6 +83,69 @@ function ist_datos_destinos(): array {
 		'Sección del formulario' => array(
 			'destinos_asesoria_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿Dudas *entre dos países*?', 'Vacío, sale el de Datos generales.' ),
 			'destinos_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Te ayudamos a compararlos sin costo. Déjanos tus datos y un asesor se comunicará contigo.', 'Vacía, sale la de Datos generales.' ),
+		),
+	);
+}
+
+function ist_datos_nosotros(): array {
+	$titulo  = 'Título (entre asteriscos va resaltado)';
+	$ocultar = 'Vacío, la sección no sale.';
+
+	return array(
+		'Portada' => array(
+			'nosotros_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con las personas a la derecha: el texto va a la izquierda.' ),
+			'nosotros_etiqueta' => array( 'Etiqueta', 'texto', 'Quiénes somos' ),
+			'nosotros_titulo'   => array( $titulo, 'texto', 'Somos InterStudies, agencia de estudios en el extranjero *en Guayaquil*' ),
+			'nosotros_texto'    => array( 'Texto', 'parrafo', 'Acompañamos a jóvenes y profesionales de Ecuador que quieren estudiar, trabajar o hacer prácticas en otro país, con información clara desde la primera conversación.' ),
+			'nosotros_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'nosotros_datos'    => array( 'Datos debajo de los botones: uno por línea', 'parrafo', "8 programas\n9 destinos", 'Si la línea empieza con un número, sale destacado. Las demás llevan un ícono. Quedan mejor tres datos cortos.' ),
+		),
+		'Nuestra historia' => array(
+			'nosotros_historia_foto'   => array( 'Foto', 'foto', '', 'Sin foto, sale la imagen de ejemplo.' ),
+			'nosotros_historia_titulo' => array( $titulo, 'texto', 'Somos el puente entre *tus sueños y el mundo*', $ocultar ),
+			'nosotros_historia_texto'  => array( 'Texto: deja una línea en blanco entre párrafos', 'parrafo', "InterStudies es una agencia educativa que ofrece a estudiantes y jóvenes profesionales de Ecuador oportunidades de estudio, trabajo e intercambio cultural en el extranjero.\n\nDesde nuestros inicios acompañamos a cada participante de forma personalizada, con programas que unen educación, experiencia internacional y desarrollo profesional, junto a instituciones y aliados en distintos países.\n\nNo solo gestionamos procesos. Queremos que vuelvas con más preparación, otra visión del mundo y nuevas puertas abiertas." ),
+		),
+		'Qué puedes esperar' => array(
+			'nosotros_esperar_titulo' => array( $titulo, 'texto', 'Lo que puedes esperar *de nosotros*', $ocultar ),
+			'nosotros_esperar_texto'  => array( 'Descripción', 'parrafo', 'Irte a otro país es una decisión grande, para ti y para tu familia. Así trabajamos contigo.' ),
+			'nosotros_esperar_lista'  => array( 'Puntos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Asesores que conocen cada programa: Te explican diferencias, requisitos y tiempos sin rodeos.\nAtención a tu caso: Partimos de tu perfil, tu nivel de idioma y tu presupuesto.\nTodo el proceso en orden: Inscripción, documentos y seguimiento con herramientas digitales, para que sepas en qué paso estás.\nClaridad con la visa: La decide el consulado. Nosotros te ayudamos a llegar bien preparado.", 'Quedan mejor cuatro o seis. El ícono sale solo, según el título.' ),
+		),
+		'Misión y visión' => array(
+			'nosotros_mision_foto'   => array( 'Foto de fondo', 'foto', '', 'Sale detrás, con un velo azul. Sin foto, el fondo queda azul.' ),
+			'nosotros_mision_titulo' => array( $titulo, 'texto', 'Misión y visión *de InterStudies*', $ocultar ),
+			'nosotros_mision'        => array( 'Misión: frase principal', 'parrafo', 'Impulsar el desarrollo académico, profesional y personal de jóvenes y profesionales.', 'Sale en grande. Vacía, el bloque no sale.' ),
+			'nosotros_mision_texto'  => array( 'Misión: texto de apoyo', 'parrafo', 'Lo hacemos con experiencias internacionales de estudio, trabajo y cultura, y te acompañamos en cada etapa.' ),
+			'nosotros_vision'        => array( 'Visión: frase principal', 'parrafo', 'Ser un referente en programas de intercambio y experiencias internacionales.', 'Sale en grande. Vacía, el bloque no sale.' ),
+			'nosotros_vision_texto'  => array( 'Visión: texto de apoyo', 'parrafo', 'Queremos inspirar a jóvenes y profesionales a desarrollarse como ciudadanos del mundo, con visión global y competencias académicas y culturales.' ),
+		),
+		'Cifras (opcional)' => array(
+			'nosotros_cifras_titulo' => array( $titulo, 'texto', 'InterStudies *en cifras*' ),
+			'nosotros_cifras'        => array( 'Una por línea, empezando con el número', 'parrafo', '', 'Ejemplo de formato: 9 destinos. Solo cifras que puedas comprobar. Sin cifras, la sección no sale.' ),
+		),
+		'Dónde puedes estudiar (los países salen solos, con sus programas publicados)' => array(
+			'nosotros_donde_titulo' => array( $titulo, 'texto', 'Dónde puedes *estudiar y trabajar*', $ocultar ),
+			'nosotros_donde_texto'  => array( 'Descripción', 'parrafo', 'Elige un país y mira qué programas tiene.' ),
+		),
+		'Equipo (opcional)' => array(
+			'nosotros_equipo_titulo' => array( $titulo, 'texto', 'Quién *te acompaña*' ),
+			'nosotros_equipo_texto'  => array( 'Descripción', 'parrafo', '' ),
+			'nosotros_equipo'        => array( 'Personas: una por línea, con el nombre, dos puntos y el cargo', 'parrafo', '', 'Sin personas, la sección no sale.' ),
+			'nosotros_equipo_fotos'  => array( 'Fotos (hasta 6)', 'fotos', '', 'En el mismo orden que las personas: la primera foto es de la primera línea.' ),
+		),
+		'Testimonios (opcional)' => array(
+			'nosotros_testimonios_titulo' => array( $titulo, 'texto', 'Lo que cuentan *quienes ya viajaron*' ),
+			'nosotros_testimonios'        => array( 'Uno por línea: nombre y programa, dos puntos y lo que dijo', 'parrafo', '', 'Solo testimonios reales y con permiso de la persona. Sin testimonios, la sección no sale.' ),
+		),
+		'Oficina (dirección, WhatsApp y correo salen solos)' => array(
+			'nosotros_oficina_foto'   => array( 'Foto', 'foto', '', 'Sin foto, sale la imagen de ejemplo.' ),
+			'nosotros_oficina_titulo' => array( $titulo, 'texto', 'Nuestra oficina *en Guayaquil*', $ocultar ),
+			'nosotros_oficina_texto'  => array( 'Descripción', 'parrafo', 'Conversa con nosotros en persona, por WhatsApp o por correo.' ),
+			'nosotros_oficina_boton'  => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'De 2 a 4 palabras. Vacío, no sale.' ),
+			'nosotros_oficina_mensaje' => array( 'Mensaje que se escribe solo en WhatsApp', 'texto', 'Hola, InterStudies. Quiero información para estudiar en el extranjero.', 'Corto. La persona puede cambiarlo antes de enviarlo.' ),
+		),
+		'Sección del formulario' => array(
+			'nosotros_asesoria_titulo' => array( $titulo, 'texto', 'Cuéntanos a dónde *quieres llegar*', 'Vacío, sale el de Datos generales.' ),
+			'nosotros_asesoria_texto'  => array( 'Descripción', 'parrafo', 'La primera conversación es gratis y sin compromiso.', 'Vacía, sale la de Datos generales.' ),
 		),
 	);
 }
@@ -186,6 +249,7 @@ add_action(
 		$paginas = array(
 			'ist-datos-programas' => array( 'Página Programas', 'ist_datos_programas' ),
 			'ist-datos-destinos'  => array( 'Página Destinos', 'ist_datos_destinos' ),
+			'ist-datos-nosotros'  => array( 'Página Nosotros', 'ist_datos_nosotros' ),
 		);
 		foreach ( $paginas as $slug => list( $titulo, $campos ) ) {
 			$pagina = add_submenu_page( 'ist-datos', $titulo, $titulo, 'edit_pages', $slug, static fn() => ist_pintar_datos( $titulo, $campos() ) );

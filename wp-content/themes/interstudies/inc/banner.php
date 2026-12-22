@@ -60,7 +60,7 @@ function ist_banner( array $banner ): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
+		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() || ist_es_nosotros() ) {
 			wp_enqueue_style( 'ist-banner', get_theme_file_uri( 'assets/css/banner.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/banner.css' ) );
 			wp_enqueue_script( 'ist-banner', get_theme_file_uri( 'assets/js/banner.js' ), array(), ist_asset_version( 'assets/js/banner.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}

@@ -60,8 +60,22 @@ Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos 
 
 El código está en `inc/inicio.php`, `assets/css/inicio.css` y `assets/js/buscador.js`.
 
-## Nosotros, Contacto
-Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+## Nosotros `/nosotros/`
+Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos están en InterStudies → Página Nosotros; la página solo guarda el SEO de Yoast.
+1. Portada (`ist_banner()`) con el **H1** y botones a la asesoría y a Programas
+2. Nuestra historia (H2): foto y texto
+3. Qué puedes esperar (H2): un boleto por punto, con talón azul e ícono, que sale según el título
+4. Misión y visión (H2): dos bloques con frase principal y texto de apoyo, sobre una foto con velo azul
+5. Cifras (H2), opcional
+6. Dónde puedes estudiar (H2): bandera y nombre de los países con programas publicados, con su enlace (automático)
+7. Equipo y testimonios (H2), opcionales
+8. Oficina (H2): foto, dirección, WhatsApp y correo de `inc/contact.php`, y botón de WhatsApp con mensaje editable
+9. Asesoría gratuita con el formulario
+
+Las secciones opcionales no salen sin datos. Las fotos de historia y oficina muestran "Foto de ejemplo" hasta elegir una. Yoast imprime la organización; el tema le añade dirección y contacto (`LocalBusiness`) y marca la página como `AboutPage`. El código está en `inc/nosotros.php` y `assets/css/nosotros.css`.
+
+## Contacto
+Se arma con secciones fijas (título, texto, botón, imagen), cada una editable: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
 
 ## Blog
 Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.
