@@ -46,10 +46,11 @@ function ist_foto( int $id, string $clave ): int {
 
 function ist_pase( int $id, int $destino, string $lugar, array $datos ): void {
 	$principal = ist_foto( $id, 'ist_foto_principal' );
+	$ejemplo   = 'destino' === get_post_type( $id ) ? ist_foto_ejemplo() : 0;
 	?>
 	<div class="pase-caja">
 		<?php foreach ( array( 1, 2 ) as $n ) : ?>
-			<?php $img = ist_foto( $id, "ist_foto_polaroid_{$n}" ); ?>
+			<?php $img = ist_foto( $id, "ist_foto_polaroid_{$n}" ) ?: $ejemplo; ?>
 			<?php if ( $img ) : ?>
 				<?php echo wp_get_attachment_image( $img, 'medium', false, array( 'class' => "polaroid polaroid--{$n}", 'loading' => 'eager', 'sizes' => '(max-width: 900px) 140px, 190px' ) ); ?>
 			<?php endif; ?>
