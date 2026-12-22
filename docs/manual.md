@@ -100,13 +100,12 @@ Todos los enlaces de WhatsApp (barra superior, botones, footer y botón flotante
 Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: pestaña **Portada → Mensaje de WhatsApp**. Vacío, sale el general. El número se cambia desde el código (`inc/contact.php`).
 
 ## Editar la página de inicio
-**Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Etapas, Programas y destinos, Por qué y proceso, Preguntas, Guías y formulario. Al terminar, **Actualizar**.
+**Páginas → Inicio**. Todo está en pestañas, en el orden de la página: Portada, Etapas, Programas y destinos, Por qué y proceso, Preguntas y Formulario. Al terminar, **Actualizar**.
 
 - Una sección **sin título no sale**. Así se oculta sin borrar su contenido. Las preguntas se ocultan quitándolas; la portada, el buscador y el formulario salen siempre.
 - **Buscador:** no tiene textos que editar. Los programas y destinos salen solos y, al elegir uno, la otra lista muestra solo lo disponible. Lleva a la página del programa en ese país; si solo se elige uno, a la de ese programa o destino.
 - **Etapas:** cada una es una postal con foto, nombre, texto y los programas que marques. Quedan mejor cuatro, con hasta tres programas cada una.
 - **Tarjetas de programas y países:** salen solas. La foto se cambia en la ficha de cada uno (Fotos → Foto de la tarjeta) y la frase del país en Destinos → el país → Portada → **Frase de la tarjeta**. Los países van en un carrusel: el del centro muestra su frase y el botón, y los demás solo el nombre y cuántos programas tienen. Avanza solo hasta que el visitante elige uno. Empieza por el primer país; el orden se cambia en la ficha del destino.
-- **Guías:** las tres últimas entradas publicadas del blog. Sin entradas, la sección no sale.
 
 **Duplicar:** la página se puede copiar con un plugin de duplicar. La copia lleva sus propios textos y fotos, y editarla no cambia la original. Para que una copia sea la portada del sitio, elígela en **Ajustes → Lectura → Página de inicio**. Si vas a dejar las dos publicadas, cambia en la copia el título y la descripción de Yoast.
 
@@ -139,7 +138,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
    - **Etiquetas:** de una a cuatro, de las que ya existen: Work and Travel, Visa J-1, Pasantías, Au Pair, Inglés, España y Documentos. No se ven en el artículo: sirven para ordenar las entradas en el admin y cada una tiene su página, `/blog/etiqueta/<etiqueta>/`. Crea una nueva solo si va a tener dos artículos o más, y ponle descripción.
    - **Slug:** la dirección, corta y sin fechas.
 4. En la caja de **Yoast SEO**, completa la frase clave, el título y la descripción.
-5. **Publicar**. Sale solo en el blog, en su categoría y en las guías del inicio.
+5. **Publicar**. Sale solo en el blog y en su categoría.
 
 Para dejar un artículo siempre de primero en el blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
 
@@ -288,7 +287,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Header, menú, footer y 404 | Hecho |
 | Programas y Destinos: estructura y plantillas (issue 105) | Hecho, con Inglés en Australia de ejemplo |
 | Página Programas | Hecho; faltan fotos reales en siete tarjetas |
-| Inicio (issue 106) | Hecho; faltan fotos reales de seis países y las guías del blog |
+| Inicio (issue 106) | Hecho; faltan fotos reales de seis países |
 | Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
 | Contacto (issue 107) | Pendiente |
 | Blog | Hecho; faltan los artículos reales. Hay tres de ejemplo |

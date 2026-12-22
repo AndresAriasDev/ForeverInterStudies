@@ -198,25 +198,6 @@ function ist_inicio_destinos(): void {
 	<?php
 }
 
-function ist_inicio_guias(): void {
-	$titulo = (string) ist_meta( 'ist_guias_titulo' );
-	if ( '' === $titulo ) {
-		return;
-	}
-	$guias = array();
-	foreach ( get_posts( array( 'numberposts' => 3 ) ) as $e ) {
-		$guias[] = array(
-			'id'      => $e->ID,
-			'nombre'  => $e->post_title,
-			'texto'   => '',
-			'destino' => 0,
-			'accion'  => 'Leer guía',
-			'foto'    => ist_foto( $e->ID, 'ist_foto_principal' ),
-		);
-	}
-	ist_seccion_opciones( $titulo, (string) ist_meta( 'ist_guias_texto' ), $guias, false );
-}
-
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
