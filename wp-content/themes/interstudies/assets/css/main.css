@@ -54,6 +54,7 @@ b, strong { font-weight: 600; }
 .section { padding-block: var(--ist-espacio-seccion); }
 .section:not([class*="section--"]) + .section:not([class*="section--"]) { padding-top: 0; }
 
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: .5rem 1rem; }
 

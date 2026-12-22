@@ -59,6 +59,20 @@ Ya están publicadas en cada país con los datos de los documentos. Falta que In
 8. Alemania: cuenta bloqueada de 992 EUR por mes en 2026, y si se puede trabajar durante el curso de alemán.  
 9. Holanda: requisitos de soltero, sin hijos y no haber sido Au Pair antes.
 
+## Para los artículos del blog
+
+Los nueve usan los datos de las páginas de programas. Antes de publicar el sitio, InterStudies confirma:
+
+1. Internship o Trainee: experiencia (6 meses; 1 año con título o 5 sin título), edad de 18 a 34 años, y si Internship es solo para hotelería, turismo y gastronomía.  
+2. Camp Counselor o Work and Travel: duración de Camp Counselor (8 a 10 semanas), examen de inglés, y si la certificación en primeros auxilios se puede obtener después de aplicar.  
+3. Entrevista de la visa J-1: la lista de documentos sale del Departamento de Estado. ¿Los patrocinadores o el consulado en Ecuador piden algo más?  
+4. Maestrías en España: ¿solo se apostillan el título y las notas? ¿El orden de los pasos es el que siguen ustedes?  
+5. Estudiar la universidad en España: inscripción de febrero a abril y una sola convocatoria al año, ¿vale para universidades públicas y privadas?  
+6. Dónde estudiar inglés: duración mínima por país (3 meses en Estados Unidos, Canadá y Australia; 4 en Malta, Nueva Zelanda y Dubái).  
+7. Qué es ser Au Pair: edad, idioma y horas de experiencia de cada país.  
+8. Work and Travel desde Ecuador: edad, meses de cada temporada y viaje al terminar el programa.  
+9. Qué nivel de inglés necesitas: nivel que pide cada programa.
+
 ## Para Nosotros, Destinos, Blog y Contacto
 
 1. Nosotros: año de inicio, quién fundó InterStudies y por qué.  

@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Todos los campos de las cuatro pantallas, por clave. */
+/** Todos los campos de todas las pantallas, por clave. */
 function ist_datos_campos(): array {
-	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ) );
+	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ), ...array_values( ist_datos_blog() ) );
 }
 
 function ist_datos_generales(): array {
@@ -150,6 +150,28 @@ function ist_datos_nosotros(): array {
 	);
 }
 
+function ist_datos_blog(): array {
+	$titulo = 'Título (entre asteriscos va resaltado)';
+
+	return array(
+		'Inicio del blog (los artículos salen solos, primero el más reciente)' => array(
+			'blog_titulo' => array( $titulo, 'texto', '¿Sobre qué *quieres leer*?', 'Es el título principal de la página. En una categoría sale su nombre.' ),
+			'blog_texto'  => array( 'Descripción', 'parrafo', 'Guías para estudiar y trabajar en el extranjero. Elige un tema o empieza por lo más nuevo.', 'En una categoría sale su descripción, que se cambia en Entradas → Categorías.' ),
+		),
+		'Al final de cada artículo' => array(
+			'blog_invita_titulo'       => array( $titulo, 'texto', '¿Prefieres que te lo *expliquemos a ti*?', 'Vacío, el recuadro no sale.' ),
+			'blog_invita_texto'        => array( 'Descripción', 'parrafo', 'Cuéntanos tu caso y te decimos qué opciones van contigo. La primera conversación es gratis.' ),
+			'blog_boton'               => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea.' ),
+			'blog_invita_whatsapp'     => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'El mensaje se escribe solo, con el título del artículo. Vacío, no sale.' ),
+			'blog_relacionadas_titulo' => array( 'Título de los artículos relacionados (entre asteriscos va resaltado)', 'texto', 'Sigue *leyendo*', 'Salen hasta tres, primero los de la misma categoría. Vacío, la sección no sale.' ),
+		),
+		'Sección del formulario' => array(
+			'blog_asesoria_titulo' => array( $titulo, 'texto', 'De leer a *hacer la maleta*', 'Vacío, sale el de Datos generales.' ),
+			'blog_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Déjanos tus datos y un asesor se comunicará contigo para resolver tus dudas.', 'Vacía, sale la de Datos generales.' ),
+		),
+	);
+}
+
 function ist_dato( string $clave ): string {
 	$guardados = get_option( 'ist_datos', array() );
 	if ( is_array( $guardados ) && array_key_exists( $clave, $guardados ) ) {
@@ -250,6 +272,7 @@ add_action(
 			'ist-datos-programas' => array( 'Página Programas', 'ist_datos_programas' ),
 			'ist-datos-destinos'  => array( 'Página Destinos', 'ist_datos_destinos' ),
 			'ist-datos-nosotros'  => array( 'Página Nosotros', 'ist_datos_nosotros' ),
+			'ist-datos-blog'      => array( 'Página Blog', 'ist_datos_blog' ),
 		);
 		foreach ( $paginas as $slug => list( $titulo, $campos ) ) {
 			$pagina = add_submenu_page( 'ist-datos', $titulo, $titulo, 'edit_pages', $slug, static fn() => ist_pintar_datos( $titulo, $campos() ) );

@@ -78,7 +78,20 @@ Las secciones opcionales no salen sin datos. Las fotos de historia y oficina mue
 Se arma con secciones fijas (título, texto, botón, imagen), cada una editable: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
 
 ## Blog
-Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.
+Entradas normales de WordPress. Los textos fijos están en InterStudies → Página Blog.
+
+**Portada `/blog/`, categorías `/blog/categoria/<tema>/` y etiquetas** (`home.php`; `archive.php` la reutiliza)
+1. Listado, sin banner: **H1** y descripción (en una categoría, los suyos), enlaces a las categorías con entradas, y una tarjeta horizontal por artículo, con forma de boleto (en móvil, foto arriba), solo con la fecha. Paginación de WordPress, cada 12
+2. Asesoría gratuita con el formulario
+
+**Artículo `/blog/<slug>/`** (`single-post.php`)
+1. Migas, **H1**, extracto, firma "InterStudies" y fecha (o la de actualización); debajo, la imagen destacada
+2. Texto en una sola columna centrada de 750 px, sin tabla de contenido
+3. Invitación a la asesoría y a WhatsApp, con el título del artículo en el mensaje
+4. Hasta tres relacionados: primero los de su categoría, luego los más recientes
+5. Asesoría gratuita con el formulario
+
+Sin imagen destacada sale "Foto de ejemplo". Las páginas de autor y de fecha llevan al blog. El código está en `inc/blog.php` y `assets/css/blog.css`. Cada artículo enlaza a la página del programa del que habla.
 
 ## Reglas de las páginas
 - Un solo H1 por página, jerarquía de encabezados limpia.
