@@ -79,12 +79,16 @@ function ist_nosotros_esperar(): void {
 	<section class="section section--arena">
 		<div class="wrap">
 			<?php ist_inicio_cabecera( $titulo, ist_general( 'nosotros_esperar_texto' ) ); ?>
-			<ul class="info info--fichas">
+			<ul class="boletos" style="--ist-columnas: <?php echo in_array( count( $puntos ), array( 3, 5, 6, 9 ), true ) ? 3 : 4; ?>">
 				<?php foreach ( $puntos as list( $nombre, $detalle ) ) : ?>
-					<li>
-						<span class="info__icono"><?php echo ist_icono( ist_nosotros_icono( $nombre ) ); ?></span>
-						<?php if ( '' !== $nombre ) : ?><h3><?php echo esc_html( $nombre ); ?></h3><?php endif; ?>
-						<p><?php echo esc_html( $detalle ); ?></p>
+					<li class="boleto">
+						<div class="boleto__cuerpo">
+							<div class="boleto__talon"><span class="boleto__icono"><?php echo ist_icono( ist_nosotros_icono( $nombre ) ); ?></span></div>
+							<div class="boleto__texto">
+								<?php if ( '' !== $nombre ) : ?><h3><?php echo esc_html( $nombre ); ?></h3><?php endif; ?>
+								<p><?php echo esc_html( $detalle ); ?></p>
+							</div>
+						</div>
 					</li>
 				<?php endforeach; ?>
 			</ul>

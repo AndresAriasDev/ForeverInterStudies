@@ -64,7 +64,7 @@ El código está en `inc/inicio.php`, `assets/css/inicio.css` y `assets/js/busca
 Página normal con la dirección `nosotros` (`page-nosotros.php`). Sus textos están en InterStudies → Página Nosotros; la página solo guarda el SEO de Yoast.
 1. Portada (`ist_banner()`) con el **H1** y botones a la asesoría y a Programas
 2. Nuestra historia (H2): foto y texto
-3. Qué puedes esperar (H2): puntos con ícono, que sale según el título
+3. Qué puedes esperar (H2): un boleto por punto, con talón azul e ícono, que sale según el título
 4. Misión y visión (H2), sobre fondo oscuro
 5. Cifras (H2), opcional
 6. Dónde puedes estudiar (H2): los países con programas publicados, con su enlace (automático)

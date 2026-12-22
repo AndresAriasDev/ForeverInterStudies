@@ -1,4 +1,28 @@
-.info--fichas > li > p { font-size: 1.0625rem; }
+/* Boletos: talón azul con el ícono, corte punteado y texto. La ruta pasa de un boleto al siguiente. */
+.boletos { display: grid; grid-template-columns: repeat(var(--ist-columnas), minmax(0, 1fr)); gap: var(--ist-espacio-grilla); margin: 0; padding: 0; list-style: none; }
+.boleto { --ist-talon: 10rem; --ist-muesca: 12px; display: flex; filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--wp--preset--color--indigo) 16%, transparent)); }
+.boleto__cuerpo {
+	display: flex; flex-direction: column; width: 100%; overflow: hidden; border-radius: 22px; background: #fff;
+	-webkit-mask: radial-gradient(circle var(--ist-muesca) at 0 var(--ist-talon), #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% var(--ist-talon), #0000 96%, #000) right / 51% 100% no-repeat;
+	mask: radial-gradient(circle var(--ist-muesca) at 0 var(--ist-talon), #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--ist-muesca) at 100% var(--ist-talon), #0000 96%, #000) right / 51% 100% no-repeat;
+}
+.boleto__talon { position: relative; isolation: isolate; flex: none; display: grid; place-items: center; height: var(--ist-talon); background: var(--wp--preset--color--indigo); }
+.boleto__talon::before {
+	content: ""; position: absolute; z-index: -1; inset: 50% 0 auto; height: 60px; margin-top: -30px;
+	background: var(--wp--preset--color--ambar); opacity: .75;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 60' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 30C45 2 95 2 140 30S235 58 280 30' stroke='%23000' stroke-width='2' stroke-dasharray='1 9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 60' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 30C45 2 95 2 140 30S235 58 280 30' stroke='%23000' stroke-width='2' stroke-dasharray='1 9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.boleto__talon::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: -1px; border-top: 2px dashed rgba(255, 255, 255, .55); }
+.boleto__icono {
+	display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+	background: var(--wp--preset--color--ambar); color: var(--wp--preset--color--indigo);
+	box-shadow: 0 0 0 9px var(--wp--preset--color--indigo); transition: scale .3s cubic-bezier(.23, 1, .32, 1), rotate .3s cubic-bezier(.23, 1, .32, 1);
+}
+.boleto__icono svg { width: 42px; height: 42px; }
+.boleto__texto { padding: 1.625rem 1.5rem 1.75rem; }
+.boleto h3 { margin: 0; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
+.boleto p { margin: .625rem 0 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
 
 .proposito { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--ist-espacio-bloque) 4rem; max-width: 1040px; margin-inline: auto; }
 .proposito > div { padding-top: 1.5rem; border-top: 2px solid var(--wp--preset--color--ambar); }
@@ -46,18 +70,36 @@
 @media (hover: hover) and (pointer: fine) {
 	.rumbo:hover { color: var(--wp--preset--color--naranja-texto); }
 	.rumbo:hover::after { translate: 4px 0; }
+	.boleto:hover .boleto__icono { scale: 1.08; rotate: -6deg; }
 }
 @media (max-width: 1000px) {
 	.rumbos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.boletos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.equipo li { width: calc((100% - var(--ist-espacio-grilla)) / 2); }
 }
 @media (max-width: 760px) {
 	.rumbos { grid-template-columns: minmax(0, 1fr); }
+	.boletos { grid-template-columns: minmax(0, 1fr); }
+	.boleto { --ist-talon: 5.75rem; --ist-muesca: 10px; }
+	.boleto__cuerpo {
+		flex-direction: row; border-radius: 20px;
+		-webkit-mask: radial-gradient(circle var(--ist-muesca) at var(--ist-talon) 0, #0000 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--ist-muesca) at var(--ist-talon) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+		mask: radial-gradient(circle var(--ist-muesca) at var(--ist-talon) 0, #0000 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--ist-muesca) at var(--ist-talon) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+	}
+	.boleto__talon { width: var(--ist-talon); height: auto; }
+	.boleto__talon::before { content: none; }
+	.boleto__talon::after { inset: 16px -1px 16px auto; border: 0; border-left: 2px dashed rgba(255, 255, 255, .55); }
+	.boleto__icono { width: 56px; height: 56px; box-shadow: none; }
+	.boleto__icono svg { width: 30px; height: 30px; }
+	.boleto__texto { flex: 1; align-self: center; min-width: 0; padding: 1.25rem 1.125rem 1.25rem 1.25rem; }
+	.boleto h3 { font-size: 1.1875rem; }
+	.boleto p { margin-top: .375rem; font-size: 1rem; line-height: 1.5; }
 	.rumbo { min-height: 4.75rem; }
 	.historia .lead { text-align: left; }
 	.proposito p { font-size: 1.125rem; }
 	.oficina > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.rumbo, .rumbo::after { transition: none; }
+	.rumbo, .rumbo::after, .boleto__icono { transition: none; }
+	.boleto:hover .boleto__icono { scale: none; rotate: none; }
 }
