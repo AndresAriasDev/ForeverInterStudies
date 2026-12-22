@@ -1,0 +1,113 @@
+.section--buscador { padding-block: var(--ist-espacio-bloque); }
+.buscador {
+	display: grid; grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr) auto; align-items: end; gap: 1.25rem;
+	max-width: 1040px; margin-inline: auto; padding: 1.75rem; border-radius: 22px; background: #fff;
+	box-shadow: 0 14px 32px -4px color-mix(in srgb, var(--wp--preset--color--indigo) 16%, transparent);
+}
+.buscador__campo { display: grid; gap: .5rem; font-size: 1rem; font-weight: 500; }
+.buscador select {
+	width: 100%; min-height: 54px; padding: 0 2.75rem 0 1rem; border-radius: var(--ist-radius); cursor: pointer; appearance: none;
+	border: 1.5px solid color-mix(in srgb, var(--wp--preset--color--indigo) 55%, transparent);
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .875rem center / 22px no-repeat #fff;
+	color: var(--wp--preset--color--indigo); font: inherit; font-size: 1.125rem; font-weight: 500; text-overflow: ellipsis;
+	transition: border-color .2s ease;
+}
+.buscador select:focus { outline: 0; border-color: var(--wp--preset--color--naranja-texto); box-shadow: inset 0 0 0 1px var(--wp--preset--color--naranja-texto); }
+.buscador .pase__vuelo { height: 54px; }
+.buscador .btn { width: auto; min-width: 12.5rem; }
+
+.postal__destinos a { grid-template-columns: minmax(0, 1fr); }
+.postal__destinos .bandera { display: none; }
+
+/* Destinos: la tarjeta del centro va completa; las de los lados, más pequeñas y solo con país y programas. */
+.section--paises { overflow-x: clip; }
+.paises {
+	--ist-ancho: 460px; --ist-chica: .8; --ist-hueco: 1.75rem; --ist-curva: cubic-bezier(.32, .72, 0, 1);
+	display: flex; gap: var(--ist-hueco); margin: var(--ist-espacio-bloque) 0 0; padding: 0 1.25rem; overflow-x: auto; list-style: none;
+}
+.pais {
+	position: relative; isolation: isolate; overflow: hidden; flex: none;
+	display: flex; flex-direction: column; justify-content: flex-end; width: var(--ist-ancho); height: 33rem; padding: 2rem; border-radius: 24px;
+	background: var(--wp--preset--color--indigo); color: #fff;
+}
+.pais__foto { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pais::before, .pais::after { content: ""; position: absolute; z-index: -1; inset: 0; }
+.pais::before { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 90%, transparent) 88%); }
+.pais::after { background: linear-gradient(transparent 34%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 86%, transparent) 66%, color-mix(in srgb, var(--wp--preset--color--indigo-noche) 96%, transparent)); }
+.pais .bandera { position: absolute; left: 2rem; top: 2rem; width: 60px; height: 40px; box-shadow: 0 0 0 2px #fff; }
+.pais h3 { margin: 0; color: #fff; font-size: 2.125rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.pais p { margin: 0; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+.pais .pais__total { margin-top: .375rem; color: var(--wp--preset--color--ambar); font-size: 1.25rem; font-weight: 500; }
+.pais__info { display: grid; grid-template-rows: 1fr; }
+.pais__info > div { min-height: 0; }
+.pais__info p { padding-top: .75rem; }
+.pais .btn { width: auto; min-width: 12rem; margin-top: 1.25rem; }
+
+.paises.es-carrusel { position: relative; display: block; height: 33rem; padding: 0; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; }
+.es-carrusel .pais {
+	--ist-uno: clamp(-1, var(--ist-d), 1);
+	position: absolute; left: calc(50% - var(--ist-ancho) / 2); top: 0;
+	translate: calc(var(--ist-uno) * (var(--ist-ancho) * (1 + var(--ist-chica)) / 2 + var(--ist-hueco)) + (var(--ist-d) - var(--ist-uno)) * (var(--ist-ancho) * var(--ist-chica) + var(--ist-hueco)));
+	scale: calc(1 - (1 - var(--ist-chica)) * max(var(--ist-uno), -1 * var(--ist-uno)));
+	transition: translate .55s var(--ist-curva), scale .55s var(--ist-curva);
+}
+.es-carrusel .pais.es-salto, .es-arrastrando .pais { transition: none; }
+.es-arrastrando { cursor: grabbing; }
+.es-carrusel .pais::after { opacity: 0; transition: opacity .4s ease; }
+.es-carrusel .pais__info { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ist-curva), opacity .15s ease; }
+.es-carrusel .pais__info > div { overflow: hidden; visibility: hidden; margin: 0 -.5rem -.5rem; padding: 0 .5rem; transition: visibility .4s; }
+.es-carrusel .pais:not(.es-activa) { cursor: pointer; }
+.es-carrusel .es-activa::after { opacity: 1; }
+.es-carrusel .es-activa .pais__info { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .5s var(--ist-curva), opacity .35s ease .15s; }
+.es-carrusel .es-activa .pais__info > div { visibility: visible; transition: none; padding-bottom: .5rem; }
+
+.paises__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.paises__nav .carrusel__nav { display: flex; }
+.paises__flecha {
+	display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; cursor: pointer;
+	border: 1.5px solid color-mix(in srgb, var(--wp--preset--color--indigo) 35%, transparent); background: #fff; color: var(--wp--preset--color--indigo);
+	transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .16s ease-out;
+}
+.paises__flecha:active { transform: scale(.95); }
+
+.botones--cierre { margin-top: var(--ist-espacio-accion); }
+.botones--centro { justify-content: center; margin-top: var(--ist-espacio-bloque); }
+
+.asesoria__rotulo { margin: var(--ist-espacio-accion) 0 0; font-size: 1.25rem; }
+.asesoria__lista { display: grid; gap: .875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.asesoria__lista li { display: flex; align-items: flex-start; gap: .75rem; font-weight: 500; line-height: 1.4; }
+.asesoria__lista svg { flex: none; padding: 4px; border-radius: 50%; background: var(--wp--preset--color--naranja-texto); color: #fff; stroke-width: 2.5; }
+
+@media (hover: hover) and (pointer: fine) {
+	.buscador select:not(:focus):hover { border-color: var(--wp--preset--color--indigo); }
+	.paises__flecha:hover { border-color: transparent; background: var(--wp--preset--color--indigo); color: #fff; }
+}
+@media (max-width: 1000px) {
+	.buscador { grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr); }
+	.buscador .btn { grid-column: 1 / -1; width: 100%; }
+	.paises { --ist-ancho: 400px; --ist-hueco: 1.25rem; }
+}
+@media (max-width: 760px) {
+	.buscador { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
+	.buscador .pase__vuelo { display: none; }
+	.paises { --ist-ancho: min(76vw, 340px); --ist-chica: .88; --ist-hueco: .75rem; }
+	.pais, .paises.es-carrusel { height: 27.5rem; }
+	.pais { padding: 1.375rem; border-radius: 20px; }
+	.pais .bandera { left: 1.375rem; top: 1.375rem; width: 51px; height: 34px; }
+	.pais h3 { font-size: 1.75rem; }
+	.pais p { font-size: 1.0625rem; }
+	.pais .pais__total { font-size: 1.125rem; }
+	.pais .btn { width: 100%; }
+	.paises__nav { margin-top: .75rem; }
+	.paises__flecha { display: none; }
+	.botones--cierre .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.buscador select, .paises__flecha, .es-carrusel .pais, .es-carrusel .pais__info, .es-carrusel .pais__info > div { transition: none; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+	.postales:has(> :nth-child(4):last-child) { --ist-columnas: 4 !important; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+	.postales:has(> :nth-child(4):last-child) { --ist-columnas: 2 !important; max-width: 38rem; margin-inline: auto; }
+}

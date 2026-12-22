@@ -123,12 +123,7 @@ function ist_pintar_dato( string $clave, array $campo ): void {
 			echo '</div>';
 			break;
 		case 'fotos':
-			$fotos = array_map( 'intval', explode( ',', $valor ) );
-			echo '<div class="ist-fotos__grilla">';
-			for ( $n = 0; $n < 6; $n++ ) {
-				ist_pintar_selector_foto( $nombre . '[]', $fotos[ $n ] ?? 0, 'Foto ' . ( $n + 1 ) );
-			}
-			echo '</div>';
+			ist_pintar_lista_fotos( $nombre, explode( ',', $valor ) );
 			break;
 		default:
 			echo '<input class="large-text" type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $nombre ) . '" value="' . esc_attr( $valor ) . '">';

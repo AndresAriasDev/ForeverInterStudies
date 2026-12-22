@@ -39,8 +39,23 @@ Los fondos alternan entre claro y blanco. El código está en `inc/programas.php
 ## Listado `/destinos/`
 Grilla automática desde los CPT. Debajo, la sección de asesoría con el formulario.
 
-## Inicio, Nosotros, Contacto
-Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Inicio: hero con H1, secciones de valor, proceso, destinos, preguntas, blog y formulario `[ist_formulario]`. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
+## Inicio
+Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos están en los campos de la propia página.
+1. Portada (`ist_banner()`): fotos que cambian solas y texto fijo, con el **H1**
+2. Buscador, sin título: programa y destino. Al elegir en una lista, la otra muestra solo lo disponible; `ist_buscador_url()` lleva a la página que corresponde, también sin JavaScript
+3. Etapas (H2): postales que se giran (`ist_postales()`) con sus programas
+4. Programas (H2): las tarjetas automáticas de `/programas/`, sin filtros
+5. Por qué InterStudies (H2), con el diseño de Qué incluye
+6. Proceso (H2), con el diseño de Cómo te acompañamos
+7. Destinos (H2): carrusel automático sin fin (`assets/js/paises.js`); la tarjeta del centro muestra frase y botón, las demás solo país y número de programas
+8. Preguntas (H2, con schema), sin botón debajo
+9. Guías (H2): tres últimas entradas; sin entradas no sale
+10. Asesoría gratuita con el formulario general
+
+El código está en `inc/inicio.php`, `assets/css/inicio.css` y `assets/js/buscador.js`.
+
+## Nosotros, Contacto
+Se arman con secciones fijas (título, texto, botón, imagen), cada una editable. Nosotros: historia, objetivo, misión, visión, cualidades y cierre; sin año de fundación, fundador, logos ni equipo. Contacto: correo, WhatsApp, redes, formulario; sin horario, mapa ni tiempo de respuesta. Los textos están en el Google Docs.
 
 ## Blog
 Entrada con autor "InterStudies", fecha, tabla de contenido opcional, CTA y relacionados. Cada artículo enlaza a la página país del tema.

@@ -15,6 +15,7 @@
 | Plugin aparte `ist-forms` (D28) | Datos personales y CRM separados del contenido |
 | SEO con Yoast gratis (D30); el código no imprime metadatos | El administrador edita título, descripción y frase clave sin tocar código |
 | Programas y destinos sin editor de bloques: una ficha con pestañas en el orden de la página | Todo se edita en un solo lugar; el diseño fijo no necesita bloques sueltos |
+| Inicio es una página con plantilla y campos propios, no una pantalla de Datos generales | Se puede duplicar, probar una copia y elegir cuál es la portada |
 | Contenido editable desde el admin; diseño y orden fijos | Cambios sin desarrollador, sin romper el diseño |
 | La duración va en el pase de abordar y en las preguntas frecuentes, sin sección ni campos propios | Se repetía en la página y rompía la armonía con la galería |
 | Eventos, Convenios, Plataforma, testimonios, cifras y logos de aliados fuera por ahora | Sin datos reales no se muestran |

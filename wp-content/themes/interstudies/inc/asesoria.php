@@ -5,25 +5,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function ist_hay_asesoria(): bool {
-	return is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) );
+	return is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio();
 }
 
 function ist_url_asesoria(): string {
 	return ist_hay_asesoria() ? '#formulario' : home_url( '/programas/#formulario' );
 }
 
-function ist_seccion_asesoria(): void {
+function ist_boton_asesoria( string $rotulo, bool $centrado = false ): void {
+	if ( '' !== $rotulo ) {
+		printf( '<div class="botones botones--cierre%s"><a class="btn" href="%s">%s</a></div>', $centrado ? ' botones--centro' : '', esc_url( ist_url_asesoria() ), esc_html( $rotulo ) );
+	}
+}
+
+/**
+ * Los textos salen de Datos generales. Una página puede pasar los suyos.
+ *
+ * @param array $propios titulo, texto, rotulo y lista (la lista reemplaza a los pasos). Lo vacío sale de Datos generales.
+ */
+function ist_seccion_asesoria( array $propios = array() ): void {
+	$propios    = array_filter( $propios );
 	$etiqueta   = ist_general( 'asesoria_etiqueta' );
-	$texto      = ist_general( 'asesoria_texto' );
-	$pasos      = ist_pasos( 'asesoria_pasos' );
+	$titulo     = $propios['titulo'] ?? ist_general( 'asesoria_titulo' );
+	$texto      = $propios['texto'] ?? ist_general( 'asesoria_texto' );
+	$lista      = $propios['lista'] ?? array();
+	$pasos      = $lista ? array() : ist_pasos( 'asesoria_pasos' );
 	$formulario = function_exists( 'ist_forms_formulario' ) ? ist_forms_formulario() : '';
 	?>
 	<section class="section asesoria" id="formulario">
 		<div class="wrap asesoria__grid">
 			<div>
 				<?php if ( '' !== $etiqueta ) : ?><span class="asesoria__etiqueta"><?php echo esc_html( $etiqueta ); ?></span><?php endif; ?>
-				<h2><?php echo ist_resaltar( ist_general( 'asesoria_titulo' ) ); ?></h2>
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
 				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
+				<?php if ( $lista ) : ?>
+					<?php if ( isset( $propios['rotulo'] ) ) : ?><h3 class="asesoria__rotulo"><?php echo esc_html( $propios['rotulo'] ); ?></h3><?php endif; ?>
+					<ul class="asesoria__lista">
+						<?php foreach ( $lista as $punto ) : ?><li><?php echo ist_icono( '' ); ?><span><?php echo esc_html( $punto ); ?></span></li><?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 				<?php if ( $pasos ) : ?>
 					<ol class="asesoria__pasos">
 						<?php foreach ( $pasos as $i => list( $titulo, $detalle ) ) : ?>

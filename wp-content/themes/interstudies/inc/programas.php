@@ -30,10 +30,25 @@ function ist_programas_portada(): void {
 	);
 }
 
+function ist_programas_principales(): array {
+	static $programas = null;
+
+	return $programas ??= ist_hijos( 0 );
+}
+
 function ist_programa_destinos( WP_Post $p ): array {
+	static $listos = array();
+	if ( isset( $listos[ $p->ID ] ) ) {
+		return $listos[ $p->ID ];
+	}
 	$ids = array_map( static fn( $x ) => (int) ist_meta( 'ist_destino', $x->ID ), array_merge( array( $p ), ist_hijos( $p->ID ) ) );
 
-	return array_values( array_unique( array_filter( $ids, static fn( $id ) => $id && 'publish' === get_post_status( $id ) ) ) );
+	return $listos[ $p->ID ] = array_values( array_unique( array_filter( $ids, static fn( $id ) => $id && 'publish' === get_post_status( $id ) ) ) );
+}
+
+/** Tarjeta de un programa principal: foto, nombre y sus destinos. */
+function ist_opcion_principal( WP_Post $p ): array {
+	return array_merge( ist_opcion_programa( $p ), array( 'texto' => '', 'destino' => 0, 'destinos' => ist_programa_destinos( $p ) ) );
 }
 
 function ist_programas_lista( array $programas ): void {
@@ -45,10 +60,7 @@ function ist_programas_lista( array $programas ): void {
 	foreach ( $programas as $p ) {
 		$filtros    = array_filter( (array) ist_meta( 'ist_filtros', $p->ID ) );
 		$usados     = array_merge( $usados, $filtros );
-		$opciones[] = array_merge(
-			ist_opcion_programa( $p ),
-			array( 'texto' => '', 'destino' => 0, 'destinos' => ist_programa_destinos( $p ), 'filtros' => $filtros )
-		);
+		$opciones[] = ist_opcion_principal( $p ) + array( 'filtros' => $filtros );
 	}
 	$filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtros(), array_flip( $usados ) ) : array();
 	?>
@@ -89,8 +101,10 @@ function ist_programas_preguntas(): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_post_type_archive( 'programa' ) ) {
+		if ( is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-programas', get_theme_file_uri( 'assets/css/programas.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/programas.css' ) );
+		}
+		if ( is_post_type_archive( 'programa' ) ) {
 			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},

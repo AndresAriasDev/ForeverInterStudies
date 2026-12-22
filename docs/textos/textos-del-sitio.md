@@ -183,8 +183,7 @@ Con varios meses de anticipación. Hay programas con temporada o con una sola in
 ¿Y si todavía no sé qué programa elegir?  
 Para eso es la asesoría. Nos cuentas qué quieres lograr y te mostramos dos o tres opciones para comparar.
 
-Cierre: ¿Tu pregunta no está aquí?  
-Botón: Preguntar por WhatsApp
+Sin frase ni botón debajo de las preguntas.
 
 ## 9\. Blog
 

@@ -2,6 +2,14 @@
 
 Textos oficiales en el orden en que se verán en la página. Los datos salen de los documentos del cliente. Lo que no aparece ahí, no va.
 
+Diferencias en el sitio, por decisiones posteriores de diseño:
+- Portada: un solo texto fijo con fotos que cambian. Las diapositivas 2, 3 y 4 no salen.
+- Botones cortos, de una línea: "Quiero asesoría", "Empezar ahora", "WhatsApp".
+- Buscador: sale sin título, texto ni frase debajo; solo las dos listas y el botón.
+- Programas: las tarjetas llevan foto, nombre y destinos, igual que en `/programas/`; los datos y descripciones van en cada programa. Por eso el texto de la sección dice: "Mira a dónde te lleva cada uno y entra en el que más te llame para ver qué ganas, cuánto dura y qué te piden."
+- Destinos: salen todos en un carrusel; la descripción se ve en el país del centro. Sin el botón "Ver todos los destinos".
+- Blog: aparece cuando haya entradas publicadas.
+
 ## 1. Portada
 
 PRINCIPAL  
@@ -10,7 +18,7 @@ Título: Estudia y trabaja en el extranjero con un equipo que te guía paso a pa
 Texto: Idiomas, maestrías, pasantías pagadas, Work and Travel, Au Pair y más, en 9 países. Te ayudamos a elegir el programa que va con tu perfil, tus metas y tu presupuesto.  
 Botón principal: Quiero mi asesoría gratuita  
 Botón secundario: Ver programas  
-Debajo de los botones: 8 programas · 9 destinos · Guía con documentos y visa
+Debajo de los botones: 8 programas · 9 destinos
 
 DIAPOSITIVA 2: WORK AND TRAVEL  
 Título: Trabaja en Estados Unidos en tus vacaciones de la universidad  
@@ -183,8 +191,7 @@ Con varios meses de anticipación. Hay programas con temporada o con una sola in
 ¿Y si todavía no sé qué programa elegir?  
 Para eso es la asesoría. Nos cuentas qué quieres lograr y te mostramos dos o tres opciones para comparar.
 
-Cierre: ¿Tu pregunta no está aquí?  
-Botón: Preguntar por WhatsApp
+Sin frase ni botón debajo de las preguntas.
 
 ## 9. Blog
 

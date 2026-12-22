@@ -35,3 +35,7 @@
 .ist-orden { display: flex; align-items: center; gap: 6px; }
 .ist-faq__fila:first-child > .ist-orden [data-ist-mover="-1"], .ist-faq__fila:last-child > .ist-orden [data-ist-mover="1"] { display: none; }
 @media (max-width: 600px) { .ist-elemento__linea { grid-template-columns: 1fr; } }
+.ist-campo__foto { width: 190px; }
+.ist-etapa__programas { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.ist-etapa__programas legend { margin-bottom: 6px; }
+.ist-faq__fila .ist-etapa__programas label { display: block; width: auto; }

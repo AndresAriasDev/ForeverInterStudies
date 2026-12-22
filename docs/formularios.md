@@ -7,7 +7,7 @@ Las solicitudes las recibe y las gestiona **Zoho CRM**. WordPress no guarda soli
 |---|---|---|
 | `programa` | Programas y `/programas/` | Datos de contacto, programa, destino, temporada y universidad |
 | `destino` | Destinos y `/destinos/` | Datos de contacto, destino, programas de ese país y universidad |
-| `general` | Inicio, Nosotros y Contacto (pendientes) | Datos de contacto y programa, con "Todavía no sé" |
+| `general` | Inicio; Nosotros y Contacto (pendientes) | Datos de contacto y programa, con "Todavía no sé" |
 
 Cada uno tiene su espacio para pegar el código. Vacío, muestra el ejemplo de `ejemplo.php`: no envía ni guarda nada, y al pulsar el botón lo avisa. **No publicar el sitio con ejemplos**: se perderían contactos. Cuando los tres tengan código, se borra `ejemplo.php`.
 

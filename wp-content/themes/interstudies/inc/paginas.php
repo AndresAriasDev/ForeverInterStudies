@@ -227,34 +227,51 @@ function ist_hijos_nombrados( string $detalle, array $hijos ): array {
 }
 
 function ist_info_postales( array $elementos, array $rumbos ): void {
-	wp_enqueue_script( 'ist-postales', get_theme_file_uri( 'assets/js/postales.js' ), array(), ist_asset_version( 'assets/js/postales.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	$total    = count( $elementos );
 	$palabras = array_unique( array_map( static fn( $e ) => strtok( $e['nombre'], ' ' ), $elementos ) );
 	$comienzo = 1 === count( $palabras ) ? $palabras[0] : '';
+	$postales = array();
+	foreach ( $elementos as $i => $e ) {
+		$fotos      = array_filter( array_map( static fn( $hijo ) => ist_foto( $hijo->ID, 'ist_foto_vive_1' ) ?: ist_foto( $hijo->ID, 'ist_foto_tarjeta' ), $rumbos[ $i ] ) );
+		$postales[] = array(
+			'comienzo' => $comienzo,
+			'frase'    => trim( mb_substr( $e['nombre'], mb_strlen( $comienzo ) ) ),
+			'foto'     => (int) reset( $fotos ),
+			'pista'    => 1 === count( $rumbos[ $i ] ) ? 'Ver destino' : 'Ver ' . count( $rumbos[ $i ] ) . ' destinos',
+			'dorso'    => $e['nombre'],
+			'enlaces'  => $rumbos[ $i ],
+		);
+	}
+	ist_postales( $postales );
+}
+
+/**
+ * Postales que se giran: delante, foto y frase; detrás, un texto y los programas con su enlace.
+ *
+ * @param array $postales Lista de comienzo (palabra resaltada), frase, foto (ID), pista, dorso y enlaces (programas).
+ */
+function ist_postales( array $postales ): void {
+	wp_enqueue_script( 'ist-postales', get_theme_file_uri( 'assets/js/postales.js' ), array(), ist_asset_version( 'assets/js/postales.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$total = count( $postales );
 	?>
 	<ul class="postales carrusel" data-postales data-carrusel="5" style="--ist-columnas: <?php echo (int) ( $total < 6 ? $total : ceil( $total / 2 ) ); ?>">
-		<?php foreach ( $elementos as $i => $e ) : ?>
-			<?php
-			$resto = trim( mb_substr( $e['nombre'], mb_strlen( $comienzo ) ) );
-			$fotos = array_filter( array_map( static fn( $hijo ) => ist_foto( $hijo->ID, 'ist_foto_vive_1' ) ?: ist_foto( $hijo->ID, 'ist_foto_tarjeta' ), $rumbos[ $i ] ) );
-			?>
+		<?php foreach ( $postales as $i => $postal ) : ?>
 			<li class="postal" style="--ist-i: <?php echo (int) $i; ?>; --ist-lado: <?php echo $i % 2 ? 1 : -1; ?>">
 				<div class="postal__giro">
 					<button class="postal__frente" type="button">
-						<span class="postal__foto"><?php echo $fotos ? wp_get_attachment_image( reset( $fotos ), 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 76vw, (max-width: 1000px) 30vw, 240px' ) ) : ''; ?></span>
-						<span class="postal__frase"><?php if ( '' !== $comienzo ) : ?><span class="resalte"><?php echo esc_html( $comienzo ); ?></span> <?php endif; ?><?php echo esc_html( $resto ); ?></span>
-						<span class="postal__pista"><?php echo 1 === count( $rumbos[ $i ] ) ? 'Ver destino' : esc_html( 'Ver ' . count( $rumbos[ $i ] ) . ' destinos' ); ?></span>
+						<span class="postal__foto"><?php echo $postal['foto'] ? wp_get_attachment_image( $postal['foto'], 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 760px) 76vw, (max-width: 1000px) 30vw, 240px' ) ) : ''; ?></span>
+						<span class="postal__frase"><?php if ( '' !== $postal['comienzo'] ) : ?><span class="resalte"><?php echo esc_html( $postal['comienzo'] ); ?></span> <?php endif; ?><?php echo esc_html( $postal['frase'] ); ?></span>
+						<span class="postal__pista"><?php echo esc_html( $postal['pista'] ); ?></span>
 					</button>
 					<div class="postal__dorso">
-						<p class="postal__titulo"><?php echo esc_html( $e['nombre'] ); ?></p>
+						<p class="postal__titulo"><?php echo esc_html( $postal['dorso'] ); ?></p>
 						<ul class="postal__destinos">
-							<?php foreach ( $rumbos[ $i ] as $hijo ) : ?>
+							<?php foreach ( $postal['enlaces'] as $hijo ) : ?>
 								<?php $dato = trim( explode( '·', (string) ist_meta( 'ist_subtitulo', $hijo->ID ) )[0] ); ?>
 								<li>
 									<a href="<?php echo esc_url( get_permalink( $hijo ) ); ?>">
 										<?php ist_bandera( (int) ist_meta( 'ist_destino', $hijo->ID ) ); ?>
 										<span><strong><?php echo esc_html( $hijo->post_title ); ?></strong><?php if ( '' !== $dato ) : ?><span><?php echo esc_html( $dato ); ?></span><?php endif; ?></span>
-										<?php if ( 1 === count( $rumbos[ $i ] ) ) : ?><span class="postal__ver">Ver programa</span><?php endif; ?>
+										<?php if ( 1 === count( $postal['enlaces'] ) ) : ?><span class="postal__ver">Ver programa</span><?php endif; ?>
 									</a>
 								</li>
 							<?php endforeach; ?>
@@ -278,7 +295,7 @@ function ist_clase_seccion( bool $arena, int $fondo ): string {
 	return $fondo ? ' section--oscura section--foto' : ( $arena ? ' section--arena' : '' );
 }
 
-function ist_seccion_incluye( string $titulo, string $texto, array $listas, int $img, bool $arena, bool $derecha = false ): void {
+function ist_seccion_incluye( string $titulo, string $texto, array $listas, int $img, bool $arena, bool $derecha = false, string $boton = '' ): void {
 	$grupo = wp_unique_id( 'lista-' );
 	$clase = $img ? ' incluye--foto' . ( $derecha ? ' incluye--derecha' : '' ) : '';
 	?>
@@ -308,6 +325,7 @@ function ist_seccion_incluye( string $titulo, string $texto, array $listas, int 
 						<?php endforeach; ?>
 					</ul>
 				<?php endforeach; ?>
+				<?php ist_boton_asesoria( $boton ); ?>
 			</div>
 		</div>
 	</section>
@@ -414,7 +432,7 @@ function ist_seccion_faq( int $id ): void {
 	ist_seccion_preguntas( array_values( array_filter( (array) ist_meta( 'ist_faq', $id ) ) ) );
 }
 
-function ist_seccion_preguntas( array $faq ): void {
+function ist_seccion_preguntas( array $faq, string $titulo = '' ): void {
 	if ( ! $faq ) {
 		return;
 	}
@@ -424,7 +442,7 @@ function ist_seccion_preguntas( array $faq ): void {
 		<div class="wrap">
 			<div class="cabecera">
 				<span class="etiqueta">Preguntas frecuentes</span>
-				<h2><?php echo ist_resaltar( ist_general( 'faq_titulo' ) ?: 'Preguntas *frecuentes*' ); ?></h2>
+				<h2><?php echo ist_resaltar( $titulo ?: ist_general( 'faq_titulo' ) ?: 'Preguntas *frecuentes*' ); ?></h2>
 			</div>
 			<div class="acordeon<?php echo 1 === count( $columnas ) ? ' acordeon--una' : ''; ?>">
 				<?php foreach ( $columnas as $columna ) : ?>
@@ -499,7 +517,7 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 	?>
 	<ul class="opciones opciones--<?php echo (int) $columnas; ?><?php echo $carrusel ? ' carrusel' : ''; ?>"<?php echo $carrusel ? ' data-carrusel' : ''; ?>>
 		<?php foreach ( $opciones as $opcion ) : ?>
-			<?php $img = ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
+			<?php $img = $opcion['foto'] ?? ist_foto( $opcion['id'], 'ist_foto_tarjeta' ); ?>
 			<li<?php echo isset( $opcion['filtros'] ) ? ' data-filtros="' . esc_attr( implode( ' ', $opcion['filtros'] ) ) . '"' : ''; ?>>
 				<a class="opcion" href="<?php echo esc_url( get_permalink( $opcion['id'] ) ); ?>">
 					<div class="opcion__foto">
@@ -523,12 +541,12 @@ function ist_opciones( array $opciones, bool $carrusel = true ): void {
 	<?php
 }
 
-function ist_seccion_opciones( string $titulo, string $texto, array $opciones, bool $destacada = true ): void {
+function ist_seccion_opciones( string $titulo, string $texto, array $opciones, bool $destacada = true, string $ancla = '' ): void {
 	if ( ! $opciones ) {
 		return;
 	}
 	?>
-	<section class="section<?php echo $destacada ? ' section--oscura section--opciones' : ''; ?>">
+	<section class="section<?php echo $destacada ? ' section--oscura section--opciones' : ''; ?>"<?php echo '' !== $ancla ? ' id="' . esc_attr( $ancla ) . '"' : ''; ?>>
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
@@ -557,10 +575,10 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) ) {
+		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-paginas', get_theme_file_uri( 'assets/css/paginas.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/paginas.css' ) );
 		}
-		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( 'programa' ) ) {
+		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
 			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 		if ( is_singular( array( 'programa', 'destino' ) ) ) {

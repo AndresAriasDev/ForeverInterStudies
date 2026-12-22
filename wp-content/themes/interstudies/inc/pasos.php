@@ -4,9 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function ist_pasos( string $clave = 'acompanamos_pasos' ): array {
+/** Separa cada línea "Título: explicación". */
+function ist_leer_pasos( array $lineas ): array {
 	$pasos = array();
-	foreach ( array_filter( array_map( 'trim', preg_split( '/\R/', ist_general( $clave ) ) ), 'strlen' ) as $linea ) {
+	foreach ( array_filter( array_map( 'trim', $lineas ), 'strlen' ) as $linea ) {
 		$partes  = explode( ': ', $linea, 2 );
 		$pasos[] = isset( $partes[1] ) ? $partes : array( '', $linea );
 	}
@@ -14,17 +15,23 @@ function ist_pasos( string $clave = 'acompanamos_pasos' ): array {
 	return $pasos;
 }
 
+function ist_pasos( string $clave = 'acompanamos_pasos' ): array {
+	return ist_leer_pasos( preg_split( '/\R/', ist_general( $clave ) ) );
+}
+
 function ist_seccion_acompanamos( bool $arena = true ): void {
-	$pasos = ist_pasos();
+	ist_seccion_pasos( ist_general( 'acompanamos_titulo' ), ist_general( 'acompanamos_texto' ), ist_pasos(), $arena );
+}
+
+function ist_seccion_pasos( string $titulo, string $texto, array $pasos, bool $arena, string $boton = '' ): void {
 	if ( ! $pasos ) {
 		return;
 	}
-	$texto = ist_general( 'acompanamos_texto' );
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 		<div class="wrap">
 			<div class="cabecera">
-				<h2><?php echo esc_html( ist_general( 'acompanamos_titulo' ) ); ?></h2>
+				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
 				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
 			</div>
 			<div class="pasos" style="--ist-pasos: <?php echo count( $pasos ); ?>">
@@ -39,6 +46,7 @@ function ist_seccion_acompanamos( bool $arena = true ): void {
 					<?php endforeach; ?>
 				</ol>
 			</div>
+			<?php ist_boton_asesoria( $boton, true ); ?>
 		</div>
 	</section>
 	<?php
@@ -47,7 +55,7 @@ function ist_seccion_acompanamos( bool $arena = true ): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_singular( 'programa' ) || is_post_type_archive( 'programa' ) ) {
+		if ( is_singular( 'programa' ) || is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-pasos', get_theme_file_uri( 'assets/css/pasos.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/pasos.css' ) );
 		}
 	},
