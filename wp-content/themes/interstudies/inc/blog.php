@@ -48,23 +48,6 @@ function ist_blog_fecha( int $id, bool $cambio = false ): string {
 	);
 }
 
-function ist_blog_portada(): void {
-	$termino = is_home() ? null : get_queried_object();
-	$termino = $termino instanceof WP_Term ? $termino : null;
-	ist_banner(
-		array(
-			'fotos'    => array_map( 'intval', explode( ',', ist_general( 'blog_foto' ) ) ),
-			'etiqueta' => $termino ? 'Blog de InterStudies' : ist_general( 'blog_etiqueta' ),
-			'titulo'   => $termino ? $termino->name : ist_general( 'blog_titulo' ),
-			'texto'    => $termino ? wp_strip_all_tags( $termino->description ) : ist_general( 'blog_texto' ),
-			'botones'  => array(
-				array( ist_general( 'blog_boton' ) ?: 'Quiero asesoría', '#formulario' ),
-				array( 'Ver artículos', '#articulos' ),
-			),
-		)
-	);
-}
-
 /** Solo las categorías con entradas publicadas. Son enlaces: cada una tiene su página. */
 function ist_blog_temas(): void {
 	$categorias = get_categories( array( 'orderby' => 'name' ) );
@@ -74,9 +57,9 @@ function ist_blog_temas(): void {
 	$actual = is_category() ? (int) get_queried_object_id() : 0;
 	?>
 	<nav class="temas" aria-label="Temas del blog">
-		<a href="<?php echo esc_url( ist_blog_url() ); ?>#articulos"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>Todos</a>
+		<a href="<?php echo esc_url( ist_blog_url() ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>Todos</a>
 		<?php foreach ( $categorias as $categoria ) : ?>
-			<a href="<?php echo esc_url( get_category_link( $categoria ) ); ?>#articulos"<?php echo $categoria->term_id === $actual ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $categoria->name ); ?></a>
+			<a href="<?php echo esc_url( get_category_link( $categoria ) ); ?>"<?php echo $categoria->term_id === $actual ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $categoria->name ); ?></a>
 		<?php endforeach; ?>
 	</nav>
 	<?php
@@ -91,7 +74,7 @@ function ist_blog_tarjeta( WP_Post $entrada, bool $destacada = false ): void {
 	<li<?php echo $destacada ? ' class="entradas__destacada"' : ''; ?>>
 		<a class="entrada" href="<?php echo esc_url( get_permalink( $entrada ) ); ?>">
 			<div class="entrada__foto">
-				<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'alt' => '', 'loading' => 'lazy', 'sizes' => $destacada ? '(max-width: 1000px) 92vw, 640px' : '(max-width: 760px) 92vw, (max-width: 1000px) 46vw, 380px' ) ) : ''; ?>
+				<?php echo $img ? wp_get_attachment_image( $img, 'large', false, array( 'alt' => '', 'loading' => $destacada ? 'eager' : 'lazy', 'fetchpriority' => $destacada ? 'high' : 'auto', 'sizes' => $destacada ? '(max-width: 1000px) 92vw, 640px' : '(max-width: 760px) 92vw, (max-width: 1000px) 46vw, 380px' ) ) : ''; ?>
 			</div>
 			<div class="entrada__texto">
 				<?php if ( $categoria ) : ?><span class="entrada__tema"><?php echo esc_html( $categoria->name ); ?></span><?php endif; ?>
@@ -109,17 +92,19 @@ function ist_blog_tarjeta( WP_Post $entrada, bool $destacada = false ): void {
 
 /** La primera entrada de cada página va en grande. En la portada del blog es la fijada o, si no hay, la más reciente. */
 function ist_blog_lista( array $entradas ): void {
-	$titulo = is_home() ? ist_general( 'blog_lista_titulo' ) : '';
+	$termino = is_home() ? null : get_queried_object();
+	$titulo  = $termino instanceof WP_Term ? $termino->name : ( ist_general( 'blog_titulo' ) ?: 'Blog' );
+	$texto   = $termino instanceof WP_Term ? wp_strip_all_tags( $termino->description ) : ist_general( 'blog_texto' );
 	?>
-	<section class="section section--arena blog" id="articulos">
+	<section class="section section--arena listado">
 		<div class="wrap">
-			<?php if ( '' !== $titulo ) : ?>
-				<?php ist_inicio_cabecera( $titulo, ist_general( 'blog_lista_texto' ) ); ?>
-			<?php else : ?>
-				<h2 class="solo-lector">Artículos</h2>
-			<?php endif; ?>
+			<div class="cabecera">
+				<h1><?php echo ist_resaltar( $titulo ); ?></h1>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
+			</div>
 			<?php ist_blog_temas(); ?>
 			<?php if ( $entradas ) : ?>
+				<h2 class="solo-lector">Artículos</h2>
 				<ul class="entradas">
 					<?php foreach ( $entradas as $i => $entrada ) { ist_blog_tarjeta( $entrada, 0 === $i ); } ?>
 				</ul>
@@ -135,7 +120,7 @@ function ist_blog_lista( array $entradas ): void {
 				);
 				?>
 			<?php else : ?>
-				<p class="lead blog__vacio">Todavía no hay artículos publicados aquí.</p>
+				<p class="lead listado__vacio">Todavía no hay artículos publicados aquí.</p>
 			<?php endif; ?>
 		</div>
 	</section>

@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-ist_blog_portada();
 ist_blog_lista( $wp_query->posts );
 ist_blog_asesoria();
 

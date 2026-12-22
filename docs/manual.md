@@ -130,8 +130,8 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 Para dejar un artículo en grande arriba del blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
 
 ### Textos y temas
-- **InterStudies → Página Blog:** portada, título del listado, invitación al final de los artículos y textos del formulario.
-- **Entradas → Categorías:** el nombre y la descripción salen en la portada de cada categoría. Una categoría sin artículos no aparece en los filtros.
+- **InterStudies → Página Blog:** título y descripción, invitación al final de los artículos y textos del formulario.
+- **Entradas → Categorías:** el nombre y la descripción salen arriba de cada categoría. Una categoría sin artículos no aparece en los filtros.
 
 ### Ajustes que necesita (se guardan en la base de datos)
 En un sitio nuevo: crea la página **Blog** (`blog`), elígela en **Ajustes → Lectura → Página de entradas** y en **Ajustes → Enlaces permanentes** pon la estructura `/blog/%postname%/`, la categoría base `blog/categoria` y la etiqueta base `blog/etiqueta`. Programas, destinos y páginas no cambian de dirección.

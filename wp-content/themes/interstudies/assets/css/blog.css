@@ -1,4 +1,7 @@
 /* Listado: portada del blog, categorías, etiquetas y relacionados. */
+.listado { padding-top: var(--ist-espacio-bloque); }
+.listado .cabecera { margin-bottom: var(--ist-espacio-accion); }
+.listado .lead { text-wrap: balance; }
 .temas { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: var(--ist-espacio-bloque); }
 .temas a {
 	flex: none; display: flex; align-items: center; min-height: 44px; padding: .5rem 1.125rem; border-radius: 999px;
@@ -58,7 +61,7 @@
 .pagination .page-numbers { display: grid; place-items: center; min-width: 46px; min-height: 46px; padding: .25rem .875rem; border-radius: var(--ist-radius); font-weight: 500; color: var(--wp--preset--color--indigo); }
 .pagination a.page-numbers { background: #fff; border: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 14%, transparent); transition: border-color .2s ease; }
 .pagination .current { background: var(--wp--preset--color--indigo); color: #fff; }
-.blog__vacio { margin: 0; text-align: center; }
+.listado__vacio { margin: 0; text-align: center; }
 
 /* Entrada. */
 .articulo__cabecera { --ist-asoma: clamp(4rem, 16vw, 13rem); padding-block: 2rem calc(var(--ist-asoma) + var(--ist-espacio-bloque)); }
