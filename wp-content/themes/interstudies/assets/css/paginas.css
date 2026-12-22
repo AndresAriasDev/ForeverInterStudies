@@ -1,7 +1,7 @@
 .portada .cabecera { margin-bottom: 0; }
 .portada .botones .btn { width: auto; min-width: min(100%, 15.5rem); max-width: 100%; }
-@media (max-width: 600px) {
-	.portada .botones .btn { min-width: min(100%, 19rem); }
+@media (max-width: 760px) {
+	.portada .botones { display: none; }
 }
 .portada .cabecera + * { margin-top: var(--ist-espacio-bloque); }
 .portada__texto { max-width: 720px; margin-inline: auto; line-height: 1.65; text-wrap: pretty; }

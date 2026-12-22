@@ -27,7 +27,12 @@ while ( have_posts() ) :
 					<span class="etiqueta"><?php echo esc_html( $padre ? get_the_title( $padre ) : 'Programa' ); ?></span>
 					<h1><?php echo ist_titulo_html( $id ); ?></h1>
 					<?php if ( '' !== trim( get_the_content() ) ) : ?>
-						<div class="portada__texto"><?php the_content(); ?></div>
+						<div class="portada__texto">
+							<?php
+							// Sin los párrafos en blanco del final, que dejan un hueco antes del boleto.
+							echo preg_replace( '#(?:<p[^>]*>(?:\s|&nbsp;|\x{00A0})*</p>\s*)+$#u', '', trim( apply_filters( 'the_content', get_the_content() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+							?>
+						</div>
 					<?php endif; ?>
 					<div class="botones">
 						<a class="btn" href="<?php echo esc_url( ist_url_asesoria() ); ?>"><?php echo esc_html( $boton ); ?></a>
