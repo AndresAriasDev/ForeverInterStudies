@@ -455,7 +455,7 @@ html:has(.visor[open]) { overflow: hidden; }
 	.opciones { --ist-columnas: 2; }
 }
 @media (max-width: 760px) {
-	.incluye--foto { grid-template-columns: minmax(0, 1fr); gap: var(--ist-espacio-grilla); }
+	.incluye--foto { grid-template-columns: minmax(0, 1fr); gap: var(--ist-espacio-foto); }
 	.incluye__foto { min-height: 0; aspect-ratio: 4 / 3; }
 	.incluye :is(h2, .lead) { text-align: center; }
 	.botones--cierre .btn { width: 100%; }
@@ -494,9 +494,9 @@ html:has(.visor[open]) { overflow: hidden; }
 	.carrusel.carrusel > * { flex: 0 0 82%; width: auto; scroll-snap-align: start; }
 	.carrusel.carrusel > :only-child { flex-basis: 100%; }
 	.carrusel.carrusel:not([data-carrusel=""]) > * { scroll-snap-align: center; scroll-snap-stop: always; }
-	.carrusel__nav.es-visible { position: relative; display: flex; margin-top: -1.25rem; }
-	/* En todos los carruseles, los puntos quedan a la misma distancia de la tarjeta y del final de la sección. */
-	.carrusel__nav.es-visible, .paises__nav { margin-bottom: calc(2rem - var(--ist-espacio-seccion)); }
+	.carrusel__nav.es-visible { position: relative; display: flex; margin-top: calc(var(--ist-aire) - 21px - 3.25rem); }
+	/* En todos los carruseles, los puntos quedan a la misma distancia de la tarjeta y del final de la sección. La barra trae 21 px libres sobre y bajo el punto. */
+	.carrusel__nav.es-visible, .paises__nav { margin-bottom: calc(var(--ist-aire) - 21px - var(--ist-espacio-seccion)); }
 	.mosaico.mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: .75rem; }
 	.mosaico.mosaico > .mosaico__foto { grid-area: auto; aspect-ratio: 4 / 5; }
 	.mosaico.mosaico > :first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 1; }
