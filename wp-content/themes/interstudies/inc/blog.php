@@ -163,22 +163,21 @@ function ist_blog_cabecera( int $id ): void {
 	<?php
 }
 
-/** Invitación al final de la entrada. El mensaje de WhatsApp lleva el título de lo que leyó. */
+/** Invitación al final de la entrada. */
 function ist_blog_invitacion( int $id ): void {
 	$titulo = ist_general( 'blog_invita_titulo' );
 	if ( '' === $titulo ) {
 		return;
 	}
-	$texto   = ist_general( 'blog_invita_texto' );
-	$whats   = ist_general( 'blog_invita_whatsapp' );
-	$mensaje = sprintf( 'Hola, InterStudies. Leí "%s" y quiero más información.', html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) );
+	$texto = ist_general( 'blog_invita_texto' );
+	$whats = ist_general( 'blog_invita_whatsapp' );
 	?>
 	<aside class="invitacion section--oscura" aria-label="Asesoría gratuita">
 		<h2><?php echo ist_resaltar( $titulo ); ?></h2>
 		<?php if ( '' !== $texto ) : ?><p><?php echo esc_html( $texto ); ?></p><?php endif; ?>
 		<div class="botones">
 			<a class="btn" href="#formulario"><?php echo esc_html( ist_general( 'blog_boton' ) ?: 'Quiero asesoría' ); ?></a>
-			<?php if ( '' !== $whats ) : ?><a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url( $mensaje ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $whats ); ?></a><?php endif; ?>
+			<?php if ( '' !== $whats ) : ?><a class="btn btn--terciario" href="<?php echo esc_url( ist_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $whats ); ?></a><?php endif; ?>
 		</div>
 	</aside>
 	<?php
