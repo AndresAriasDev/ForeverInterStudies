@@ -53,7 +53,6 @@ function ist_inicio_campos(): array {
 		'ist_faq'               => array( 'pestana' => 'preguntas', 'label' => 'Preguntas frecuentes', 'tipo' => 'faq' ),
 
 		'ist_asesoria_titulo'   => array( 'pestana' => 'formulario', 'label' => 'Título de la sección del formulario', 'tipo' => 'texto', 'ayuda' => $resaltar . 'Si lo dejas vacío, sale el de Datos generales.' ),
-		'ist_asesoria_texto'    => array( 'pestana' => 'formulario', 'label' => 'Descripción de la sección del formulario', 'tipo' => 'parrafo', 'ayuda' => 'Si la dejas vacía, sale la de Datos generales.' ),
 		'ist_asesoria_lista'    => array( 'pestana' => 'formulario', 'label' => 'Qué te llevas de la asesoría', 'tipo' => 'lista', 'ayuda' => 'Si la dejas vacía, salen los pasos de Datos generales.' ),
 		'ist_asesoria_rotulo'   => array( 'pestana' => 'formulario', 'label' => 'Título de esa lista', 'tipo' => 'texto' ),
 	);

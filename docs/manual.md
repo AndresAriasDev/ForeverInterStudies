@@ -121,7 +121,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 - **Tarjetas:** se editan en la ficha de cada programa: la foto en Fotos → Foto de la tarjeta, y los filtros en Portada → Para qué sirve este programa. Los destinos salen solos de los países del programa: todas las banderas y hasta tres nombres.
 
 ## Editar la página Destinos
-**InterStudies → Página Destinos** tiene, en el orden de la página, la portada, el título de los países, cómo elegir, la galería, las preguntas y los textos del formulario. Se escribe igual que la página Programas.
+**InterStudies → Página Destinos** tiene, en el orden de la página, la portada, el título de los países, cómo elegir, la galería, las preguntas y el título del formulario. Se escribe igual que la página Programas.
 
 - **Fotos:** si no eliges ninguna, la portada usa las fotos de los primeros países y la galería, la primera foto de cada país.
 - **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.
@@ -143,7 +143,7 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 Para dejar un artículo siempre de primero en el blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
 
 ### Textos y temas
-- **InterStudies → Página Blog:** título y descripción, invitación al final de los artículos y textos del formulario.
+- **InterStudies → Página Blog:** título y descripción, invitación al final de los artículos y título del formulario.
 - **Entradas → Categorías:** el nombre y la descripción salen arriba de cada categoría. Una categoría sin artículos no aparece en los filtros.
 
 ### Ajustes que necesita (se guardan en la base de datos)

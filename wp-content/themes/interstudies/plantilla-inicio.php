@@ -26,7 +26,6 @@ while ( have_posts() ) :
 	ist_seccion_asesoria(
 		array(
 			'titulo' => (string) ist_meta( 'ist_asesoria_titulo' ),
-			'texto'  => (string) ist_meta( 'ist_asesoria_texto' ),
 			'rotulo' => (string) ist_meta( 'ist_asesoria_rotulo' ),
 			'lista'  => ist_inicio_lista( 'ist_asesoria_lista' ),
 		)

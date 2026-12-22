@@ -23,7 +23,6 @@ ist_nosotros_oficina();
 ist_seccion_asesoria(
 	array(
 		'titulo' => ist_general( 'nosotros_asesoria_titulo' ),
-		'texto'  => ist_general( 'nosotros_asesoria_texto' ),
 	)
 );
 

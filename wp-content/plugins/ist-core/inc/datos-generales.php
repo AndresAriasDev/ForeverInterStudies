@@ -22,7 +22,6 @@ function ist_datos_generales(): array {
 		'Sección del formulario (el código de Zoho se pega en Formularios)' => array(
 			'asesoria_etiqueta' => array( 'Etiqueta', 'texto', 'Asesoría gratuita' ),
 			'asesoria_titulo'   => array( 'Título (entre asteriscos va resaltado)', 'texto', 'Tu próximo destino *empieza aquí*' ),
-			'asesoria_texto'    => array( 'Descripción', 'parrafo', 'Déjanos tus datos y uno de nuestros asesores se comunicará contigo.' ),
 			'asesoria_pasos'    => array( 'Pasos: uno por línea, con el título, dos puntos y la explicación', 'parrafo', "Déjanos tus datos: Completa el formulario, solo toma un momento.\nUn asesor te escribe: Te contactamos por WhatsApp o correo.\nEliges tu programa: Te orientamos hacia tu destino ideal." ),
 			'asesoria_tarjeta'  => array( 'Título sobre el formulario', 'texto', 'Solicita tu asesoría gratuita' ),
 		),
@@ -88,7 +87,6 @@ function ist_datos_destinos(): array {
 		),
 		'Sección del formulario' => array(
 			'destinos_asesoria_titulo' => array( 'Título (entre asteriscos va resaltado)', 'texto', '¿Dudas *entre dos países*?', 'Vacío, sale el de Datos generales.' ),
-			'destinos_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Te ayudamos a compararlos sin costo. Déjanos tus datos y un asesor se comunicará contigo.', 'Vacía, sale la de Datos generales.' ),
 		),
 	);
 }
@@ -151,7 +149,6 @@ function ist_datos_nosotros(): array {
 		),
 		'Sección del formulario' => array(
 			'nosotros_asesoria_titulo' => array( $titulo, 'texto', 'Cuéntanos a dónde *quieres llegar*', 'Vacío, sale el de Datos generales.' ),
-			'nosotros_asesoria_texto'  => array( 'Descripción', 'parrafo', 'La primera conversación es gratis y sin compromiso.', 'Vacía, sale la de Datos generales.' ),
 		),
 	);
 }
@@ -173,7 +170,6 @@ function ist_datos_blog(): array {
 		),
 		'Sección del formulario' => array(
 			'blog_asesoria_titulo' => array( $titulo, 'texto', 'De leer a *hacer la maleta*', 'Vacío, sale el de Datos generales.' ),
-			'blog_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Déjanos tus datos y un asesor se comunicará contigo para resolver tus dudas.', 'Vacía, sale la de Datos generales.' ),
 		),
 	);
 }

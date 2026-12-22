@@ -206,7 +206,6 @@ Botón: Ver todas las guías
 ## 10. Formulario de asesoría
 
 Título: Tu próximo destino empieza con una conversación  
-Texto: Déjanos tus datos y un asesor te escribe para ayudarte a elegir tu programa. Gratis y sin compromiso.
 
 QUÉ TE LLEVAS DE TU ASESORÍA  
 • Los programas que van con tu perfil  
