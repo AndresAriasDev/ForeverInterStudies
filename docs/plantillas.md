@@ -87,11 +87,11 @@ Entradas normales de WordPress. Los textos fijos están en InterStudies → Pág
 **Artículo `/blog/<slug>/`** (`single-post.php`)
 1. Migas, **H1**, extracto, firma "InterStudies" y fecha (o la de actualización); debajo, la imagen destacada
 2. Texto en una sola columna centrada de 750 px, sin tabla de contenido
-3. Contenido, etiquetas, compartir e invitación a la asesoría y a WhatsApp, con el título del artículo en el mensaje
+3. Invitación a la asesoría y a WhatsApp, con el título del artículo en el mensaje
 4. Hasta tres relacionados: primero los de su categoría, luego los más recientes
 5. Asesoría gratuita con el formulario
 
-Sin imagen destacada sale "Foto de ejemplo". Las páginas de autor y de fecha llevan al blog. El código está en `inc/blog.php`, `assets/css/blog.css` y `assets/js/blog.js`. Cada artículo enlaza a la página del programa del que habla.
+Sin imagen destacada sale "Foto de ejemplo". Las páginas de autor y de fecha llevan al blog. El código está en `inc/blog.php` y `assets/css/blog.css`. Cada artículo enlaza a la página del programa del que habla.
 
 ## Reglas de las páginas
 - Un solo H1 por página, jerarquía de encabezados limpia.

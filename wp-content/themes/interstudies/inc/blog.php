@@ -163,27 +163,6 @@ function ist_blog_cabecera( int $id ): void {
 	<?php
 }
 
-function ist_blog_compartir( int $id ): void {
-	$url    = (string) get_permalink( $id );
-	$titulo = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
-	$redes  = array(
-		'WhatsApp' => 'https://wa.me/?text=' . rawurlencode( "{$titulo} {$url}" ),
-		'Facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ),
-		'LinkedIn' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( $url ),
-	);
-	?>
-	<div class="compartir">
-		<h2>Compartir</h2>
-		<ul>
-			<?php foreach ( $redes as $red => $enlace ) : ?>
-				<li><a href="<?php echo esc_url( $enlace ); ?>" target="_blank" rel="noopener noreferrer"><span class="solo-lector">Compartir en </span><?php echo esc_html( $red ); ?></a></li>
-			<?php endforeach; ?>
-			<li><button type="button" data-copiar="<?php echo esc_url( $url ); ?>" hidden>Copiar enlace</button></li>
-		</ul>
-	</div>
-	<?php
-}
-
 /** Invitación al final de la entrada. El mensaje de WhatsApp lleva el título de lo que leyó. */
 function ist_blog_invitacion( int $id ): void {
 	$titulo = ist_general( 'blog_invita_titulo' );
@@ -207,19 +186,12 @@ function ist_blog_invitacion( int $id ): void {
 
 function ist_blog_articulo( int $id ): void {
 	$contenido = (string) apply_filters( 'the_content', get_the_content( null, false, $id ) );
-	$etiquetas = get_the_tags( $id ) ?: array();
 	?>
 	<article class="articulo">
 		<?php ist_blog_cabecera( $id ); ?>
 		<div class="wrap articulo__cuerpo">
 			<div class="articulo__columna">
 				<div class="prosa"><?php echo $contenido; // phpcs:ignore WordPress.Security.EscapeOutput -- Contenido del editor, ya filtrado por the_content. ?></div>
-				<?php if ( $etiquetas ) : ?>
-					<ul class="articulo__etiquetas" aria-label="Etiquetas">
-						<?php foreach ( $etiquetas as $etiqueta ) : ?><li><a href="<?php echo esc_url( get_tag_link( $etiqueta ) ); ?>"><?php echo esc_html( $etiqueta->name ); ?></a></li><?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-				<?php ist_blog_compartir( $id ); ?>
 				<?php ist_blog_invitacion( $id ); ?>
 			</div>
 		</div>
@@ -340,9 +312,6 @@ add_action(
 	static function () {
 		if ( ist_es_blog() ) {
 			wp_enqueue_style( 'ist-blog', get_theme_file_uri( 'assets/css/blog.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/blog.css' ) );
-		}
-		if ( is_singular( 'post' ) ) {
-			wp_enqueue_script( 'ist-blog', get_theme_file_uri( 'assets/js/blog.js' ), array(), ist_asset_version( 'assets/js/blog.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},
 	27

@@ -126,26 +126,13 @@
 .prosa details p { margin: .75rem 0 0; }
 .prosa .wp-block-button__link { padding: .875rem 1.375rem; border-radius: var(--ist-radius); background: var(--wp--preset--gradient--boton); color: #fff; font-weight: 500; line-height: 1.25; box-shadow: var(--ist-shadow-btn); }
 
-.articulo__etiquetas, .compartir ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.articulo__etiquetas { margin-top: 2.5rem; }
-.articulo__etiquetas a, .compartir :is(a, button) {
-	display: flex; align-items: center; min-height: 44px; padding: .375rem 1rem; border-radius: 999px;
-	font: inherit; font-size: 1rem; font-weight: 500; line-height: 1.3; color: var(--wp--preset--color--indigo); cursor: pointer;
-	transition: border-color .2s ease;
-}
-.articulo__etiquetas a { background: var(--wp--preset--color--arena); border: 1px solid transparent; }
-.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 16%, transparent); }
-.compartir h2 { margin: 0; font-size: 1.125rem; letter-spacing: 0; }
-.compartir :is(a, button) { background: #fff; border: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 20%, transparent); }
-.compartir [hidden] { display: none; }
-
 .invitacion { margin-top: var(--ist-espacio-bloque); padding: 2.5rem; border-radius: 24px; }
 .invitacion h2 { margin: 0; font-size: 1.875rem; }
 .invitacion p { max-width: 34rem; margin: .875rem 0 0; line-height: 1.6; }
 .invitacion .botones { margin-top: var(--ist-espacio-accion); }
 
 @media (hover: hover) and (pointer: fine) {
-	.temas a:not([aria-current]):hover, .pagination a.page-numbers:hover, .articulo__etiquetas a:hover, .compartir :is(a, button):hover { border-color: var(--wp--preset--color--indigo); }
+	.temas a:not([aria-current]):hover, .pagination a.page-numbers:hover { border-color: var(--wp--preset--color--indigo); }
 	.entrada:hover .entrada__foto img { transform: scale(1.04); }
 	.entrada:hover .entrada__accion::after { transform: translateX(4px); }
 }

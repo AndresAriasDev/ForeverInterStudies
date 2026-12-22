@@ -123,7 +123,7 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
    - **Imagen destacada:** horizontal, de 1600 px de ancho o más, con su texto alternativo. Sale en la tarjeta y arriba del artículo. Sin imagen, sale "Foto de ejemplo".
    - **Extracto:** una o dos frases. Sale en la tarjeta, debajo del título y en Google, si no escribes otra descripción en Yoast.
    - **Categorías:** elige una.
-   - **Etiquetas:** de una a cuatro, de las que ya existen: Work and Travel, Visa J-1, Pasantías, Au Pair, Inglés, España y Documentos. Salen al final del artículo y llevan a los demás del mismo tema. Crea una nueva solo si va a tener dos artículos o más, y ponle descripción.
+   - **Etiquetas:** de una a cuatro, de las que ya existen: Work and Travel, Visa J-1, Pasantías, Au Pair, Inglés, España y Documentos. No se ven en el artículo: sirven para ordenar las entradas en el admin y cada una tiene su página, `/blog/etiqueta/<etiqueta>/`. Crea una nueva solo si va a tener dos artículos o más, y ponle descripción.
    - **Slug:** la dirección, corta y sin fechas.
 4. En la caja de **Yoast SEO**, completa la frase clave, el título y la descripción.
 5. **Publicar**. Sale solo en el blog, en su categoría y en las guías del inicio.
