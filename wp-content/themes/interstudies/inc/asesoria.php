@@ -21,15 +21,13 @@ function ist_boton_asesoria( string $rotulo, bool $centrado = false ): void {
 /**
  * Los textos salen de Datos generales. Una página puede pasar los suyos.
  *
- * @param array $propios titulo, texto, rotulo y lista (la lista reemplaza a los pasos). Lo vacío sale de Datos generales.
+ * @param array $propios titulo y pasos (líneas "Título: explicación"). Lo vacío sale de Datos generales.
  */
 function ist_seccion_asesoria( array $propios = array() ): void {
 	$propios    = array_filter( $propios );
 	$etiqueta   = ist_general( 'asesoria_etiqueta' );
 	$titulo     = $propios['titulo'] ?? ist_general( 'asesoria_titulo' );
-	$texto      = $propios['texto'] ?? ist_general( 'asesoria_texto' );
-	$lista      = $propios['lista'] ?? array();
-	$pasos      = $lista ? array() : ist_pasos( 'asesoria_pasos' );
+	$pasos      = isset( $propios['pasos'] ) ? ist_leer_pasos( $propios['pasos'] ) : ist_pasos( 'asesoria_pasos' );
 	$formulario = function_exists( 'ist_forms_formulario' ) ? ist_forms_formulario() : '';
 	?>
 	<section class="section asesoria" id="formulario">
@@ -37,13 +35,6 @@ function ist_seccion_asesoria( array $propios = array() ): void {
 			<div>
 				<?php if ( '' !== $etiqueta ) : ?><span class="asesoria__etiqueta"><?php echo esc_html( $etiqueta ); ?></span><?php endif; ?>
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
-				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
-				<?php if ( $lista ) : ?>
-					<?php if ( isset( $propios['rotulo'] ) ) : ?><h3 class="asesoria__rotulo"><?php echo esc_html( $propios['rotulo'] ); ?></h3><?php endif; ?>
-					<ul class="asesoria__lista">
-						<?php foreach ( $lista as $punto ) : ?><li><?php echo ist_icono( '' ); ?><span><?php echo esc_html( $punto ); ?></span></li><?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
 				<?php if ( $pasos ) : ?>
 					<ol class="asesoria__pasos">
 						<?php foreach ( $pasos as $i => list( $titulo, $detalle ) ) : ?>

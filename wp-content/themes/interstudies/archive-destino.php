@@ -14,7 +14,6 @@ ist_preguntas_generales( 'destinos_faq' );
 ist_seccion_asesoria(
 	array(
 		'titulo' => ist_general( 'destinos_asesoria_titulo' ),
-		'texto'  => ist_general( 'destinos_asesoria_texto' ),
 	)
 );
 

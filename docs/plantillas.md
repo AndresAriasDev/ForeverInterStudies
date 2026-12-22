@@ -41,7 +41,7 @@ Los fondos alternan entre claro y blanco. El código está en `inc/programas.php
 2. Destinos (H2 y descripción editables): una tarjeta por país con foto completa, bandera, nombre y número de programas, en cuatro columnas. La frase aparece al pasar el mouse o al enfocar con el teclado; en móvil y pantallas táctiles está siempre visible. Sin filtros ni carrusel: se ven todos los países
 3. Cómo elegir tu destino (H2), con el diseño de Qué incluye y botón a la asesoría
 4. Galería (H2) con el mosaico de fotos (`ist_seccion_mosaico()`). Sin fotos elegidas, sale la primera de cada país
-5. Preguntas frecuentes (con schema) y asesoría gratuita, con título y texto propios
+5. Preguntas frecuentes (con schema) y asesoría gratuita, con título propio
 
 Yoast imprime `CollectionPage`; el tema le añade la lista de países (`ItemList`) con el filtro `wpseo_schema_webpage`. El código está en `inc/destinos.php` y `assets/css/destinos.css`.
 

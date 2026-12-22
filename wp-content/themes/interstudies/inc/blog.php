@@ -124,7 +124,6 @@ function ist_blog_asesoria(): void {
 	ist_seccion_asesoria(
 		array(
 			'titulo' => ist_general( 'blog_asesoria_titulo' ),
-			'texto'  => ist_general( 'blog_asesoria_texto' ),
 		)
 	);
 }

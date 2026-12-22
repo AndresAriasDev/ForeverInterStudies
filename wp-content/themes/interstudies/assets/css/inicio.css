@@ -70,11 +70,6 @@
 }
 .paises__flecha:active { transform: scale(.95); }
 
-.asesoria__rotulo { margin: var(--ist-espacio-accion) 0 0; font-size: 1.25rem; }
-.asesoria__lista { display: grid; gap: .875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-.asesoria__lista li { display: flex; align-items: flex-start; gap: .75rem; font-weight: 500; line-height: 1.4; }
-.asesoria__lista svg { flex: none; padding: 4px; border-radius: 50%; background: var(--wp--preset--color--naranja-texto); color: #fff; stroke-width: 2.5; }
-
 @media (hover: hover) and (pointer: fine) {
 	.buscador select:not(:focus):hover { border-color: var(--wp--preset--color--indigo); }
 	.paises__flecha:hover { border-color: transparent; background: var(--wp--preset--color--indigo); color: #fff; }

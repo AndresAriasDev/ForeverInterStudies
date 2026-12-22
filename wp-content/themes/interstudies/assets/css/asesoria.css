@@ -9,8 +9,7 @@
 	background: var(--wp--preset--color--sol); font-size: var(--wp--preset--font-size--sm); font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
 }
 .asesoria h2 { margin: 0 0 1.25rem; font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
-.asesoria .lead { margin: 0; }
-.asesoria__pasos { display: grid; gap: 1.25rem; margin: var(--wp--preset--spacing--40) 0 0; padding: 0; list-style: none; }
+.asesoria__pasos { display: grid; gap: 1.25rem; margin: var(--ist-espacio-accion) 0 0; padding: 0; list-style: none; }
 .asesoria__pasos li { display: flex; align-items: center; gap: 1rem; }
 .asesoria__pasos strong { font-weight: 600; }
 .asesoria__pasos p { margin: .125rem 0 0; font-size: var(--wp--preset--font-size--sm); }
@@ -22,5 +21,5 @@
 .asesoria__tarjeta { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--ist-radius); background: #fff; box-shadow: 0 20px 40px color-mix(in srgb, var(--wp--preset--color--indigo) 12%, transparent); }
 .asesoria__tarjeta > h3 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
 @media (max-width: 900px) {
-	.asesoria__grid { grid-template-columns: minmax(0, 560px); justify-content: center; }
+	.asesoria__grid { grid-template-columns: minmax(0, 560px); justify-content: center; gap: var(--ist-espacio-bloque); }
 }
