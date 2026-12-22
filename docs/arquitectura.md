@@ -13,7 +13,7 @@ Cambiar el diseño no debe perder programas, destinos ni el formulario.
 ## Tipos de contenido (`ist-core`)
 - **`programa`**, jerárquico. Padre = hub (`/programas/idiomas/`), hijo = país (`/programas/idiomas/australia/`). Work and Travel: hijos `spring` y `summer`. Programas de un solo país (Camp Counselor, Pregrados) viven en `/programas/<programa>/`, sin hub.
 - **`destino`**: una página por país, `/destinos/<pais>/`.
-- Blog: entradas normales (`/blog/`).
+- Blog: entradas normales. `/blog/<slug>/`, `/blog/categoria/<tema>/`, `/blog/etiqueta/<etiqueta>/`.
 - No existen `testimonio`, `evento` ni `convenio`: no hay datos reales y quedaron fuera por ahora.
 - Slugs sin tildes ni ñ: `espana`, `canada`, `emiratos-arabes-unidos`.
 

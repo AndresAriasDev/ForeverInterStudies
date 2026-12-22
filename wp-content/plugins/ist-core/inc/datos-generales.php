@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Todos los campos de las cuatro pantallas, por clave. */
+/** Todos los campos de todas las pantallas, por clave. */
 function ist_datos_campos(): array {
-	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ) );
+	return array_merge( ...array_values( ist_datos_generales() ), ...array_values( ist_datos_programas() ), ...array_values( ist_datos_destinos() ), ...array_values( ist_datos_nosotros() ), ...array_values( ist_datos_blog() ) );
 }
 
 function ist_datos_generales(): array {
@@ -150,6 +150,34 @@ function ist_datos_nosotros(): array {
 	);
 }
 
+function ist_datos_blog(): array {
+	$titulo = 'Título (entre asteriscos va resaltado)';
+
+	return array(
+		'Portada (las fotos y el botón salen también en las categorías)' => array(
+			'blog_foto'     => array( 'Fotos de fondo (hasta 6)', 'fotos', '', 'Cambian solas cada 6 segundos, en este orden; el texto no cambia. Con una sola foto, el fondo queda fijo; sin fotos, sale azul. Usa fotos horizontales, de 1600 px de ancho o más, con las personas a la derecha: el texto va a la izquierda.' ),
+			'blog_etiqueta' => array( 'Etiqueta', 'texto', 'Blog de InterStudies' ),
+			'blog_titulo'   => array( $titulo, 'texto', 'Guías para estudiar y trabajar *en el extranjero*' ),
+			'blog_texto'    => array( 'Texto', 'parrafo', 'Requisitos, costos, visas y consejos explicados en simple, para que decidas con información.' ),
+			'blog_boton'    => array( 'Botón que lleva al formulario', 'texto', 'Quiero asesoría', 'De 2 a 4 palabras, para que quede en una línea. Sale también al final de cada artículo.' ),
+		),
+		'Artículos (salen solos, el más reciente en grande)' => array(
+			'blog_lista_titulo' => array( $titulo, 'texto', '¿Sobre qué *quieres leer*?', 'Vacío, no sale.' ),
+			'blog_lista_texto'  => array( 'Descripción', 'parrafo', 'Elige un tema o empieza por lo más nuevo.', 'Sin título, tampoco sale.' ),
+		),
+		'Al final de cada artículo' => array(
+			'blog_invita_titulo'       => array( $titulo, 'texto', '¿Prefieres que te lo *expliquemos a ti*?', 'Vacío, el recuadro no sale.' ),
+			'blog_invita_texto'        => array( 'Descripción', 'parrafo', 'Cuéntanos tu caso y te decimos qué opciones van contigo. La primera conversación es gratis.' ),
+			'blog_invita_whatsapp'     => array( 'Botón de WhatsApp', 'texto', 'Escribir por WhatsApp', 'El mensaje se escribe solo, con el título del artículo. Vacío, no sale.' ),
+			'blog_relacionadas_titulo' => array( 'Título de los artículos relacionados (entre asteriscos va resaltado)', 'texto', 'Sigue *leyendo*', 'Salen hasta tres, primero los de la misma categoría. Vacío, la sección no sale.' ),
+		),
+		'Sección del formulario' => array(
+			'blog_asesoria_titulo' => array( $titulo, 'texto', 'De leer a *hacer la maleta*', 'Vacío, sale el de Datos generales.' ),
+			'blog_asesoria_texto'  => array( 'Descripción', 'parrafo', 'Déjanos tus datos y un asesor se comunicará contigo para resolver tus dudas.', 'Vacía, sale la de Datos generales.' ),
+		),
+	);
+}
+
 function ist_dato( string $clave ): string {
 	$guardados = get_option( 'ist_datos', array() );
 	if ( is_array( $guardados ) && array_key_exists( $clave, $guardados ) ) {
@@ -250,6 +278,7 @@ add_action(
 			'ist-datos-programas' => array( 'Página Programas', 'ist_datos_programas' ),
 			'ist-datos-destinos'  => array( 'Página Destinos', 'ist_datos_destinos' ),
 			'ist-datos-nosotros'  => array( 'Página Nosotros', 'ist_datos_nosotros' ),
+			'ist-datos-blog'      => array( 'Página Blog', 'ist_datos_blog' ),
 		);
 		foreach ( $paginas as $slug => list( $titulo, $campos ) ) {
 			$pagina = add_submenu_page( 'ist-datos', $titulo, $titulo, 'edit_pages', $slug, static fn() => ist_pintar_datos( $titulo, $campos() ) );

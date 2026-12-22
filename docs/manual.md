@@ -115,6 +115,30 @@ Las preguntas se escriben en la pestaña **Preguntas** de cada programa o destin
 - **Tarjetas:** salen solas. En la ficha de cada destino se cambian la foto (Fotos → Foto de la tarjeta) y la frase (Portada → Frase de la tarjeta), que aparece al pasar el mouse y en celulares se ve siempre. El número de programas se cuenta solo.
 - **Título y descripción de Google:** Yoast SEO → Ajustes → Destinos → Archivo de Destinos.
 
+## Blog
+### Publicar un artículo
+1. **Entradas → Añadir entrada**. Escribe el título: es el título grande de la página.
+2. Escribe el texto. Responde la pregunta del título en el primer párrafo y usa **Encabezado H2** para cada parte: con tres o más, la tabla de contenido sale sola.
+3. En la columna derecha, pestaña **Entrada**:
+   - **Imagen destacada:** horizontal, de 1600 px de ancho o más, con su texto alternativo. Sale en la tarjeta y arriba del artículo. Sin imagen, sale "Foto de ejemplo".
+   - **Extracto:** una o dos frases. Sale en la tarjeta, debajo del título y en Google, si no escribes otra descripción en Yoast.
+   - **Categorías:** elige una. Las etiquetas son opcionales.
+   - **Slug:** la dirección, corta y sin fechas.
+4. En la caja de **Yoast SEO**, completa la frase clave, el título y la descripción.
+5. **Publicar**. Sale solo en el blog, en su categoría y en las guías del inicio.
+
+Para dejar un artículo en grande arriba del blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
+
+### Textos y temas
+- **InterStudies → Página Blog:** portada, título del listado, invitación al final de los artículos y textos del formulario.
+- **Entradas → Categorías:** el nombre y la descripción salen en la portada de cada categoría. Una categoría sin artículos no aparece en los filtros.
+
+### Ajustes que necesita (se guardan en la base de datos)
+En un sitio nuevo: crea la página **Blog** (`blog`), elígela en **Ajustes → Lectura → Página de entradas** y en **Ajustes → Enlaces permanentes** pon la estructura `/blog/%postname%/`, la categoría base `blog/categoria` y la etiqueta base `blog/etiqueta`. Programas, destinos y páginas no cambian de dirección.
+
+### Artículos de ejemplo
+Los tres que llevan la etiqueta **Ejemplo** usan datos de las páginas de programas y falta que el cliente los revise. Antes de publicar el sitio: revísalos y quítales la etiqueta y la nota en cursiva, o pásalos a borrador.
+
 ## Formularios de Zoho
 Hay tres: programas, destinos y contacto general. Mientras no tengan código, el sitio muestra un ejemplo que **no envía datos**.
 
@@ -181,6 +205,7 @@ Dentro del tema:
 | `inc/paginas.php` | Piezas compartidas por las páginas de programa y destino |
 | `plantilla-inicio.php`, `inc/inicio.php` | Plantilla y secciones de la página de inicio |
 | `page-nosotros.php`, `inc/nosotros.php` | Plantilla y secciones de la página Nosotros |
+| `home.php`, `archive.php`, `single-post.php`, `inc/blog.php` | Plantillas y piezas del blog |
 | `single-*.php`, `archive-*.php` | Plantillas de programa, destino y sus listados |
 | `inc/sitio-pruebas.php` | Apaga la caché solo en dominios `hostingersite.com` |
 
@@ -252,6 +277,7 @@ Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se u
 | Inicio (issue 106) | Hecho; faltan fotos reales de seis países y las guías del blog |
 | Nosotros (issue 107) | Hecho; faltan foto de la oficina y, si las quieren, cifras, equipo y testimonios |
 | Contacto (issue 107) | Pendiente |
+| Blog | Hecho; faltan los artículos reales. Hay tres de ejemplo |
 | Formularios (issue 108) | Pantalla y ejemplos listos; falta el código de Zoho |
 | Carga de contenido (issue 109) | Pendiente |
 | Administración para el cliente (issue 110) | Pendiente |

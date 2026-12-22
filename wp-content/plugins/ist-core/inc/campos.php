@@ -56,17 +56,24 @@ add_filter(
 
 add_action( 'edit_form_after_title', 'ist_pintar_ficha' );
 
-// Nosotros se edita en su pantalla del menú InterStudies; aquí solo quedan la dirección y Yoast.
-function ist_es_pagina_nosotros( ?WP_Post $post ): bool {
-	return $post && 'page' === $post->post_type && 'nosotros' === $post->post_name;
+// Nosotros y Blog se editan en sus pantallas del menú InterStudies; en la página solo quedan la dirección y Yoast.
+function ist_pantalla_de_pagina( ?WP_Post $post ): array {
+	if ( ! $post || 'page' !== $post->post_type ) {
+		return array();
+	}
+	if ( (int) get_option( 'page_for_posts' ) === $post->ID ) {
+		return array( 'ist-datos-blog', 'Página Blog' );
+	}
+
+	return 'nosotros' === $post->post_name ? array( 'ist-datos-nosotros', 'Página Nosotros' ) : array();
 }
 
-add_filter( 'use_block_editor_for_post', static fn( $usar, $post ) => ist_es_pagina_nosotros( $post ) ? false : $usar, 10, 2 );
+add_filter( 'use_block_editor_for_post', static fn( $usar, $post ) => ist_pantalla_de_pagina( $post ) ? false : $usar, 10, 2 );
 
 add_action(
 	'current_screen',
 	static function ( WP_Screen $pantalla ) {
-		if ( 'post' === $pantalla->base && 'page' === $pantalla->post_type && ist_es_pagina_nosotros( get_post( absint( $_GET['post'] ?? 0 ) ?: -1 ) ) ) {
+		if ( 'post' === $pantalla->base && 'page' === $pantalla->post_type && ist_pantalla_de_pagina( get_post( absint( $_GET['post'] ?? 0 ) ?: -1 ) ) ) {
 			remove_post_type_support( 'page', 'editor' );
 		}
 	}
@@ -75,8 +82,9 @@ add_action(
 add_action(
 	'edit_form_after_title',
 	static function ( WP_Post $post ) {
-		if ( ist_es_pagina_nosotros( $post ) ) {
-			printf( '<p class="ist-nota">Los textos y las fotos de esta página se cambian en <a href="%s">InterStudies → Página Nosotros</a>. Aquí se edita solo lo que sale en Google (Yoast SEO).</p>', esc_url( admin_url( 'admin.php?page=ist-datos-nosotros' ) ) );
+		$destino = ist_pantalla_de_pagina( $post );
+		if ( $destino ) {
+			printf( '<p class="ist-nota">Los textos y las fotos de esta página se cambian en <a href="%s">InterStudies → %s</a>. Aquí se edita solo lo que sale en Google (Yoast SEO).</p>', esc_url( admin_url( 'admin.php?page=' . $destino[0] ) ), esc_html( $destino[1] ) );
 		}
 	}
 );

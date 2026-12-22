@@ -19,6 +19,7 @@ require_once IST_CORE_PATH . 'inc/post-types.php';
 require_once IST_CORE_PATH . 'inc/inicio.php';
 require_once IST_CORE_PATH . 'inc/meta.php';
 require_once IST_CORE_PATH . 'inc/datos-generales.php';
+require_once IST_CORE_PATH . 'inc/blog.php';
 
 if ( is_admin() ) {
 	require_once IST_CORE_PATH . 'inc/campos.php';
