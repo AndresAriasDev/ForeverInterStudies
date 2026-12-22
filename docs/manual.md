@@ -142,6 +142,8 @@ Para que un programa o país tenga un mensaje distinto, escríbelo en su ficha: 
 
 Para dejar un artículo siempre de primero en el blog, marca la opción de entrada fija en Entradas → Edición rápida. Para preguntas y respuestas dentro del texto, usa el bloque **Detalles**. Los datos de visa y costos llevan su fuente oficial; si los cambias, la fecha de actualización sale sola.
 
+Para comparar, usa el bloque **Tabla** con la **sección de encabezado** activada: en el celular, una tabla de tres columnas o más se muestra como tarjetas, una por fila, con el nombre de cada columna.
+
 ### Textos y temas
 - **InterStudies → Página Blog:** título y descripción, invitación al final de los artículos y título del formulario.
 - **Entradas → Categorías:** el nombre y la descripción salen arriba de cada categoría. Una categoría sin artículos no aparece en los filtros.
