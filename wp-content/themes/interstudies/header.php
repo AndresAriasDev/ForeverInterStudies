@@ -107,7 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 					</li>
 				<?php endforeach; ?>
 			</ul>
-			<a class="btn btn--compacto site-nav__cta" href="<?php echo esc_url( ist_url_asesoria() ); ?>">Asesoría gratuita</a>
+			<a class="btn btn--compacto site-nav__cta" href="<?php echo esc_url( ist_es_contacto() ? '#formulario' : home_url( '/contacto/' ) ); ?>">Asesoría gratuita</a>
 		</nav>
 	</div>
 </header>
