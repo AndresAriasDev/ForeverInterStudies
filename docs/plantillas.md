@@ -37,7 +37,13 @@ Hero con bandera y H1 · intro propia (~300 palabras, sin repetir lo de programa
 Los fondos alternan entre claro y blanco. El código está en `inc/programas.php` y `assets/css/programas.css`.
 
 ## Listado `/destinos/`
-Grilla automática desde los CPT. Debajo, la sección de asesoría con el formulario.
+1. Portada (`ist_banner()`) con **H1** y botones Quiero asesoría y Ver destinos. Sin fotos elegidas, usa las de los primeros países
+2. Destinos, sin título visible (H2 solo para lectores de pantalla): los filtros de Programas y una tarjeta por país con foto completa, bandera, idioma, frase y número de programas. En móvil van de dos en dos, sin idioma ni frase
+3. Cómo elegir tu destino (H2), con el diseño de Qué incluye y botón a la asesoría
+4. Galería (H2) con el mosaico de fotos (`ist_seccion_mosaico()`). Sin fotos elegidas, sale la primera de cada país
+5. Preguntas frecuentes (con schema) y asesoría gratuita, con título y texto propios
+
+Yoast imprime `CollectionPage`; el tema le añade la lista de países (`ItemList`) con el filtro `wpseo_schema_webpage`. El código está en `inc/destinos.php` y `assets/css/destinos.css`.
 
 ## Inicio
 Página normal con la plantilla **Inicio** (`plantilla-inicio.php`). Sus textos están en los campos de la propia página.

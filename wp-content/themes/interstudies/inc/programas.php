@@ -51,6 +51,37 @@ function ist_opcion_principal( WP_Post $p ): array {
 	return array_merge( ist_opcion_programa( $p ), array( 'texto' => '', 'destino' => 0, 'destinos' => ist_programa_destinos( $p ) ) );
 }
 
+/** Programas principales de cada destino, por ID de destino. */
+function ist_destinos_programas(): array {
+	static $lista = null;
+	if ( null === $lista ) {
+		$lista = array();
+		foreach ( ist_programas_principales() as $p ) {
+			foreach ( ist_programa_destinos( $p ) as $destino ) {
+				$lista[ $destino ][] = $p;
+			}
+		}
+	}
+
+	return $lista;
+}
+
+/** Botones que filtran las tarjetas con `data-filtros` (assets/js/filtro.js). Con un solo filtro no salen. */
+function ist_botones_filtro( array $usados, string $rotulo ): void {
+	$filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtros(), array_flip( $usados ) ) : array();
+	if ( count( $filtros ) < 2 ) {
+		return;
+	}
+	?>
+	<div class="filtro" role="group" aria-label="<?php echo esc_attr( $rotulo ); ?>">
+		<button type="button" aria-pressed="true" data-filtro="">Todos</button>
+		<?php foreach ( $filtros as $clave => $nombre ) : ?>
+			<button type="button" aria-pressed="false" data-filtro="<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $nombre ); ?></button>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
+
 function ist_programas_lista( array $programas ): void {
 	if ( ! $programas ) {
 		return;
@@ -62,19 +93,11 @@ function ist_programas_lista( array $programas ): void {
 		$usados     = array_merge( $usados, $filtros );
 		$opciones[] = ist_opcion_principal( $p ) + array( 'filtros' => $filtros );
 	}
-	$filtros = function_exists( 'ist_filtros' ) ? array_intersect_key( ist_filtros(), array_flip( $usados ) ) : array();
 	?>
 	<section class="section section--arena section--programas" id="programas">
 		<div class="wrap">
 			<h2 class="solo-lector">Programas</h2>
-			<?php if ( count( $filtros ) > 1 ) : ?>
-				<div class="filtro" role="group" aria-label="Filtrar programas">
-					<button type="button" aria-pressed="true" data-filtro="">Todos</button>
-					<?php foreach ( $filtros as $clave => $nombre ) : ?>
-						<button type="button" aria-pressed="false" data-filtro="<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $nombre ); ?></button>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
+			<?php ist_botones_filtro( $usados, 'Filtrar programas' ); ?>
 			<?php ist_opciones( $opciones ); ?>
 		</div>
 	</section>
@@ -88,9 +111,10 @@ function ist_programas_porque(): void {
 	}
 }
 
-function ist_programas_preguntas(): void {
+/** Preguntas de una página general: una por línea, la pregunta con sus signos y la respuesta. */
+function ist_preguntas_generales( string $clave ): void {
 	$faq = array();
-	foreach ( ist_lineas( 'programas_faq' ) as $linea ) {
+	foreach ( ist_lineas( $clave ) as $linea ) {
 		if ( preg_match( '/^(.+?\?)\s+(.+)$/u', $linea, $par ) ) {
 			$faq[] = array( 'pregunta' => $par[1], 'respuesta' => $par[2] );
 		}
@@ -101,10 +125,10 @@ function ist_programas_preguntas(): void {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
+		if ( is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-programas', get_theme_file_uri( 'assets/css/programas.css' ), array( 'ist-paginas' ), ist_asset_version( 'assets/css/programas.css' ) );
 		}
-		if ( is_post_type_archive( 'programa' ) ) {
+		if ( is_post_type_archive( array( 'programa', 'destino' ) ) ) {
 			wp_enqueue_script( 'ist-filtro', get_theme_file_uri( 'assets/js/filtro.js' ), array(), ist_asset_version( 'assets/js/filtro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},

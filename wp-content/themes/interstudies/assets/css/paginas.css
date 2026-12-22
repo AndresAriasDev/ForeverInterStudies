@@ -388,6 +388,9 @@ html:has(.visor[open]) { overflow: hidden; }
 
 .section--opciones .lead { text-wrap: balance; }
 
+.botones--cierre { margin-top: var(--ist-espacio-accion); }
+.botones--centro { justify-content: center; margin-top: var(--ist-espacio-bloque); }
+
 .opciones {
 	--ist-columnas: 3;
 	display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ist-espacio-grilla);
@@ -450,6 +453,7 @@ html:has(.visor[open]) { overflow: hidden; }
 	.incluye--foto { grid-template-columns: minmax(0, 1fr); gap: var(--ist-espacio-grilla); }
 	.incluye__foto { min-height: 0; aspect-ratio: 4 / 3; }
 	.incluye :is(h2, .lead) { text-align: center; }
+	.botones--cierre .btn { width: 100%; }
 	.incluye--derecha > .incluye__foto { order: 0; }
 	.incluye__lista--dos { grid-template-columns: minmax(0, 1fr); }
 	.incluye__lista--dos > li { min-height: 3.75rem; }

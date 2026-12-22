@@ -19,6 +19,7 @@ require_once get_theme_file_path( 'inc/paginas.php' );
 require_once get_theme_file_path( 'inc/banner.php' );
 require_once get_theme_file_path( 'inc/pasos.php' );
 require_once get_theme_file_path( 'inc/programas.php' );
+require_once get_theme_file_path( 'inc/destinos.php' );
 require_once get_theme_file_path( 'inc/asesoria.php' );
 require_once get_theme_file_path( 'inc/inicio.php' );
 require_once get_theme_file_path( 'inc/sitio-pruebas.php' );

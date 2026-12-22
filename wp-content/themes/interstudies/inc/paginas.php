@@ -102,12 +102,19 @@ function ist_seccion_vive( int $id, string $lugar, bool $arena = false ): bool {
 	}
 	$titulo = (string) ist_meta( 'ist_vive_titulo', $id ) ?: ( '' !== $lugar ? "Un día cualquiera en *{$lugar}*" : 'Lo que vas a *contar al volver*' );
 	$texto  = (string) ist_meta( 'ist_vive_texto', $id ) ?: ( '' !== $lugar ? 'Las clases o el trabajo, los amigos nuevos y las calles que van a ser tu barrio: mira cómo se vive allá antes de hacer la maleta.' : 'Amigos de otros países, una rutina nueva y lugares que hoy solo ves en pantalla. Abre una foto y empieza a imaginarlo.' );
+	ist_seccion_mosaico( $titulo, $texto, $fotos, $arena );
+
+	return ! $arena;
+}
+
+/** Hasta cinco fotos que se abren en grande (assets/js/visor.js). La primera va más grande. */
+function ist_seccion_mosaico( string $titulo, string $texto, array $fotos, bool $arena ): void {
 	?>
 	<section class="section<?php echo $arena ? ' section--arena' : ''; ?>">
 		<div class="wrap">
 			<div class="cabecera">
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>
-				<p class="lead"><?php echo esc_html( $texto ); ?></p>
+				<?php if ( '' !== $texto ) : ?><p class="lead"><?php echo esc_html( $texto ); ?></p><?php endif; ?>
 			</div>
 			<div class="mosaico mosaico--<?php echo count( $fotos ); ?> carrusel" data-carrusel data-galeria>
 				<?php foreach ( $fotos as $i => $img ) : ?>
@@ -119,8 +126,6 @@ function ist_seccion_vive( int $id, string $lugar, bool $arena = false ): bool {
 		</div>
 	</section>
 	<?php
-
-	return ! $arena;
 }
 
 function ist_hijos( int $id ): array {
@@ -482,16 +487,6 @@ function ist_opcion_programa( WP_Post $p, string $nombre = '' ): array {
 	);
 }
 
-function ist_opcion_destino( WP_Post $d ): array {
-	return array(
-		'id'      => $d->ID,
-		'nombre'  => $d->post_title,
-		'texto'   => '',
-		'destino' => $d->ID,
-		'accion'  => 'Ver programas',
-	);
-}
-
 function ist_opcion_destinos( array $ids ): void {
 	if ( ! $ids ) {
 		return;
@@ -578,10 +573,10 @@ add_action(
 		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
 			wp_enqueue_style( 'ist-paginas', get_theme_file_uri( 'assets/css/paginas.css' ), array( 'ist-main' ), ist_asset_version( 'assets/css/paginas.css' ) );
 		}
-		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( 'programa' ) || ist_es_inicio() ) {
+		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( array( 'programa', 'destino' ) ) || ist_es_inicio() ) {
 			wp_enqueue_script( 'ist-carrusel', get_theme_file_uri( 'assets/js/carrusel.js' ), array(), ist_asset_version( 'assets/js/carrusel.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
-		if ( is_singular( array( 'programa', 'destino' ) ) ) {
+		if ( is_singular( array( 'programa', 'destino' ) ) || is_post_type_archive( 'destino' ) ) {
 			wp_enqueue_script( 'ist-visor', get_theme_file_uri( 'assets/js/visor.js' ), array(), ist_asset_version( 'assets/js/visor.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	},
