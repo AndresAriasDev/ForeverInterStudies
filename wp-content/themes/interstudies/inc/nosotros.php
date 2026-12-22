@@ -38,7 +38,7 @@ function ist_nosotros_historia(): void {
 	}
 	?>
 	<section class="section">
-		<div class="wrap incluye incluye--foto">
+		<div class="wrap incluye incluye--foto historia">
 			<?php ist_nosotros_foto( 'nosotros_historia_foto' ); ?>
 			<div>
 				<h2><?php echo ist_resaltar( $titulo ); ?></h2>

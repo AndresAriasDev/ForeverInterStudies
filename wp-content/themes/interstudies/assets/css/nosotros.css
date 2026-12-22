@@ -6,8 +6,9 @@
 .proposito p { margin: .75rem 0 0; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
 
 .rumbos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--ist-espacio-bloque); max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; }
+.rumbos > li { display: flex; }
 .rumbo {
-	display: flex; align-items: center; gap: 1.125rem; min-height: 5.5rem; padding: .875rem .25rem;
+	display: flex; align-items: center; gap: 1.125rem; width: 100%; min-height: 5.5rem; padding: .875rem .25rem;
 	border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--indigo) 14%, transparent); color: var(--wp--preset--color--indigo); transition: color .2s ease;
 }
 .rumbo .bandera { flex: none; width: 54px; height: 36px; }
@@ -53,6 +54,7 @@
 @media (max-width: 760px) {
 	.rumbos { grid-template-columns: minmax(0, 1fr); }
 	.rumbo { min-height: 4.75rem; }
+	.historia .lead { text-align: left; }
 	.proposito p { font-size: 1.125rem; }
 	.oficina > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
