@@ -231,7 +231,7 @@ Antes de crear un estilo nuevo, revisa si ya existe en `main.css`:
 | `.info`, `.info--columnas`, `.info--filas`, `.info--fichas`, `.duo` | Bloques de Más información: solo texto e ícono, nunca con aspecto de enlace |
 | `.acordeon` | Preguntas frecuentes, con `<details name="...">` |
 
-Los espacios salen de las variables `--ist-espacio-*`. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
+Los espacios salen de las variables `--ist-espacio-*`. En móvil, `--ist-aire` (53 px) separa cada foto de su texto y los puntos de un carrusel de lo que tienen arriba y abajo; una sección nueva con la foto encima del texto usa `--ist-espacio-foto`. Las tarjetas, donde la foto y el texto van dentro del mismo recuadro, conservan su espacio propio. Los colores de marca se usan siempre por variable (`var(--wp--preset--color--...)`), nunca con el valor escrito, o dejan de responder al Personalizador. Peso máximo de texto: 600.
 
 ## Publicar en el hosting
 - Se sube el sitio completo con **All-in-One WP Migration**. No se usa SFTP.

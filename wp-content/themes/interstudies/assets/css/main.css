@@ -24,7 +24,12 @@
 		--ist-espacio-bloque: 2rem;
 		--ist-espacio-accion: 1.5rem;
 		--ist-espacio-grilla: 1rem;
+		/* 53 px a la vista: de una foto a su texto y a cada lado de los puntos de un carrusel. */
+		--ist-aire: 3.3125rem;
+		/* El texto ya trae unos 6 px libres sobre la primera letra. */
+		--ist-espacio-foto: calc(var(--ist-aire) - .375rem);
 	}
+	.articulo__foto + .articulo__cuerpo { padding-top: var(--ist-espacio-foto); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
