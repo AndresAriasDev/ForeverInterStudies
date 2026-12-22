@@ -31,7 +31,7 @@ Después de cambiar un color, revisa que los textos se sigan leyendo bien sobre 
 
 | Pestaña | Qué tiene |
 |---|---|
-| Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país |
+| Portada | Título grande, texto de entrada, datos del pase de abordar, botón y país. En celulares los dos botones de la portada no salen |
 | Listas | Lo que ganas, Qué incluye y Requisitos, los tres con el mismo diseño: **título** (con *asteriscos* para resaltar; vacío sale el general), **descripción** corta, distinta en cada página porque ayuda en Google, y la lista, un punto por línea. `Matrícula: explicación` hace que ese punto se abra al tocarlo. Requisitos migratorios sale debajo de Requisitos, con su subtítulo |
 | Más información | Bloques para lo que no cabe en las otras: áreas, comparar países, modalidades |
 | Preguntas | Preguntas frecuentes. La primera es cuánto dura el programa; la duración corta va también en los datos del pase de abordar |
