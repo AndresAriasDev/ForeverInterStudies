@@ -66,7 +66,6 @@ En la ficha de cada programa o destino está la pestaña **Fotos**. Cada espacio
 | Foto principal | Dentro del pase de abordar |
 | Polaroid izquierda y derecha | Asomadas detrás del pase. Al pasar el cursor, la foto viene al frente |
 | Junto a "Lo que ganas" / "Qué incluye" / "Requisitos" | Al lado de esa lista (arriba de ella en móvil). La de Qué incluye va siempre a la izquierda y las otras dos pasan a la derecha para alternar |
-| Junto a "Para quién es" | Solo en destinos, al lado de ese texto |
 | Así se vive: grande y 2 a 5 | Mosaico de fotos; en móvil, carrusel. Al abrir una, se pasa a las demás con flechas, teclado o el dedo. El título y la descripción se escriben debajo, en la misma pestaña |
 | Foto de la tarjeta | Grande, en las tarjetas de opciones y en los listados de programas y destinos. Se recorta a 4:3 (horizontal), dando prioridad a la parte de arriba: mejor una foto horizontal, o vertical con la cara en la mitad superior |
 

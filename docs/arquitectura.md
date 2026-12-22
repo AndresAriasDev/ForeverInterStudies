@@ -19,7 +19,7 @@ Cambiar el diseño no debe perder programas, destinos ni el formulario.
 
 ## Campos (`register_post_meta`, prefijo `ist_`, `show_in_rest`)
 **programa:** `ist_titulo`, `ist_subtitulo`, `ist_boton`, `ist_destino` (ID), `ist_filtros`, `ist_vivir`, `ist_incluye`, `ist_requisitos` (cada una con su `_titulo` y su `_texto`), `ist_requisitos_migratorios` (listas), `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques` (título/texto/fondo/elementos con ícono, nombre, detalle y países; `ist_bloque()` lee también el formato anterior con puntos), `ist_vive_titulo`, `ist_vive_texto`, `ist_faq` (pregunta/respuesta).
-**destino:** `ist_titulo`, `ist_frase` (tarjeta en Inicio), `ist_para_quien`, `ist_idioma`, `ist_moneda`, `ist_visa`, `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques`, `ist_vive_titulo`, `ist_vive_texto`, `ist_faq`. La bandera sale del tema por slug.
+**destino:** `ist_titulo`, `ist_frase` (tarjeta en Inicio), `ist_idioma`, `ist_moneda`, `ist_opciones_titulo`, `ist_opciones_texto`, `ist_bloques`, `ist_vive_titulo`, `ist_vive_texto`, `ist_faq`. La bandera sale del tema por slug.
 **Inicio** (páginas con la plantilla `plantilla-inicio.php`): campos en `ist-core/inc/inicio.php`, registrados para `page`. `ist_tipo_ficha()` decide qué pantalla de campos le toca a cada entrada; las demás páginas conservan el editor de bloques. No usa opciones globales para lo suyo, así que una copia es independiente.
 **Fotos** (programa y destino): un campo por espacio, `ist_foto_*` con el ID del adjunto, definidos en `ist_fotos()`. La foto principal es la imagen destacada (`_thumbnail_id`). Nada se toma automáticamente de una galería.
 `ist_filtros` (filtros de `/programas/`) solo se usa en programas principales (sin padre).
